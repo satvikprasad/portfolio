@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 4802: Homework 4</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 4802: Homework 4</h1>
+			<p class="work-meta">Converted from math4802/HW4.tex @ 9372607</p>
+<h2 id="green-circle">Green Circle</h2>
+<ol>
+<li><p>We want to count the number of ordered pairs <span
+class="math inline">\((A, B)\)</span> of disjoint subsets of <span
+class="math inline">\([n].\)</span> Since <span class="math inline">\(A,
+B.\)</span> Consider any such ordered pair <span
+class="math inline">\((A, B).\)</span> Define the mapping <span
+class="math inline">\(f: D \to (0, 1,
+    2)^{n},\)</span> such that <span class="math display">\[f(A, B)_{i}
+=
+    \begin{cases}
+      0 &amp; i \in A  \\
+      1 &amp; i \in B \\
+      2 &amp; \text{otherwise}
+    \end{cases}.\]</span> This mapping is a bijection, and hence we can
+count <span class="math inline">\(|(0, 1, 2)^n| = 3^n.\)</span></p></li>
+<li><p>We want to determine the number of ways to partition <span
+class="math inline">\(2n\)</span> distinct elements into <span
+class="math inline">\(n\)</span> unordered pairs.</p>
+<p>First, consider counting such a quantity where each pair is distinct.
+I.e., define buckets <span class="math inline">\(1, 2, \ldots,
+n\)</span> that can contain maximum <span
+class="math inline">\(2\)</span> elements. There are <span
+class="math display">\[\dfrac{(2n)!}{(2!)^{n}} =
+\dfrac{(2n)!}{2^n}\]</span> ways to perform this permutation, since each
+permutation of <span class="math inline">\(1,
+    \ldots, 2n\)</span> corresponds with <span
+class="math inline">\(2^n\)</span> selections of unordered pairs where
+pairs are distinct.</p>
+<p>Then, since pairs are indistinct, there are <span
+class="math inline">\(n!\)</span> cases with distinct pairs that
+correspond to a single case with indistinct pairs (partition). Thus, the
+total number of ways is <span class="math display">\[\dfrac{(2n)!}{n!
+2^n}.\]</span></p></li>
+<li><p>We want a combinatorial proof for <span class="math display">\[K
+:=\sum_{k =1 }^{n} k {n \choose k}^2 = n {2n - 1 \choose n -
+1}.\]</span> when <span class="math inline">\(n \geq 1.\)</span></p>
+<p>Consider <span class="math inline">\(n\)</span> elements from group
+A, and <span class="math inline">\(n - 1\)</span> elements from group B,
+with a leader from group B. Naively, we can do this by selecting the
+leader in <span class="math inline">\(n\)</span> ways, selecting the
+remaining <span class="math inline">\(n -1\)</span> elements in <span
+class="math inline">\({2n -1 \choose n - 1}\)</span> ways, yielding
+<span class="math display">\[K = n {2 n -1 \choose n- 1}.\]</span></p>
+<p>Alternatively, we can choose an arbitrary <span
+class="math inline">\(1 \leq k \leq n\)</span> elements from <span
+class="math inline">\(B,\)</span> and then choose <span
+class="math inline">\(n - k\)</span> elements to not be chosen from
+<span class="math inline">\(A,\)</span> and then choose which element is
+the leader from <span class="math inline">\(B\)</span> in <span
+class="math display">\[k {n \choose k}^2\]</span> ways. Summing over all
+possible <span class="math inline">\(k\)</span>, we therefore get <span
+class="math display">\[\sum_{k =1 }^{n} k {n \choose k}^2 = n {2n -1
+\choose n - 1}.\]</span></p></li>
+</ol>
+<h2 id="blue-square">Blue Square</h2>
+<ol>
+<li><p>We want to find the probability that a permutation of <span
+class="math inline">\([n]\)</span> has exactly 2 cycles.</p>
+<p>Consider writing an arbitrary cyclic permutation of <span
+class="math inline">\([n]\)</span> with two cycles in cyclic notation,
+where the length of the first cycle is <span
+class="math inline">\(\leq\)</span> the length of the second cycle.</p>
+<p>For the following, assume <span class="math inline">\(n\)</span> is
+odd. Let <span class="math inline">\(r = (n - 1)/2.\)</span></p>
+<p>Then, if <span class="math inline">\(n\)</span> is odd every cycle
+can be written in <span class="math display">\[\sum_{k = 1}^{r}{n
+\choose k} (k-1)! (n- k -1)! = \sum_{k =1
+    }^{r} \dfrac{n!}{k (n - k)}\]</span> ways.</p>
+<p>There are <span class="math inline">\(n!\)</span> total permutations,
+meaning we have a probability <span class="math display">\[\sum_{k =
+1}^{r} \dfrac{1}{k(n-k)}\]</span> for a permutation to have exactly
+<span class="math inline">\(2\)</span> cycles.</p>
+<p>Since <span class="math display">\[\dfrac{1}{k(n-k)} =
+\dfrac{1}{n}\left(\dfrac{1}{k} + \dfrac{1}{n -k}\right),\]</span> we can
+write the above as <span class="math display">\[\begin{align*}
+      \dfrac{1}{n}\sum_{k =1 }^{r}  \dfrac{1}{k} + \dfrac{1}{n - k} +
+      \dfrac{1}{n} \left( \sum_{k = 1}^{r} \dfrac{1}{k}
+        + \sum_{k = \underbrace{n -r }_{r + 1}}^{n -1} \dfrac{1}{ k}
+      \right)
+      =  \dfrac{1}{n}\left(1 + \dfrac{1}{2} + \ldots +
+\dfrac{1}{n-1}\right)
+    
+\end{align*}\]</span></p>
+<p>In the case where <span class="math inline">\(n\)</span> is even, the
+<span class="math inline">\(k = n/2\)</span> case should not have a
+double count, meaning our sum is <span
+class="math display">\[\underbrace{\dfrac{1}{2}{n \choose n/2}(n/2 -
+1)!^2}_{=
+    \frac{1}{2}(\frac{n!}{n^2})}   + \sum_{k = 1}^{n /2 - 1}
+    \dfrac{n!}{k(n-k)} = \dfrac{1}{n} \cdot \dfrac{n!}{2n} + \sum_{k
+    =1 }^{n/2 - 1} \dfrac{n!}{k(n-k)}.\]</span> Hence, our probability
+(dividing by <span class="math inline">\(n!\)</span>) is <span
+class="math display">\[\dfrac{1}{n}\left(\dfrac{1}{2n}\right)
++\dfrac{1}n{} \sum_{k =
+    1}^{n/2 - 1} \dfrac{1}{k} + \dfrac{1}{n}\sum_{k = n /2  +
+    1}^{n-1} \dfrac{1}{k},\]</span> which is also <span
+class="math display">\[\dfrac{1}{n}\left(
+      1 + \dfrac{1}{2} + \ldots + \dfrac{1}{n}
+    \right)\]</span> as required.</p></li>
+<li><p>We prove that every permutation <span
+class="math inline">\(\sigma\)</span> of <span
+class="math inline">\([n]\)</span> can be written <span
+class="math inline">\(\sigma = \sigma_1 \sigma_2\)</span> where <span
+class="math inline">\(\sigma_1, \sigma_2\)</span> are involutions, and
+compositions are performed right to left.</p>
+<p>Consider the cycle notation of an arbitrary permutation <span
+class="math inline">\(\tau.\)</span> For <span
+class="math inline">\(\tau^2 = \mathds{1},\)</span> the element
+following <span class="math inline">\(a\)</span> in some cycle must be
+also followed by <span class="math inline">\(a\)</span> (up to some
+permutation), or <span class="math inline">\((a)\)</span> msut be in
+it’s own cycle. In other words, a permutation satisfies <span
+class="math inline">\(\tau^2 = \mathds 1\)</span> if and only if it has
+cycles of at most length <span class="math inline">\(2,\)</span> i.e
+composed of only disjoint swaps.</p>
+<p>First, we want to show that we can always write some arbitrary cycle
+as a product of two involutions. Consider an arbitrary cycle <span
+class="math display">\[\sigma = (a_1 \ a_2 \ \ldots \ a_k),\]</span> for
+some integer <span class="math inline">\(k.\)</span> Assume we have
+<span class="math inline">\(k \equiv 0 \pmod 2.\)</span> Then, a cycle
+<span class="math display">\[(a_1 \ a_2 \ \ldots \ a_k)\]</span> can be
+written as <span class="math inline">\(\alpha \beta,\)</span> where
+<span class="math display">\[\beta = (a_1 \ a_k) (a_2 \ a_{k -1 })
+\ldots (a_{k/2} a_{k/2 + 1})\]</span> and <span
+class="math display">\[\alpha = (a_k \ a_2) (a_{k - 1} a_3) \ldots
+(a_{k/2 + 2} \ a_{k/2}).\]</span> Similarly, if we have <span
+class="math inline">\(k \equiv 1 \pmod 2,\)</span> and <span
+class="math inline">\(k&#39; = (k -1)/2\)</span> then a cycle can be
+decomposed as <span class="math display">\[\beta = (a_1 \ a_k) (a_2 \
+a_{k-1}) \ldots (a_r \ a_{k + 1 - r}),,,,\]</span> and <span
+class="math display">\[\alpha = (a_k \ a_2) (a_{k-1} \ a_3) \ldots (a_{k
++ 1- r} \ a_{r + 1}).\]</span></p>
+<p>In either case, both <span class="math inline">\(\alpha^2 = \mathds
+1\)</span> and <span class="math inline">\(\beta^2 =
+    \mathds 1,\)</span> meaning we can write an arbitrary cycle <span
+class="math inline">\(c = c_1 c_2\)</span> where <span
+class="math inline">\(c_1, c_2\)</span> involutions.</p>
+<p>Then, decompose <span class="math inline">\(\sigma\)</span> into a
+product of arbitrary (disjoint) cycles <span
+class="math inline">\(\sigma_j\)</span> (if cycles aren’t disjoint,
+combine them until they are). By the above, we can write <span
+class="math display">\[\sigma = \prod_{j} \alpha_j \beta_j.\]</span>
+Since <span class="math inline">\(\alpha_j, \beta_i\)</span> for <span
+class="math inline">\(j \neq i\)</span> are disjoint, they commute.
+Thus, by iteratively commuting <span
+class="math inline">\(\beta_i\)</span> all the way to the right for
+decreasing <span class="math inline">\(i,\)</span> we can write <span
+class="math display">\[\sigma = \underbrace{\prod_{j}
+\alpha_j}_{\sigma_1} \times
+    \underbrace{\prod_{j} \beta_j.}_{\sigma_2}\]</span> Since <span
+class="math inline">\(\beta_i, \beta_j\)</span> are disjoint for <span
+class="math inline">\(i \neq j,\)</span> and so are <span
+class="math inline">\(\alpha_i, \alpha_j,\)</span> <span
+class="math inline">\(\sigma\)</span> can be written as <span
+class="math inline">\(\sigma =
+    \sigma_1 \sigma_2\)</span> for involutions <span
+class="math inline">\(\sigma_1, \sigma_2.\)</span></p></li>
+</ol>
+<h2 id="black-diamond">Black Diamond</h2>
+<ol>
+<li><p>We want to count the number of minimal selfish subsets of <span
+class="math inline">\([n].\)</span></p>
+<p>Consider any minimal selfish subset <span class="math inline">\(A
+\subseteq [n]\)</span> with <span class="math inline">\(|A| =
+    k.\)</span> Then, <span class="math inline">\(k \in A\)</span> since
+<span class="math inline">\(A\)</span> is selfish. Now, for the sake of
+contradiction assume <span class="math inline">\(r \in A\)</span> for
+<span class="math inline">\(1 \leq r &lt; k.\)</span> Then, we can
+construct a subset <span class="math inline">\(A&#39; \subseteq
+A\)</span> with <span class="math inline">\(r \in A,\)</span> and <span
+class="math inline">\(r - 1 &lt;
+    k - 1\)</span> other arbitrary elements from <span
+class="math inline">\(A\)</span> in <span
+class="math inline">\(A&#39;,\)</span> meaning <span
+class="math inline">\(A&#39;\)</span> is also selfish, and hence <span
+class="math inline">\(A\)</span> cannot be minimal selfish. Thus, for
+minimal selfish <span class="math inline">\(A \subseteq [n],\)</span> we
+must have <span class="math inline">\(a \geq |A|\)</span> for all <span
+class="math inline">\(a \in A.\)</span></p>
+<p>Alternatively, consider any subset <span class="math inline">\(A
+\subseteq [n]\)</span> with <span class="math inline">\(|A| =
+    k,\)</span> <span class="math inline">\(k \in A,\)</span> and <span
+class="math inline">\(r \geq k\)</span> for all <span
+class="math inline">\(r \in A.\)</span> Then, any proper subset <span
+class="math inline">\(A&#39; \subset A\)</span> has cardinality <span
+class="math inline">\(|A&#39;| &lt; k,\)</span> meaning no element <span
+class="math inline">\(r \in A&#39;\)</span> can have <span
+class="math inline">\(r = |A&#39;|,\)</span> since <span
+class="math inline">\(r \geq k &gt; |A&#39;|,\)</span> and thus <span
+class="math inline">\(A\)</span> is minimal selfish.</p>
+<p>Hence, a set <span class="math inline">\(A \subseteq [n]\)</span> is
+minimal and selfish if and only if for all <span class="math inline">\(r
+\in A,\)</span> <span class="math inline">\(r \geq |A|,\)</span> and
+<span class="math inline">\(|A| \in A.\)</span> Then, we can count this
+quantity by enumerating over <span class="math inline">\(|A|\)</span>:
+<span class="math display">\[\begin{align*}
+      \sum_{k = 1}^{n} \underbrace{{n - k \choose k - 1}}_\text{ways
+      to choose $k - 1$ other elements $&gt; k$},
+    
+\end{align*}\]</span> as required.</p></li>
+</ol>
+<h2 id="reflection">Reflection</h2>
+<p>Initially, for Blue Square (7), didn’t consider the double-counting
+for even cases correctly, and got issues with my summation tricks.
+Repaired it by realizing every unordered case is counted twice
+(appearing in either the left cycle or the right cycle), and then
+appropriately dividing by 2.</p>
+		</main>
+	</body>
+</html>

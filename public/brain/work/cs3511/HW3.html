@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>CS 3511: Homework 3</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>CS 3511: Homework 3</h1>
+			<p class="work-meta">Converted from cs3511/HW3.tex @ 9372607</p>
+<ol>
+<li><ol>
+<li><p><span class="math inline">\(\{\{a, b, c\}, \{d, e, g\},
+\{f\}\}\)</span></p></li>
+<li><p><span class="math inline">\(a, b, c, d, e, f, g\)</span></p></li>
+<li><p><span class="math inline">\(f, e, g, d, c, b, a\)</span></p></li>
+</ol></li>
+<li><p>We can track the predecessor node in the path from <span
+class="math inline">\(s\)</span> to <span
+class="math inline">\(t\)</span> with something like the following:</p>
+<p><img class="work-figure" src="fig/7d3366f5caabda92.svg" alt="image" /></p></li>
+<li><p>Trees satisfy <span class="math inline">\(|V| = |E| + 1,\)</span>
+and must be completely connected. Hence, we must simply verify that
+<span class="math inline">\(|V| = |E| + 1,\)</span> in which case we can
+run a DFS in <span class="math inline">\(\mathcal O(|V| + |E|) =
+\mathcal
+    O(|V|)\)</span> time to verify connectivity.</p>
+<p><img class="work-figure" src="fig/29789ccdf3751b0a.svg" alt="image" /></p></li>
+<li><ol>
+<li><p>Edges are visited in this order:</p>
+<div class="center">
+<p><img src="img/3_4.png" style="width:100.0%" alt="image" /></p>
+</div></li>
+<li><p>Conjecture: the directed graph <span
+class="math inline">\(G&#39;\)</span> formed by a DFS traversal on <span
+class="math inline">\(G,\)</span> taking edge <span
+class="math inline">\((u, v)\)</span> if <span
+class="math inline">\(v\)</span> is visited by <span
+class="math inline">\(u\)</span> has a single connected component if and
+only if it is <span class="math inline">\(2\)</span>-connected.</p></li>
+<li><p>Let us prove both sides of this conjecture. First, we prove that
+if we have a <span class="math inline">\(2\)</span>-connected graph
+<span class="math inline">\(G\)</span>, <span
+class="math inline">\(G&#39;\)</span> is a single connected
+component.</p>
+<p>Assume some undirected graph <span class="math inline">\(G\)</span>
+is 2-connected, i.e., it remains connected if any edge <span
+class="math inline">\(e \in E\)</span> is removed. Then, consider a DFS
+starting at any vertex <span class="math inline">\(r \in V.\)</span>
+Assume for the sake of contradiction that the directed graph <span
+class="math inline">\(G&#39;\)</span> produced by this traversal has
+multiple connected components. Now consider the condensation graph of
+<span class="math inline">\(G&#39;.\)</span></p>
+<p>For the sake of contradiction again, assume we have SCCs <span
+class="math inline">\(U,
+        V\)</span> such that there is an edge <span
+class="math inline">\((u, v) \in E(G&#39;),\)</span> with <span
+class="math inline">\(u \in
+        U\)</span> and <span class="math inline">\(v \in V,\)</span> and
+there is another path <span class="math inline">\(p\)</span> from <span
+class="math inline">\(u\)</span> to <span
+class="math inline">\(v.\)</span> Note that by definition, <span
+class="math inline">\(p\)</span> will have some edge <span
+class="math inline">\((u&#39;,
+        n)\)</span> where <span class="math inline">\(n \not \in
+U,\)</span> i.e., <span class="math inline">\(n\)</span> is in some
+other SCC <span class="math inline">\(N\)</span>. There are two cases in
+the DFS of <span class="math inline">\(G\)</span> starting at <span
+class="math inline">\(r\)</span>:</p>
+<ul>
+<li><p>If <span class="math inline">\((u, v)\)</span> is traversed
+before <span class="math inline">\((u&#39;, n),\)</span> then since
+<span class="math inline">\(V\)</span> is after <span
+class="math inline">\(U\)</span> in the topological order of the
+condensation graph of <span class="math inline">\(G&#39;,\)</span> all
+vertices <span class="math inline">\(v \in V\)</span> will occur in the
+postorder of <span class="math inline">\(G\)</span> before <span
+class="math inline">\(u.\)</span> Let the SCCs visited by path <span
+class="math inline">\(p\)</span> be represented as <span
+class="math display">\[U \to P_1 \to P_2\to \ldots  \to P_r
+\to   V,\]</span> and the first vertex visited by <span
+class="math inline">\(p\)</span> in SCC <span
+class="math inline">\(S\)</span> be <span
+class="math inline">\(S^\star.\)</span> In the postorder, <span
+class="math inline">\(v^\star\)</span> will be visited first before
+<span class="math inline">\(u&#39;\)</span> since <span
+class="math inline">\(p\)</span> was not taken before <span
+class="math inline">\((u,
+            v).\)</span> Then, for the edge into <span
+class="math inline">\(v^\star\)</span> in <span
+class="math inline">\(p\)</span> to not be reversed, <span
+class="math inline">\(v^\star\)</span> must have been reached before
+<span class="math inline">\(u.\)</span> However, this means all vertices
+in <span class="math inline">\(V\)</span> will be visited before <span
+class="math inline">\(u,\)</span> meaning we will take edge <span
+class="math inline">\((v, u)\)</span> in <span
+class="math inline">\(G&#39;,\)</span> contradicting the fact that <span
+class="math inline">\((u, v) \in E(G&#39;).\)</span></p></li>
+<li><p>Otherwise, if <span class="math inline">\((u&#39;, n)\)</span> is
+traversed before <span class="math inline">\((u, v),\)</span> all
+vertices in the subtree rooted at <span class="math inline">\(N\)</span>
+of the condensation graph of <span class="math inline">\(G&#39;\)</span>
+will occur in the postorder before <span
+class="math inline">\(u.\)</span> This includes <span
+class="math inline">\(v,\)</span> but <span
+class="math inline">\(v\)</span> will take edge <span
+class="math inline">\((v, u)\)</span> since <span
+class="math inline">\(\{u, v\}\)</span> is untraversed, producing <span
+class="math inline">\((v,
+            u)\)</span> in <span class="math inline">\(G&#39;,\)</span>
+which is a contradiction.</p></li>
+</ul>
+<p>In either case, we derive a contradiction, meaning no other such path
+<span class="math inline">\(p\)</span> can exist in <span
+class="math inline">\(G.\)</span> Hence, removing <span
+class="math inline">\(\{u, v\}\)</span> in <span
+class="math inline">\(G\)</span> will mean there is no other such path
+from <span class="math inline">\(u\)</span> to <span
+class="math inline">\(v,\)</span> and hence <span
+class="math inline">\(G \setminus \{u, v\}\)</span> is not connected.
+This is a contradiction of <span class="math inline">\(G\)</span>’s
+<span class="math inline">\(2\)</span>-connectedness, meaning <span
+class="math inline">\(G&#39;\)</span> must be a single connected
+component.</p>
+<p>Now, let us prove that if <span class="math inline">\(G&#39;\)</span>
+is a single connected component, <span class="math inline">\(G\)</span>
+is <span class="math inline">\(2\)</span>-connected. Consider removing
+an arbitrary edge <span class="math inline">\(\{u, v\} \in
+E(G).\)</span> WLOG, this will correspond to removing some directed edge
+<span class="math inline">\((u, v) \in E(G&#39;).\)</span> Since <span
+class="math inline">\(G&#39;\)</span> is a single strongly connected
+component, there is a path from <span class="math inline">\(u\)</span>
+to <span class="math inline">\(v\)</span> and a path from <span
+class="math inline">\(v\)</span> to <span
+class="math inline">\(u.\)</span> Removing <span
+class="math inline">\((u, v)\)</span> means there still must exist a
+path from <span class="math inline">\(v\)</span> to <span
+class="math inline">\(u,\)</span> since by definition <span
+class="math inline">\((u, v)\)</span> was not included in this path.
+Hence, in the original undirected there still exists a path from <span
+class="math inline">\(v\)</span> to <span
+class="math inline">\(u,\)</span> and since this graph is a
+bidirectional, a path from <span class="math inline">\(u\)</span> to
+<span class="math inline">\(v\)</span> also exists.</p>
+<p>Let <span class="math inline">\(G_d\)</span> be the undirected graph
+produced by the deletion of <span class="math inline">\(\{u,
+v\}\)</span> in <span class="math inline">\(G.\)</span> By definition,
+every pair of vertices <span class="math inline">\(a,
+        b\)</span> have some path <span class="math inline">\(a \to
+b.\)</span> Now consider <span class="math inline">\(G_d,\)</span> and
+for every pair of vertices <span class="math inline">\(a, b\)</span>,
+construct the path by replacing every occurrence <span
+class="math inline">\((u, v)\)</span> or <span class="math inline">\((v,
+u)\)</span> with the undirected path from <span
+class="math inline">\(v\)</span> to <span
+class="math inline">\(u\)</span> (or flipped as required). Since such a
+<span class="math inline">\(u \to v\)</span> path always exist, we can
+always form a path from <span class="math inline">\(a\)</span> to <span
+class="math inline">\(b\)</span> for an arbitrary selection of <span
+class="math inline">\(a, b\)</span> meaning <span
+class="math inline">\(G_d\)</span> is still connected. Hence, <span
+class="math inline">\(G\)</span> is <span
+class="math inline">\(2\)</span>-connected.</p></li>
+<li><p>We use the above result to first produce <span
+class="math inline">\(G&#39;\)</span> from <span
+class="math inline">\(G,\)</span> and then determine if it is a single
+connected component.</p>
+<p><img class="work-figure" src="fig/3332113a5893bacb.svg" alt="image" /></p></li>
+</ol></li>
+</ol>
+		</main>
+	</body>
+</html>

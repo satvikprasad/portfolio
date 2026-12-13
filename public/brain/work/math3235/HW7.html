@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 3235: Homework 7</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 3235: Homework 7</h1>
+			<p class="work-meta">Converted from math3235/HW7.tex @ 9372607</p>
+<ol>
+<li><ol>
+<li><p>Assume we have some uniform random variable <span
+class="math inline">\(U \sim
+        \text{Uniform}(0, 1),\)</span> and some CDF <span
+class="math inline">\(F\)</span> such that <span class="math inline">\(X
+=
+        F^{-1}(U)\)</span> is a RV.</p>
+<p>Then, <span class="math display">\[F_X(k) = \mathbb P(X \leq k) =
+\mathbb P(F^{-1}(U) \leq k).\]</span> Since <span
+class="math inline">\(F^{-1}\)</span> is invertible and monotonically
+increasing, <span class="math display">\[\{F^{-1}(U) \leq k\} = \{U \leq
+F(k)\},\]</span> meaning we have <span class="math display">\[F_X(k) =
+F(k),\]</span> since <span class="math inline">\(F(k) \in [0,
+1].\)</span></p></li>
+<li><p>Assume we have random variable <span
+class="math inline">\(X\)</span> with CDF <span
+class="math inline">\(F.\)</span> Then, <span class="math inline">\(Y
+        = F(X)\)</span> has CDF <span class="math display">\[F_y(t) =
+\mathbb P(F(X) \leq t) = \mathbb P(X \leq F^{-1}(t))
+        = F(F^{-1}(t)) = t\]</span> when <span class="math inline">\(0
+\leq t \leq 1,\)</span> and <span class="math inline">\(1\)</span> if
+<span class="math inline">\(t &gt; 1\)</span>, and <span
+class="math inline">\(0\)</span> otherwise.</p></li>
+</ol></li>
+<li><ol>
+<li><p>Assume we have <span class="math inline">\(X \sim \mathcal N(0,
+1).\)</span> Let <span class="math inline">\(Y = \sigma
+        X + \mu.\)</span> Then, our CDF satisfies <span
+class="math display">\[F_Y(x) = \mathbb P(\sigma X+ \mu \leq x) =
+\mathbb P\left(X
+        \leq \dfrac{x-\mu}{\sigma}\right).\]</span> Thus, <span
+class="math inline">\(F_Y(x) =
+F_X\left(\dfrac{x-\mu}{\sigma}\right),\)</span> and differentiating
+yields <span class="math display">\[f_Y(x) = \dfrac{1}{\sigma} f_X((x -
+\mu)/\sigma) =
+        \dfrac{1}{\sigma \sqrt{2\pi}} e^{-\left(\frac{x -
+        \mu}{\sigma}\right)^2},\]</span> meaning <span
+class="math inline">\(\sigma X + \mu \sim \mathcal N(\mu,
+\sigma).\)</span></p>
+<p>Similarly, assume we have <span class="math inline">\(Y \sim \mathcal
+N(\mu, \sigma^2),\)</span> and <span class="math inline">\(X =
+\dfrac{Y-\mu}{\sigma}.\)</span> Then, the CDF satisfies <span
+class="math display">\[F_X(x) = \mathbb P\left(\dfrac{Y-\mu}{\sigma}
+\leq x\right) =
+        \mathbb P(Y \leq \sigma x+ \mu) = F_Y(\sigma x + \mu).\]</span>
+Differentiating, we get <span class="math display">\[f_X(x)= \sigma
+\dfrac{1}{\sigma \sqrt{2\pi}} e^{-x^2} =
+        \dfrac{1}{\sqrt{2\pi}} e^{-x^2},\]</span> meaning <span
+class="math inline">\(X \sim \mathcal N(0, 1)\)</span> as
+required.</p></li>
+<li><p>Assume we have <span class="math inline">\(X \sim
+\text{Exp}(1),\)</span> and <span class="math inline">\(Y =
+        X/\lambda\)</span> for <span class="math inline">\(\lambda &gt;
+0.\)</span> Then, we get <span class="math display">\[F_Y(x) = \mathbb
+P(X \leq \lambda x) = F_X(\lambda x) =
+        1-e^{-\lambda x},\]</span> meaning <span
+class="math inline">\(f_Y(x) = \lambda e^{-\lambda x},\)</span> i.e.,
+<span class="math inline">\(Y \sim
+        \text{Exp}(\lambda).\)</span></p></li>
+<li><p>Consider <span class="math inline">\(Y = (a-b)U + b.\)</span>
+Then, <span class="math display">\[F_Y(x) = F_{U}((b - x) / (a -
+b)),\]</span> for all <span class="math inline">\(a \leq x \leq
+b,\)</span> and differentiating yields <span
+class="math display">\[f_Y(x)  = \dfrac{1}{a - b}f_U((b - x)/ (a-b)) =
+        \begin{cases}
+          \dfrac{1}{a-b} &amp; a \leq x \leq b \\
+          0  &amp; \text{otherwise},
+        \end{cases}\]</span> meaning <span class="math inline">\(Y \sim
+\text{Uniform}(a, b).\)</span></p></li>
+</ol></li>
+<li><ol>
+<li><p>We have <span class="math display">\[\mathbb P(A \leq x) =
+\mathbb P\left(X \leq
+        \dfrac{x-5}{2}\right),\]</span> meaning <span
+class="math display">\[F_A(x) = 1-e^{-\lambda(x-5)/2},\]</span> and thus
+<span class="math display">\[f_A(x) = \frac{\lambda}{2}
+e^{-\lambda(x-5)/2}\]</span> for <span class="math inline">\((x - 5)/ 2
+\geq 0,\)</span> i.e., <span class="math inline">\(x \geq 5.\)</span>
+Otherwise, the density is <span
+class="math inline">\(0.\)</span></p></li>
+<li><p>We have <span class="math display">\[\mathbb P(B \leq x) =
+\mathbb P(X \leq \ln x)\]</span> since <span
+class="math inline">\(e^x\)</span> is monotonically increasing, yielding
+<span class="math display">\[F_B(x) = 1- e^{-\lambda \ln x} =
+1-x^{-\lambda}.\]</span> Thus, we have density <span
+class="math display">\[f_B(x) = \lambda x^{-(\lambda + 1)} =
+\dfrac{\lambda}{x^{\lambda + 1}}\]</span> whenever <span
+class="math inline">\(\ln x \geq 0,\)</span> or <span
+class="math inline">\(x \geq 1.\)</span> On <span
+class="math inline">\((-\infty, 1],\)</span> the density is <span
+class="math inline">\(0.\)</span></p></li>
+<li><p>We have <span class="math display">\[\mathbb P(C \leq x) =
+\mathbb P\left(1 + X \geq
+        \dfrac{1}x\right) = \mathbb P\left(X \geq \dfrac{1}{x} -
+1\right),\]</span> meaning <span class="math display">\[\begin{align*}
+          F_C(x) &amp;= 1 - F_X(1/x - 1) = 1 - (1 - e^{-\lambda(1/x -
+1)}) \\
+          &amp;= e^{\lambda -\lambda/x } ,
+        
+\end{align*}\]</span> yielding density <span
+class="math display">\[f_C(x) = \dfrac{\lambda}{x^2} e^{\lambda(1-
+1/x)}\]</span> when <span class="math inline">\(0 &lt; x \leq
+1.\)</span> Outside this domain, density is <span
+class="math inline">\(0.\)</span></p></li>
+<li><p>Since <span class="math inline">\(X \geq 0,\)</span> <span
+class="math inline">\(0 &lt; (1 + X)^{-2} \leq 1.\)</span> We have <span
+class="math display">\[\mathbb P((1+X)^{-2} \leq x) = \mathbb P\left((1+
+X)^2 \geq
+        \dfrac{1}{x}\right).\]</span> Since <span
+class="math inline">\(1 + X \geq 0,\)</span> we have <span
+class="math display">\[\begin{align*}
+          \mathbb P((1+X)^2 \geq 1/x) &amp;= \mathbb P\left(X \geq
+          \dfrac{1}{\sqrt{x}} - 1\right) = 1 -
+          F_X\left(\dfrac{1}{\sqrt x} - 1\right) \\
+          &amp;= e^{-\lambda(1/\sqrt x - 1)}
+        
+\end{align*}\]</span> on <span class="math inline">\((0, 1].\)</span>
+Hence, we have density <span class="math display">\[f_D(x) =
+\dfrac{\lambda}{2x\sqrt{x}} e^{-\lambda(1/\sqrt x -1 )}\]</span> on
+<span class="math inline">\((0, 1]\)</span> and <span
+class="math inline">\(0\)</span> elsewhere.</p></li>
+</ol></li>
+<li><p>For <span class="math inline">\(X,Y, Z\)</span> independent, we
+need <span class="math inline">\(f(x, y, z) = f_X(x) f_Y(y)
+    f_Z(z).\)</span> Let us compute marginals. For <span
+class="math inline">\(X,\)</span> <span
+class="math display">\[\begin{align*}
+      f_X(x) = \int_{0}^{1} \int_{0}^{1} f(x, y, z) \, dy dz &amp;=
+      \int_{0}^{1} \int_{0}^{1} 8xyz \, dy \, dz \\
+      &amp;= x \int_{0}^{1} 4y \, dz \\
+      &amp;= 2x .
+    
+\end{align*}\]</span> By symmetry, <span class="math inline">\(f_Y(y) =
+2y,\)</span> and <span class="math inline">\(f_Z(z) = 2z.\)</span>
+Hence, <span class="math display">\[f_X(x) f_Y(y) f_Z(z) = 8xyz = f(x,
+y, z),\]</span> meaning <span class="math inline">\(X, Y, Z\)</span> are
+independent.</p></li>
+<li><p><span class="math inline">\(X, Y\)</span> are independent,
+meaning they have joint density <span class="math inline">\(f(x,
+    y ) = f_X(x) f_Y(y).\)</span> We want to find the density of <span
+class="math inline">\(U = XY,\)</span> so consider the change of
+variables for <span class="math inline">\(U = XY, V = X\)</span>: <span
+class="math display">\[u(x, y) = xy, \quad v(x, y) =x .\]</span> Then,
+we have change of variables map <span class="math inline">\(T : \mathbb
+R^{2} \to
+    \mathbb R^{2}\)</span> defined by <span class="math inline">\(T(x,
+y) = (xy, x),\)</span> which is injective when <span
+class="math inline">\(x \neq  0.\)</span> Hence, we have the inverse
+<span class="math inline">\(T^{-1}: \mathbb R^2 \setminus \{(u, v) : v =
+0\} \to \mathbb R^2
+    \setminus \{(x, y) : x = 0\}\)</span> <span
+class="math display">\[T^{-1}(u, v) = ( v, u / v),\]</span> with
+Jacobian <span class="math display">\[J = \left|\dfrac{\partial (x,
+y)}{\partial (u, v)}\right| =
+    \begin{vmatrix}
+      0 &amp; 1 \\
+      \dfrac{1}{v} &amp; -\dfrac{u}{v^2}
+    \end{vmatrix}.\]</span> This means we have joint density <span
+class="math display">\[g(u, v) = \dfrac{f(v, u/v)}{|v|}\]</span> when
+<span class="math inline">\(v \neq 0,\)</span> (which has measure <span
+class="math inline">\(0\)</span>). Computing marginal for <span
+class="math inline">\(U\)</span> yields <span
+class="math display">\[f_U(u) = \int_{-\infty}^{\infty} f(x, u/x)
+\dfrac{1}{|x|} \, dx =
+    \int_{-\infty}^{\infty} f_X(x) f_Y\left(\dfrac{u}{x}\right)
+    \dfrac{1}{|x|} \, dx\]</span> as required.</p>
+<p>Similarly, for <span class="math inline">\(V = X/Y\)</span> let us
+construct the change of variables <span class="math inline">\(U = X, V =
+X/ Y,\)</span> with map <span class="math inline">\(T: \mathbb R^2
+\setminus \{(x, y) :
+    y  = 0\} \to \mathbb R^{2} \setminus \{(x, y) : y = 0\}\)</span>
+defined by <span class="math display">\[T(x, y) = (x, x/y),\]</span>
+meaning the inverse satisfies <span class="math inline">\(T^{-1} : D \to
+D\)</span> <span class="math display">\[T^{-1}(u, v) = (u,
+u/v),\]</span> where <span class="math inline">\(D = \mathbb R^{2}
+\setminus \{(x,y) : y \neq 0\}.\)</span> This has Jacobian <span
+class="math display">\[J =
+    \begin{vmatrix}
+      1 &amp; 0 \\
+      \dfrac{1}{v} &amp; -\dfrac{u}{v^2}
+    \end{vmatrix}  = -u/v^2.\]</span> Hence, <span
+class="math inline">\(U, V\)</span> have joint density <span
+class="math display">\[g(u, v) =  \dfrac{f(u, u/v) |u|}{v^2},\]</span>
+allowing us to compute the marginal as <span
+class="math display">\[f_V(v) = \int_{-\infty}^{\infty} \dfrac{f_X(x)
+f_Y(x/v) |x|}{v^2} \, dx.\]</span> Letting <span class="math inline">\(x
+= vy,\)</span> we get <span class="math inline">\(\,dx = v \,
+dy,\)</span> meaning <span class="math display">\[\begin{align*}
+      f_V(v) &amp;= \dfrac{v}{|v|}\int_{-\infty}^{\infty} f_X(vy) f_Y(y)
+      |vy| \dfrac{ v }{v^2}\, dy \\
+      &amp;=  \int_{-\infty}^{\infty} f_X(vy) f_Y(y) |y| \, dy
+    
+\end{align*}\]</span> as required.</p></li>
+<li><p>Notice that the event <span class="math inline">\(\{\min\{X, Y\}
+\leq x\}\)</span> decomposes into <span class="math display">\[\{X \leq
+x \cup Y \leq x\}.\]</span> To make these events disjoint, take <span
+class="math display">\[\{(X \leq x \cap Y &gt; x) \cup (Y \leq
+x)\}.\]</span> Then, by addition under disjoint union, we have <span
+class="math display">\[\mathbb P(\min\{X, Y\} \leq x) = \mathbb P(X \leq
+x \cap Y &gt; x) + F_Y(x).\]</span> Since <span
+class="math inline">\((\{X \leq x\}\cap \{Y &gt; x\}) \cup (\{X \leq x\}
+\cap \{Y
+    \leq x\}) = \{X \leq x\},\)</span> we know <span
+class="math display">\[\mathbb P(\{X \leq x\} \cap \{Y &gt; x\}) =
+F_X(x) - \mathbb P(\{X
+    \leq x\} \cap \{Y \leq x\}).\]</span></p>
+<p>Since we have <span class="math inline">\(X, Y\)</span> independent,
+<span class="math display">\[\mathbb P(\{X \leq x\} \cap \{Y &gt; x\}) =
+F_X(x) -F_X(x) F_Y(y),\]</span> meaning the CDF satisfies <span
+class="math display">\[\mathbb P(\min\{X, Y\} \leq x) = F_X(x) + F_Y(x)-
+F_X(x)F_Y(x).\]</span> Thus, our CDF is <span
+class="math display">\[\mathbb P(\min\{X, Y\} \leq x) = 1  -
+e^{-(\lambda + \mu)x}\]</span> for <span class="math inline">\(x \geq
+0,\)</span> and <span class="math inline">\(0\)</span> otherwise.
+Differentiating yields probability density <span
+class="math display">\[f(x) = (\lambda + \mu) e^{-(\lambda +
+\mu)x}\]</span> for <span class="math inline">\(x \geq 0,\)</span> and
+<span class="math inline">\(0\)</span> otherwise, meaning <span
+class="math inline">\(\min\{X, Y\} \sim
+    \text{Exp}(\lambda + \mu)\)</span> as required.</p></li>
+</ol>
+		</main>
+	</body>
+</html>

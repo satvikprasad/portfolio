@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 3012: Homework 7</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 3012: Homework 7</h1>
+			<p class="work-meta">Converted from math3012/HW7.tex @ 9372607</p>
+<ol>
+<li><ol>
+<li><p>The generating function will be defined as <span
+class="math display">\[\begin{align*}
+          \sum_{k = 0}^{\infty} 2x^{2k + 1} = 2x\sum_{k = 0}^\infty
+          x^{2k} = \dfrac{2x}{1-x^2}
+        
+\end{align*}\]</span> by the geometric progression with multiplicative
+factor <span class="math inline">\(x^2.\)</span>. 0◻</p></li>
+<li><p>We find a closed form by applying the geometric progression
+identity, and using derivative identities. Hence, the generating
+function will be given by <span class="math display">\[\begin{align*}
+          A(x) &amp;= \sum_{k = 0}^{\infty}(k + 5^k)x^k \\
+          &amp;= \sum_{k = 0}^\infty (k + 1 - 1)x^k + \sum_{k =
+0}^\infty (5x)^k \\
+          &amp;= \dfrac{1}{1-5x} - \dfrac{1}{1-x} + \sum_{k =
+0}^\infty(k+1)x^k \\
+          &amp;= \dfrac{1}{1-5x} - \dfrac{1}{1-x} +
+          \dfrac{d}{dx}\left[\sum_{k = 0}^{\infty} x^{k + 1}\right] \\
+          &amp;= \dfrac{1}{1-5x} - \dfrac{1}{1-x} +
+          \dfrac{d}{dx}\left[x\sum_{k = 0}^{\infty} x^{k}\right] \\
+          &amp;= \dfrac{1}{1-5x} - \dfrac{1}{1-x} +
+          \dfrac{d}{dx}\left[\dfrac{x}{1-x}\right] \\
+          &amp;= \dfrac{1}{1-5x} - \dfrac{1}{1-x} +
+          \dfrac{d}{dx}\left[\dfrac{1-(1-x)}{1-x}\right] \\
+          &amp;= \dfrac{1}{1-5x} - \dfrac{1}{1-x} +
+          \dfrac{d}{dx}\left[\dfrac{1}{1-x} - 1\right] \\
+          &amp;= \dfrac{1}{1-5x} - \dfrac{1}{1-x} + \dfrac{1}{(1-x)^2}
+\\
+          &amp;= \dfrac{1}{1-5x} + \dfrac{x}{(1-x)^2}.
+        
+\end{align*}\]</span> 0◻</p></li>
+</ol></li>
+<li><ol>
+<li><p>We first find the polynomial represented by the generating
+function <span class="math inline">\(f.\)</span> Splitting across the
+fraction, we get <span class="math display">\[\begin{align*}
+          f(x) &amp;= 4x^2 \cdot \dfrac{1}{1-2x} - 6x \cdot
+\dfrac{1}{1-2x} \\
+          &amp;= 4x^2 \sum_{k = 0}^{\infty}2^k x^k - 6x \sum_{k =
+          0}^{\infty}2^k x^k \\
+          &amp;= \sum_{k = 0}^\infty 2^{k +2} x^{k + 2} - \sum_{k =
+          0}^\infty 6 \cdot 2^k x^{k + 1} \\
+          &amp;= \sum_{k = 2}^{\infty}2^k x^k - \sum_{k = 1}^{\infty} 6
+          \cdot 2^{k - 1} x^k \\
+          &amp;= -6x + \sum_{k = 2}^{\infty} (- 2^{k + 1} )x^k.
+        
+\end{align*}\]</span> Hence, the sequence is given by <span
+class="math display">\[\begin{align*}
+          a_0 = 0, \qquad a_1 = -6,  \qquad (a_k)_{k \geq 2} = -2^{k +
+1}.
+        
+\end{align*}\]</span> 0◻</p></li>
+<li><p>We proceed in a similar fashion, finding a polynomial
+representation for <span class="math inline">\(g\)</span>: <span
+class="math display">\[\begin{align*}
+          g(x) &amp;= 2 \sum_{k = 0}^\infty(-1)^k x^{2k} - \sum_{k =
+          0}^{\infty}\dfrac{3^k x^k}{k!} \\
+          &amp;= \sum_{k = 0}^{\infty} (-1)^k \cdot 2 \cdot x^{2k} -
+          \sum_{k = 0}^{\infty}  \dfrac{3^{2k} x^{2k}}{(2k)!} -
+          \sum_{k = 0}^\infty \dfrac{3^{2k + 1}x^{2k + 1}}{(2k + 1)!} \\
+          &amp;= \sum_{k = 0}^\infty \left(2 \cdot (-1)^k -
+          \dfrac{3^{2k}}{(2k)!}\right)x^{2k} + \sum_{k = 0}^{\infty}
+          \left(- \dfrac{3^{2k + 1}}{(2k+1)!}\right) x^{2k + 1}.
+        
+\end{align*}\]</span> Hence, our sequence is given by <span
+class="math display">\[\begin{align*}
+          (a_{2k})_{k \geq 0} &amp;= (-1)^k \cdot 2 -
+\dfrac{3^{2k}}{(2k)!}, \\
+          (a_{2k + 1})_{k \geq 0} &amp;= - \dfrac{3^{2k + 1}}{(2k +
+1)!}.
+        
+\end{align*}\]</span> 0◻</p></li>
+</ol></li>
+<li><p>The closed form of the OGF for the convolution of the sequences
+<span class="math inline">\((n^2)_{n \geq 0}\)</span> and <span
+class="math inline">\((n)_{n \geq 0}\)</span> will be given by the
+product of the OGF’s for both sequences. Finding the OGF for either
+sequence, we get <span class="math display">\[\begin{align*}
+      A(x) &amp;= \sum_{k = 0}^{\infty}k^2 x^k = \sum_{k = 0}^{\infty}
+      [(k + 2)(k + 1) - 3(k + 1) + 1] x^k \\
+      &amp;= \sum_{k = 0}^\infty (k+2)(k + 1)x^k - 3\sum_{k = 0}^\infty
+      (k+1)x^k  + \dfrac{1}{1-x} \\
+      &amp;= \dfrac{d^2}{dx^2}\left[\dfrac{x^2}{1-x}\right] -
+      3\dfrac{d}{dx}\left[\dfrac{x}{1-x}\right] + \dfrac{1}{1-x} \\
+      &amp;= \dfrac{d^2}{dx^2}\left[\dfrac{(1-x)^2 - 2(1-x) +
+      1}{1-x}\right] - 3\dfrac{d}{dx}\left[\dfrac{x}{1-x}\right] +
+      \dfrac{1}{1-x} \\
+      &amp;= \dfrac{d^2}{dx^2}\left[-1 - x + \dfrac{1}{1 - x}\right] -
+      3\dfrac{d}{dx}\left[\dfrac{x}{1-x}\right] + \dfrac{1}{1-x} \\
+      &amp;= \dfrac{d^2}{dx^2}\left[\dfrac{1}{1 - x}\right] -
+      3\dfrac{d}{dx}\left[\dfrac{1 - (1 - x)}{1-x}\right] +
+\dfrac{1}{1-x} \\
+      &amp;= \dfrac{d^2}{dx^2}\left[\dfrac{1}{1 - x}\right] -
+      3\dfrac{d}{dx}\left[\dfrac{1}{1-x}\right] + \dfrac{1}{1-x} \\
+      &amp;= \dfrac{d}{dx}\left[\dfrac{1}{(1 - x)^2}\right] -
+      \dfrac{3}{(1-x)^2} + \dfrac{1}{1-x} \\
+      &amp;= \dfrac{2}{(1 - x)^3} - \dfrac{3}{(1-x)^2} + \dfrac{1}{1-x},
+    
+\end{align*}\]</span> for <span class="math inline">\((n^2)_{n \geq
+0}.\)</span> For <span class="math inline">\((n)_{n \geq 0},\)</span> we
+get the generating function <span class="math display">\[\begin{align*}
+      B(x) &amp;= \sum_{k = 0}^\infty kx^k = \sum_{k = 0}^\infty (k + 1
+- 1)x^k \\
+      &amp;=\dfrac{d}{dx}\left[\dfrac{x}{1-x}\right] - \dfrac{1}{1-x} \\
+      &amp;= \dfrac{1}{(1-x)^2} - \dfrac{1}{1-x} \\
+      &amp;= \dfrac{x}{(1-x)^2}.
+    
+\end{align*}\]</span> Simplifying <span
+class="math inline">\(A(x),\)</span> we get <span
+class="math display">\[\begin{align*}
+      A(x) = \dfrac{2 - 3(1-x) + (1-x)^2}{(1-x)^3} = \dfrac{x(x +
+1)}{(1-x)^3}.
+    
+\end{align*}\]</span> Hence, <span class="math display">\[(B \cdot
+A)(x)  = \dfrac{x^2(x+1)}{(1-x)^5} = f(x),\]</span> where <span
+class="math inline">\(f(x)\)</span> is the closed form for the OGF of
+<span class="math inline">\((n^2)_{n \geq 0}\)</span> convolved with
+<span class="math inline">\((n)_{n \geq 0}.\)</span> 0◻</p></li>
+</ol>
+		</main>
+	</body>
+</html>

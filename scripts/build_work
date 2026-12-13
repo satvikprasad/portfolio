@@ -1,0 +1,340 @@
+#!/usr/bin/env python3
+"""Convert the gatech coursework repo (LaTeX) into web pages under public/brain/work.
+
+Source is the *pushed* state of github.com/satvikprasad/gatech: the script fetches the
+checkout at $GATECH_REPO (default ../gatech, cloned if missing) and exports its remote
+branch, so uncommitted or unpushed work never reaches the site.
+
+Each course folder becomes public/brain/work/<course>/, one page per .tex document, with
+an index at public/brain/work/index.html. Text and math go through pandoc (math is
+rendered in the browser by MathJax). pandoc cannot render TikZ pictures or
+algorithm/algorithmic blocks, so each of those is compiled on its own with latex,
+converted to SVG, and included as an image. Rendered figures are cached in .cache/work.
+
+The output directory is only replaced if the whole run gets as far as writing the index.
+"""
+
+import hashlib
+import html
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent.parent
+REPO_URL = "git@github.com:satvikprasad/gatech.git"
+REPO = Path(os.environ.get("GATECH_REPO", HERE.parent / "gatech"))
+OUT = HERE / "public" / "brain" / "work"
+CACHE = HERE / ".cache" / "work"
+TEMPLATE = HERE / "scripts" / "work_template.html"
+
+# Top-level folders of the gatech repo that are not coursework.
+SKIP_DIRS = {"scripts", "build"}
+
+# cron runs with a minimal PATH; TeX lives outside the homebrew prefixes.
+for extra in ("/Library/TeX/texbin", "/opt/homebrew/bin", "/usr/local/bin"):
+    if os.path.isdir(extra) and extra not in os.environ.get("PATH", "").split(":"):
+        os.environ["PATH"] = extra + ":" + os.environ.get("PATH", "")
+
+warnings = []
+
+
+def warn(msg):
+    warnings.append(msg)
+    print(f"build_work: WARNING {msg}", file=sys.stderr)
+
+
+def run(cmd, **kw):
+    return subprocess.run(cmd, capture_output=True, text=True, **kw)
+
+
+def git(*args):
+    return run(["git", "-C", str(REPO), *args])
+
+
+def export_source(dest):
+    """Export the pushed tree of the gatech repo into dest. Returns the commit hash."""
+    if not REPO.is_dir():
+        r = run(["git", "clone", "-q", REPO_URL, str(REPO)])
+        if r.returncode != 0:
+            sys.exit(f"build_work: no checkout at {REPO} and clone failed:\n{r.stderr}")
+
+    if git("fetch", "-q", "origin").returncode != 0:
+        warn("git fetch failed; using the last fetched state of origin")
+
+    ref = git("symbolic-ref", "-q", "--short", "refs/remotes/origin/HEAD").stdout.strip()
+    if not ref:
+        ref = git("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}").stdout.strip()
+    if not ref:
+        sys.exit(f"build_work: cannot find the remote branch of {REPO}")
+
+    commit = git("rev-parse", ref).stdout.strip()
+    archive = subprocess.Popen(["git", "-C", str(REPO), "archive", ref], stdout=subprocess.PIPE)
+    untar = subprocess.run(["tar", "-x", "-C", str(dest)], stdin=archive.stdout)
+    if archive.wait() != 0 or untar.returncode != 0:
+        sys.exit(f"build_work: could not export {ref} from {REPO}")
+    return commit
+
+
+def natural_key(s):
+    return [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", s)]
+
+
+def course_label(name):
+    m = re.fullmatch(r"([a-z]+)(\d+)", name)
+    if not m:
+        return name
+    # Course codes (cs, math) are upper case; anything longer is a word (putnam).
+    word = m.group(1).upper() if len(m.group(1)) <= 4 else m.group(1).capitalize()
+    return f"{word} {m.group(2)}"
+
+
+def doc_label(stem):
+    m = re.fullmatch(r"HW(\d+)(?:_(\d+))?", stem)
+    if m:
+        return f"Homework {m.group(1)}" + (f" (part {m.group(2)})" if m.group(2) else "")
+    return stem.replace("_", " ")
+
+
+def norm_space(s):
+    """Collapse every kind of whitespace, including no-break spaces, to single spaces."""
+    return " ".join(s.split())
+
+
+def strip_comments(tex):
+    """Drop TeX comments so commented-out environments are not picked up as figures."""
+    out, verbatim = [], False
+    for line in tex.split("\n"):
+        if "\\begin{verbatim}" in line:
+            verbatim = True
+        if not verbatim:
+            line = re.sub(r"(?<!\\)%.*", "%", line)
+        if "\\end{verbatim}" in line:
+            verbatim = False
+        out.append(line)
+    return "\n".join(out)
+
+
+ARG = r"\{((?:[^{}]|\{[^{}]*\})*)\}"
+
+
+def expand_putnam(body):
+    """Expand the Putnam workbook's heading macros, which use TeX conditionals pandoc can't run."""
+    archive = "https://kskedlaya.org/putnam-archive"
+
+    def num(n):
+        return f"\\#{n}\\quad{{}} " if n.strip() else ""  # {}: pandoc reads digits after \\quad as a length
+
+    def putnam(m):
+        n, year, prob, area = m.groups()
+        links = f"\\href{{{archive}/{year}.pdf}}{{problems PDF}} | \\href{{{archive}/{year}.tex}}{{problems TeX}}"
+        if year.strip().isdigit() and int(year) > 1994:
+            links += f" | \\href{{{archive}/{year}s.pdf}}{{solutions PDF}}"
+        return f"\\subsection*{{{num(n)}{year} {prob} --- {area}}}\n\n{links}\n\n"
+
+    def extra(m):
+        n, title, area = m.groups()
+        return f"\\subsection*{{{num(n)}{title} --- {area}}}\n\n"
+
+    body = re.sub(r"\\putnam" + ARG * 4, putnam, body)
+    return re.sub(r"\\extra" + ARG * 3, extra, body)
+
+
+def render_figure(preamble, body, srcdir, root):
+    """Compile one LaTeX fragment to SVG. Returns the cached file, or None on failure."""
+    # DVI + dvisvgm needs no Ghostscript; TikZ has to be told about the driver up front.
+    doc = (
+        "\\def\\pgfsysdriver{pgfsys-dvisvgm.def}\n"
+        + preamble
+        + "\n\\usepackage[active,tightpage]{preview}\n\\setlength\\PreviewBorder{2pt}\n"
+        + "\\pagestyle{empty}\n\\begin{document}\n\\begin{preview}\n"
+        + body
+        + "\n\\end{preview}\n\\end{document}\n"
+    )
+    digest = hashlib.sha256(doc.encode()).hexdigest()[:16]
+    cached = CACHE / f"{digest}.svg"
+    if cached.exists():
+        return cached
+
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / "fig.tex").write_text(doc)
+        env = dict(os.environ, TEXINPUTS=f"{srcdir}:{root}:")
+        # No -halt-on-error: the PDFs are built the same way, so a recoverable TeX error
+        # in a homework still yields a figure here.
+        r = run(["latex", "-interaction=nonstopmode", "fig.tex"], cwd=tmp, env=env)
+        if not (Path(tmp) / "fig.dvi").exists():
+            tail = "\n".join(r.stdout.splitlines()[-8:])
+            warn(f"figure failed to compile:\n{tail}")
+            return None
+        r = run(
+            ["dvisvgm", "--no-fonts", "--bbox=preview", "--verbosity=1", "-o", "fig.svg", "fig.dvi"],
+            cwd=tmp, env=env,
+        )
+        if r.returncode != 0 or not (Path(tmp) / "fig.svg").exists():
+            warn(f"figure failed to convert to SVG: {r.stderr.strip()[-300:]}")
+            return None
+        CACHE.mkdir(parents=True, exist_ok=True)
+        shutil.copy(Path(tmp) / "fig.svg", cached)
+    return cached
+
+
+def convert(tex_path, root, outdir, title, commit):
+    """Convert one document. Returns True if a page was written."""
+    srcdir = tex_path.parent
+    tex = strip_comments(tex_path.read_text())
+    if "\\begin{document}" not in tex:
+        return False
+    preamble = tex.split("\\begin{document}")[0]
+    figdir = outdir / "fig"
+    counters = {"algorithm": 0}
+
+    def place(svg):
+        figdir.mkdir(parents=True, exist_ok=True)
+        shutil.copy(svg, figdir / svg.name)
+        return f"\\includegraphics{{fig/{svg.name}}}"
+
+    def missing(kind):
+        return f"\\textit{{[{kind} could not be rendered]}}"
+
+    def algorithm(m):
+        body = re.sub(r"\\begin\{algorithm\}(\[[^\]]*\])?", r"\\begin{algorithm}[H]", m.group(0))
+        body = (
+            f"\\setcounter{{algorithm}}{{{counters['algorithm']}}}\n"
+            f"\\begin{{minipage}}{{\\linewidth}}\n{body}\n\\end{{minipage}}"
+        )
+        counters["algorithm"] += 1
+        svg = render_figure(preamble, body, srcdir, root)
+        return place(svg) if svg else missing("algorithm")
+
+    def algorithmic(m):
+        body = f"\\begin{{minipage}}{{\\linewidth}}\n{m.group(0)}\n\\end{{minipage}}"
+        svg = render_figure(preamble, body, srcdir, root)
+        return place(svg) if svg else missing("algorithm")
+
+    def tikz(m):
+        svg = render_figure(preamble, m.group(0), srcdir, root)
+        return place(svg) if svg else missing("diagram")
+
+    def image(m):
+        name = norm_space(m.group(2))  # file names with spaces get line-wrapped
+        for base in (srcdir, root):
+            folder = (base / name).parent
+            if not folder.is_dir():
+                continue
+            # macOS screenshot names use a narrow no-break space, so compare loosely.
+            by_name = {norm_space(f.name): f for f in folder.iterdir() if f.is_file()}
+            for ext in ("", ".png", ".jpg", ".jpeg", ".pdf"):
+                src = by_name.get(Path(name).name + ext)
+                if src:
+                    safe = re.sub(r"[^A-Za-z0-9._-]+", "_", src.name)
+                    (outdir / "img").mkdir(parents=True, exist_ok=True)
+                    shutil.copy(src, outdir / "img" / safe)
+                    return f"\\includegraphics{m.group(1) or ''}{{img/{safe}}}"
+        warn(f"{tex_path.relative_to(root)}: image not found: {name}")
+        return m.group(0)
+
+    head, body = tex.split("\\begin{document}", 1)
+    if "\\newcommand{\\putnam}" in head:
+        body = expand_putnam(body)
+    # Images first, so the figure paths added below are left alone.
+    body = re.sub(r"\\includegraphics(\[[^\]]*\])?\{([^}]*)\}", image, body)
+    body = re.sub(r"\\begin\{algorithm\}.*?\\end\{algorithm\}", algorithm, body, flags=re.S)
+    body = re.sub(r"\\begin\{algorithmic\}.*?\\end\{algorithmic\}", algorithmic, body, flags=re.S)
+    body = re.sub(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", tikz, body, flags=re.S)
+
+    rel = tex_path.relative_to(root)
+    out = outdir / (tex_path.stem + ".html")
+    r = run(
+        [
+            "pandoc", "-f", "latex", "-t", "html5", "--mathjax",
+            "--template", str(TEMPLATE),
+            "--metadata", f"pagetitle={title}",
+            "--metadata", "hasmath=true",
+            "--metadata", f"source=Converted from {rel} @ {commit[:7]}",
+            "-o", str(out),
+        ],
+        input=head + "\\begin{document}" + body,
+        cwd=srcdir,
+        env=dict(os.environ, TEXINPUTS=f"{srcdir}:{root}:"),
+    )
+    if r.returncode != 0:
+        warn(f"{rel}: pandoc failed: {r.stderr.strip()[-300:]}")
+        return False
+    if r.stderr.strip():
+        warn(f"{rel}: {r.stderr.strip()[-300:]}")
+
+    page = out.read_text()
+    page = re.sub(r'<img src="fig/', '<img class="work-figure" src="fig/', page)
+    out.write_text(page)
+    return True
+
+
+def write_index(outdir, courses, commit):
+    parts = []
+    for course, docs in courses:
+        parts.append(f"<h2>{html.escape(course_label(course))}</h2>\n<ul>")
+        for stem, label in docs:
+            parts.append(f'<li><a href="{course}/{stem}.html">{html.escape(label)}</a></li>')
+        parts.append("</ul>")
+    r = run(
+        [
+            "pandoc", "-f", "html", "-t", "html5",
+            "--template", str(TEMPLATE),
+            "--metadata", "pagetitle=Coursework",
+            "--metadata", "index=true",
+            "--metadata",
+            f"source=Georgia Tech coursework, converted from LaTeX @ {commit[:7]}",
+            "-o", str(outdir / "index.html"),
+        ],
+        input="\n".join(parts),
+    )
+    if r.returncode != 0:
+        sys.exit(f"build_work: could not write the index: {r.stderr}")
+
+
+def main():
+    for tool in ("git", "pandoc", "latex", "dvisvgm"):
+        if not shutil.which(tool):
+            sys.exit(f"build_work: {tool} not found on PATH")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        src = Path(tmp) / "src"
+        staging = Path(tmp) / "out"
+        src.mkdir()
+        staging.mkdir()
+        commit = export_source(src)
+
+        courses, pages = [], 0
+        for course in sorted(p for p in src.iterdir() if p.is_dir()):
+            if course.name.startswith(".") or course.name in SKIP_DIRS:
+                continue
+            docs = []
+            for tex in sorted(course.glob("*.tex"), key=lambda p: natural_key(p.stem)):
+                label = doc_label(tex.stem)
+                title = f"{course_label(course.name)}: {label}"
+                outdir = staging / course.name
+                outdir.mkdir(exist_ok=True)
+                if convert(tex, src, outdir, title, commit):
+                    docs.append((tex.stem, label))
+                    pages += 1
+            if docs:
+                courses.append((course.name, docs))
+
+        if not pages:
+            sys.exit("build_work: no documents converted, leaving the old output in place")
+        write_index(staging, courses, commit)
+
+        if OUT.exists():
+            shutil.rmtree(OUT)
+        OUT.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(staging, OUT)
+
+    note = f", {len(warnings)} warning(s)" if warnings else ""
+    print(f"build_work: gatech @ {commit[:7]} -> public/brain/work ({pages} pages{note})")
+
+
+if __name__ == "__main__":
+    main()

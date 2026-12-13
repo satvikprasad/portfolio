@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 3235: Homework 10</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 3235: Homework 10</h1>
+			<p class="work-meta">Converted from math3235/HW10.tex @ 9372607</p>
+<ol>
+<li><p>A fair die is thrown 12000 times, and let <span
+class="math inline">\(S\)</span> denote the number of sixes thrown.
+Define sample space <span class="math inline">\(\Omega = \{1, 2, \ldots,
+6\}^{12000}.\)</span> For <span class="math inline">\(1 \leq i \leq
+12000,\)</span> let <span class="math inline">\(X_i : \Omega \to \mathbb
+R\)</span> be defined such that <span
+class="math display">\[\begin{align*}
+      X_i(\omega)  =
+      \begin{cases}
+        1 &amp; \omega_i = 6 \\
+        0 &amp; \text{otherwise}
+      \end{cases}
+    
+\end{align*}\]</span></p>
+<p>Then, <span class="math display">\[S = \sum_{i = 1}^{12000}
+X_i,\]</span> and applying the CLT yields <span class="math inline">\(S
+\approx 12000\mu + \sigma \sqrt{12000}Z = 2000 + 20\sigma \sqrt{30}
+Z.\)</span></p>
+<p>Finding the variance of a single <span
+class="math inline">\(X_i,\)</span> we get <span
+class="math display">\[\mathbb E[X_i^2] = 1/6 \Rightarrow \sigma^2 = 1/6
+- (1/6)^2 = 5/36.\]</span></p>
+<p>Thus, we have <span class="math display">\[f_S(x) \approx f_{2000 +
+\frac{50}{3} \sqrt{6} \cdot Z}(x),\]</span> where <span
+class="math inline">\(Z \sim \mathcal N(0, 1).\)</span></p>
+<p>Hence, the probability satisfies <span
+class="math display">\[\begin{align*}
+      \mathbb P(1900 &lt; S &lt; 2200) \approx \mathbb P\left(-\sqrt{6}
+&lt; Z &lt; 2 \sqrt{6}\right) = \int_{-\sqrt{6}}^{2 \sqrt{6}}
+\dfrac{1}{\sqrt{2\pi}} e^{- \frac{1}{2}x^2} \, dx
+    
+\end{align*}\]</span> as required. 0◻</p></li>
+<li><ol>
+<li><p>Suppose <span class="math inline">\(X_n \to X\)</span> in <span
+class="math inline">\(L^2\)</span>, meaning we have some RV <span
+class="math inline">\(X\)</span> such that <span
+class="math display">\[\begin{align*}
+          \lim_{n \to \infty} \mathbb E[(X_n - X)^2] = 0.
+        
+\end{align*}\]</span></p>
+<p>By Jensen’s inequality, since <span class="math inline">\(f: \mathbb
+R \to \mathbb R, \ f(x) = x^2\)</span> is convex, we know <span
+class="math display">\[\mathbb E[|X_n - X|^2] \geq \mathbb E[|X_n -
+X|]^2 \geq 0,\]</span> since <span class="math inline">\(|X_n -
+X|\)</span> is always positive.</p>
+<p>Applying limits to both sides, by the squeeze theorem we must have
+<span class="math display">\[\lim_{n \to \infty} \mathbb E[|X_n - X|]^2
+= 0 \Rightarrow \lim_{n \to \infty} \mathbb E[|X_n - X|] =
+0.\]</span></p>
+<p>Once again, by convexity of <span class="math inline">\(f: \mathbb R
+\to \mathbb R^{+}, \ f(x) = |x|,\)</span> we know <span
+class="math display">\[\mathbb E[|X_n - X|] \geq |\mathbb E[X_n - X]| =
+|\mathbb E[X_n] - \mathbb E[X]| \geq 0,\]</span> and by the squeeze
+theorem again, <span class="math display">\[\lim_{n \to \infty} |\mathbb
+E[X_n] - \mathbb E[X]| = 0 \Rightarrow \lim_{n \to \infty} \mathbb
+E[X_n] = \mathbb E[X]\]</span> as required. 0◻</p></li>
+<li><p>If <span class="math inline">\(X_n \to X\)</span> in probability,
+we know for every <span class="math inline">\(\epsilon &gt; 0,\)</span>
+<span class="math display">\[\lim_{n \to \infty} \mathbb P(|X_n - X|
+\geq \epsilon) = 0.\]</span></p>
+<p>Take counterexample <span class="math inline">\(X_n = n\)</span> with
+probability <span class="math inline">\(1/n,\)</span> and <span
+class="math inline">\(0\)</span> otherwise. Then, <span
+class="math inline">\(\mathbb E[X_n] = 1,\)</span> but <span
+class="math inline">\(X_n\)</span> converges to <span
+class="math inline">\(0\)</span> in probability. 0◻</p></li>
+</ol></li>
+<li><p>Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be
+independent random variables, each having the uniform distribution on
+the interval <span class="math inline">\((0, a),\)</span> and let <span
+class="math inline">\(Z_n = \max\{X_1, X_2, \ldots, X_n\}.\)</span></p>
+<ol>
+<li><p>Finding the CDF for <span class="math inline">\(Z_n,\)</span> we
+know <span class="math display">\[\mathbb P(Z_n \leq z) = \mathbb
+P(\max\{X_1, X_2, \ldots, X_{n}\} \leq z).\]</span> Conditioning on
+<span class="math inline">\(X_n,\)</span> we have <span
+class="math display">\[\mathbb P(Z_n \leq z)
+=  \dfrac{1}{a}\int_{0}^{a}\mathbb P(\max\{X_1, X_2, \ldots, X_{n-1}, t
+\}\leq z)\, dt.\]</span></p>
+<p>Then, partitioning on <span class="math inline">\(Z_{n -1} \leq
+t,\)</span> we have <span class="math display">\[\mathbb P(Z_n \leq z) =
+\dfrac{1}{a} \int_{0}^{a} \mathbbm{1}\left\{t \leq z\right\} \mathbb
+P(Z_{n-1} \leq t) + \mathbb P(t \leq Z_{n - 1} \leq z) \,
+dt.\]</span></p>
+<p>Letting <span class="math inline">\(F_n(z) = \mathbb P(Z_n \leq
+z),\)</span> we get <span class="math display">\[\begin{align*}
+          F_n(z) &amp;= \dfrac{1}{a} \int_{0}^{z} F_{n - 1}(t) + F_{n -
+1}(z) - F_{n-1}(t) \, dt \\
+          &amp;= \dfrac{z}{a} F_{n-1}(z)
+        
+\end{align*}\]</span> for <span class="math inline">\(n \geq 2.\)</span>
+When <span class="math inline">\(n = 1\)</span>, <span
+class="math inline">\(F_{1}(z) = \dfrac{z}{a}\)</span> for <span
+class="math inline">\(0 \leq z \leq a,\)</span> <span
+class="math inline">\(1\)</span> above, and <span
+class="math inline">\(0\)</span> below. Therefore, we have <span
+class="math display">\[F_n(z) =
+        \begin{cases}
+          \dfrac{z^n}{a^n} &amp; 0 \leq z \leq a \\
+          0 &amp; z &lt; 0 \\
+          1 &amp; z \geq a
+        \end{cases} \Rightarrow f_{Z_n}(z) =
+        \begin{cases}
+          \dfrac{n}{a^n}z^{n-1} &amp; 0 \leq z \leq a \\
+          0 &amp; \text{otherwise}
+        \end{cases}.\]</span></p>
+<p>Hence, for <span class="math inline">\(a \geq \epsilon &gt;
+0,\)</span> we know <span class="math display">\[\begin{align*}
+          \mathbb P(|Z_n - a| \geq \epsilon) &amp;= \mathbb P(\{Z_n \geq
+a + \epsilon\} \cup \{Z_n \leq a - \epsilon \})  \\
+          &amp;= 0 + \mathbb P(Z_n \leq a - \epsilon) \\
+          &amp;= \int_{0}^{a - \epsilon} \dfrac{n}{a^{n}} z^{n-1} \, dz
+\\
+          &amp;= \dfrac{(a - \epsilon)^n}{a^n} \\
+          &amp;= \left(1 - \dfrac{\epsilon}{a}\right)^n.
+        
+\end{align*}\]</span></p>
+<p>Taking the limit as <span class="math inline">\(n \to \infty\)</span>
+yields <span class="math display">\[\begin{align*}
+          \lim_{n \to \infty} \mathbb P(|Z_n - a| \geq \epsilon) =
+\lim_{n \to \infty} \left(1 - \dfrac{\epsilon}{a}\right)^n  = 0
+        
+\end{align*}\]</span> whenever <span class="math inline">\(\epsilon &gt;
+0,\)</span> since <span class="math inline">\(1 - \epsilon / a &lt;
+1.\)</span> When <span class="math inline">\(\epsilon &gt; a,\)</span>
+probability is always <span class="math inline">\(0\)</span>
+(trivial).</p>
+<p>Therefore, <span class="math inline">\(Z_n \to a\)</span> in
+probability as <span class="math inline">\(n \to \infty.\)</span>
+0◻</p></li>
+<li><p>Similarly for positive <span class="math inline">\(0 &lt;
+\epsilon \leq \sqrt{a}\)</span> we know <span
+class="math display">\[\begin{align*}
+          \mathbb P(|\sqrt{Z_n} - \sqrt{a}| \geq \epsilon) &amp;=
+\mathbb P(\sqrt{Z_n} \geq \sqrt{a} + \epsilon) + \mathbb P(\sqrt{Z_n}
+\leq \sqrt{a} - \epsilon) \\
+          &amp;= F_n((\sqrt{a} - \epsilon)^2) \\
+          &amp;= \dfrac{(\sqrt{a} - \epsilon)^{2n}}{a^n} \\
+          &amp;= \left (1 - \dfrac{\epsilon}{\sqrt{a}}\right)^{2n}.
+        
+\end{align*}\]</span></p>
+<p>For <span class="math inline">\(0 &lt; \epsilon \leq
+\sqrt{a},\)</span> the inside term is bounded between 0 (inclusive) and
+1 (exclusive), meaning in the limit we have <span
+class="math display">\[\begin{align*}
+          \lim_{n \to \infty} \mathbb P(|\sqrt{Z_n} - \sqrt{a}| \geq
+\epsilon) = 0
+        
+\end{align*}\]</span> for all <span class="math inline">\(\epsilon &gt;
+0.\)</span> Hence, <span class="math inline">\(\sqrt{Z_n} \to
+\sqrt{a}\)</span> in probability as <span class="math inline">\(n \to
+\infty.\)</span> 0◻</p></li>
+<li><p>Let <span class="math inline">\(U_n = n(1 - Z_n)\)</span> and
+<span class="math inline">\(a = 1.\)</span> Then, we have <span
+class="math display">\[\begin{align*}
+          \mathbb P(U_n \leq x) &amp;= \mathbb P\left(1 - Z_n \leq
+\dfrac{x}{n}\right) = \mathbb P\left(Z_n \geq 1 - \dfrac{x}{n}\right) \\
+          &amp;= 1- \mathbb P\left(Z_n &lt; 1 - \dfrac{x}{n}\right) \\
+          &amp;= 1 - F_n\left(1 - \dfrac{x}{n}\right) \\
+          &amp;= 1-\left(1 - \dfrac{x}{n}\right)^{n}.
+        
+\end{align*}\]</span></p>
+<p>Since <span class="math display">\[e^{x} = \lim_{n \to \infty}
+\left(1 + \dfrac{x}{n}\right)^{n},\]</span> we conclude that in the
+limit, <span class="math display">\[\lim_{n \to \infty} \mathbb P(U_n
+\leq x) = 1- e^{-x}\]</span> as required. 0◻</p></li>
+</ol></li>
+<li><p>Remember that if <span class="math inline">\(X \sim
+\text{Poisson}(\lambda),\)</span> then <span
+class="math inline">\(\mathbb P(X = k) =
+e^{-\lambda}\lambda^{k}/k!.\)</span></p>
+<p>Then, let <span class="math inline">\(X_1, X_2, \ldots, X_n\)</span>
+be i.i.d. RVs such that <span class="math inline">\(X_j \sim
+\text{Poisson}(\lambda).\)</span> Let <span class="math inline">\(S_n =
+X_1 + \ldots + X_n.\)</span> Then, by the CLT <span
+class="math display">\[\begin{align*}
+      \dfrac{S_n - n\lambda}{\sqrt{n\lambda}}
+\xrightarrow{\;d\;}\mathcal N(0, 1).
+    
+\end{align*}\]</span></p>
+<p>Then, since we converge in distribution, we know <span
+class="math display">\[\begin{align*}
+      \lim_{n \to \infty} \mathbb P(S_n \leq n \lambda ) = \mathbb P(Z
+\leq 0) = \dfrac{1}{2}.
+    
+\end{align*}\]</span></p>
+<p>Then, we seek to find <span class="math display">\[F_n= \mathbb P(S_n
+\leq n \lambda) = \mathbb P(X_1 + X_2 + \ldots + X_n \leq n
+\lambda).\]</span></p>
+<p>The PGF of <span class="math inline">\(X \sim
+\text{Poisson}(\lambda)\)</span> satisfies <span
+class="math display">\[\begin{align*}
+      F(s) =e^{-\lambda}\sum_{k = 0}^{\infty} s^k \lambda^k / k! = e^{(s
+- 1)\lambda},
+    
+\end{align*}\]</span> meaning the PGF of <span
+class="math inline">\(S_n\)</span> satisfies <span
+class="math inline">\(F_{S_n}(s) = e^{(s-1)n\lambda},\)</span> i.e.,
+<span class="math display">\[S_n \sim \text{Poisson}(n\lambda).\]</span>
+since the PGF uniquely determines all distributions. Therefore, <span
+class="math display">\[\begin{align*}
+      \mathbb P(S_n \leq n\lambda) = \sum_{0 \leq k \leq n\lambda}
+e^{-n\lambda} \dfrac{(n\lambda)^k}{k!}.
+    
+\end{align*}\]</span> Letting <span class="math inline">\(\lambda =
+1\)</span> finally yields <span class="math display">\[\mathbb P(S_n
+\leq n) = e^{-n} \left(1 + n + \dfrac{n^2}{2!} + \ldots +
+\dfrac{n^n}{n!}\right),\]</span> and taking limits and using the
+convergence in distribution allows us to conclude <span
+class="math display">\[\lim_{n \to \infty} e^{-n} \left(1 + n +
+\dfrac{n^2}{2!} + \ldots + \dfrac{n^n}{n!}\right) = \lim_{n \to \infty}
+\mathbb P(S_n \leq n) = \dfrac{1}{2}\]</span> as required. 0◻</p></li>
+<li><p>Assume that <span class="math inline">\(X_n \to X\)</span> in
+<span class="math inline">\(L^2\)</span> and <span
+class="math inline">\(Y_n \to Y\)</span> in <span
+class="math inline">\(L^2.\)</span> Then, let us look at <span
+class="math display">\[\mathbb E[|X_n + Y_n - (X + Y)|^2] = \mathbb
+E[|(X_n - X) + (Y_n - Y)|^2]\]</span> for an arbitrary <span
+class="math inline">\(n.\)</span></p>
+<p>Apply Cauchy–Schwarz to <span class="math inline">\(|(X_n  -X) + (Y_n
+- Y)|,\)</span> yielding <span class="math display">\[|(X_n - X) + (Y_n
+- Y)| \leq \sqrt{2} \cdot \sqrt{|X_n - X|^2 + |Y_n - Y|^2},\]</span> or
+equivalently, <span class="math display">\[|(X_n - X) + (Y_n - Y)|^2
+\leq 2(|X_n - X|^2 + |Y_n - Y|^2).\]</span> Therefore, <span
+class="math display">\[\begin{align*}
+      0 \leq \mathbb E[|X_n - X + Y_n - Y|^2] \leq 2 \mathbb E[|X_n -
+X|^2] + 2 \mathbb E[|Y_n - Y|^2],
+    
+\end{align*}\]</span> meaning by the squeeze theorem, we get <span
+class="math display">\[\begin{align*}
+      \lim_{n \to \infty} \mathbb E[|X_n + Y_n - (X + Y)|^2] = 0,
+    
+\end{align*}\]</span> and hence <span class="math inline">\(X_n + Y_n
+\to X + Y\)</span> in mean square, as required. 0◻</p></li>
+<li><p>Assume <span class="math inline">\(X_n \to X\)</span> and <span
+class="math inline">\(Y_n \to Y\)</span> in probability. Then, for an
+<span class="math inline">\(\epsilon &gt; 0,\)</span> let us look at
+<span class="math display">\[\begin{align*}
+      p(\epsilon) = \mathbb P(|X_n + Y_n - (X + Y)| \geq \epsilon).
+    
+\end{align*}\]</span></p>
+<p>We want to show this expression goes to <span
+class="math inline">\(0\)</span> in the limit. Rearranging, we get <span
+class="math display">\[\begin{align*}
+      p(\epsilon) = \mathbb P(|X_n - X + Y_n - Y| \geq \epsilon).
+    
+\end{align*}\]</span> By the triangle inequality, we know <span
+class="math display">\[|X_n - X + Y_n - Y| \leq |X_n - X| + |Y_n -
+Y|,\]</span> allowing us to partition on <span
+class="math inline">\(|X_n -X + Y_n - Y|,\)</span> yielding <span
+class="math display">\[\begin{align*}
+      \mathbb P(|X_n - X| + |Y_n - Y| \geq \epsilon) &amp;=
+\underbrace{\mathbb P(\{|X_n - X| + |Y_n - Y| \geq \epsilon \} \cap
+\{|X_n - X + Y_n - Y| &lt; \epsilon\})}_{\geq 0} \\
+      &amp;+ \mathbb P(|X_n - X + Y_n - Y| \geq \epsilon).
+    
+\end{align*}\]</span></p>
+<p>Thus, clearly we can conclude that <span
+class="math display">\[\begin{align*}
+      \mathbb P(|X_n - X| + |Y_n - Y| \geq \epsilon) \geq \mathbb P(|X_n
+- X + Y_n - Y| \geq \epsilon) \geq 0.
+    
+\end{align*}\]</span></p>
+<p>If <span class="math inline">\(|X_n - X| + |Y_n - Y| \geq
+\epsilon,\)</span> then we need <span class="math inline">\(|X_n - X|
+\geq \epsilon /2 ,\)</span> or <span class="math inline">\(|Y_n - Y|
+\geq \epsilon / 2.\)</span> Therefore, <span
+class="math display">\[\{|X_n - X| + |Y_n - Y| \geq \epsilon \}
+\subseteq \{|X_n - X| \geq \epsilon /2\} \cup \{ |Y_n - Y| \geq \epsilon
+/2\},\]</span> and thus by the definition of a probability measure, we
+have <span class="math display">\[\begin{align*}
+      0 \leq \mathbb P(|X_n - X| + |Y_n - Y| \geq \epsilon) &amp;\leq
+\mathbb P(\{|X_n - X| \geq \epsilon / 2\} \cup \{|Y_n - Y| \geq \epsilon
+/ 2\}) \\
+      &amp;\leq \mathbb P(|X_n - X| \geq \epsilon / 2) + \mathbb P(|Y_n
+- Y| \geq \epsilon /2).
+    
+\end{align*}\]</span></p>
+<p>Both terms on the right tend to <span
+class="math inline">\(0\)</span> since <span class="math inline">\(X_n
+\to X\)</span> and <span class="math inline">\(Y_n \to Y\)</span> in
+probability, so by the squeeze theorem, <span class="math display">\[0
+\leq \lim_{n \to \infty} p(\epsilon) \leq \lim_{n \to \infty} \mathbb
+P(|X_n - X| + |Y_n - Y| \geq \epsilon) = 0.\]</span> As <span
+class="math inline">\(\epsilon &gt; 0\)</span> was arbitrary, <span
+class="math inline">\(X_n + Y_n \to X + Y\)</span> in probability.
+0◻</p></li>
+</ol>
+		</main>
+	</body>
+</html>

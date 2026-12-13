@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 3406: exam2 practice</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 3406: exam2 practice</h1>
+			<p class="work-meta">Converted from math3406/exam2_practice.tex @
+9372607</p>
+<div class="center">
+<p><span>MATH 3406 Exam 2: Extra Practice</span><br />
+<span>Twelve exercises from Axler, <em>Linear Algebra Done Right</em>
+(4th ed.), in decreasing order of difficulty</span></p>
+</div>
+<p>Throughout, <span class="math inline">\(V\)</span> and <span
+class="math inline">\(W\)</span> are vector spaces over <span
+class="math inline">\(\mathbf{F}\)</span>. Nothing is assumed
+finite-dimensional unless stated.</p>
+<p><strong>1.</strong> <span class="nodecor">(5B #4)</span>  Suppose
+<span class="math inline">\(\mathbf{F}=\mathbf{C}\)</span>, <span
+class="math inline">\(T\in\mathcal{L}(V)\)</span>, <span
+class="math inline">\(p\in\mathcal{P}(\mathbf{C})\)</span> is a
+nonconstant polynomial, and <span
+class="math inline">\(\alpha\in\mathbf{C}\)</span>. Prove that <span
+class="math inline">\(\alpha\)</span> is an eigenvalue of <span
+class="math inline">\(p(T)\)</span> if and only if <span
+class="math inline">\(\alpha=p(\lambda)\)</span> for some eigenvalue
+<span class="math inline">\(\lambda\)</span> of <span
+class="math inline">\(T\)</span>.</p>
+<p><strong>Forward</strong>: Suppose that <span
+class="math inline">\(\alpha\)</span> is an eigenvalue of <span
+class="math inline">\(p(T).\)</span> Then, we know <span
+class="math display">\[\dim \ker (p(T) - \alpha I) &gt; 0,\]</span>
+i.e., <span class="math inline">\(p(T) - \alpha I\)</span> is not
+injective. Factor <span class="math inline">\(p(z) - \alpha\)</span> as
+<span class="math display">\[c(z - \mu_1)(z - \mu_2) \ldots (z -
+\mu_m),\]</span> yielding <span class="math display">\[c(T- \mu_1 I )
+\ldots (T - \mu_m I ) v = 0.\]</span> for some <span
+class="math inline">\(v \neq 0.\)</span> Since this map is not
+injective, there must be some <span class="math display">\[T - \mu_k
+I\]</span> that is not injective, meaning such a <span
+class="math inline">\(\mu_k = \lambda\)</span> for some eigenvalue <span
+class="math inline">\(\lambda.\)</span> Then, <span
+class="math inline">\(p(\lambda) - \alpha\)</span></p>
+<p><strong>Backward</strong>: Conversely, know that <span
+class="math inline">\(T\)</span> is invariant under <span
+class="math inline">\(\ker
+T - \lambda I,\)</span> for any eigenvalue <span
+class="math inline">\(\lambda\)</span> of <span
+class="math inline">\(T.\)</span> Hence, for any <span
+class="math inline">\(v \in \ker T - \lambda I,\)</span> we get <span
+class="math display">\[p(T) v = p(\lambda) v,\]</span> meaning <span
+class="math inline">\(p(\lambda)\)</span> is an eigenvalue of <span
+class="math inline">\(p(T).\)</span> Since <span
+class="math inline">\(\alpha =
+p(\lambda),\)</span> we know <span class="math inline">\(\alpha\)</span>
+is an eigenvalue of <span class="math inline">\(p(T).\)</span></p>
+<p><strong>2.</strong> <span class="nodecor">(3F #33)</span>  Suppose
+<span class="math inline">\(U\)</span> is a subspace of <span
+class="math inline">\(V\)</span>, and let <span
+class="math inline">\(\pi\colon V\to V/U\)</span> be the quotient map,
+so <span
+class="math inline">\(\pi&#39;\in\mathcal{L}\bigl((V/U)&#39;,V&#39;\bigr)\)</span>.</p>
+<ol>
+<li><p>Show that <span class="math inline">\(\pi&#39;\)</span> is
+injective.</p></li>
+<li><p>Show that <span
+class="math inline">\(\mathop{\mathrm{range}}\pi&#39;=U^0\)</span>.</p></li>
+<li><p>Conclude that <span class="math inline">\(\pi&#39;\)</span> is an
+isomorphism from <span class="math inline">\((V/U)&#39;\)</span> onto
+<span class="math inline">\(U^0\)</span>.</p></li>
+</ol>
+<p><strong>3.</strong> <span class="nodecor">(3D #6)</span>  Suppose
+<span class="math inline">\(W\)</span> is finite-dimensional and <span
+class="math inline">\(S,T\in\mathcal{L}(V,W)\)</span>. Prove that <span
+class="math inline">\(\mathop{\mathrm{null}}S=\mathop{\mathrm{null}}T\)</span>
+if and only if there exists an invertible <span
+class="math inline">\(E\in\mathcal{L}(W)\)</span> such that <span
+class="math inline">\(S=ET\)</span>.</p>
+<p><strong>4.</strong> <span class="nodecor">(3F #22)</span>  Suppose
+<span class="math inline">\(V\)</span> is finite-dimensional and <span
+class="math inline">\(U\)</span>, <span class="math inline">\(W\)</span>
+are subspaces of <span class="math inline">\(V\)</span>.</p>
+<ol>
+<li><p>Show that <span class="math inline">\((U+W)^0=U^0\cap
+W^0\)</span>.</p></li>
+<li><p>Show that <span class="math inline">\((U\cap
+W)^0=U^0+W^0\)</span>.</p></li>
+</ol>
+<p><strong>5.</strong> <span class="nodecor">(5C #12a)</span>  Suppose
+<span class="math inline">\(V\)</span> is finite-dimensional, <span
+class="math inline">\(T\in\mathcal{L}(V)\)</span> has an
+upper-triangular matrix with respect to some basis of <span
+class="math inline">\(V\)</span>, and <span
+class="math inline">\(U\)</span> is a subspace of <span
+class="math inline">\(V\)</span> invariant under <span
+class="math inline">\(T\)</span>. Prove that <span
+class="math inline">\(T|_U\)</span> has an upper-triangular matrix with
+respect to some basis of <span class="math inline">\(U\)</span>.</p>
+<p><strong>6.</strong> <span class="nodecor">(5B #28)</span>  Suppose
+<span class="math inline">\(V\)</span> is finite-dimensional and <span
+class="math inline">\(T\in\mathcal{L}(V)\)</span>. Prove that the
+minimal polynomial of <span
+class="math inline">\(T&#39;\in\mathcal{L}(V&#39;)\)</span> equals the
+minimal polynomial of <span class="math inline">\(T\)</span>.</p>
+<p><strong>7.</strong> <span class="nodecor">(5D #8)</span>  Suppose
+<span class="math inline">\(V\)</span> is finite-dimensional and <span
+class="math inline">\(T\in\mathcal{L}(V)\)</span>. Let <span
+class="math inline">\(\lambda_1,\dots,\lambda_m\)</span> be the distinct
+nonzero eigenvalues of <span class="math inline">\(T\)</span>. Prove
+that <span class="math display">\[\dim E(\lambda_1,T)+\cdots+\dim
+E(\lambda_m,T)\le\dim\mathop{\mathrm{range}}T.\]</span></p>
+<p><strong>8.</strong> <span class="nodecor">(3F #21)</span>  Suppose
+<span class="math inline">\(V\)</span> is finite-dimensional and <span
+class="math inline">\(U\)</span>, <span class="math inline">\(W\)</span>
+are subspaces of <span class="math inline">\(V\)</span>.</p>
+<ol>
+<li><p>Prove that <span class="math inline">\(W^0\subseteq U^0\)</span>
+if and only if <span class="math inline">\(U\subseteq
+W\)</span>.</p></li>
+<li><p>Prove that <span class="math inline">\(W^0=U^0\)</span> if and
+only if <span class="math inline">\(U=W\)</span>.</p></li>
+</ol>
+<p><strong>9.</strong> <span class="nodecor">(5A #25)</span>  Suppose
+<span class="math inline">\(T\in\mathcal{L}(V)\)</span> and <span
+class="math inline">\(u\)</span>, <span class="math inline">\(w\)</span>
+are eigenvectors of <span class="math inline">\(T\)</span> such that
+<span class="math inline">\(u+w\)</span> is also an eigenvector of <span
+class="math inline">\(T\)</span>. Prove that <span
+class="math inline">\(u\)</span> and <span
+class="math inline">\(w\)</span> correspond to the same eigenvalue.</p>
+<p><strong>10.</strong> <span class="nodecor">(3E #6)</span>  Suppose
+<span class="math inline">\(v,x\in V\)</span> and <span
+class="math inline">\(U\)</span>, <span class="math inline">\(W\)</span>
+are subspaces of <span class="math inline">\(V\)</span> such that <span
+class="math inline">\(v+U=x+W\)</span>. Prove that <span
+class="math inline">\(U=W\)</span>.</p>
+<p><strong>11.</strong> <span class="nodecor">(3F #3)</span>  Suppose
+<span class="math inline">\(V\)</span> is finite-dimensional and <span
+class="math inline">\(v\in V\)</span> with <span
+class="math inline">\(v\ne0\)</span>. Prove that there exists <span
+class="math inline">\(\varphi\in V&#39;\)</span> such that <span
+class="math inline">\(\varphi(v)=1\)</span>.</p>
+<p><strong>12.</strong> <span class="nodecor">(5A #30)</span>  Suppose
+<span class="math inline">\(T\in\mathcal{L}(V)\)</span> and <span
+class="math display">\[(T-2I)(T-3I)(T-4I)=0.\]</span> Suppose <span
+class="math inline">\(\lambda\)</span> is an eigenvalue of <span
+class="math inline">\(T\)</span>. Prove that <span
+class="math inline">\(\lambda=2\)</span> or <span
+class="math inline">\(\lambda=3\)</span> or <span
+class="math inline">\(\lambda=4\)</span>.</p>
+		</main>
+	</body>
+</html>

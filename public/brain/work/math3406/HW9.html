@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 3406: Homework 9</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 3406: Homework 9</h1>
+			<p class="work-meta">Converted from math3406/HW9.tex @ 9372607</p>
+<h2 id="green-circle">Green Circle</h2>
+<ol>
+<li><p>Model <span class="math inline">\(X, Y \sim \text{Unif}(0,
+60).\)</span> Then, we need the probability that <span
+class="math inline">\(|X - Y| &lt; 5.\)</span> Partitioning on <span
+class="math inline">\(Y \geq X,\)</span> and applying symmetry of <span
+class="math inline">\(X, Y,\)</span> we have <span
+class="math display">\[\begin{align*}
+      p &amp;= \mathbb P(X \leq Y &lt; 5 + X)  + \mathbb P(Y \leq X &lt;
+5 + Y)\\
+      &amp;= 2\mathbb P(X \le Y \leq 5 + X).
+    
+\end{align*}\]</span> We know <span
+class="math display">\[\begin{align*}
+      \mathbb P(X \leq Y \leq 5 + X) &amp;= \mathbb P(X \leq Y \leq 5 +
+X
+      \mid  X \leq 55) \cdot \dfrac{11}{12} + \dfrac{1}{12} \cdot
+      \mathbb P(X \leq Y \leq 5 + X \mid X \geq 55) \\
+      &amp;= \dfrac{11}{144} + \dfrac{1}{12} \int_{55}^{60}
+      \dfrac{60-x}{60} \cdot \dfrac{1}{5} \, dx \\
+      &amp;= 23/288,
+    
+\end{align*}\]</span> meaning <span class="math inline">\(=
+23/144\)</span> as required.</p></li>
+<li><p>Notice that the random variable <span class="math inline">\(X_{n,
+m}\)</span> representing the number of empty boxes with <span
+class="math inline">\(n\)</span> balls satisfies <span
+class="math display">\[X_{n, m} = X_{1} + X_2 + \ldots + X_{m},\]</span>
+where <span class="math inline">\(X_j\)</span> is the indicator random
+variable describing whether box <span class="math inline">\(j\)</span>
+is empty or not. Since expectation is linear, we get <span
+class="math display">\[\mathbb E[X_{n, m}] = \mathbb E[X_1] + \ldots +
+\mathbb E[X_m] =
+    m \cdot \left (
+      \dfrac{(m-1)^n}{m^n}
+    \right) = m\left(1 - \dfrac{1}{m}\right)^{n}\]</span> as
+required.</p></li>
+<li><p>Let <span class="math inline">\(X_1, X_2, \ldots\)</span>
+represent RVs for the sum of the pair of dice. Let <span
+class="math inline">\(K = \text{inf}_k\{X_k = 7\},\)</span> and <span
+class="math inline">\(S =
+    \text{inf}_{k}\{X_k = 8\}.\)</span> Let <span
+class="math inline">\(p = \mathbb P(X_1 = 7 \cup X_1 =
+    8).\)</span> Then, we know <span class="math display">\[\mathbb P\{K
+&lt; S\} = \mathbb P\{ K &lt; S \mid X_1 \neq 7 \cap X_1
+    \neq 8\}(1-p) + \mathbb P(K &lt; S \mid  X_1 = 7 \cup X_1 = 8) \cdot
+p.\]</span> Given <span class="math inline">\(X_1 \neq  7\)</span> and
+<span class="math inline">\(X_1 \neq 8,\)</span> the event <span
+class="math inline">\(K &lt; S\)</span> is invariant, and hence <span
+class="math display">\[\mathbb P\{K &lt; S\} = (1-p)\mathbb P\{K &lt;
+S\} + \mathbb P(X_1 = 7),\]</span> simplifying to <span
+class="math display">\[\mathbb P\{K &lt; S\} = \dfrac{\mathbb P(X_1 =
+7)}{p} =
+    \dfrac{\mathbb P(X_1 = 7)}{\mathbb P(X_1 = 7  \cup X_1 =
+8)}.\]</span> Since <span class="math inline">\(X_1 = 7\)</span> and
+<span class="math inline">\(X_1 = 8\)</span> are disjoint events, we get
+<span class="math display">\[\mathbb P\{K &lt; S\} = \dfrac{\mathbb P(X
+= 7)}{\mathbb P(X = 7 ) +
+    \mathbb P(X = 8)}\]</span> where <span
+class="math inline">\(X\)</span> is an RV for the value of the sum of a
+single roll.</p>
+<p>Ordering the dice, there are <span class="math inline">\(6\)</span>
+outcomes where <span class="math inline">\(X = 7,\)</span> meaning <span
+class="math display">\[\mathbb P(X = 7) = 6/36 = 1 / 6,\]</span> and
+similarly <span class="math inline">\(\mathbb P(X =
+    8) = 5/36.\)</span> Therefore, <span class="math inline">\(\mathbb P
+\{K &lt; S\} = 6/11.\)</span></p></li>
+</ol>
+<h2 id="blue-square">Blue Square</h2>
+<ol>
+<li><p>We choose three random points independently and uniformly on a
+circle, and want to determine the probability that there is some
+semi-circle containing them.</p>
+<p>Let the points we sample be <span class="math inline">\(\mathrm A,
+\mathrm B, \Gamma \sim
+    \text{Uniform}(0, 2 \pi).\)</span> Fixing <span
+class="math inline">\(\mathrm A = a\)</span> and <span
+class="math inline">\(\mathrm B
+    = b &gt; a,\)</span> the points are not within some semi-circle if
+<span class="math inline">\(\Gamma\)</span> lies outside the arc
+subtended by <span class="math inline">\([b - \pi, a +
+\pi].\)</span></p>
+<p>Since <span class="math inline">\(\mathrm A, \mathrm B,
+\Gamma\)</span> are independent and uniform, by symmetry fix the first
+point to subtend angle <span class="math inline">\(0\)</span> from the
+origin. Then, if <span class="math inline">\(0 \leq \mathrm B \leq
+\pi,\)</span> we don’t produce a semi-circle if <span
+class="math inline">\(\pi &lt; \Gamma &lt; \mathrm B + \pi.\)</span>
+Otherwise, if <span class="math inline">\(\pi &lt; B &lt; 2\pi,\)</span>
+we don’t produce a semi-circle if <span class="math inline">\(\mathrm B
+-
+    \pi &lt; \Gamma &lt; \pi.\)</span></p>
+<p>Hence, we have <span class="math display">\[\begin{align*}
+      p&#39; &amp;= \int_{0}^{\pi} \int_{\pi}^{b + \pi}
+\dfrac{1}{4\pi^2} \,
+      d\gamma \, db + \int_{\pi}^{2\pi} \int_{b- \pi}^{\pi}
+      \dfrac{1}{4\pi^2} \, d\gamma \, db \\
+      &amp;= \dfrac{1}{4\pi^2} \left(\pi^2\right) = \dfrac{1}{4}.
+    
+\end{align*}\]</span></p>
+<p>Therefore, taking the complement we get <span
+class="math inline">\(3/4\)</span> as required.</p></li>
+<li><p>Let <span class="math inline">\(X_1, X_2\)</span> be the lengths
+of the first two sticks, where <span class="math inline">\(X_1\)</span>
+is the first break, with the third length defined by <span
+class="math inline">\(1 - (X_1 + X_2).\)</span> We determine the
+probability densities of <span class="math inline">\(X_1, X_2\)</span>
+by noting that if our cuts are <span class="math inline">\(A, B \sim
+    \text{Uniform}(0, 1),\)</span> <span class="math inline">\(X_1 =
+\min(A, B)\)</span> and <span class="math inline">\(X_2 \sim \max(A, B)
+- X_1.\)</span></p>
+<p>We want to determine the joint distributions of <span
+class="math inline">\(X_1, X_2,\)</span> so let us find <span
+class="math display">\[F(x_1, x_2) = \mathbb P(X_1 \leq x_1 \cap X_2
+\leq x_2).\]</span> Partition on <span class="math inline">\(A &lt;
+B,\)</span> since the two cases are symmetrical. In the case <span
+class="math inline">\(A \leq B,\)</span> we get event <span
+class="math display">\[Z =  \{A \leq x_1 \}\cap  \{A \leq B \leq A + x_2
+\}.\]</span> For support, we need <span class="math inline">\(a \leq 1 -
+x_2\)</span> and <span class="math inline">\(a \leq x_1,\)</span> so
+split on cases. If</p>
+<ul>
+<li><p><span class="math inline">\(x_1 \leq 1 - x_2,\)</span> then we
+have <span class="math display">\[F(x_1, x_2) = 2 \int_{0}^{x_1}
+\int_{a}^{a + x_2} \, db \, da = 2x_1 x_2\]</span></p></li>
+<li><p><span class="math inline">\(x_1 &gt; 1 - x_2,\)</span> we have
+<span class="math display">\[\begin{align*}
+          F(x_1, x_2) &amp;= 2 \int_{0}^{1-x_2} \int_{a}^{a+x_2} \,d b
+\,
+          da + 2 \int_{1-x_2}^{x_1} \int_{a}^{1} \, db \, da \\
+          &amp;= 2x_2(1-x_2) + 2 \int_{1-x_2}^{x_1} 1 - a \, da \\
+          &amp;= x_2^2 - (1-x_1)^2.
+        
+\end{align*}\]</span></p></li>
+</ul>
+<p>Therefore, joint density <span class="math inline">\(f(x, y) =
+2\)</span> on <span class="math inline">\(x_1 + x_2 \leq 1,\)</span> 0
+elsewhere. Finally, we need <span class="math inline">\(X_1, X_2, 1 -
+(X_1 + X_2)\)</span> to satisfy the <span
+class="math inline">\(\Delta\)</span>-inequality, meaning <span
+class="math inline">\((x_1, x_2) \in \{(x_1,
+    x_2) : 0 &lt; x_1 &lt; 1/2, \ 1/2 - x_1 &lt; x_2 &lt;
+1/2\},\)</span> yielding probability <span class="math display">\[p =
+\int_{0}^{1/2} \int_{1/2-x_1}^{1/2} 2 \, dx_2\, dx_1 =
+    \int_{0}^{1/2} 2x_1 \, dx_1 = 1/4\]</span> as required.</p></li>
+<li><p>Let <span class="math inline">\(E_n\)</span> be the expected
+number of records for a permutation of <span class="math inline">\(1, 2,
+\ldots, n,\)</span> such that <span class="math inline">\(E_n = \mathbb
+    E[X_n],\)</span> where <span class="math inline">\(X_n\)</span> is
+an RV for the number of records in a permutation of <span
+class="math inline">\(n.\)</span></p>
+<p>The number of records from position <span
+class="math inline">\(1\)</span> to <span class="math inline">\(n -
+1\)</span> is independent of the value of the final number, so let us
+partition on the event that item <span class="math inline">\(n\)</span>
+is a record. Let <span class="math inline">\(B\)</span> be the event
+that <span class="math inline">\(A_n &gt;
+    \max(A_1, \ldots, A_{n - 1})\)</span></p>
+<p>Hence, we have <span class="math display">\[\mathbb E[X_n] = \mathbb
+E[X_n \mid B] \mathbb P(B) + \mathbb
+    E[X_n \mid  B^c] (1 - \mathbb P(B)).\]</span> We know <span
+class="math inline">\(X_n \mid B = 1 + X_{n - 1},\)</span> and <span
+class="math inline">\(X_n \mid B^c = X_{n -
+    1}.\)</span> Hence, we have <span class="math display">\[E_n = (1 +
+E_{n-1}) p  + E_{n - 1}(1-p) = p + E_{n-1},\]</span> where <span
+class="math inline">\(p = \mathbb P(B).\)</span> For <span
+class="math inline">\(A_n &gt; \max(A_1, \ldots, A_{n -
+    1}),\)</span> <span class="math inline">\(A_n = n,\)</span>
+otherwise <span class="math inline">\(n\)</span> will preceed <span
+class="math inline">\(A_n &lt; n.\)</span> The probability of this is
+<span class="math inline">\(1/n\)</span> since all permutations are
+equally likely, meaning we have <span class="math display">\[E_n =
+\dfrac{1}{n} + E_{n-1}.\]</span> Since we know <span
+class="math inline">\(E_1 = 1,\)</span> we get <span
+class="math display">\[E_n = \sum_{k =
+    1}^{n}\dfrac{1}{k} = H_n,\]</span> which is the <span
+class="math inline">\(n\)</span>-th harmonic number.</p></li>
+</ol>
+<h2 id="black-diamond">Black Diamond</h2>
+<ol>
+<li><p>Consider the event <span class="math inline">\([X /Y] =
+2k,\)</span> for some integer <span class="math inline">\(k.\)</span>
+Obviously, we need <span class="math inline">\(k \geq 0\)</span>. Then,
+we need <span class="math display">\[2k - \dfrac{1}{2}\leq X/Y &lt; 2k +
+\dfrac{1}{2},\]</span> or equivalently, <span class="math display">\[Z_k
+= \{(2k - 1/2)Y \leq X \leq (2k + 1/2) Y \} .\]</span></p>
+<p>The joint distribution of <span class="math inline">\((X, Y)\)</span>
+is simply <span class="math inline">\(f(x,y) = 1\)</span> supported on
+<span class="math inline">\([0, 1]^2.\)</span> For the above to have
+non-zero measure, we need <span class="math display">\[Y \leq
+\dfrac{2}{4k - 1}.\]</span> We have truncation above <span
+class="math display">\[Y &gt; \dfrac{2}{4k + 1},\]</span> and truncation
+below when <span class="math inline">\(k = 0,\)</span> so treat this
+case separately.</p>
+<p>For <span class="math inline">\(k \geq 1,\)</span> our probability
+becomes <span class="math display">\[p_k = \int_{0}^{2/(4k + 1)}
+\int_{(2k-1/2)y}^{(2k + 1/2)y} \, dx
+    \, dy + \int_{2/(4k+1)}^{2/(4k-1)} \int_{(2k - 1/2)y}^{1} \,dx \,
+    dy = \dfrac{1}{4k - 1} - \dfrac{1}{4k + 1}.\]</span></p>
+<p>When <span class="math inline">\(k = 0,\)</span> we get <span
+class="math inline">\(Z_0 = \{0 \leq X \leq Y/2\},\)</span> producing
+<span class="math display">\[p_0 = \int_{0}^{1} \int_{0}^{y/2} \, dx \,
+dy = \dfrac{1}{4}.\]</span> Summing over all disjoint cases for <span
+class="math inline">\(k,\)</span> we get <span class="math display">\[p
+= \dfrac{1}{4} + \sum_{k = 1}^{\infty} \dfrac{1}{4k - 1} -
+    \dfrac{1}{4k + 1}.\]</span> Converting this to an integral, we have
+<span class="math display">\[\begin{align*}
+      p &amp;= \dfrac{1}{4}  + \sum_{k = 1}^{\infty} \int_{0}^{1} t^{4k
+-
+      2} - t^{4k} \, dt \\
+      &amp;= 4^{-1} + \int_{0}^{1} \sum_{k = 1}^{\infty} t^{4k - 2} -
+      t^{4k} \, dt \\
+      &amp;= 4^{-1} + \int_{0}^{1} \dfrac{t^2}{1-t^4} -
+\dfrac{t^4}{1-t^4}\, dt \\
+      &amp;= 4^{-1} + \int_{0}^{1} \dfrac{t^2}{1+t^2}\, dt \\
+      &amp;= 4^{-1} + \int_{0}^{1} 1- \dfrac{1}{1 + t^2}\, dt \\
+      &amp;= 4^{-1} + 1 - \dfrac{\pi}{4} \\
+      &amp;= \dfrac{5 - \pi}{4}
+    
+\end{align*}\]</span> as required.</p></li>
+</ol>
+<h2 id="reflection">Reflection</h2>
+<p>Stalled on 8) since was using marginals without independence,
+realized this and ended up having to derive the joint distributions and
+then integrating over that instead. Also cool that triangle inequality
+is both necessary and sufficient to produce triangle with given side
+lengths.</p>
+		</main>
+	</body>
+</html>

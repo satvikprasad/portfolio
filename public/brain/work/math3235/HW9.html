@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 3235: Homework 9</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 3235: Homework 9</h1>
+			<p class="work-meta">Converted from math3235/HW9.tex @ 9372607</p>
+<ol>
+<li><p>We know <span class="math inline">\(X, Y\)</span> are independent
+random variables such that <span class="math inline">\(X,
+    Y \sim \text{Exp}(\lambda).\)</span> We want to find the joint
+density of <span class="math inline">\(U = X, V = X + Y.\)</span></p>
+<p>Define the map <span class="math inline">\(T: \mathbb [0, \infty)^2
+\to D\)</span> such that <span class="math display">\[T(x, y) = (x, x +
+y),\]</span> with inverse <span class="math inline">\(T^{-1}: D \to [0,
+\infty)^2\)</span> <span class="math display">\[T^{-1}(u, v) = (u, v -
+u).\]</span></p>
+<p>For our domain, we need <span class="math inline">\(u \geq 0\)</span>
+and <span class="math inline">\(v \geq u,\)</span> meaning <span
+class="math inline">\(D =
+    \{(u, v) : u \geq 0, v \geq u\}\)</span> as required.</p>
+<p>This map has Jacobian <span class="math display">\[J =
+    \begin{vmatrix}
+      1 &amp; 0 \\
+      -1 &amp; 1
+    \end{vmatrix} =  1,\]</span> and thus our joint density for <span
+class="math inline">\(U, V\)</span> satisfies <span
+class="math display">\[f_{U, V}(u, v) = f_{X, Y}(u, v - u).\]</span> the
+joint density for <span class="math inline">\(X, Y\)</span> is the
+following, since <span class="math inline">\(X, Y\)</span> independent:
+<span class="math display">\[f_{X, Y}(x, y) =
+    \begin{cases}
+      \lambda^2e^{-\lambda( x + y)} &amp; x \geq 0, y \geq 0 \\
+      0 &amp; \text{otherwise}
+    \end{cases},\]</span> meaning we get <span
+class="math display">\[f_{U, V}(u, v) =
+    \begin{cases}
+      \lambda^2 e^{-\lambda v} &amp; v \geq u \geq 0,  \\
+      0 &amp; \text{otherwise}
+    \end{cases}.\]</span></p>
+<p>Then, we want to find the conditional density of <span
+class="math inline">\(U \mid V = a,\)</span> which satisfies <span
+class="math display">\[f_{U \mid V = a}(u) = \dfrac{f_{U, V}(u,
+a)}{f_V(a)}.\]</span> Computing the marginals, when <span
+class="math inline">\(v \geq 0\)</span> we have <span
+class="math display">\[f_V(v) = \int_{0}^{v} \lambda^2 e^{-\lambda v} \,
+du = v\lambda^2
+    e^{-\lambda v},\]</span> yielding conditional density <span
+class="math display">\[f_{U \mid V = a}(u)  = \dfrac{\lambda^2
+e^{-\lambda a}}{a
+    \lambda^2 e^{-\lambda a}} = \dfrac{1}{a}\]</span> when <span
+class="math inline">\(0 \leq u \leq a,\)</span> and <span
+class="math inline">\(0\)</span> otherwise. Therefore, <span
+class="math inline">\((U \mid V
+    = a) \sim \text{Uniform}(0, a)\)</span> as required.</p></li>
+<li><p>Computing the MGF of <span class="math inline">\(X \sim
+\text{Uniform}(a, b),\)</span> we have <span class="math display">\[M(s)
+= \int_{a}^{b} \dfrac{e^{st}}{b - a} \, dt = \dfrac{e^{bs} -
+    e^{as}}{s(b- a)} = \dfrac{1}{b-a} (s^{-1}e^{bs} - s^{-1}
+e^{as}).\]</span></p>
+<p>To find the <span class="math inline">\(k\)</span>-th moment, we can
+write <span class="math display">\[e^{bs} - e^{as} = \sum_{j =
+1}^{\infty} \dfrac{b^j - a^j}{j!} s^j,\]</span> yielding <span
+class="math display">\[M(s) = \dfrac{1}{b-a} \sum_{j = 0}^{\infty}
+\dfrac{b^{j + 1}
+    -a^{j + 1}}{(j + 1)!}s^{j}.\]</span> This yields <span
+class="math inline">\(k\)</span>-th derivative <span
+class="math display">\[\begin{align*}
+      M^{(k)}(s) &amp;= \dfrac{1}{b-a} \sum_{j = k}^{\infty} \dfrac{b^{j
+      + 1} - a^{j + 1}}{(j+1)!} \dfrac{j!}{(j - k)!} s^{j - k} \\
+      &amp;= \dfrac{1}{b-a} \sum_{j = 0}^{\infty} \dfrac{b^{j +k +  1} -
+      a^{j +k +  1}}{(j+k  + 1)(j)!} s^{j},
+    
+\end{align*}\]</span> meaning <span
+class="math inline">\(M^{(k)}(0)\)</span> satisfies <span
+class="math display">\[M^{(k)}(0) =  \dfrac{b^{k+1} - a^{k+1}}{(b-a)(k +
+1)} = \mathbb E[X^k]\]</span> as required.</p></li>
+<li><p>Define <span class="math inline">\(S = X_1 + \ldots +
+X_n\)</span> where <span class="math inline">\(N\)</span> is an RV with
+PGF <span class="math inline">\(G(s).\)</span> Conditioning on <span
+class="math inline">\(N,\)</span> we have <span
+class="math display">\[\mathbb P(S \leq s \mid N  = n) = \mathbb P(X_1 +
+X_2 + \ldots +
+    X_n \leq s).\]</span> Thus, we have <span
+class="math display">\[\mathbb P(S \leq s) = \sum_{n = 0}^{\infty}
+\mathbb P(X_1 +
+    \ldots + X_n \leq s) \mathbb P(N = n) = \sum_{n = 0}^{\infty}
+    \mathbb P(S_n \leq s) \mathbb P(N = n).\]</span> Consider the random
+variable <span class="math inline">\(S_n = X_1 + \ldots + X_n.\)</span>
+The MGF of <span class="math inline">\(S_n\)</span> satisfies <span
+class="math inline">\(M_n(s) = \mathbb E[e^{sS_n}] =
+M(s)^{n}.\)</span></p>
+<p>By the above, we know <span class="math display">\[f_S(s) = \sum_{n =
+0}^{\infty} f_{S_n}(s) \mathbb P(N = n).\]</span> Computing our MGF, we
+have <span class="math display">\[\begin{align*}
+      M_S(t) &amp;= \int_{-\infty}^{\infty} e^{st} \sum_{n = 0}^{\infty}
+      f_{S_n}(s) \mathbb P(N = n) \, ds \\
+      &amp;= \sum_{n = 0}^{\infty} \mathbb P(N = n)\int_{\mathbb R}
+      e^{st} f_{S_n}(s) \, ds \\
+      &amp;= \sum_{n = 0}^{\infty} \mathbb P(N = n) M_{S_n}(t) \\
+      &amp;= \sum_{n = 0}^{\infty} \mathbb P(N = n) M(t)^n \\
+      &amp;= G(M(t))
+    
+\end{align*}\]</span> as required.</p></li>
+<li><ol>
+<li><p>We know <span
+class="math inline">\(\mathop{\mathrm{Cov}}\left(X,\,Y\right) = \mathbb
+E[(X - \mu)(Y - \lambda)]\)</span> where <span class="math inline">\(\mu
+= \mathbb E[X]\)</span> and <span class="math inline">\(\lambda =
+\mathbb E[Y].\)</span> By the linearity of expectation, <span
+class="math display">\[\mathbb E[X] = \sum_{k = 1}^{n} \mathbb E[X_k],
+\qquad
+        \mathbb E[Y] = \sum_{k = 1}^{n} \mathbb E[Y_k].\]</span></p>
+<p>Substituting, we get <span
+class="math display">\[\mathop{\mathrm{Cov}}\left(X,\,Y\right) = \mathbb
+E[XY] - \mathbb E[X] \mathbb E[Y] =
+        \mathbb E\left[\sum_{k = 1}^{n}\sum_{j = 1}^{n} X_i
+        Y_j\right] - \sum_{k = 1}^{n} \sum_{j = 1}^{n} \mathbb E[X_k]
+        \mathbb E[Y_j].\]</span> Since <span
+class="math inline">\(X_i\)</span> and <span
+class="math inline">\(Y_j\)</span> are independent when <span
+class="math inline">\(i \neq j,\)</span> we can write <span
+class="math display">\[\begin{align*}
+          \mathop{\mathrm{Cov}}\left(X,\,Y\right) &amp;= \sum_{k =
+1}^{n} \sum_{j = 1}^{n} \mathbb
+          E[X_i Y_j] - \mathbb E[X_k] \mathbb E[Y_j] \\
+          &amp;= \sum_{k = 1}^{n} \mathbb E[X_k Y_k] - \mathbb E[X_k]
+          \mathbb E[Y_k] = \sum_{k =
+1}^{n}\mathop{\mathrm{Cov}}\left(X_k,\,Y_k\right)
+        
+\end{align*}\]</span> as required.</p></li>
+<li><p>Let <span class="math inline">\(X_k\)</span> be the number of
+points scored by player <span class="math inline">\(A\)</span> in game
+<span class="math inline">\(k,\)</span> and equivalently for <span
+class="math inline">\(Y_k.\)</span> Then, <span
+class="math inline">\(X_i\)</span> and <span
+class="math inline">\(Y_j\)</span> are independent whenever <span
+class="math inline">\(i \neq j,\)</span> meaning if <span
+class="math inline">\(A = X_1 +
+        \ldots + X_n\)</span> and <span class="math inline">\(B = Y_1 +
+\ldots + Y_n,\)</span> we have <span
+class="math display">\[\begin{align*}
+          \mathop{\mathrm{Cov}}\left(A,\,B\right) &amp;= \sum_{i =
+1}^{n} \mathop{\mathrm{Cov}}\left(X_i,\,Y_i\right) \\
+          &amp;= \sum_{i = 1}^{n} 2pq - (2p^2 + 2pq)(2q^2 + 2pq) \\
+          &amp;= \sum_{i = 1}^{n} 2pq - 4pq = -2npq
+        
+\end{align*}\]</span> as required.</p></li>
+</ol></li>
+<li><ol>
+<li><p>Partition on <span class="math inline">\(X &gt; Y,\)</span>
+yielding <span class="math display">\[\begin{align*}
+          \mathbb P(\min(X, Y) + \max(X, Y) \leq k) &amp;= \mathbb P(
+          \min(X, Y) + \max(X, Y) \leq k \cap {X &gt; Y})  \\
+          &amp;+ \mathbb P( \min(X, Y) + \max(X, Y) \leq k \cap {X \leq
+Y}) \\
+          &amp;= \mathbb P(Y + X\leq k \cap X &gt; Y) + \mathbb P(X + Y
+\leq
+          k \cap X \leq Y).
+        
+\end{align*}\]</span> Since these events are disjoint, we therefore know
+<span class="math display">\[\begin{align*}
+          \mathbb P(\min(X, Y) + \max(X, Y) \leq k) &amp;= \mathbb P(X +
+          Y \leq k \cap (X &gt; Y \cup X \leq Y)) \\
+          &amp;= \mathbb P(X + Y \leq k)&lt;
+        
+\end{align*}\]</span> for all <span class="math inline">\(k,\)</span>
+implying <span class="math inline">\(\min(X, Y) + \max(X, Y) = X +
+Y.\)</span></p></li>
+<li><p>Write <span class="math inline">\(X, Y \sim\)</span>
+Bernoulli(1/2) be independent, with <span class="math inline">\(M
+        = \max(X, Y)\)</span> and <span class="math inline">\(m =
+\min(X, Y),\)</span> yielding <span
+class="math inline">\(\mathop{\mathrm{Cov}}\left(M,\,m\right) =
+        1/16 \neq 0 = \mathop{\mathrm{Cov}}\left(X,\,Y\right).\)</span>
+Thus, this is a counterexample.</p></li>
+</ol></li>
+<li><ol>
+<li><p>We have <span class="math inline">\(\mathbb E[X]\)</span>
+satisfying <span class="math display">\[\begin{align*}
+          \mathbb E[X] = \mathbb E[S|U|] &amp;= 1/2  \cdot \mathbb
+E[S|U|
+          \mid S = 1] + 1/2 \cdot \mathbb E[S|U| \mid S = -1] \\
+          &amp;=\dfrac{1}{2} \cdot \mathbb E[|U| - |U|] = 0.
+        
+\end{align*}\]</span></p>
+<p>Similarly, we have <span class="math display">\[\mathbb E[X^2] =
+\mathbb E[S^2 U^2] =
+        \mathbb E[U^2] = \mathop{\mathrm{Var}}\left(U\right) + \mathbb
+E[U]^2 = \mathop{\mathrm{Var}}\left(U\right) = 1,\]</span> meaning <span
+class="math inline">\(\mathop{\mathrm{Var}}\left(X\right) = 1\)</span>
+as required.</p></li>
+<li><p>We have <span class="math display">\[\mathbb P(0 &lt; X &lt; x) =
+\dfrac{1}{2} \mathbb P(0 &lt; U &lt;x) +
+        \dfrac{1}{2} \mathbb P(-x &lt; U&lt; 0),\]</span> which by
+symmetry of the Guassian distribution, we have <span
+class="math display">\[\mathbb P(0 &lt; X&lt; x) = 2 \cdot \dfrac{1}{2}
+\cdot \mathbb P(0
+        &lt; U &lt; x) = \mathbb P(0 &lt; \mathcal N(0, 1)  &lt;
+x).\]</span></p></li>
+<li><p>Computing <span class="math inline">\(\mathbb E[XY],\)</span> we
+have <span class="math display">\[\mathbb E[XY] = \mathbb E[S^2 |U|||V]
+= \mathbb E[|U||V|] =
+        \mathbb E[|U|] \mathbb [|V|] = \dfrac{2}{\pi}\]</span> since
+<span class="math inline">\(U, V\)</span> independent, yielding <span
+class="math display">\[\mathbb E[XY] = 2/\pi.\]</span></p>
+<p>Hence, we have <span
+class="math inline">\(\mathop{\mathrm{Cov}}\left(X,\,Y\right) = 2/\pi -
+(0)(0) = 2/\pi\)</span> as required.</p></li>
+<li><p>The pair <span class="math inline">\((X, Y)\)</span> have support
+on <span class="math inline">\([0, \infty)^2 \cup
+        (-\infty, 0]^2 \neq \mathbb R^2,\)</span> meaning they cannot be
+jointly normal, since the joint normal distribution has support on <span
+class="math inline">\(\mathbb R^2.\)</span></p></li>
+</ol></li>
+</ol>
+		</main>
+	</body>
+</html>

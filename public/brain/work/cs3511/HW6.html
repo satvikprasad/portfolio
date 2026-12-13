@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>CS 3511: Homework 6</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>CS 3511: Homework 6</h1>
+			<p class="work-meta">Converted from cs3511/HW6.tex @ 9372607</p>
+<ol>
+<li><ol>
+<li><p>Consider the case where we have a collection of coins <span
+class="math inline">\(C
+        = [4, 3, 1],\)</span> and we have <span class="math inline">\(V
+= 14.\)</span> The greedy approach will select <span
+class="math inline">\(4 \times 3\)</span> and <span
+class="math inline">\(1 \times 2\)</span>, i.e, <span
+class="math inline">\(5\)</span> coins, whereas we can choose <span
+class="math inline">\(4 \times 2\)</span>, <span class="math inline">\(3
+\times 2\)</span> to construct <span class="math inline">\(V =
+        14\)</span> with 4 coins, meaning the greedy approach is
+suboptimal.</p></li>
+<li><ol>
+<li><p>Construct <span class="math inline">\(T[i]\)</span> where <span
+class="math inline">\(T[i]\)</span> is the minimum number of coins
+required to attain <span class="math inline">\(V = i.\)</span></p></li>
+<li><p>We have <span class="math display">\[T[j] = \min_{c \in C, \ c
+\leq j}(T[j - c]) + 1.\]</span></p>
+<p><strong>Proof</strong>: the true minimal way to construct <span
+class="math inline">\(V = j\)</span> will contain some final chosen
+coin, <span class="math inline">\(c.\)</span> If the remaining coins are
+not minimal for <span class="math inline">\(V = j - c,\)</span> then we
+can construct a more minimal selection for <span class="math inline">\(V
+= j.\)</span> Hence, given we know <span class="math inline">\(T[j -c
+]\)</span> is correct for all possible coins <span
+class="math inline">\(c\)</span>, <span
+class="math inline">\(T[j]\)</span> will be correct.</p></li>
+<li><p>The base case is simply <span class="math inline">\(T[0] =
+0,\)</span> since there are <span class="math inline">\(0\)</span> coins
+required to form <span class="math inline">\(V = 0\)</span> from the set
+of coins (assuming coin values are all positive).</p></li>
+<li><p>Cell <span class="math inline">\(T[V]\)</span> contains the
+solution.</p></li>
+<li><p>We must perform the recursion <span
+class="math inline">\(V\)</span> times, and each recursion has <span
+class="math inline">\(\mathcal O(|C|)\)</span> iterations, meaning our
+algorithm runs in <span class="math inline">\(\mathcal O(V|C|)\)</span>
+time.</p></li>
+</ol></li>
+</ol></li>
+<li><ol>
+<li><p><span class="math inline">\(A = [3, 1, 1, 1, 1, 1, 1]\)</span>
+with <span class="math inline">\(k = 1\)</span> can be entirely
+protected if we place a guard at entry <span class="math inline">\(i =
+4,\)</span> but the greedy algorithm will choose at least <span
+class="math inline">\(i = 1,\)</span> and yield a score of only <span
+class="math inline">\(6\)</span> (as opposed to <span
+class="math inline">\(9\)</span>).</p></li>
+<li><ol>
+<li><p>Define <span class="math inline">\(T[i, j]\)</span> as the
+maximum score achievable with at most <span
+class="math inline">\(i\)</span> knights when the gallery consists only
+of paintings <span class="math inline">\(1, \ldots, j.\)</span></p></li>
+<li><p>For <span class="math inline">\(i \geq 1,\)</span> our recurrence
+is given by <span class="math display">\[\begin{align*}
+              T[i, j] =
+              \begin{cases}
+                \max\left\{
+                  T[i, j - 1], \
+                  C[j - 3] + T[i - 1, j - 7]
+                \right\} &amp; j \geq 7 \\[2mm]
+                \sum_{t = 1}^{j} A[t]  &amp; 1 \leq j \leq 6
+              \end{cases}
+            
+\end{align*}\]</span> where <span class="math inline">\(C[p] = \sum_{t =
+p - 3}^{p + 3}A[t]\)</span> represents the sum of all paintings
+protected by a knight placed at index <span
+class="math inline">\(p.\)</span> Note that <span
+class="math inline">\(C[p]\)</span> is only ever used with <span
+class="math inline">\(4
+            \leq p \leq n - 3,\)</span> so the sum never leaves the
+array.</p>
+<h4 id="proof">Proof</h4>
+<p>If <span class="math inline">\(1 \leq j \leq 6,\)</span> a single
+knight at position <span class="math inline">\(\max(1, j - 3)\)</span>
+protects every painting in <span class="math inline">\(1, \ldots,
+j,\)</span> so the score is the sum of the whole prefix.</p>
+<p>Now let <span class="math inline">\(j \geq 7,\)</span> and consider
+an optimal placement of at most <span class="math inline">\(i\)</span>
+knights over paintings <span class="math inline">\(1, \ldots,
+j.\)</span> Either painting <span class="math inline">\(j\)</span> is
+not protected, or it is.</p>
+<p>In the first case, no knight stands on positions <span
+class="math inline">\(j - 3,
+            \ldots, j,\)</span> so the same placement is valid for
+paintings <span class="math inline">\(1, \ldots, j - 1\)</span> with the
+same score, which is at most <span class="math inline">\(T[i, j -
+1].\)</span></p>
+<p>In the second case, some knight <span
+class="math inline">\(g\)</span> stands on a position in <span
+class="math inline">\(j - 3, \ldots, j.\)</span> Moving <span
+class="math inline">\(g\)</span> to position <span
+class="math inline">\(j - 3\)</span> protects paintings <span
+class="math inline">\(j - 6, \ldots, j,\)</span> which is a superset of
+what it protected before, so the score does not decrease. Any other
+knight that protects a painting in <span class="math inline">\(j - 6,
+\ldots, j\)</span> can be moved left to position at most <span
+class="math inline">\(j - 7\)</span> without losing any painting with
+index <span class="math inline">\(\leq
+            j - 7\)</span> that it protected. The remaining knights then
+form a placement of at most <span class="math inline">\(i - 1\)</span>
+knights over paintings <span class="math inline">\(1,
+            \ldots, j - 7.\)</span> If this placement were not maximal,
+replacing it with a maximal one and keeping <span
+class="math inline">\(g\)</span> at position <span
+class="math inline">\(j - 3\)</span> would give a better placement, a
+contradiction. Hence the score is <span class="math inline">\(C[j - 3] +
+T[i - 1, j - 7].\)</span></p>
+<p>Thus, if <span class="math inline">\(T[i - 1, j - 7]\)</span> and
+<span class="math inline">\(T[i, j - 1]\)</span> are correct, then <span
+class="math inline">\(T[i, j]\)</span> is correct.</p></li>
+<li><p>Our base cases are <span class="math inline">\(T[0, j] =
+0\)</span> for <span class="math inline">\(0 \leq j \leq
+            n,\)</span> and <span class="math inline">\(T[i, 0] =
+0\)</span> for <span class="math inline">\(0 \leq i \leq
+k.\)</span></p></li>
+<li><p>Cell <span class="math inline">\(T[k, n]\)</span> contains the
+solution, since this is the maximum score with at most <span
+class="math inline">\(k\)</span> knights over all paintings <span
+class="math inline">\(1, \ldots, n.\)</span></p></li>
+<li><p>There are <span class="math inline">\(\mathcal O(nk)\)</span>
+cells and each cell requires <span class="math inline">\(\mathcal
+O(1)\)</span> work if we pre-compute <span
+class="math inline">\(C\)</span> and the prefix sums of <span
+class="math inline">\(A,\)</span> meaning this algorithm takes <span
+class="math inline">\(\mathcal O(nk)\)</span> time.</p></li>
+</ol></li>
+</ol></li>
+<li><ol>
+<li><p>Define <span class="math inline">\(T[i, j, 0]\)</span> as the
+maximum achievable rating with at most <span
+class="math inline">\(i\)</span> dollars, where the largest episode is
+<span class="math inline">\(j,\)</span> and <span
+class="math inline">\(j
+        - 1\)</span> is also chosen. Define <span
+class="math inline">\(T[i, j, 1]\)</span> as the equivalent, but where
+<span class="math inline">\(j\)</span> is chosen and <span
+class="math inline">\(j - 1\)</span> is not chosen. Define <span
+class="math inline">\(T[i, j, 2]\)</span> as the equivalent, but the
+largest episode has index <span class="math inline">\(&lt;
+j.\)</span></p></li>
+<li><p>Our recursion is defined as <span
+class="math display">\[\begin{align*}
+          T[i, j, 0] &amp;= \max(T[i - 1, j - 1, 0], T[i, j - 1, 1]) +
+R[j], \\
+          T[i, j, 1] &amp;= T[i - 1, j - 1, 2] + R[j], \\
+          T[i, j, 2] &amp;= \max(T[i, j - 1, 0], T[i, j - 1, 1], T[i, j
+-1, 2])
+        
+\end{align*}\]</span> if <span class="math inline">\(i \geq 1, j \geq
+2.\)</span></p>
+<p>Any optimal movie selection has some largest movie <span
+class="math inline">\(j.\)</span> Then, if <span class="math inline">\(j
+- 1\)</span> is also in this selection, and <span
+class="math inline">\(j - 2\)</span> is not, adding <span
+class="math inline">\(j\)</span> is free. Otherwise (whether <span
+class="math inline">\(j - 1\)</span> is not in the selection, or <span
+class="math inline">\(j - 1\)</span> is and <span
+class="math inline">\(j - 2\)</span> is not), adding <span
+class="math inline">\(j\)</span> adds <span
+class="math inline">\(1\)</span> to the cost of the set of
+movies.</p></li>
+<li><p>Our base cases are as follows: whenever <span
+class="math inline">\(i = 0\)</span> or <span class="math inline">\(j =
+0\)</span>, <span class="math display">\[\begin{align*}
+          T[i, j, 2] &amp;= 0, \\
+          T[i, j, 0] = T[i, j, 1] &amp;= -\infty.
+        
+\end{align*}\]</span> The recursion then applies for all <span
+class="math inline">\(i \geq 1, \ j \geq 1.\)</span></p></li>
+<li><p>We have <span class="math inline">\(\mathcal O(nk)\)</span> cells
+that each require <span class="math inline">\(\mathcal O(1)\)</span>
+time to compute, meaning our algorithm runs in <span
+class="math inline">\(\mathcal O(nk)\)</span> time.</p></li>
+</ol></li>
+<li><ol>
+<li><ol>
+<li><p>We define <span class="math inline">\(T[i]\)</span> as the
+minimum total badness achievable by inserting line breaks for the
+substring consisting of words from <span class="math inline">\(1 \ldots
+i.\)</span></p></li>
+<li><p>Define the recursion as <span class="math display">\[T[i] =
+\min_{1 \leq j \leq i}(\texttt{Badness}(j, i) + T[j - 1]),\]</span> when
+<span class="math inline">\(i \geq 1.\)</span></p>
+<p>This is correct because every single partitioning can be decomposed
+into the final partition <span class="math inline">\(p\)</span> and all
+previous partitions <span class="math inline">\(S\)</span>. If <span
+class="math inline">\(S\)</span> not minimal, then taking the minimal
+partitioning instead of <span class="math inline">\(S\)</span> will
+produce a more minimal partitioning. Hence, we only need to iterate over
+the final partition and the optimal partition preceding (which exists in
+our table for smaller <span class="math inline">\(i\)</span>).</p></li>
+<li><p>Base case consists of <span class="math inline">\(T[0] =
+0.\)</span></p></li>
+<li><p><span class="math inline">\(\mathcal O(n)\)</span> iterations,
+where each cell requires <span class="math inline">\(\mathcal
+O(n)\)</span> time to compute, yielding <span
+class="math inline">\(\mathcal O(n^2)\)</span> time.</p></li>
+</ol></li>
+<li><p><img class="work-figure" src="fig/76dc472d1e5557af.svg" alt="image" /></p></li>
+</ol></li>
+</ol>
+		</main>
+	</body>
+</html>

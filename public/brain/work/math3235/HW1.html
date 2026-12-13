@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 3235: Homework 1</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 3235: Homework 1</h1>
+			<p class="work-meta">Converted from math3235/HW1.tex @ 9372607</p>
+<ol>
+<li><p>Denote <span class="math inline">\(A_{&lt; j} = \bigcup_{i =
+1}^{j -1}A_j.\)</span> Let <span class="math inline">\(B_k = A_k
+\setminus A_{&lt; k},\)</span> and <span class="math inline">\(B_1 =
+A_1.\)</span> Then, we propose that <span
+class="math display">\[\begin{align*}
+      \bigcup_{k = 1}^{n} A_k = \bigcup_{k = 1}^{n} B_k.
+    
+\end{align*}\]</span></p>
+<p>This can be proved via double set containment.</p>
+<p>Consider an element <span class="math inline">\(a \in \bigcup_{k
+=1}^{n}A_k.\)</span> Since <span class="math inline">\(a\)</span> is in
+this finite union, it is in at least one of <span
+class="math inline">\(A_j\)</span> for <span class="math inline">\(1
+\leq
+    j \leq n.\)</span> Take the smallest such <span
+class="math inline">\(j.\)</span> Then, <span
+class="math inline">\(B_j\)</span> contains <span
+class="math inline">\(a\)</span> since <span
+class="math inline">\(a\)</span> is not contained in <span
+class="math inline">\(A_{&lt; j},\)</span> and is contained in <span
+class="math inline">\(A_j.\)</span> (<span class="math inline">\(B_j =
+A_j \setminus A_{&lt; j}\)</span>). Therefore, the finite union on the
+right hand side contains <span class="math inline">\(a,\)</span> since
+<span class="math inline">\(B_j\)</span> is in this union. Thus, <span
+class="math inline">\(\bigcup_{k = 1}^{n}A_k \subseteq \bigcup_{k
+=1}^{n} B_k.\)</span></p>
+<p>Conversely, consider an element <span class="math inline">\(a \in
+\bigcup_{k =1 }^{n} B_k.\)</span> Then <span class="math inline">\(a \in
+B_j\)</span> for some index <span class="math inline">\(j.\)</span>
+Because <span class="math inline">\(B_j = A_j \setminus
+    A_{&lt;j},\)</span> <span class="math inline">\(a\)</span> must be
+in <span class="math inline">\(A_j,\)</span> meaning <span
+class="math inline">\(a\)</span> is in <span
+class="math inline">\(\bigcup_{k =
+    1}^{n} A_k.\)</span> As a result, <span
+class="math inline">\(\bigcup_{k =1}^{n}A_k \supseteq
+    \bigcup_{k = 1}^{n} B_k,\)</span> meaning the two sets are
+equal.</p>
+<p>Additionally, assume there is an element <span
+class="math inline">\(b\)</span> in both <span
+class="math inline">\(B_i\)</span> and <span
+class="math inline">\(B_j\)</span> for <span class="math inline">\(i
+\neq j.\)</span> WLOG, assume <span class="math inline">\(i &lt;
+j.\)</span> Then, <span class="math inline">\(b\)</span> is in <span
+class="math inline">\(A_i,\)</span> but not in <span
+class="math inline">\(A_{&lt; i}.\)</span> But that means, <span
+class="math inline">\(b\)</span> must be in <span
+class="math inline">\(A_{&lt;
+    j}\)</span> since <span class="math inline">\(j &gt; i,\)</span> but
+that means it cannot be in <span class="math inline">\(B_j.\)</span>
+This a contradiction, meaning there is no element in <span
+class="math inline">\(B_i \cap B_j\)</span> and thus <span
+class="math inline">\(B_i \cap B_j = \emptyset\)</span> when <span
+class="math inline">\(i \neq j.\)</span></p>
+<p>Finally, since <span class="math inline">\((\Omega, \mathcal F,
+\mathbb P)\)</span> is a probability measure, and <span
+class="math inline">\(B_1, \ldots, B_n\)</span> are pairwise disjoint,
+we can conclude <span class="math display">\[\begin{align*}
+      \mathbb P\left(
+        \bigcup_{k =1 }^{n} A_k
+      \right) = \mathbb P\left(
+        \bigcup_{k = 1}^{n} B_k
+      \right) = \sum_{k = 1}^{n} \mathbb P(B_k).
+    
+\end{align*}\]</span></p>
+<p>But, notice that <span class="math inline">\(A_k = B_k \cup A_{&lt;
+k},\)</span> meaning <span class="math display">\[\begin{align*}
+      \mathbb P(A_k) = \mathbb P(B_k \cup A_{&lt; k}).
+    
+\end{align*}\]</span> Since <span class="math inline">\(B_k\)</span> and
+<span class="math inline">\(A_{&lt; k}\)</span> are disjoint (by
+definition no element of <span class="math inline">\(A_{&lt;k}\)</span>
+can be in <span class="math inline">\(B_k\)</span>), we get <span
+class="math display">\[\begin{align*}
+      \mathbb P(A_k) = \mathbb P(B_k) + \mathbb P(A_{&lt; k}) \geq
+\mathbb P(B_k),
+    
+\end{align*}\]</span> and thus we can conclude <span
+class="math display">\[\begin{align*}
+      \mathbb P\left(
+        \bigcup_{k =1 }^{n} A_k
+      \right) \leq \sum_{k = 1}^{n} \mathbb P(A_k)
+    
+\end{align*}\]</span> as required.</p></li>
+<li><ol>
+<li><p>When the outcome of every toss is of interest, any outcome can be
+represented via a binary string of length <span
+class="math inline">\(10,\)</span> meaning there are <span
+class="math inline">\(2^{10}\)</span> outcomes, and hence <span
+class="math inline">\(2^{2^{10}}\)</span> combinations of outcomes,
+meaning the size of our event space is <span
+class="math inline">\(2^{2^{10}}.\)</span></p></li>
+<li><p>In this case, an outcome can be represented via a single number
+ranging from <span class="math inline">\(0\)</span> to <span
+class="math inline">\(10.\)</span> Thus, there are <span
+class="math inline">\(11\)</span> outcomes, and thus our event space has
+size <span class="math inline">\(2^{11}\)</span> (power set of
+outcomes).</p></li>
+</ol></li>
+<li><ol>
+<li><p>Probability <span class="math inline">\(1 - (5/6)^4 \approx
+0.518\)</span></p></li>
+<li><p>Probability <span class="math inline">\(1 - (35/36)^{24} \approx
+0.491\)</span></p></li>
+</ol>
+<p>Hence, (a) has a higher probability.</p></li>
+<li><p>Let <span class="math inline">\(Y\)</span> be the random variable
+representing the ordered selection of elements, and <span
+class="math inline">\(X\)</span> represent the unordered selection of
+elements. Notice that for <span class="math inline">\(X = x,\)</span>
+there are <span class="math inline">\(3!\)</span> selections for <span
+class="math inline">\(Y = y\)</span> that can achieve such an outcome.
+Hence, <span class="math display">\[\mathbb
+    P(X = x) = \sum_{y \text{ is a permutation of } x}\mathbb
+P(Y=  y).\]</span></p>
+<p>Now, we get <span class="math display">\[\mathbb P(Y = y) =
+\frac{1}{9} \cdot \frac{1}{8} \cdot
+    \frac{1}{7}, \qquad \mathbb P(X = x) = \dfrac{3!}{9 \cdot 8 \cdot
+    7} = \dfrac{1}{84}.\]</span></p>
+<p>There are 7 such unordered sets <span
+class="math inline">\(x\)</span> where all three numbers are adjacent
+(up to permutations), and hence <span class="math display">\[\mathbb P(X
+\text{
+    adjacent}) = \dfrac{7}{84} = \frac{1}{12}.\]</span></p></li>
+<li><ol>
+<li><p>The probability that no pairs of people share the same birthday
+is <span class="math display">\[\dfrac{365}{365} \cdot \ldots \cdot
+\dfrac{365 -k + 1}{365} =
+        \dfrac{^{365}P_k}{365^{k}},\]</span> meaning the probability
+that at least one pair of people share the same birthday is <span
+class="math display">\[1- \dfrac{^{365}P_k}{365^{k}}.\]</span></p>
+<p>This is monotonically increasing. When <span class="math inline">\(k
+= 23,\)</span> the above evaluates to <span class="math inline">\(\sim
+0.507,\)</span> whereas when <span class="math inline">\(k =
+22,\)</span> the above evaluates to <span class="math inline">\(\sim
+0.476,\)</span> meaning <span class="math inline">\(k_\text{birthday} =
+23.\)</span></p></li>
+<li><p>Let <span class="math inline">\(E_{ab}\)</span> denote the event
+that people <span class="math inline">\(a\)</span> and <span
+class="math inline">\(b\)</span> share a birthday. The given argument
+computes <span class="math display">\[\sum_{\{a, b\}} \mathbb P(E_{ab})
+= {k \choose 2} \cdot \dfrac{1}{365},\]</span> and treats this as <span
+class="math inline">\(\mathbb P\left(\bigcup_{\{a,b\}}
+        E_{ab}\right).\)</span> But the events <span
+class="math inline">\(E_{ab}\)</span> are not mutually exclusive, so the
+probability of their union is not the sum of their probabilities. E.g.,
+<span class="math inline">\(E_{ab}\)</span> and <span
+class="math inline">\(E_{bc}\)</span> both occur whenever <span
+class="math inline">\(a, b, c\)</span> all share a birthday, and this
+outcome is counted twice in the sum. By the result of Question 1, the
+sum is only an upper bound: <span class="math display">\[\mathbb
+P\left(\bigcup_{\{a,b\}} E_{ab}\right) \leq {k
+        \choose 2} \cdot \dfrac{1}{365}.\]</span></p></li>
+</ol></li>
+<li><ol>
+<li><p>We just expand twice: <span class="math display">\[\begin{align*}
+          \mathbb P(A \cup B \cup C) &amp;= \mathbb P(A \cup B) +
+\mathbb
+          P(C) - \mathbb P((A \cup B) \cap C) \\
+          &amp;= \mathbb P(A) + \mathbb P(B) + \mathbb P(C) \\ &amp;-
+\mathbb
+          P(A \cap B) - \mathbb P((A \cap C) \cup (B \cap C)) \\
+          &amp;= \mathbb P(A) + \mathbb P(B) + \mathbb P(C) \\ &amp;-
+\mathbb
+          P(A \cap B) - \mathbb P(A \cap C) - \mathbb P(B \cap C) +
+          \mathbb P(A \cap C \cap B \cap C) \\
+          &amp;= \mathbb P(A) + \mathbb P(B) + \mathbb P(C) \\ &amp;-
+\mathbb
+          P(A \cap B) - \mathbb P(A \cap C) - \mathbb P(B \cap C)
+          \\ &amp;+ \mathbb P(A \cap B \cap C)
+        
+\end{align*}\]</span> as required.</p></li>
+<li><p>Let <span class="math inline">\(\sigma\)</span> be a permutation
+of <span class="math inline">\((1, \ldots, n)\)</span> sampled uniformly
+at random. We win if <span class="math inline">\(\sigma(i) = i\)</span>
+for some index <span class="math inline">\(1 \leq i \leq n.\)</span>
+Hence, we want to determine the probability that there is at least one
+such index.</p>
+<p>For each <span class="math inline">\(i,\)</span> let <span
+class="math display">\[A_i = \{\sigma(i) = i\}\]</span> be the event
+that the <span class="math inline">\(i\)</span>-th position is a fixed
+point. Then, our probability becomes <span class="math display">\[p =
+\mathbb P(A_1 \cup A_2 \cup  \ldots \cup A_n).\]</span></p>
+<p>Notice that for any <span class="math inline">\(\mathcal A \subseteq
+\{1, \ldots, n\},\)</span> <span class="math display">\[\mathbb
+P\left(\bigcap_{i \in \mathcal A} A_i\right) =
+        \dfrac{(n - |\mathcal A|)!}{n!},\]</span> since the positions in
+<span class="math inline">\(\mathcal A\)</span> are fixed and the
+remaining <span class="math inline">\(n - |\mathcal A|\)</span>
+positions may be permuted freely. Therefore, iterating over <span
+class="math inline">\(|\mathcal A| = k\)</span>, we can use the
+principle of inclusion exclusion to yield <span class="math display">\[p
+= \sum_{k = 1}^{n} (-1)^{k+1} \cdot \dfrac{(n - k)!}{n!}
+        \cdot \underbrace{\left|\{\mathcal A \subseteq \{1, \ldots,
+        n\} : |\mathcal A| = k\}\right|}_{n \choose k},\]</span>
+simplifying down to <span class="math display">\[p = \sum_{k = 1}^{n}
+(-1)^{k+1} \dfrac{1}{k!}.\]</span></p>
+<p>For large <span class="math inline">\(n,\)</span> we get <span
+class="math display">\[p \approx -\sum_{k = 1}^{\infty}
+\dfrac{(-1)^{k}}{k!} =
+        -\left(e^{-1} - 1\right) = 1 - \dfrac{1}{e}.\]</span></p></li>
+</ol></li>
+</ol>
+		</main>
+	</body>
+</html>

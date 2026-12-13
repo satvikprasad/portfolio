@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>CS 3511: Homework 9</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>CS 3511: Homework 9</h1>
+			<p class="work-meta">Converted from cs3511/HW9.tex @ 9372607</p>
+<ol>
+<li><p>To show that Special Clique is NP-hard, we reduce Clique to
+Special Clique. Given a graph <span class="math inline">\(G\)</span> on
+which we wish to determine whether there exists a <span
+class="math inline">\(k\)</span>-clique graph, modify the graph <span
+class="math inline">\(G \to
+    G^\star\)</span> by duplicating every vertex <span
+class="math inline">\(v \to v, v^\star\)</span> (without modifying edge
+set) and constructing edge <span class="math inline">\((v,
+v^\star).\)</span></p>
+<p>For now, consider the case where <span class="math inline">\(k &gt;
+2.\)</span></p>
+<p>Assume that the graph <span class="math inline">\(G^\star\)</span>
+has a special <span class="math inline">\(k\)</span>-clique, and let
+this clique be <span class="math inline">\(K_k.\)</span> Then, if <span
+class="math inline">\(k &gt; 2\)</span> any duplicated vertex <span
+class="math inline">\(v^\star\)</span> cannot be a part of this clique,
+since the degree of <span class="math inline">\(v^\star\)</span> is
+<span class="math inline">\(1,\)</span> and any vertex in the clique
+must have degree <span class="math inline">\(k - 1.\)</span> Hence,
+<span class="math inline">\(G\)</span> has a <span
+class="math inline">\(k\)</span>-clique if <span
+class="math inline">\(G^\star\)</span> has a special <span
+class="math inline">\(k\)</span>-clique.</p>
+<p>Conversely, if <span class="math inline">\(G\)</span> has a <span
+class="math inline">\(k\)</span>-clique, then <span
+class="math inline">\(G^\star\)</span> has a special <span
+class="math inline">\(k\)</span>-clique by assigning the vertices <span
+class="math inline">\(v&#39;\)</span> to be the duplicated vertices
+<span class="math inline">\(v^\star.\)</span> Therefore, for <span
+class="math inline">\(k &gt; 2\)</span> <span
+class="math inline">\(G\)</span> has a <span
+class="math inline">\(k\)</span>-clique if and only if <span
+class="math inline">\(G^\star\)</span> has a special <span
+class="math inline">\(k\)</span>-clique.</p>
+<p>This reduction creates <span class="math inline">\(\mathcal
+O(|V|)\)</span> new edges and vertices, and is thus a polynomial time
+reduction. Therefore, for <span class="math inline">\(k &gt; 2\)</span>,
+if we can solve Special Clique in polynomial time, we can solve Clique
+in polynomial time.</p>
+<p>We can solve <span class="math inline">\(1\)</span>-clique by just
+determining whether <span class="math inline">\(|V| \geq 1,\)</span> and
+<span class="math inline">\(2\)</span>-clique iff <span
+class="math inline">\(|E| \geq 1.\)</span> Hence, given a
+polynomial-time oracle for Special Clique, we can construct a polynomial
+time algorithm for <span class="math inline">\(k\)</span>-clique, and
+hence Special Clique is NP-hard.</p>
+<p>To show Special Clique is NP-complete, we show that it is also in NP.
+We can easily verify whether an instance is a special <span
+class="math inline">\(k\)</span>-clique by iterating over all vertices,
+and verifying that there is an edge to all other vertices in the clique,
+and an edge to a unique vertex <span
+class="math inline">\(v&#39;.\)</span> This can be done in <span
+class="math inline">\(\mathcal O(|V||E|)\)</span> time.</p>
+<p>Thus, since Special Clique is both NP-hard and in NP, we know Special
+Clique is NP-complete.</p></li>
+<li><p>To show that 3-SAT is NP-hard, we show that we can reduce SAT to
+3-SAT in polynomial time.</p>
+<p>Assume we have some SAT problem in CNF. Consider any arbitrary clause
+with length <span class="math inline">\(&gt; 3,\)</span> i.e, <span
+class="math display">\[c = \bigvee_{k = 1}^{n} x_k,\]</span> and
+consider the expression given by <span class="math display">\[c^\star =
+\left(z \lor \bigvee_{k = 1}^{\lfloor n/2 \rfloor} x_k
+    \right) \land \left(\neg z \lor \bigvee_{k = \lfloor n/2 \rfloor
+    + 1}^{n} x_k \right).\]</span> If there is an assignment that yields
+<span class="math inline">\(c\)</span> true, then one of <span
+class="math inline">\(x_1,
+    \ldots, x_k\)</span> is true. Assume WLOG that <span
+class="math inline">\(x_j\)</span> is true for some <span
+class="math inline">\(1
+    \leq j \leq \lfloor n / 2 \rfloor.\)</span> Then, the assignment
+<span class="math inline">\(z = F\)</span> produces <span
+class="math inline">\(c^\star = T.\)</span></p>
+<p>Conversely, if there is an assignment that yields <span
+class="math inline">\(c^\star\)</span> true, then we (trivially) either
+have <span class="math inline">\(z\)</span> or <span
+class="math inline">\(\neg z.\)</span> WLOG assume we have <span
+class="math inline">\(z.\)</span> Then, for <span
+class="math inline">\(c^\star = T,\)</span> we must have one of <span
+class="math inline">\(x_{\lfloor n/2 \rfloor + 1}, \ldots, x_n\)</span>
+true, meaning <span class="math inline">\(c\)</span> is true.</p>
+<p>Notice that <span class="math inline">\(c^\star\)</span> is in CNF
+with at most <span class="math inline">\(\lceil n / 2 \rceil
+    + 1\)</span> terms in each clause, where <span
+class="math inline">\(n\)</span> is the number of terms in the <span
+class="math inline">\(c\)</span>-clause. Notice that <span
+class="math display">\[n/ 2\leq \lceil n/ 2 \rceil \leq (n +
+1)/2.\]</span> Hence, for <span class="math inline">\(n \geq 4,\)</span>
+we get <span class="math display">\[n \geq n/2 + 2 = (n+1)/2 + 3/2
+    \geq \lceil n/2 \rceil + 3/2 &gt; \lceil n/2 \rceil + 1,\]</span>
+meaning this transformation decreases the length of the largest clause
+as long as <span class="math inline">\(n \geq 4.\)</span> Thus, since
+this process is monotonically decreasing for all <span
+class="math inline">\(n \geq 4,\)</span> we can repeat it until <span
+class="math inline">\(n \leq 3.\)</span></p>
+<p>Therefore, there is a valid assignment that yields <span
+class="math inline">\(c\)</span> true if and only if there is a valid
+assignment that yields <span class="math inline">\(c^\star\)</span>
+true. Hence, given any expression <span class="math inline">\(c\)</span>
+in CNF, we can reduce <span class="math inline">\(c\)</span> into a
+3-CNF <span class="math inline">\(c^\star\)</span> such that <span
+class="math inline">\(c\)</span> has a valid assignment iff <span
+class="math inline">\(c^\star\)</span> has a valid assignment.</p>
+<p>It remains to prove that this reduction can be completed in
+polynomial time. Let us find the time required to transform a clause of
+length <span class="math inline">\(n\)</span> into CNF with clauses of
+length at most <span class="math inline">\(3.\)</span> We can model this
+as a recursion tree satisfying <span class="math display">\[T(n) =
+2T(\lceil n/ 2 \rceil  + 1) \leq 2T(n / 2 + 2), \qquad
+    T(r) = \mathcal O(1),\ r \leq 3\]</span></p>
+<p>If we write the recurrence in the following manner <span
+class="math display">\[T(n -4 + 4) \leq 2T\left(\dfrac{n - 4}{2} +
+4\right),\]</span> we can see that the map <span
+class="math inline">\(S(n) = T(n + 4)\)</span> satisfies <span
+class="math display">\[S(n - 4) \leq 2 S((n - 4)/2) \Rightarrow S(n)
+\leq 2S(n/2),\]</span> which by the Master theorem implies <span
+class="math inline">\(S(n) = \mathcal O(n),\)</span> i.e., <span
+class="math inline">\(T(n + 4) = \mathcal O(n),\)</span> meaning this is
+a polynomial time reduction in the length of the original clause.</p>
+<p>Thus, reducing an entire CNF to a 3-CNF by reducing all independent
+clauses to 3-CNFs is also a polynomial time reduction. Then, given a
+poly time oracle for 3-SAT, we can solve SAT in poly time. Since SAT is
+NP-hard, this means 3-SAT is NP-hard.</p></li>
+<li><p>We reduce 3-coloring to 5-coloring in polynomial time. Given a
+graph <span class="math inline">\(G,\)</span> we construct graph <span
+class="math inline">\(G^\star\)</span> with the following
+properties.</p>
+<p>For every vertex <span class="math inline">\(v,\)</span> construct
+vertex <span class="math inline">\(v_r\)</span> and <span
+class="math inline">\(v_b.\)</span> Additionally, create <span
+class="math inline">\(8\)</span> new vertices <span
+class="math inline">\(w_1, w_2, \ldots, w_4,
+    u_1, \ldots, u_4\)</span> with edges such that the subgraphs induced
+by <span class="math inline">\((u_1, u_2, \ldots, u_4)\)</span> and
+<span class="math inline">\((w_1, w_2, \ldots, w_4)\)</span> are
+isomorphic to <span class="math inline">\(K_4.\)</span> Then, add edges
+<span class="math inline">\((w_1, v_r), (w_2, v_r),
+    \ldots, (w_4, v_r)\)</span> for all <span class="math inline">\(v
+\in V(G),\)</span> and similarly for <span
+class="math inline">\(u_\cdot\)</span> and <span
+class="math inline">\(v_b.\)</span> Finally, add edges <span
+class="math inline">\((v_r, v_b), (v, v_r),
+    (v, v_b)\)</span> for all <span class="math inline">\(v \in
+V(G).\)</span></p>
+<div class="center">
+<p><img class="work-figure" src="fig/6c93d1079aaf2e1b.svg" alt="image" /></p>
+</div>
+<p>Assume that <span class="math inline">\(G\)</span> has a proper <span
+class="math inline">\(3\)</span>-colouring <span
+class="math inline">\(c_G\colon V(G)\to\{0,1,2\}\)</span>. Define <span
+class="math inline">\(c\colon V(G^\star)\to\{0,1,2,3,4\}\)</span> by
+<span class="math display">\[c(x) =
+      \begin{cases}
+        c_G(v) &amp; \text{if } x = v \in V(G),\\[2pt]
+        3      &amp; \text{if } x = v_b \text{ for some } v \in
+V(G),\\[2pt]
+        4      &amp; \text{if } x = v_r \text{ for some } v \in
+V(G),\\[2pt]
+        i-1    &amp; \text{if } x = w_i,\ i\in\{1,2,3,4\},\\[2pt]
+        i-1    &amp; \text{if } x = u_i,\ i\in\{1,2,3\},\\[2pt]
+        4      &amp; \text{if } x = u_4.
+      \end{cases},\]</span> which yields a proper <span
+class="math inline">\(5\)</span>-coloring on <span
+class="math inline">\(G^\star.\)</span></p>
+<p>Conversely, assume we have some proper <span
+class="math inline">\(5\)</span>-coloring on <span
+class="math inline">\(G^\star.\)</span> Since <span
+class="math inline">\(v_r\)</span> has edges to <span
+class="math inline">\(w_1, \ldots, w_4\)</span> and we have <span
+class="math inline">\(5\)</span> valid colors, <span
+class="math inline">\(c(t_r)= c(v_r)\)</span> for any <span
+class="math inline">\(t, v \in V(G).\)</span> We can make a similar
+argument for <span class="math inline">\(v_b,\)</span> and since we have
+edges <span class="math inline">\((v_r,v_b),\)</span> <span
+class="math inline">\(c(v_r) \neq c(v_b).\)</span> Hence, this
+eliminates the two colors <span class="math inline">\(c(v_r)\)</span>
+and <span class="math inline">\(c(v_b)\)</span> from the possible colors
+on the subgraph induced <span class="math inline">\(V(G),\)</span>
+meaning this subgraph has a valid <span
+class="math inline">\(3\)</span>-coloring. Since <span
+class="math inline">\(G\)</span> and the subgraph induced by <span
+class="math inline">\(V(G)\)</span> on <span
+class="math inline">\(G^\star\)</span> are isomorphic, this means <span
+class="math inline">\(G\)</span> has a proper <span
+class="math inline">\(3\)</span>-coloring.</p>
+<p>Thus, <span class="math inline">\(G\)</span> has a proper <span
+class="math inline">\(3\)</span>-coloring iff <span
+class="math inline">\(G^\star\)</span> has a proper <span
+class="math inline">\(5\)</span>-coloring.</p>
+<p>This reduction creates <span class="math inline">\(2|V| + 8 =
+\Theta(|V|)\)</span> new vertices, and <span
+class="math display">\[\mathcal O(V)\]</span> new edges, meaning we can
+construct such a reduction in polynomial time. Hence, given a polynomial
+time oracle for <span class="math inline">\(5\)</span>-coloring, we can
+solve <span class="math inline">\(3\)</span>-coloring in polynomial
+time, meaning <span class="math inline">\(5\)</span>-coloring is
+NP-hard.</p>
+<p>Additionally, <span class="math inline">\(5\)</span>-coloring is in
+NP since we can verify whether an instance is a valid coloring in <span
+class="math inline">\(\mathcal O(|E|)\)</span> time by checking all
+edges and verifying that any two adjacent vertices have different
+colors.</p>
+<p>Thus, <span class="math inline">\(5\)</span>-coloring is
+NP-complete.</p></li>
+<li><ol>
+<li><p>Assume that "length" refers to the number of vertices along some
+path. If <span class="math inline">\(G\)</span> has a Hamiltonian path,
+then this path has length <span class="math inline">\(n = \log
+n&#39;,\)</span> meaning graph <span
+class="math inline">\(G&#39;\)</span> has a path of length <span
+class="math inline">\(\log n&#39;.\)</span></p>
+<p>Conversely, if <span class="math inline">\(G&#39;\)</span> has a path
+of length <span class="math inline">\(\log n&#39; = n,\)</span> given
+<span class="math inline">\(n &gt; 1,\)</span> this path cannot contain
+any of the isolated vertices, meaning there is a path of length <span
+class="math inline">\(n = |V(G)|\)</span> over <span
+class="math inline">\(V(G),\)</span> and hence by definition this is a
+Hamiltonian path on <span class="math inline">\(G.\)</span> Otherwise,
+if <span class="math inline">\(n = 1\)</span> then trivially, both <span
+class="math inline">\(G&#39;\)</span> has a <span
+class="math inline">\(\log n&#39; = 1\)</span> path and <span
+class="math inline">\(G\)</span> contains a Hamiltonian path.</p>
+<p>Hence, <span class="math inline">\(G\)</span> has a Hamiltonian path
+iff <span class="math inline">\(G&#39;\)</span> has a <span
+class="math inline">\(\log n\)</span>-path.</p></li>
+<li><p>Reduction is exp-time, meaning we cannot conclude that <span
+class="math inline">\(\log n\)</span>-path is NP hard.</p></li>
+<li><p>Inserting <span class="math inline">\(n^{100} - n\)</span>
+isolated vertices is a <span class="math inline">\(n^{100}\)</span>-time
+(poly time) reduction, and doesn’t have the same problem as (b) since
+the reduction is polynomial time, which allows us to conclude <span
+class="math inline">\(n^{0.01}\)</span>-path is NP-hard.</p></li>
+</ol></li>
+</ol>
+		</main>
+	</body>
+</html>

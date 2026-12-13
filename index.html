@@ -8,59 +8,228 @@
         <link rel="icon" href="/favicon.ico" type="image/x-icon">
     </head>
     <body>
-        <div class="font-display flex flex-col md:flex-row p-10 h-[100vh]">
-            <div class="mx-auto max-w-4xl space-y-6 text-lg">
-                <div class="flex flex-row items-center">
-                    <div class="flex flex-col">
-                        <h1 class="text-5xl font-bold text-pink-400 font-serif">Satvik Prasad</h1>
-                        <h2 class="text-lg text-slate-900">Quantitative problem-solver & dreamer.</h2>
+        <div id="top" class="font-display mx-auto max-w-3xl px-5 sm:px-6 py-6 md:py-10 text-base sm:text-lg">
+
+            <!-- Intro -->
+            <header class="flex flex-col items-center text-center">
+                <div class="relative">
+                    <!-- Crop to a square around the face: the photo is portrait with the face up and to the right. -->
+                    <div class="h-32 w-32 sm:h-40 sm:w-40 overflow-hidden rounded-full">
+                        <img src="/me-small.jpeg" alt="Satvik Prasad" class="w-[157%] max-w-none -ml-[42%]"/>
                     </div>
-                    <div class="flex ml-auto flex-row items-center gap-6">
-                        <img src="/me.jpeg" class="max-h-30 ml-auto rounded-3xl"/>
-                        <p class="mr-auto">&lt;--- Me!</p>
-                    </div>
+                    <p class="absolute left-full top-1/2 -translate-y-1/2 ml-3 sm:ml-4 whitespace-nowrap text-sm sm:text-base">&lt;--- Me!</p>
                 </div>
+                <h1 class="mt-4 text-4xl sm:text-5xl font-bold">Satvik Prasad</h1>
+
+                <nav class="mt-3">
+                    <ul class="flex flex-wrap justify-center gap-x-3 sm:gap-x-6 text-base">
+                        <li><a class="inline-block py-2 text-blue-600 hover:underline" href="#top">home</a></li>
+                        <li><a class="inline-block py-2 text-blue-600 hover:underline" href="#experience">experience</a></li>
+                        <li><a class="inline-block py-2 text-blue-600 hover:underline" href="#projects">projects</a></li>
+                        <li><a class="inline-block py-2 text-blue-600 hover:underline" href="#startups">startups</a></li>
+                        <li><a class="inline-block py-2 text-blue-600 hover:underline" href="#music">music</a></li>
+                        <li><a class="inline-block py-2 text-blue-600 hover:underline" href="/brain/main.html">brain</a></li>
+                    </ul>
+                </nav>
+            </header>
+
+            <section class="mt-6 space-y-4">
                 <p>
-                Hey, I'm Satvik. I'm a student at Georgia Tech, majoring in Computer Engineering. Honestly, I'm still young (19 years old) so I'm just starting to figure out the kind of person I want to be, and the things that make me the most fulfilled.</p>
+                Hey, I'm Satvik. I'm a student at Georgia Tech, majoring in Computer Engineering + Mathematics. Honestly, I'm still young (19 years old) so I'm just starting to figure out the kind of person I want to be, and the things that make me the most fulfilled.</p>
 
                 <p>I know I love solving <span class="font-bold">really, really hard</span> problems (likely as a result of evolutionary adaptions that fill me with adrenaline when I do). I yearn to work in an environment where I can keep solving hard problems, while making the world a better place. Perhaps this goal is a little vague, but I'm too young to foresee where the world needs me the most :)</p>
 
                 <p>I could probably write many, many paragraphs on the type of person I perceive myself to be, but I'll let you infer who I am through what I do, not what I say.</p>
 
-                <a class="underline text-blue-600" href="/cv.pdf">Here's my CV.</a>
+                <p><a class="text-blue-600 underline" href="/cv.pdf">Here's my CV.</a></p>
 
-                <div class="mt-6">
+                <div>
                     <p>Relevant backlinks:</p>
-                    <ul class="list-disc ml-12">
+                    <ul class="list-disc ml-6 sm:ml-8 mt-1 space-y-1">
                         <li>I'm featured in the <a class="text-blue-600 underline" href="https://www.smh.com.au/national/nsw/the-hardest-university-degrees-to-get-into-and-the-ones-where-atars-are-falling-20241230-p5l16x.html">Sydney Morning Herald - Where the Top ATARS are falling.</a></li>
                         <li>Find my <a class="text-blue-600 underline" href="https://github.com/satvikprasad">Github here</a>.</li>
+                        <li>Find my <a class="text-blue-600 underline" href="https://linkedin.com/in/satvikprsd">LinkedIn here</a>.</li>
                     </ul>
                 </div>
+            </section>
 
-            </div>
-            <div class="mt-12 md:mt-0 text-2xs md:text-lg backdrop-blur-lg md:backdrop-blur-none rounded-tl-4xl rounded-tr-4xl md:bottom-0 md:left-0 md:right-0 p-0 md:w-50 md:max-h-[90vh] md:ml-12 flex flex-col">
-                <ul class="space-y-3">
-                    <li>
-                        <a href="/">home</a>
-                    </li>
-                    <li>
-                        <a href="/pages/projects">projects</a>
-                    </li>
-                    <li>
-                        <a href="/pages/startups">startups</a>
-                    </li>
-                    <li>
-                        <a href="/pages/music">music</a>
-                    </li>
-                    <li>
-                        <a href="/brain/main.html">brain</a>
-                    </li>
-                </ul>
-                <div class="md:mt-auto mt-3 md:fixed md:bottom-6 md:right-6">
-                    <hr class="mb-3">
-                    <p>satvikprasad@gatech.edu</p>
+            <!-- Experience -->
+            <section id="experience" class="mt-8 sm:mt-10 scroll-mt-8 border-t border-black pt-6 sm:pt-8">
+                <h2 class="text-center text-3xl sm:text-4xl font-bold">Experience</h2>
+
+                <div class="mt-6 space-y-8">
+                    <div class="space-y-2">
+                        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-x-6">
+                            <h3 class="font-bold text-2xl">Together AI</h3>
+                            <p class="text-base whitespace-nowrap">Summer 2027</p>
+                        </div>
+
+                        <p class="italic">Incoming Systems Research Engineer Intern – GPU Programming, San Francisco, CA</p>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-x-6">
+                            <h3 class="font-bold text-2xl">Cerebras Systems</h3>
+                            <p class="text-base whitespace-nowrap">May 2026 – Aug 2026</p>
+                        </div>
+
+                        <p class="italic">Codesign / Nextgen Performance Intern, Sunnyvale, CA</p>
+
+                        <ul class="list-disc space-y-1 ml-6 sm:ml-8">
+                            <li>Optimized the production TreeAllReduce collective-communication primitive (C++ Kernel API) for a wafer-scale AI accelerator with a globally optimal dynamic-programming sizing algorithm, cutting latency 24% at equal throughput.</li>
+                            <li>Built a region/decoder placement engine for disaggregated inference (optional speculative decoding), raising Qwen3-32B throughput by up to 70% over prior Pareto placements; added AgentX and SemiAnalysis InferenceX workloads to our simulator.</li>
+                            <li>Modeled a new compute-bound binary-tree AllReduce primitive for LLM-inference TopK and FlashAttention kernels, plus a FlashAttention-style softmax variant, matching RTL cycle counts within 1%.</li>
+                            <li>Cut cycle-accurate C-sim and analytical-model error vs. RTL 2.9× on average (GEMM, Softmax, TopK, Exp), building Python tooling for the workflow: a fabric visualizer, an .fsdb → E/C-stage trace converter, and batch performance validation.</li>
+                            <li>Developed a Hugging Face model-graph frontend for the analytical performance model, writing custom lowerings for every gpt-oss-120b op end to end, with predictions within 12% of RTL.</li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-x-6">
+                            <h3 class="font-bold text-2xl">Georgia Institute of Technology</h3>
+                            <p class="text-base whitespace-nowrap">Aug 2025 – May 2029</p>
+                        </div>
+
+                        <p class="italic">B.S. in Computer Engineering + Mathematics, John Martinson Honors Program, Atlanta, GA</p>
+
+                        <ul class="list-disc space-y-1 ml-6 sm:ml-8">
+                            <li>FinancialAI Project Team, AI@GT. Sponsored by Jane Street; researching RL approaches to slippage optimization problems.</li>
+                            <li>Undergraduate Researcher @ Synergy Lab (Prof. Tushar Krishna). Collective communication for distributed ML in ASTRA-sim.</li>
+                            <li>Training transformer language models with toroidal-manifold self-attention (torformer) in PyTorch for expressive, hierarchical attention, mentored by Emile Anand (ACO lab), using nanochat as a harness.</li>
+                            <li>Digital Design @ SiliconJackets. Designed a multi-cycle RV32I processor in SystemVerilog, verified with Xcelium.</li>
+                        </ul>
+                    </div>
                 </div>
-            </div>
+            </section>
+
+            <!-- Projects -->
+            <section id="projects" class="mt-8 sm:mt-10 scroll-mt-8 border-t border-black pt-6 sm:pt-8">
+                <h2 class="text-center text-3xl sm:text-4xl font-bold">Projects</h2>
+
+                <div class="mt-6 space-y-8">
+                    <!-- tinf -->
+                    <div class="space-y-2">
+                        <h3 class="font-bold text-2xl">tinf</h3>
+
+                        <p>Tiny ONNX inference runtime in Rust.</p>
+
+                        <ul class="list-disc space-y-1 ml-6 sm:ml-8">
+                            <li>Benchmarked end-to-end MNIST inference at 0.46 ms/inference in a ~98 KB memory footprint and a 482 KB binary.</li>
+                            <li>Implemented fused, tiled Conv2D/MaxPool/MatMul kernels with strided memory layouts for cache locality.</li>
+                            <li>Static memory planner: zero-copy tensor views over a single bump allocator; buffer liveness analysis + graph coloring cut peak memory ~1.5× with no per-op heap allocation.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Synopsis HQ -->
+                    <div class="space-y-2">
+                        <h3 class="font-bold text-2xl">Synopsis HQ</h3>
+
+                        <p>An everything portal for Synopsis Education designed by me :0.</p>
+
+                        <p class="italic">Discontinued due to a lack of time.</p>
+
+                        <p>Frontend written in Next.js + Tailwind (Typescript). Backend stack is Express.js + Supabase w/ Zapier Integrations.</p>
+
+                        <p>Cool problems we solved:</p>
+
+                        <ul class="list-disc space-y-1 ml-6 sm:ml-8">
+                            <li>Rendering PDFs to images on-demand to prevent unwanted downloads and shares + an LRU cache to improve lookup speeds.</li>
+                            <li>Stripe integration for our no-hassle payment system.</li>
+                            <li>Claude Sonnet 4 + A custom python-pptx MCP server for rapid booklet ideation.</li>
+                            <li>CRON Zoom meeting scheduling.</li>
+                            <li>AWS + Supabase file sync (RClone)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Peggiator -->
+                    <div class="space-y-2">
+                        <h3 class="font-bold text-2xl">Peggiator</h3>
+
+                        <p>A music visualiser for the web designed for 3D workspaces and extensibility (currently WIP).</p>
+
+                        <p>Written using WebGL + Electron (and a bit of React for the sidebar) with a WASM core (transpiled from Zig).</p>
+
+                        <p>Cool problems I solved:</p>
+
+                        <ul class="list-disc space-y-1 ml-6 sm:ml-8">
+                            <li>Custom 'listener' utility written in Swift using the ScreenCaptureKit on MacOS to allow desktop realtime system audio recording.</li>
+                            <li>Used AudioWorklets to capture raw buffer data from web AudioElements when operating on the web.</li>
+                            <li>Custom FFT implementation in Zig (for fun).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Promptly -->
+                    <div class="space-y-2">
+                        <h3 class="font-bold text-2xl">Promptly</h3>
+
+                        <p>A prompt-based human-computer interface that completely changes the way you interact with your machine.</p>
+
+                        <p class="italic">Designed a:</p>
+
+                        <ul class="list-disc space-y-1 ml-6 sm:ml-8">
+                            <li>Custom yolo11n model trained on RICO and pre-trained OmniParser weights,</li>
+                            <li>Text detection and parsing using computer vision models like CV2,</li>
+                            <li>Gemini-powered event loop that facilitates automatic path correction,</li>
+                            <li>Agentic VM-less desktop control using pyautogui,</li>
+                            <li>UI designed in Electron + React.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Startups -->
+            <section id="startups" class="mt-8 sm:mt-10 scroll-mt-8 border-t border-black pt-6 sm:pt-8">
+                <h2 class="text-center text-3xl sm:text-4xl font-bold">Startups</h2>
+
+                <!-- Synopsis Education -->
+                <div class="mt-6 space-y-2">
+                    <h3 class="font-bold text-2xl">Synopsis Education</h3>
+
+                    <p>
+                    Synopsis Education was co-founded by me and my mate Priaav. We're an online-based tutoring centre in NSW, targeting high-school students from Year 7-12. We believe tutoring should be accessible and student-centric.</p>
+
+                    <p class="italic">Why choose our centre?</p>
+
+                    <p>We really don't like the status-quo approach cramming notes, memorising content and brute-forcing problems until they magically 'stick' as the prevailing approach at Australian schools. Our brains don't work like computers; their internal model operates on cause and effect & intuitive connections.</p>
+
+                    <p>We think it's stupid to try and abstract over your brain's mental model with brute-force approaches, so that's the problem we're trying to solve.</p>
+                </div>
+            </section>
+
+            <!-- Music -->
+            <section id="music" class="mt-8 sm:mt-10 scroll-mt-8 border-t border-black pt-6 sm:pt-8">
+                <h2 class="text-center text-3xl sm:text-4xl font-bold">Music</h2>
+
+                <p class="mt-6">I make a little music here and there too. You can check my spotify out at <a class="text-blue-600 underline" href="https://open.spotify.com/artist/102hiIhVoGV8C47Q30LIcs?si=QU2FdLjhQrWiDRMS1ZMLKw">spotify.com</a>. I produce using Ableton, and my genres are a bit fluid. Started off with rap, now making more experimental hip-hop.</p>
+
+                <h3 class="mt-8 text-center text-2xl">my favourite artists right now</h3>
+
+                <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div>
+                        <img class="aspect-square w-full rounded-xl object-cover" alt="Radiohead" src="https://upload.wikimedia.org/wikipedia/en/5/55/Radioheadthebends.png"/>
+                        <p class="mt-1 text-center text-base">Radiohead</p>
+                    </div>
+
+                    <div>
+                        <img class="aspect-square w-full rounded-xl object-cover" alt="Deftones" src="https://www.revolvermag.com/wp-content/uploads/2017/08/18/aroundthefur.jpg"/>
+                        <p class="mt-1 text-center text-base">Deftones</p>
+                    </div>
+
+                    <div>
+                        <img class="aspect-square w-full rounded-xl object-cover" alt="Nirvana" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQU555BkvcZMuDqE-JiVfRqo8g8fhe4haFbTw&s"/>
+                        <p class="mt-1 text-center text-base">Nirvana</p>
+                    </div>
+
+                    <div>
+                        <img class="aspect-square w-full rounded-xl object-cover" alt="JPEGMafia" src="https://i1.sndcdn.com/artworks-brzBonZuRhUzGxYz-pIs0vQ-t500x500.jpg"/>
+                        <p class="mt-1 text-center text-base">JPEGMafia</p>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="mt-10 border-t border-black pt-4 text-center text-base">
+                <p>satvik.prasad@gatech.edu</p>
+            </footer>
         </div>
     </body>
 </html>

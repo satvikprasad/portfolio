@@ -22,8 +22,21 @@ fi
 
 cmake --build "$SNY_REPO/build" --target sny >/dev/null
 
+# public/brain/work is produced by scripts/build_work, not by sny. Keep it across
+# the wipe so a failed coursework build leaves the last good copy in place.
+WORK_KEEP=""
+if [ -d "$OUT/work" ]; then
+	WORK_KEEP="$(mktemp -d)"
+	mv "$OUT/work" "$WORK_KEEP/work"
+fi
+
 rm -rf "$OUT"
 mkdir -p "$OUT"
+
+if [ -n "$WORK_KEEP" ]; then
+	mv "$WORK_KEEP/work" "$OUT/work"
+	rmdir "$WORK_KEEP"
+fi
 
 LOG="$(mktemp)"
 trap 'rm -f "$LOG"' EXIT
@@ -35,5 +48,8 @@ if grep -qE '^(ERROR|WARNING)' "$LOG"; then
 	echo "build_brain: sny reported problems, aborting" >&2
 	exit 1
 fi
+
+# Coursework pages (gatech repo, LaTeX -> HTML). A failure here must not block the notes.
+"$HERE/scripts/build_work" || echo "build_brain: build_work failed, keeping the previous public/brain/work" >&2
 
 echo "build_brain: notes -> public/brain ($(find "$OUT" -name '*.html' | wc -l | tr -d ' ') pages)"

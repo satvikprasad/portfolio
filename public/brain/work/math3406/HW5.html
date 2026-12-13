@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 3406: Homework 5</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 3406: Homework 5</h1>
+			<p class="work-meta">Converted from math3406/HW5.tex @ 9372607</p>
+<h2 id="writing-proofs">Writing Proofs</h2>
+<ol>
+<li><p>Assume we have finite dimensional <span
+class="math inline">\(V,\)</span> and a subspace <span
+class="math inline">\(U\)</span> of <span
+class="math inline">\(V.\)</span> Then, consider an arbitrary linear map
+<span class="math inline">\(T \in \mathcal L(U,
+    W)\)</span> to a vector space <span
+class="math inline">\(W.\)</span></p>
+<p>Let <span class="math inline">\(\beta_U = \{u_1, u_2,
+\ldots,u_m\}\)</span> be a basis for <span
+class="math inline">\(u\)</span>. Extend this basis to a basis for <span
+class="math inline">\(V,\)</span> <span class="math inline">\(\{u_1,
+\ldots, u_n\}\)</span> where <span class="math inline">\(n \geq
+m.\)</span> Then, define the linear map <span class="math inline">\(S
+\in \mathcal
+    L(V, W)\)</span> such that <span class="math display">\[Su_k =
+    \begin{cases}
+      Tu_k &amp; 0 \leq k \leq m \\
+      0_W &amp; m &lt; k \leq n
+    \end{cases}.\]</span></p>
+<p>Then, since <span class="math inline">\(\beta_U\)</span> is a basis,
+any <span class="math inline">\(u \in U\)</span> can be written as <span
+class="math display">\[\mu_1u_1 + \ldots + \mu_m u_m,\]</span> meaning
+<span class="math display">\[\begin{align*}
+      S u = \sum_{k = 1}^{m}\mu_k S u_k &amp;= \sum_{k = 1}^{m} \mu_k
+Tu_k \\
+      &amp;= T\sum_{k = 1}^{m} \mu_ku_k = Tu \\
+    
+\end{align*}\]</span> by the linearity of <span class="math inline">\(S,
+T.\)</span> 0◻</p></li>
+<li><p>Assume there is some <span class="math inline">\(T \in \mathcal
+L(\mathbb R^5)\)</span> such that <span
+class="math inline">\(\text{null}(T) =
+\mathop{\mathrm{range}}(T).\)</span> Then, by the fundamental theorem of
+linear maps, <span class="math display">\[\dim \mathbb R^5 = \dim
+\text{null}(T) + \dim \mathop{\mathrm{range}}(T),\]</span> or
+equivalently, <span class="math display">\[5 = 2\dim
+\text{null}(T),\]</span> meaning <span class="math inline">\(5\)</span>
+is even. However, this is a contradiction, and hence <span
+class="math inline">\(\operatorname{null}(T) \neq
+\mathop{\mathrm{range}}(T)\)</span> for all linear maps <span
+class="math inline">\(T \in
+    \mathcal L(\mathbb R^5).\)</span> 0◻</p></li>
+<li><p>Consider an arbitrary polynomial <span class="math inline">\(p
+\in \mathcal P(\mathbb
+    R).\)</span> Such a polynomial will have finite degree <span
+class="math inline">\(n,\)</span> meaning <span class="math inline">\(p
+    \in \mathcal P_n(\mathbb R).\)</span> Then, consider the map <span
+class="math inline">\(T \in
+    \mathcal L(\mathcal P_{n + 1}(\mathbb R), \mathcal P_{n}(\mathbb
+    R))\)</span> defined such that <span class="math display">\[Tq =
+5q&#39;&#39; + 3q&#39;.\]</span> Consider the null-space of <span
+class="math inline">\(T.\)</span> Since <span
+class="math inline">\(q\)</span> is a degree-<span
+class="math inline">\(n + 1\)</span> polynomial, we have <span
+class="math display">\[q = \sum_{k = 0}^{n + 1} q_k x^k,\]</span>
+meaning <span class="math display">\[5q&#39;&#39; = \sum_{k = 0}^{n - 1}
+5(k+2)(k + 1)q_{k + 2} x^{k}, \ 3q&#39; =
+    \sum_{k = 0}^{n} 3(k+1)q_{k + 1} x^{k}.\]</span> Thus, for <span
+class="math inline">\(Tq = 0,\)</span> we need <span
+class="math display">\[3(n + 1)q_{n + 1}x^{n} + \sum_{k = 0}^{n-1}
+[5(k+2)(k+1)q_{k + 2}
+    - 3(k + 1)q_{k + 1}]  x^k = 0.\]</span> Since <span
+class="math inline">\(\mathcal P_{n}(\mathbb R)\)</span> has a unique
+<span class="math inline">\(0,\)</span> we know <span
+class="math display">\[q_{n + 1} = 0,\]</span> and back-substituting
+yields <span class="math inline">\(q_k = 0\)</span> for all <span
+class="math inline">\(1 \leq k \leq n,\)</span> meaning <span
+class="math inline">\(\text{null}\ T = \{p: p = \mu, \mu \in \mathbb
+R\},\)</span> with dimension <span class="math inline">\(0.\)</span>
+Hence, by the fundamental theorem of linear maps, <span
+class="math display">\[n + 2=\dim \mathcal P_{n + 1}(\mathbb R) = 1 +
+\dim\mathop{\mathrm{range}}(T),\]</span> meaning <span
+class="math display">\[\dim \mathop{\mathrm{range}}(T) = n + 1 = \dim
+\mathbb P_n(\mathbb R).\]</span> Since the dimension of the range of
+<span class="math inline">\(T\)</span> is equal to its codomain, <span
+class="math inline">\(T\)</span> must be surjective. Thus, for all <span
+class="math inline">\(p \in \mathcal
+    P_{n}(\mathbb R),\)</span> there is a <span class="math inline">\(q
+\in \mathcal P_{n + 1}(\mathbb
+    R) \subset \mathcal P(\mathbb R)\)</span> such that <span
+class="math inline">\(5q&#39;&#39; + 3q&#39; = p.\)</span> Since any
+<span class="math inline">\(p\)</span> has some finite degree <span
+class="math inline">\(m,\)</span> any polynomial <span
+class="math inline">\(p \in
+    \mathcal P(\mathbb R)\)</span> has some <span
+class="math inline">\(q \in \mathcal P(\mathbb R)\)</span> such that
+<span class="math inline">\(5q&#39;&#39; + 3q&#39; = p.\)</span>
+0◻</p></li>
+<li><p>Assume that we have <span class="math inline">\(T \in \mathcal
+L(V, W)\)</span> for finite dimensional vector spaces <span
+class="math inline">\(V, W\)</span> and that for some choice of basis
+for <span class="math inline">\(V, W,\)</span> the matrix <span
+class="math inline">\(\mathcal M(T)\)</span> has less than <span
+class="math inline">\(\dim
+    \mathop{\mathrm{range}}(T)\)</span> non-zero entries.</p>
+<p>Then, <span class="math inline">\(\mathcal M(T)\)</span> must have
+less than <span class="math inline">\(\dim
+\mathop{\mathrm{range}}(T)\)</span> non-zero columns, meaning the
+dimension of <span class="math inline">\(\dim
+    \text{col}(\mathcal M(T)) &lt; \dim
+\mathop{\mathrm{range}}(T),\)</span> since none of the bases can be
+<span class="math inline">\(0.\)</span></p>
+<p>However, since <span class="math inline">\(\dim
+\mathop{\mathrm{range}}(T) = \dim \text{col}(\mathcal
+    M(T)),\)</span> this is a contradiction. 0◻</p></li>
+<li><p>Assume we have some finite dimensional vector space <span
+class="math inline">\(V,\)</span> with some <span
+class="math inline">\(T \in \mathcal L(V).\)</span> Additionally, we
+have <span class="math display">\[B = \mathcal M(T, (v_1, \ldots, v_n),
+(v_1, \ldots, v_n))\]</span> and <span class="math inline">\(C =
+\mathcal M(I, (u_1, \ldots, u_n), (v_1, \ldots, v_n)).\)</span></p>
+<p>Let <span class="math display">\[A = \mathcal M(T, (u_1, \ldots,
+u_n), (u_1, \ldots, u_n)).\]</span></p>
+<p>By definition of the identity matrix, we know <span
+class="math display">\[u_j = \sum_{i = 1}^{n} C_{ij} v_i.\]</span></p>
+<p>Let us consider what the matrices <span
+class="math inline">\(CA\)</span> and <span
+class="math inline">\(BC\)</span> do to <span
+class="math inline">\(e_k.\)</span> By definition, also know <span
+class="math display">\[T(v_j) = \sum_{i = 1}^{n} B_{i j}v_i, \qquad
+T(u_j) = \sum_{i =
+    1}^{n} A_{ij} u_i.\]</span></p>
+<p>Thus, using our expression for <span
+class="math inline">\(u_j,\)</span> we get <span
+class="math display">\[\begin{align*}
+      T\left(\sum_{i = 1}^{n} C_{ij}v_i\right) &amp;= \sum_{i = 1}^{n}
+      \sum_{k = 1}^{n} A_{ij} C_{ki} v_{k} \\
+      &amp;= \sum_{i = 1}^{n}\sum_{k = 1}^{n} C_{ij}  B_{ki} v_k.
+    
+\end{align*}\]</span> Since <span class="math inline">\(v_1, \ldots,
+v_n\)</span> is a basis, we can equate coefficients, yielding <span
+class="math display">\[\sum_{i = 1}^{n} A_{ij} C_{ki} = \sum_{i = 1}^{n}
+C_{ij} B_{ki}\]</span> for all <span class="math inline">\(k,
+j.\)</span> Notice that the left hand side is exactly <span
+class="math inline">\(C_{k
+    \cdot}A_{\cdot j},\)</span> and the right hand side is <span
+class="math inline">\(B_{k \cdot } C_{\cdot j},\)</span> meaning <span
+class="math display">\[(CA)_{kj} = C_{k \cdot } A_{ \cdot j} = B_{k
+\cdot } C_{ \cdot j}
+    = (BC)_{kj}\]</span> for all <span class="math inline">\(k,
+j.\)</span> Equivalently, the matrices <span
+class="math inline">\(CA\)</span> and <span
+class="math inline">\(BC\)</span> are identical. Since <span
+class="math inline">\(C\)</span> is invertible (identity map), we get
+<span class="math display">\[CA = BC \Rightarrow A = C^{-1} BC\]</span>
+as required. 0◻</p></li>
+</ol>
+<h2 id="evaluating-proofs">Evaluating Proofs</h2>
+<p>This proof is incorrect as stated, since to construct <span
+class="math inline">\(T_i\)</span> we need <span class="math inline">\(u
+\neq 0\)</span> otherwise no such <span
+class="math inline">\(T_i\)</span> exists, and <span
+class="math inline">\(u \neq 0\)</span> exists only if <span
+class="math inline">\(V \neq \{0\}.\)</span></p>
+<h2 id="using-computers">Using Computers</h2>
+<div class="center">
+<p><img src="img/Screenshot_2026-10-09_at_12.16.39_pm.png"
+style="width:90.0%" alt="image" /></p>
+</div>
+		</main>
+	</body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 3406: Homework 4</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 3406: Homework 4</h1>
+			<p class="work-meta">Converted from math3406/HW4.tex @ 9372607</p>
+<ol>
+<li><p>Let <span class="math inline">\(x_2 = \mu \in \mathbb R\)</span>
+and <span class="math inline">\(x_4 = \lambda \in \mathbb
+    R,\)</span> meaning for all <span class="math inline">\(u \in
+U,\)</span> there exist <span class="math inline">\(\mu, \lambda \in
+    \mathbb R\)</span> such that <span class="math display">\[u = (3\mu,
+\mu, 7\lambda, \lambda).\]</span> Since <span
+class="math inline">\(U\)</span> is a vector space, we get <span
+class="math display">\[u = \mu
+    \begin{pmatrix}
+      3 \\
+      1 \\
+      0 \\
+      0
+    \end{pmatrix} + \lambda
+    \begin{pmatrix}
+      0 \\
+      0 \\
+      7 \\
+      1
+    \end{pmatrix}.\]</span> Since <span class="math inline">\(\langle 3,
+1, 0, 0 \rangle\)</span> and <span class="math inline">\(\langle 0, 0,
+7,
+    1\rangle\)</span> are linearly independent, and for all <span
+class="math inline">\(u\)</span> there exist coefficients such that
+<span class="math inline">\(u\)</span> is a linear combination of these
+vectors, the set <span class="math display">\[\{\langle 3, 1, 0, 0
+\rangle, \langle 0, 0, 7, 1\rangle\}\]</span> is a basis for <span
+class="math inline">\(U.\)</span></p></li>
+<li><p>Assume we have some <span class="math inline">\(U \subseteq
+\mathbb R^3\)</span> as a subspace. Then, since <span
+class="math inline">\(\dim U \leq \dim \mathbb R^3,\)</span> we have 4
+cases:</p>
+<ul>
+<li><p>If <span class="math inline">\(\dim U = 0,\)</span> then the only
+possibility for <span class="math inline">\(U\)</span> is <span
+class="math inline">\(\{0\},\)</span></p></li>
+<li><p>If <span class="math inline">\(\dim U = 1,\)</span> then every
+basis can be written in the form <span
+class="math inline">\(\{\mathbf{b}\}\)</span> for some vector <span
+class="math inline">\(\mathbf{b} \neq 0,\)</span> meaning every element
+in <span class="math inline">\(U\)</span> can be written as <span
+class="math inline">\(\lambda \mathbf{b}\)</span> for some <span
+class="math inline">\(\lambda \in \mathbb R.\)</span> Hence, <span
+class="math inline">\(U\)</span> is the line through the origin in the
+direction of <span class="math inline">\(\mathbf{b}.\)</span></p></li>
+<li><p>If <span class="math inline">\(\dim U = 2,\)</span> then there is
+some basis <span class="math inline">\(\{\mathbf{b}_1,
+        \mathbf{b}_2\}\)</span> such that there are <span
+class="math inline">\(\lambda, \mu \in \mathbb R,\)</span> for all <span
+class="math inline">\(u \in U\)</span> such that <span
+class="math inline">\(u = \lambda \mathbf{b}_1 + \mu
+\mathbf{b}_2.\)</span> Hence, this is a plane through the origin with
+normal vector <span class="math inline">\(\mathbf{b}_1 \times
+\mathbf{b}_2\)</span> (non-zero since <span
+class="math inline">\(\mathbf{b}_1,
+        \mathbf{b}_2\)</span> linearly independent).</p></li>
+<li><p>If <span class="math inline">\(\dim = 3,\)</span> then there is a
+basis <span class="math inline">\(\{\mathbf{b}_1, \mathbf{b}_2,
+\mathbf{b}_3\}\)</span> such that for all <span class="math inline">\(u
+\in U,\)</span> there are <span class="math inline">\(\mu,
+        \lambda, \nu\)</span> such that <span class="math display">\[u =
+\lambda \mathbf{b}_1 + \mu \mathbf{b}_2 + \nu \mathbf{b}_3.\]</span>
+Since <span class="math inline">\(\mathbf{b}_1, \mathbf{b}_2,
+\mathbf{b}_3\)</span> are three linearly independent vectors in <span
+class="math inline">\(\mathbb R^3,\)</span> the matrix <span
+class="math display">\[\begin{pmatrix}
+          \mathbf{b}_1 &amp; \mathbf{b}_2  &amp; \mathbf{b}_3
+        \end{pmatrix}\]</span> has rank <span
+class="math inline">\(3,\)</span> meaning it is invertible, and there
+exist coefficients <span class="math inline">\(\lambda, \mu,
+\nu\)</span> for all <span class="math inline">\(v \in \mathbb
+R^3\)</span> such that <span class="math inline">\(\lambda \mathbf{b}_1
++ \mu \mathbf{b}_2 + \nu \mathbf{b}_3 =v
+        .\)</span> In other words, this basis spans <span
+class="math inline">\(\mathbb R^3,\)</span> and hence <span
+class="math inline">\(U = \mathbb R^3.\)</span></p></li>
+</ul></li>
+<li><p>Let <span class="math inline">\(U = \{\mathcal P_4(\mathbb R)
+\mid \int_{-1}^{1} p(x) \,
+    dx = 0\}.\)</span> Since <span class="math inline">\(1, x, x^2, x^3,
+x^4\)</span> are a basis for <span class="math inline">\(\mathcal
+    P_4(\mathbb  R),\)</span> we can conclude for all <span
+class="math inline">\(p \in \mathcal P_4(\mathbb R),\)</span> <span
+class="math display">\[p(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^3 + a_4
+x^4\]</span> for coefficients <span class="math inline">\(a_0, a_1,
+\ldots, a_4 \in \mathbb R.\)</span> Then, for <span
+class="math display">\[\begin{align*}
+      0 = \int_{-1}^{1} p(x) \, dx &amp;= \int_{-1}^{1} a_0 + a_1 x +
+a_2
+      x^2 + a_3 x^3 + a_4 x^4 \, dx \\
+      &amp;=  2a_0 + \frac{2}{3}a_2 + \dfrac{2}{5} a_4 x^4.
+    
+\end{align*}\]</span> Thus, we need <span class="math display">\[a_0 = -
+\frac{1}{3}a_2 - \frac{1}{5} a_4\]</span> for all <span
+class="math inline">\(p \in U.\)</span> Hence, for all <span
+class="math inline">\(p \in U,\)</span> there exist coefficients <span
+class="math inline">\(a_1, a_2, a_3, a_4 \in \mathbb R\)</span> such
+that <span class="math display">\[\begin{align*}
+      p(x) &amp;= -\frac{1}{3} a_2 - \frac{1}{5} a_4 + a_1 x + a_2 x^2 +
+      a_3 x^3 + a_4 x^4 \\
+      &amp;= a_1 x + a_2 \left(x^2 - \frac{1}{3}\right) +
+      a_3 x^3 +
+      a_4\left(x^4 - \frac{1}{5}\right)
+    
+\end{align*}\]</span> This means <span class="math inline">\(x, x^2 -
+1/3, x^3, x^4 - 1/5\)</span> span <span
+class="math inline">\(U.\)</span> Since they are linearly independent,
+we can conclude <span class="math display">\[\left\{
+      x, x^2 - \frac{1}3{}, x^3, x^4 - \frac{1}{5}
+    \right\}\]</span> are a basis for <span
+class="math inline">\(U.\)</span></p></li>
+<li><p>For the sake of contradiction, assume that <span
+class="math inline">\(U + W\)</span> is not a direct sum. Then, there
+exists a non-zero <span class="math inline">\(u \in U, w \in W\)</span>
+such that <span class="math inline">\(u + w = 0\)</span> such that <span
+class="math inline">\(u + w = 0.\)</span> Then, consider the basis sets
+of <span class="math inline">\(U, W\)</span> respectively: <span
+class="math display">\[\{u_1, u_2, u_3\}, \{w_1, \ldots, w_5\}.\]</span>
+Thus, <span class="math inline">\(u = a_1 u_1 + a_2 u_2 + a_3
+u_3\)</span> for coefficients <span class="math inline">\((a_1,
+    \ldots, a_3) \in \mathbb R^3 \setminus \{0\},\)</span> and <span
+class="math display">\[w = b_1 w_1 + \ldots + b_5 w_5.\]</span> for
+<span class="math inline">\((b_1, \ldots, b_5) \in \mathbb R^{5}
+\setminus \{0\}.\)</span> Hence, since <span class="math inline">\(u +
+w  = 0,\)</span> we have <span class="math display">\[a_1 u_1 + a_2 u_2
++ a_3 u_3 + b_1 w_1 + \ldots + b_5 w_5 = 0\]</span> for some <span
+class="math inline">\((a_1, a_2, a_3, b_1, \ldots, b_5) \in \mathbb
+R^{8}
+    \setminus \{0\},\)</span> meaning <span class="math inline">\(A =
+\{u_1, u_2, u_3, w_1, \ldots,
+    w_5\}\)</span> are not linearly independent. However, since for any
+<span class="math inline">\(v
+    \in U + W,\)</span> we can write <span class="math display">\[v =
+\lambda_1 u_1 + \lambda_2 u_2 + \lambda_3 u_3 + \lambda_4 w_1
+    + \ldots + \lambda_8 w_5,\]</span> and thus <span
+class="math inline">\(A\)</span> spans <span class="math inline">\(U +
+W.\)</span> Since <span class="math inline">\(A\)</span> is not linearly
+independent, remove some <span class="math inline">\(a \in A\)</span>
+that is a linear combination of the remaining elements, yielding set
+<span class="math inline">\(A&#39;\)</span> with <span
+class="math inline">\(|A&#39;| = 7.\)</span> Since the removed vector
+<span class="math inline">\(a&#39;\)</span> is in the span of the
+remaining elements, removing it maintains <span
+class="math inline">\(A&#39;\)</span> spanning <span
+class="math inline">\(U + W.\)</span> If <span
+class="math inline">\(A&#39;\)</span> is still linearly dependent,
+repeat this process until we get a linearly independent basis set <span
+class="math inline">\(A^\star\)</span> that spans <span
+class="math inline">\(U + W.\)</span> Since this process occurred at
+least once, <span class="math inline">\(|A^\star| &lt; 8,\)</span>
+meaning <span class="math inline">\(8 = \dim \mathbb R^8 = \dim (U + W)
+&lt; 8,\)</span> which is a contradiction.</p>
+<p>Therefore, <span class="math inline">\(U + W\)</span> must be a
+direct sum <span class="math inline">\(U \oplus W.\)</span></p></li>
+<li><p>Assume we have some finite dimensional <span
+class="math inline">\(V\)</span> with <span class="math inline">\(\dim V
+= n
+    \geq 1.\)</span> Construct an arbitrary basis for <span
+class="math inline">\(V,\)</span> <span class="math display">\[\{v_1,
+\ldots, v_n\}.\]</span> Then, construct subspaces <span
+class="math inline">\(V_k\)</span> such that <span
+class="math display">\[V_k = \{\lambda v_k : \lambda \in \mathbb
+F\}\]</span> for all <span class="math inline">\(1 \leq k \leq
+n.\)</span> We prove that <span class="math display">\[V = V_1 \oplus
+V_2 \oplus \ldots \oplus  V_n.\]</span></p>
+<p>To do this, consider the sum of some arbitrary <span
+class="math display">\[\underbrace{(V_1 \oplus \ldots \oplus V_{j -
+1})}_{V_{&lt;j}} + V_{j},\]</span> for <span class="math inline">\(1
+&lt; j \leq n.\)</span> By the definition of a sum, for all <span
+class="math inline">\(v \in
+    V_{&lt; j},\)</span> we can write <span
+class="math inline">\(v\)</span> as <span
+class="math display">\[\lambda_1 v_1  + \lambda_2 v_2 + \ldots +
+\lambda_{j -1 } v_{j -1}\]</span> for coefficients in <span
+class="math inline">\(\mathbb F.\)</span> Additionally, for <span
+class="math inline">\(u \in V_j\)</span> we can write <span
+class="math inline">\(u = \lambda_j v_j.\)</span> Assume this is not a
+direct sum, i.e there are non-zero <span class="math inline">\(v \in
+V_{&lt;j}, u \in V_j\)</span> such that <span class="math inline">\(u +
+v = 0.\)</span></p>
+<p>Then, there are coefficients such that <span
+class="math display">\[\sum_{k = 1}^{j}\lambda_k v_k = 0\]</span> for
+<span class="math inline">\((\lambda_1, \ldots, \lambda_{j-1}) \in
+\mathbb R^{j-1}
+    \setminus \{0\}\)</span> and <span class="math inline">\(\lambda_j
+\neq 0.\)</span> However, this contradicts the linear independence of
+the basis for <span class="math inline">\(V,\)</span> meaning <span
+class="math inline">\(V_{&lt;j} + V_j\)</span> must be a direct sum for
+all <span class="math inline">\(2 \leq j \leq n.\)</span> Therefore, all
+sums are direct sums (reading left to right), meaningn there exist <span
+class="math inline">\(V_1, \ldots, V_n\)</span> such that <span
+class="math display">\[V = V_1 \oplus V_2 \oplus \ldots \oplus
+V_n.\]</span></p></li>
+</ol>
+<h2 id="evaluating-proofs">Evaluating Proofs</h2>
+<p>This proof is incorrect. The correct formula is <span
+class="math display">\[\dim (U + W) = \dim U + \dim W - \dim (U \cap
+W),\]</span> but <span class="math inline">\(U + W\)</span> is not
+necessarily equal to <span class="math inline">\(V.\)</span></p>
+<h2 id="using-computers">Using Computers</h2>
+<p><img src="img/Screenshot_2026-09-18_at_5.02.51_pm.png"
+alt="image" /></p>
+<p>Claim is false, with counterexample of 3 lines in the same plane who
+only share the origin.</p>
+		</main>
+	</body>
+</html>

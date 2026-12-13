@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>CS 3511: Homework 2</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>CS 3511: Homework 2</h1>
+			<p class="work-meta">Converted from cs3511/HW2.tex @ 9372607</p>
+<ol>
+<li><p>The pseudocode of such an algorithm may be described as <img
+src="fig/d98140bd015180e3.svg" alt="image" /></p>
+<p>We prove correctness inductively. When <span class="math inline">\(n
+= 1,\)</span> <span class="math inline">\(A[1]\)</span> is trivially the
+maximum element, meaning this algorithm is correct for input size <span
+class="math inline">\(1.\)</span></p>
+<p>Assume this algorithm is true for all input sizes <span
+class="math inline">\(1 \leq k \leq
+    n - 1.\)</span> Then, for input size <span
+class="math inline">\(n,\)</span> the maximum either lives in <span
+class="math inline">\(A[1\ldots n/2]\)</span> or <span
+class="math inline">\(A[n/2 + 1 \ldots n].\)</span> Let the maximum
+element be <span class="math inline">\(m = A[i].\)</span> By our
+inductive hypothesis on <span class="math inline">\(k = n/2,\)</span>
+<span class="math inline">\(\text{Max}(A[1\ldots n/2]) = \max_{1 \leq j
+\leq n/2} A[j]\)</span> and <span
+class="math inline">\(\text{Max}(A[n/2+1\ldots n]) = \max_{n/2 &lt; j
+\leq n} A[j]\)</span></p>
+<ul>
+<li><p>If <span class="math inline">\(1 \leq i \leq n/2,\)</span> then
+<span class="math inline">\(m = \max_{1 \leq j \leq
+        n/2}A[j] \geq \max_{n/2 &lt;j \leq n}A[j]\)</span>, since
+otherwise <span class="math inline">\(m\)</span> cannot be the maximum.
+In this case, we have <span class="math inline">\(L \geq R,\)</span> and
+thus we return <span class="math inline">\(L = m,\)</span> meaning our
+algorithm is correct for size <span
+class="math inline">\(n.\)</span></p></li>
+<li><p>Alternatively, if <span class="math inline">\(n/2 &lt; i \leq
+n,\)</span> then similarly <span class="math inline">\(L =
+        \max_{1 \leq j \leq n/2}A[j] \leq \max_{n/2 &lt;j \leq n}A[j] =
+        R = m.\)</span> In this case, if <span class="math inline">\(L =
+R = m\)</span> then we take the <span class="math inline">\(L \geq
+        R\)</span> branch and return <span
+class="math inline">\(m.\)</span> Otherwise, if <span
+class="math inline">\(L &lt; R,\)</span> then we skip the branch and
+return <span class="math inline">\(R = m.\)</span> In either case, we
+return <span class="math inline">\(m,\)</span> meaning our algorithm is
+correct for size <span class="math inline">\(n\)</span>.</p></li>
+</ul>
+<p><span class="math inline">\(\therefore\)</span> by strong induction,
+this algorithm is correct for all input sizes <span
+class="math inline">\(n \geq 1.\)</span></p>
+<p>The recurrence of this algorithm satisfies <span
+class="math inline">\(T(n) = 2T(n/2) +
+    \mathcal O(1),\)</span> and <span class="math inline">\(T(1) =
+\mathcal O(1),\)</span> meaning by the master theorem we have a time
+complexity of <span class="math inline">\(\mathcal
+O(n).\)</span></p></li>
+<li><p>Similarly, we can write the psuedocode as <img
+src="fig/ac64129da34f3a16.svg" alt="image" /></p>
+<p>For <span class="math inline">\(n = 1,\)</span> the prefix sum of
+<span class="math inline">\(A\)</span> is <span
+class="math inline">\(A\)</span> itself (since there is one element),
+meaning our algorithm is correct for input size <span
+class="math inline">\(1.\)</span></p>
+<p>Assume our algorithm is correct for all input sizes <span
+class="math inline">\(1 \leq k
+    \leq n - 1.\)</span> Then, consider input <span
+class="math inline">\(A[1 \ldots n].\)</span> By our inductive
+hypothesis, <span class="math display">\[\begin{align*}
+      \text{PrefixSum}(A[1 \ldots n/2])[j] &amp;= \sum_{i = 1}^{j} A[i],
+\\
+      \text{PrefixSum}(A[n/2 + 1 \ldots n])[j] &amp;= \sum_{i = 1}^{j}
+      A[n/2 + i], \\
+    
+\end{align*}\]</span></p>
+<p>Then, our algorithm returns an array that satisfies <span
+class="math display">\[\begin{align*}
+      R[i] =
+      \begin{cases}
+        \sum_{i = 1}^{j} A[i] &amp; 1 \leq i \leq n/2 \\
+        \sum_{i =1}^{n/2} A[i] + \sum_{i = 1}^{j} A[n/2 + i] &amp; n/2 +
+        1 \leq i \leq n,
+      \end{cases}
+    
+\end{align*}\]</span> which simplifies to <span
+class="math display">\[\begin{align*}
+      R[i] =
+      \begin{cases}
+        \sum_{i = 1}^{j} A[i] &amp; 1 \leq i \leq n/2 \\
+        \sum_{i = 1}^{j} A[i] &amp; n/2 + 1 \leq i \leq n \\
+      \end{cases}         = \sum_{i = 1}^{j} A[i],
+    
+\end{align*}\]</span> meaning this algorithm returns the prefix sum of
+<span class="math inline">\(A\)</span> for input size <span
+class="math inline">\(n.\)</span></p>
+<p><span class="math inline">\(\therefore,\)</span> via strong induction
+we have proved that this algorithm is correct.</p>
+<p>The recurrence satisfies <span class="math display">\[\begin{align*}
+      T(n) = 2T(n/2) + \mathcal O(n), \qquad T(1) = \mathcal O(1),
+    
+\end{align*}\]</span> and via the Master theorem the asymptotic
+complexity is <span class="math inline">\(\mathcal
+    O(n \lg n).\)</span></p></li>
+<li><p>This problem can simply be solved via a D&amp;C max algorithm.
+<img class="work-figure" src="fig/ad2adbfe85881565.svg" alt="image" /> To prove correctness,
+when <span class="math inline">\(n = 1\)</span> the peak is always <span
+class="math inline">\(A[1],\)</span> meaning our algorithm is correct
+for input size <span class="math inline">\(1.\)</span></p>
+<p>Assume the algorithm is correct for all input sizes <span
+class="math inline">\(1 \leq r
+    \leq n -1.\)</span> Let the peak be at index <span
+class="math inline">\(k.\)</span> Then, we have two cases:</p>
+<ul>
+<li><p>If <span class="math inline">\(1 \leq k \leq n/2,\)</span> then
+<span class="math inline">\(A[i] &gt; A[j]\)</span> for all <span
+class="math inline">\(j &gt; i
+        \geq k.\)</span> Hence, since <span class="math inline">\(n/2 +
+1 &gt; n / 2 \geq k,\)</span> we can conclude that <span
+class="math inline">\(A[n/2] &gt; A[n/2 + 1],\)</span> meaning we skip
+all branches and return <span
+class="math inline">\(\text{PeakFinding}(A[1 \ldots n/2]).\)</span> By
+our inductive hypothesis, <span class="math inline">\(A[1 \ldots
+n/2]\)</span> is in the form of a valid input with size <span
+class="math inline">\(1 \leq n/2 \leq n - 1\)</span>, with a peak at
+index <span class="math inline">\(k,\)</span> meaning this will return
+the peak <span class="math inline">\(A[k].\)</span></p></li>
+<li><p>Otherwise, if <span class="math inline">\(n/2 + 1 \leq k \leq
+n,\)</span> then for all <span class="math inline">\(i &lt;
+        j \leq k,\)</span> we have <span class="math inline">\(A[i] &lt;
+A[j].\)</span> As a result, we conclude that <span
+class="math inline">\(A[n/2] &lt; A[n/2 + 1],\)</span> meaning we take
+the first branch and return PeakFinding(<span
+class="math inline">\(A[n/2 + 1\ldots n]\)</span>). Since <span
+class="math inline">\(A[n/2 +
+        1 \ldots n]\)</span> is a valid input with size <span
+class="math inline">\(1 \leq n/2 \leq n -
+        1\)</span> and peak at <span class="math inline">\(k\)</span>,
+our inductive hypothesis means this will return <span
+class="math inline">\(A[k].\)</span></p></li>
+</ul>
+<p>In either case, we return the correct peak <span
+class="math inline">\(A[k],\)</span> meaning our algorithm is correct
+for input size <span class="math inline">\(n.\)</span></p>
+<p><span class="math inline">\(\therefore\)</span> by strong induction,
+our algorithm is correct for all input sizes <span
+class="math inline">\(n \geq 1.\)</span></p>
+<p>This satisfies recurrence <span class="math inline">\(T(n) = T(n/2) +
+\mathcal O(1),\)</span> meaning we have an asymptotic complexity via the
+Master theorem of <span class="math inline">\(\mathcal O(\lg
+n).\)</span></p></li>
+<li><p>When our divide and conquer has the maximum sum subarray
+straddled between two subproblems, we would like to find the maximum
+suffix sum of the left subarray, and the maximum prefix sum of the right
+subarray. Hence, let us write an algorithm that computes the max
+subarray sum, the max prefix sum, and the max suffix sum.</p>
+<p><img class="work-figure" src="fig/98e1317b1af68b18.svg" alt="image" /></p>
+<p>First, let us prove that m is a correct algorithm, i.e m returns the
+max subarray sum, the max prefix sum, the max suffix sum, and the total
+sum.</p>
+<p>For <span class="math inline">\(n = 1,\)</span> all quantities are
+<span class="math inline">\(A[1],\)</span> meaning m is correct for
+input size <span class="math inline">\(1.\)</span> Now, let us assume m
+is correct for some input size <span class="math inline">\(1 \leq k
+\leq  n - 1.\)</span> Then:</p>
+<ul>
+<li><p>The max subarray can either be a subarray of <span
+class="math inline">\(A[1 \ldots
+        n/2],\)</span> a subarray of <span class="math inline">\(A[n/2 +
+1 \ldots n],\)</span> or straddled in between.</p>
+<p>In the first two cases, by our inductive hypothesis, <span
+class="math inline">\(L\)</span> or <span
+class="math inline">\(R\)</span> will be the max subarray sum, and since
+this is the maximum subarray sum of <span
+class="math inline">\(A,\)</span> it will exceed <span
+class="math inline">\(L_s + R_p,\)</span> meaning we will correctly
+return the maximum subarray sum.</p>
+<p>In the third case, the subarray with the maximum sum will be composed
+of some suffix of <span class="math inline">\(A[1 \ldots n/2],\)</span>
+and some prefix of <span class="math inline">\(A[n/2 + 1 \ldots
+n].\)</span> Let us assume that this suffix and prefix that compose the
+maximum subarray isn’t maximal. Then, we can construct a new subarray of
+<span class="math inline">\(A\)</span> with the respective maximal
+suffixes and prefixes replacing the chosen suffix and prefix that has a
+larger sum, contradicting the maximality of the subarray.</p>
+<p>Thus, the maximal subarray must be composed of the maximal suffix of
+<span class="math inline">\(A[1 \ldots n/2],\)</span> and the maximal
+prefix of <span class="math inline">\(A[n/2
+        + 1 \ldots n].\)</span> By our inductive hypothesis, <span
+class="math inline">\(L_s\)</span> is this maximal suffix, and <span
+class="math inline">\(R_p\)</span> is this maximal prefix, meaning we
+correctly return <span class="math inline">\(K = L_s + R_p\)</span> in
+this case.</p>
+<p>Thus, we know for input size <span class="math inline">\(n,\)</span>
+we correctly return the maximal subarray.</p></li>
+<li><p>The maximal prefix of <span class="math inline">\(A[1 \ldots
+n]\)</span> can either extend up till index <span
+class="math inline">\(n/2\)</span>, or extend further than this. In the
+first case, since by our inductive hypothesis <span
+class="math inline">\(L_p\)</span> is this maximal prefix sum, <span
+class="math inline">\(L_\sigma\)</span> is the sum of the left array,
+and <span class="math inline">\(L_p\)</span> must exceed the other
+prefix <span class="math inline">\(L_\sigma + R_p,\)</span> we correctly
+return the maximal prefix sum.</p>
+<p>In the second case, there is no prefix of the left array that is
+maximal. Thus, the prefix must extend past index <span
+class="math inline">\(n / 2,\)</span> meaning it must contain the
+entirety of the left array. Then, assume it does not consist of the
+maximal right prefix. Then, we can replace whatever prefix it does
+consist of with the maximal right prefix, yielding a larger prefix sum,
+contradicting it’s maximality. Hence, the maximal prefix sum of <span
+class="math inline">\(A[1 \ldots n]\)</span> must consist of the
+entirety of the left array, and the maximal prefix sum of the right
+array. By our inductive hypothesis, <span
+class="math inline">\(L_\sigma\)</span> is the left array’s sum, and
+<span class="math inline">\(R_p\)</span> is the maximal prefix of the
+right subarray. Since <span class="math inline">\(L_\sigma +
+R_p\)</span> is guaranteed to be at least as large as any prefix of the
+left array, we return the correct maximal prefix sum of <span
+class="math inline">\(A[1 \ldots n]\)</span> in the second case too.</p>
+<p>In both cases, input size <span class="math inline">\(n\)</span>
+returns the correct maximal prefix of <span class="math inline">\(A[1
+\ldots n].\)</span></p></li>
+<li><p>WLOG, we can make the same argument for the maximal suffix
+sum.</p></li>
+<li><p>Since the sum of <span class="math inline">\(A[1 \ldots
+n]\)</span> is composed of the sum of the left array and the sum of the
+right array (which are <span class="math inline">\(L_\sigma\)</span> and
+<span class="math inline">\(R_\sigma\)</span> by our inductive
+hypothesis), for input size <span class="math inline">\(n,\)</span> m
+correctly returns the sum of <span class="math inline">\(A[1 \ldots
+n].\)</span></p></li>
+</ul>
+<p><span class="math inline">\(\therefore\)</span>, by strong induction
+m correctly returns all four statistics. Thus, since MaxSum(<span
+class="math inline">\(A[1 \ldots n]\)</span>) returns m<span
+class="math inline">\((A[1
+    \ldots n])[0],\)</span> MaxSum is also correct.</p>
+<p>The recurrence of this algorithm satisfies <span
+class="math inline">\(T(n) = 2T(n/2) +
+    \mathcal O(1),\)</span> meaning it’s asymptotic complexity is <span
+class="math inline">\(\mathcal O(n).\)</span></p></li>
+</ol>
+		</main>
+	</body>
+</html>

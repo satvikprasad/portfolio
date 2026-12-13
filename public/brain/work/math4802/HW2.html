@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 4802: Homework 2</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 4802: Homework 2</h1>
+			<p class="work-meta">Converted from math4802/HW2.tex @ 9372607</p>
+<ol>
+<li><p><strong>Green Circle, 1</strong> Construct the map <span
+class="math inline">\(f: \{a_1, \ldots,
+    a_{n + 1}\} \to \{1, \ldots, n\}\)</span> such that <span
+class="math display">\[f(2k - 1) = k, \qquad f(2k) = k, \qquad \forall k
+\in \{1, \ldots, n\}.\]</span> By the pigeonhole principle, this map
+cannot be injective, and there must be some <span
+class="math inline">\(i \neq j\)</span> such that <span
+class="math inline">\(f(a_i) = f(a_j).\)</span> Since <span
+class="math inline">\(a_i, a_j\)</span> distinct, (assuming WLOG that
+<span class="math inline">\(a_i &lt; a_j\)</span>), this means <span
+class="math display">\[a_j = a_i + 1.\]</span> Now, for the sake of
+contradiction assume that <span class="math inline">\(a_j, a_i\)</span>
+aren’t relatively prime. Then, there exists a prime factor <span
+class="math inline">\(p,\)</span> and positive integers <span
+class="math inline">\(M, N\)</span> with <span class="math inline">\(N
+&gt; M\)</span> such that <span class="math display">\[a_i = pM, \ a_j =
+pN \Rightarrow pN = pM + 1,\]</span> meaning <span
+class="math inline">\(p(N - M) = 1.\)</span> Since <span
+class="math inline">\(p &gt; 1,\)</span> this means <span
+class="math inline">\(M&lt; N &lt; M + 1,\)</span> which is impossible
+for an integer <span class="math inline">\(N.\)</span> Thus, this is a
+contradiction, meaning <span class="math inline">\(a_i, a_j\)</span> are
+relatively prime, concluding our proof.</p>
+<p>We show that <span class="math inline">\(n + 1\)</span> cannot be
+replaced by <span class="math inline">\(n\)</span> by considering the
+case where <span class="math inline">\(n = 2.\)</span> Then, we can
+choose <span class="math inline">\(a_1 = 2, a_2 = 4\)</span> such that
+<span class="math inline">\(1 \leq a_1, a_2 \leq 2(2),\)</span> and
+<span class="math inline">\(a_1, a_2\)</span> are not relatively prime.
+Hence, <span class="math inline">\(n + 1\)</span> is the smallest such
+integer such that this holds in the general case.</p></li>
+<li><p><strong>Green Circle, 2</strong> Notice that <span
+class="math display">\[\dfrac{a_i - a_j}{(1 +a_i)(1+a_j)} =
+\dfrac{1}{1+a_j} - \dfrac{1}{1+a_i}.\]</span> Since <span
+class="math inline">\(a_k \in \mathbb R^{+},\)</span> we know <span
+class="math display">\[a_j &gt; 0 \Rightarrow 1 + a_j &gt; 1 \Rightarrow
+\dfrac{1}{1+a_j} &lt; 1.\]</span> Additionally, since <span
+class="math inline">\(a_j &gt; 0,\)</span> we know <span
+class="math display">\[\dfrac{1}{1+a_j} &gt; 0.\]</span></p>
+<p>Then, construct the map <span class="math inline">\(f: \{a_1, \ldots,
+a_{n +1}\} \to \{1,
+    \ldots, n\}\)</span> defined by <span class="math display">\[f(x) =
+\left\lceil \dfrac{n}{1+x} \right\rceil.\]</span></p>
+<p>By the pigeonhole principle, there must be <span
+class="math inline">\(i \neq j\)</span> such that <span
+class="math inline">\(\lceil n/(1 + a_i) \rceil = \lceil n/(1 + a_j)
+\rceil.\)</span> In otherwords, <span class="math display">\[k - 1&lt;
+n/(1 + a_j) \leq k, \qquad k - 1&lt; n/(1 + a_j) \leq k\]</span> for
+some integer <span class="math inline">\(1 \leq k \leq n.\)</span></p>
+<p>Manipulating, we get <span class="math display">\[\frac{k - 1}{n}&lt;
+1/(1 + a_j) \leq \frac{k}{n}, \qquad \frac{k -
+    1}{n}&lt; 1/(1 + a_j) \leq \frac{k}{n},\]</span> meaning <span
+class="math display">\[-\frac{1}{n}&lt; \dfrac{1}{1+a_i} - \dfrac{1}{1
++a_j} &lt; \frac{1}{n}
+    \Rightarrow \left|\dfrac{a_i - a_j}{(1+a_i)(1+a_j)}\right| &lt;
+\dfrac{1}{n}.\]</span> Thus, (assuming WLOG <span
+class="math inline">\(a_i &gt; a_j\)</span>), we have <span
+class="math display">\[0 &lt; \dfrac{a_i - a_j}{(1+a_i)(1+a_j)} \leq
+\dfrac{1}{n}.\]</span></p></li>
+<li><p><strong>Green Circle, 4</strong> Represent this as a graph with
+vertices <span class="math inline">\(v_k\)</span> for each person, and
+edge <span class="math inline">\([v_i, v_j]\)</span> if <span
+class="math inline">\(i\)</span> is an acquaintance of <span
+class="math inline">\(j.\)</span> Then, we know <span
+class="math display">\[\sum_{k = 1}^{n} \deg(v) = 2|E|,\]</span> meaning
+the sum of the degrees of vertices must be even.</p>
+<p>Proceed via induction. For our base case, when <span
+class="math inline">\(n = 2,\)</span> two vertices can either both have
+degree <span class="math inline">\(0,\)</span> or both have degree <span
+class="math inline">\(1,\)</span> meaning there must be two vertices
+with the same degree.</p>
+<p>Assume for <span class="math inline">\(n - 1 \geq 1\)</span> vertices
+in a bidirectional graph, two must have the same degree. Then, consider
+a graph with degree <span class="math inline">\(n.\)</span></p>
+<p>A vertex can have degree <span class="math inline">\(0, 1, \ldots, n-
+1.\)</span> We split this into two cases:</p>
+<ul>
+<li><p>If there is no vertex with degree <span
+class="math inline">\(0,\)</span> then there are <span
+class="math inline">\(n
+        - 1\)</span> possible degrees, and <span
+class="math inline">\(n\)</span> vertices, meaning two vertices must
+have the same degree.</p></li>
+<li><p>If there is a vertex of degree <span
+class="math inline">\(0,\)</span> <span
+class="math inline">\(v_i,\)</span> the remaining vertices form a graph
+with <span class="math inline">\(n - 1\)</span> vertices. By our
+inductive hypothesis, two vertices must have the same degree in this
+graph.</p></li>
+</ul>
+<p>Therefore, by induction, a bidirectional graph must have two vertices
+with the same degree. By our bijection, there must be two people with
+the same number of acquaintances.</p></li>
+<li><p><strong>Blue Square, 6</strong> Some non-empty consecutive block
+is a perfect square if and only if every prime <span
+class="math inline">\(p\)</span> that divides <span
+class="math inline">\(a_{r
+    + 1}, \ldots, a_{s}\)</span> appears an even number of times.</p>
+<p>Write <span class="math inline">\(a_i = p_1^{r_{1i}} p_2^{r_2i}
+\ldots p_k^{r_ki}\)</span> Then, for a consecutive block to be a perfect
+square, we need consecutive indices <span class="math inline">\(r + 1,
+\ldots, s\)</span> such that <span class="math display">\[\sum_{i =
+r+1}^{s} r_{ji} \equiv 0 \mod 2\]</span> for all integers <span
+class="math inline">\(1 \leq j \leq k.\)</span> Let <span
+class="math inline">\(\eta : \{0, \ldots,
+    2^k\} \to \{0, 1\}^k\)</span> be defined by <span
+class="math display">\[\eta_j(s) = \left(\sum_{i = 1}^{s} r_{ji}\right)
+\bmod 2, \qquad
+    \eta(s) = (\eta_1, \ldots, \eta_k).\]</span> Notice that <span
+class="math inline">\(|\{a : a = \eta(s)\}| = 2^k,\)</span> since each
+entry can either be <span class="math inline">\(0\)</span> or <span
+class="math inline">\(1.\)</span> Thus, by the pigeonhole principle
+there must be two unique <span class="math inline">\(s_1, s_2\)</span>
+(representing prefixes of <span class="math inline">\(a_1,
+    \ldots, a_{2^k}\)</span>) such that <span
+class="math inline">\(\eta(s_1) = \eta(s_2).\)</span> WLOG, assume <span
+class="math inline">\(s_1 &lt; s_2.\)</span> Then, consider <span
+class="math display">\[a_{s_1 +1}, \ldots a_{s_2}.\]</span> Notice that
+<span class="math display">\[\begin{align*}
+      \sum_{i = s_1 + 1}^{s_2} r_{ji} = \eta_j(s_2) - \eta_j(s_1)
+      \equiv 0 \mod 2,
+    
+\end{align*}\]</span> meaning this consecutive, non-empty block is a
+perfect square.</p>
+<p>Thus, by the pigeonhole principle there must be at least one
+consecutive non-empty block that is a perfect square.</p></li>
+<li><p><strong>Blue Square, 11</strong></p>
+<ol>
+<li><p>We want to show that for any irrational <span
+class="math inline">\(\alpha,\)</span> there exists positive integers
+<span class="math inline">\(p, q\)</span> such that <span
+class="math display">\[\left|\alpha - \dfrac{p}{q}\right| &lt;
+\dfrac{1}{Nq}.\]</span></p>
+<p>In other words, we need <span class="math display">\[|q\alpha - p|
+&lt; \dfrac{|q|}{Nq}.\]</span> Then, we have <span
+class="math display">\[|q \alpha - p| &lt; \dfrac{1}{N},\]</span></p>
+<p>Consider the mapping <span class="math inline">\(f : \{0, \ldots, N\}
+\to \{1, \ldots,
+        N\}\)</span> given by <span class="math display">\[f(k) = \lceil
+N \{k \alpha\} \rceil.\]</span></p>
+<p>By the pigeonhole principle, there must be two <span
+class="math inline">\(i \neq j\)</span> such that <span
+class="math inline">\(f(i) = f(j).\)</span> WLOG assume <span
+class="math inline">\(i &lt; j\)</span> Then, we have <span
+class="math display">\[\lceil N\{j \alpha\} \rceil = \lceil N\{i \alpha
+\}\rceil,\]</span> meaning <span class="math display">\[|N\{j
+\alpha\}-N\{i \alpha\}| &lt; 1,\]</span> an exclusive bound since <span
+class="math inline">\(\alpha\)</span> irrational. This allows us to
+conclude <span class="math display">\[| (j-i) \alpha - (\lfloor j \alpha
+\rfloor - \lfloor i \alpha
+        \rfloor)| &lt; \dfrac{1}{N}.\]</span> Letting <span
+class="math inline">\(1 \leq q = j - i \leq N,\)</span> and <span
+class="math inline">\(q = \lfloor j \alpha
+        \rfloor - \lfloor i \alpha \rfloor,\)</span> we get <span
+class="math display">\[|q \alpha - p| &lt; \dfrac{1}{N} \Rightarrow
+\left|\alpha -
+        \dfrac{p}{q}\right| &lt; \dfrac{1}{qN}.\]</span></p></li>
+<li><p>Assume the set of <span class="math inline">\(p, q\)</span>
+satisfying <span class="math display">\[\left|\alpha  -
+\dfrac{p}{q}\right| &lt; \dfrac{1}{Nq}\]</span> for any <span
+class="math inline">\(N\)</span> is finite. Then, consider the <span
+class="math inline">\((p&#39;, q&#39;)\)</span> tuple that minimizes
+<span class="math display">\[(p&#39;, q&#39;) = \text{argmin}_{p, q}
+\left|q\alpha - p\right|.\]</span></p>
+<p>Choose the smallest integer <span
+class="math inline">\(N&quot;\)</span> such that <span
+class="math display">\[N&#39; &gt;
+        \dfrac{1}{|q&#39;\alpha - p&#39;|}.\]</span> This satisfies
+<span class="math display">\[\dfrac{1}{N} &lt; \left|q&#39;\alpha -
+p&#39;\right|,\]</span> meaning for all <span class="math inline">\(p,
+q,\)</span> <span class="math display">\[|q\alpha - p| &gt;
+\dfrac{1}{N&#39;} \Rightarrow \left|\alpha -
+        \dfrac{p}{q}\right| &gt; \dfrac{1}{Nq},\]</span> which
+contradicts the existence of valid <span class="math inline">\(p,
+q\)</span> for any <span class="math inline">\(N.\)</span></p>
+<p>Therefore, the set of <span class="math inline">\(p, q\)</span> must
+be infinite, meaning there are infinitely many <span
+class="math inline">\(p, q\)</span> such that <span
+class="math display">\[\left | \alpha - \dfrac{p}{q} \right| &lt;
+\dfrac{1}{Nq}.\]</span> Since <span class="math inline">\(N \geq
+q,\)</span> <span class="math inline">\(1/ Nq \leq 1/q^2,\)</span> and
+thus there are infinitely many <span class="math inline">\(p, q\)</span>
+such that <span class="math display">\[\left|\alpha -
+\dfrac{p}{q}\right| &lt; \dfrac{1}{q^2}.\]</span></p></li>
+</ol></li>
+<li><p><strong>Black Diamond, 12</strong> Insight: we need to make the
+same argument for a single <span class="math inline">\(q\)</span> over
+multiple <span class="math inline">\(p,\)</span> implying we need the
+same <span class="math inline">\(j, i\)</span> over all <span
+class="math inline">\(\alpha_1, \ldots, \alpha_d.\)</span> Hence, we
+need to show that there exists some <span class="math inline">\(j,
+i\)</span> such that the largest pairwise distance between corresponding
+elements in the two sets <span class="math display">\[(\{j \alpha_1\},
+\{j\alpha_2\}, \ldots, \{j \alpha_d\}), (\{i
+    \alpha_1\}, \{i \alpha_2\} \ldots, \{i \alpha_d\})\]</span> is <span
+class="math inline">\(1/N.\)</span></p>
+<p>This corresponds exactly to the two points (treating LHS and RHS as a
+vector) being in the same unit cube.</p>
+<p>Thus, consider the <span class="math inline">\(N^d + 1\)</span>
+points <span class="math display">\[\mathbf{p}_k = (\{k\alpha_1\},
+\{k\alpha_2\}, \ldots, \{k\alpha_d\})
+    \in \mathbb [0, 1]^{d}, \qquad 0 \leq k \leq N^d.\]</span> Split
+<span class="math inline">\([0, 1]^d\)</span> into <span
+class="math inline">\(N^d\)</span> cubes of side length <span
+class="math inline">\(1 /N.\)</span> Then, by the pigeonhole principle
+there must be two indices <span class="math inline">\(i, j\)</span>
+(WLOG assume <span class="math inline">\(j &gt; i\)</span>) such that
+<span class="math display">\[\mathbf{p}_i, \mathbf{p}_j\]</span> are in
+the same unit cube.</p>
+<p>Thus, <span class="math display">\[|\{j \alpha_k\} - \{i\alpha_k\}|
+&lt; \dfrac{1}{N}\]</span> for all <span class="math inline">\(1 \leq k
+\leq d,\)</span> (not an equality because <span
+class="math inline">\(\alpha_k\)</span> is irrational). Equivalently,
+<span class="math display">\[|(j - i) \alpha_k - (\lfloor
+j\alpha_k\rfloor - \lfloor i
+    \alpha_k\rfloor)| &lt; 1/N.\]</span></p>
+<p>Let <span class="math inline">\(j - i = q,\)</span> and <span
+class="math inline">\(\lfloor j\alpha_k\rfloor - \lfloor
+    i\alpha_k\rfloor =p_k\)</span> for some <span
+class="math inline">\(k.\)</span> Then, we have <span
+class="math display">\[|q\alpha_k - p_k| &lt; \dfrac{1}{N}\]</span> for
+<span class="math inline">\(1 \leq q \leq N^d\)</span> and all <span
+class="math inline">\(1 \leq k \leq d\)</span> as required.</p>
+<p>Dividing both sides by <span class="math inline">\(q,\)</span> we can
+conclude <span class="math display">\[\left|\alpha_k -
+\dfrac{p_i}{q_i}\right| &lt; \dfrac{1}{qN}, \qquad
+    1 \leq i \leq d.\]</span></p></li>
+</ol>
+<h2 id="reflection">Reflection</h2>
+<p>For Blue Square 6, initially looked at all possible contiguous
+sequences, but realised here a collision didn’t really help if we define
+buckets on prime multiplicity parity, because you’re not guaranteed to
+have something in the bucket corresponding to even multiplicities.
+Instead, saw that if we have a collision in the same bucket, the
+division of the larger number with the smaller number will have prime
+multiplicities that are all even. From there, a contiguous sequence can
+be represented as a larger prefix divided by a smaller prefix, so the
+solution fell out.</p>
+		</main>
+	</body>
+</html>

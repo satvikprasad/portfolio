@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 4802: Homework 1</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 4802: Homework 1</h1>
+			<p class="work-meta">Converted from math4802/HW1.tex @ 9372607</p>
+<ol>
+<li><p><strong>Green Circle, 1</strong> To telescope, we write <span
+class="math inline">\(4k = (k+1)^2 - (k -1)^2,\)</span> yielding <span
+class="math display">\[\begin{align*}
+      \sum_{k = 1}^{n} k^3 &amp;= \sum_{k = 1}^{n} k^2
+      \left(\dfrac{(k+1)^2 - (k-1)^2}{4}\right) \\
+      &amp;= \frac{1}{4}\left(\sum_{k = 1}^{n} k^2(k+1)^2 - \sum_{k =
+      1}^{n}k^2(k-1)^2\right) \\
+      &amp;= \frac{1}{4}\left(\sum_{k = 1}^{n} k^2(k+1)^2 - \sum_{k =
+      0}^{n - 1}(k + 1)^2k^2\right) \\
+      &amp;= \dfrac{1}{4}\left(n^2(n+1)^2\right) \\
+      &amp;= \left (\dfrac{n(n+1)}{2} \right)^2 \\
+      &amp;= \left( \sum_{k = 1}^{n} k \right)^2,
+    
+\end{align*}\]</span> using the well-known closed form of <span
+class="math inline">\(1 + 2 + \ldots + n,\)</span> and thus <span
+class="math display">\[\begin{align*}
+      1^3 + 2^3 + 3^3 + \ldots  +n^3 = (1 + 2 + \ldots + n)^2
+    
+\end{align*}\]</span> as required.</p>
+<p>For a picture proof, we decompose a <span class="math inline">\(1 + 2
++ \ldots + n\)</span> sided square tile into the following stripe
+pattern:</p>
+<div class="center">
+<p><img class="work-figure" src="fig/4f0fa6ef078d363a.svg" alt="image" /></p>
+</div>
+<p>The area of the <span class="math inline">\(k\)</span>-th stripe is
+composed of <span class="math inline">\(k\)</span> tiles of side length
+<span class="math inline">\(k,\)</span> meaning the total area of <span
+class="math inline">\((1 + 2 + \ldots  + n)^2\)</span> can be written as
+<span class="math inline">\(\sum_{k = 1}^{n} k \cdot k^2 = \sum_{k =
+    1}^{n}k^3\)</span> as required.</p></li>
+<li><p><strong>Green Circle, 3</strong></p>
+<ol>
+<li><p>We prove this inductively. For <span class="math inline">\(n =
+1,\)</span> <span class="math display">\[\begin{align*}
+          F_1 = 1 = 2 - 1 = F_3 - 1,
+        
+\end{align*}\]</span> meaning the statement is true for <span
+class="math inline">\(n = 1.\)</span></p>
+<p>Now, assume this is true for <span class="math inline">\(1 \leq k
+\leq n,\)</span> where <span class="math inline">\(k, n\)</span> are
+integers.</p>
+<p>Then, we have <span class="math display">\[F_1 + F_2 + \ldots +
+F_{n+1} = F_{n + 2} - 1 + F_{n + 1} =
+        F_{n + 3} - 1,\]</span> meaning the statement is true for <span
+class="math inline">\(n + 1,\)</span> concluding our inductive step.</p>
+<p>Therefore, by strong induction, the statement is true.</p></li>
+<li><p>Base case: <span class="math inline">\(F_1^2 = 1^2 = 1 \cdot 1
+=  F_1 F_2.\)</span></p>
+<p>Inductive step: Assume true for <span class="math inline">\(1 \leq k
+\leq n,\)</span> <span class="math inline">\(n, k\)</span> integers.
+Then, <span class="math display">\[\begin{align*}
+          F_1^2 + F_2^2 + \ldots + F_{n+1}^2 &amp;= F_n F_{n + 1} + F_{n
++ 1}^2 \\
+          &amp;= F_{n + 1}(F_n + F_{n + 1}) \\
+          &amp;= F_{n + 2} F_{n + 1},
+        
+\end{align*}\]</span> concluding our inductive step.</p>
+<p>Picture proof of the inductive step (can also fill in recursively
+till <span class="math inline">\(F_0\)</span>):</p>
+<div class="center">
+<p><img class="work-figure" src="fig/099061cd99dac527.svg" alt="image" /></p>
+</div></li>
+</ol></li>
+<li><p><strong>Green Circle, 4</strong> Base case: <span
+class="math inline">\(8 = 3 + 5,\)</span> <span class="math inline">\(9
+= 3(3),\)</span> <span class="math inline">\(10 = 2(5).\)</span></p>
+<p>Inductive step: Assume true for all integers <span
+class="math inline">\(k\)</span> where <span class="math inline">\(8
+\leq k
+    \leq n - 1\)</span> for some integer <span class="math inline">\(n
+&gt; 10.\)</span> Since <span class="math inline">\(n &gt; 10,\)</span>
+<span class="math inline">\(n - 3
+    \geq 8,\)</span> meaning <span class="math inline">\(n - 3\)</span>
+lies within the range of the inductive hypothesis.</p>
+<p>Then, <span class="math display">\[\underbrace{n - 3}_{8 \leq n -3
+\leq n - 1} = 3a + 5b\]</span> for some non-negative integers <span
+class="math inline">\(a, b,\)</span> implying <span
+class="math inline">\(n = 3(a + 1) +
+    5b.\)</span> Thus, <span class="math inline">\(a&#39; = a +
+1\)</span> and <span class="math inline">\(b&#39; = b\)</span> are
+non-negative integers such that <span class="math inline">\(n = 3a&#39;
++ 5b&#39;,\)</span> concluding our inductive step.</p>
+<p>Thus, every integer <span class="math inline">\(n \geq 8\)</span> can
+be written in such a form.</p>
+<p>To find the largest integer that cannot be expressed as <span
+class="math inline">\(4a + 7b\)</span> for <span
+class="math inline">\(a, b\)</span> non-negative, notice that if we have
+a series of <span class="math inline">\(4\)</span> consecutive integers
+that can be expressed in this form, all subsequent integers can be
+expressed in this form via similar inductive reasoning.</p>
+<p>Let <span class="math inline">\(k + 1, k + 2, \ldots k + 4\)</span>
+denote the smallest <span class="math inline">\(k\)</span> for which
+<span class="math inline">\(k + 1, \ldots, k + 4\)</span> can be written
+in this form. Then, since <span class="math inline">\(k\)</span> is the
+smallest such integer, <span class="math inline">\(k\)</span> cannot be
+written in this form (otherwise <span class="math inline">\(k, k +1,
+\ldots, k + 3\)</span> would be a lesser contiguous streak). Every
+integer <span class="math inline">\(n \geq k + 1\)</span> can be
+expressed as <span class="math inline">\(4a + 7b\)</span> for
+non-negative integers <span class="math inline">\(a, b,\)</span> meaning
+<span class="math inline">\(k\)</span> must necessarily be the largest
+integer that cannot be written in that form.</p>
+<p>In increasing order, integers that can be expressed in such a form
+are <span class="math display">\[0, 4, 7, 11, 12, 14, 15, 16,
+\underbrace{18, 19, 20,
+    21}_{k +1 , \ldots k + 4}.\]</span> Hence, <span
+class="math inline">\(17\)</span> is the largest number that can’t be
+expressed as <span class="math inline">\(4a + 7b\)</span> for
+non-negative integers <span class="math inline">\(a,
+b.\)</span></p></li>
+<li><p><strong>Blue Square, 6</strong> We proceed via induction. For
+<span class="math inline">\(n = 1,\)</span> <span
+class="math display">\[\dfrac{1}{2} \leq \dfrac{1}{\sqrt{3 +
+1}},\]</span> meaning it is true for <span class="math inline">\(n =
+1.\)</span></p>
+<p>Let us assume the statement is true for <span class="math inline">\(n
+= k \geq 1,\)</span> for integer <span class="math inline">\(k.\)</span>
+Then, <span class="math display">\[\begin{align*}
+      \prod_{r = 1}^{k} \dfrac{2r - 1}{2r} \leq \dfrac{1}{\sqrt{3k +
+1}},
+    
+\end{align*}\]</span> meaning <span class="math display">\[\prod_{r =
+1}^{ k+ 1} \dfrac{2r - 1}{2r} \leq \dfrac{2k + 1}{(2k
+    + 2)\sqrt{3k + 1}}.\]</span></p>
+<p>Assume for the sake of contradiction that <span
+class="math display">\[\begin{align*}
+      \dfrac{2k + 1}{(2k + 2)\sqrt{3k + 1}} &gt; \dfrac{1}{\sqrt{3k +
+4}}.
+    
+\end{align*}\]</span> Then, this implies <span
+class="math display">\[\begin{align}
+      \dfrac{(2k+1)^2}{(2k+2)^2}  &gt; \dfrac{3k + 1}{3k + 4}
+      \Rightarrow (2k + 1)^2(3k+4) &gt; (3k+1)(2k+2)^2, \label{bsq6}
+    
+\end{align}\]</span> yielding <span class="math display">\[(4k^2 + 4k +
+1)(3k + 4) &gt; 4(k^2 + 2k + 1)(3k + 1),\]</span> or equivalently, <span
+class="math display">\[12k^3 + 28k^2 + 19k + 4 &gt; 12k^3 + 28k^2 + 20k
++ 4 \Rightarrow 19k &gt; 20k,\]</span> implying <span
+class="math inline">\(19 &gt; 20\)</span> (since <span
+class="math inline">\(k \geq 1\)</span>). This is a contradiction, and
+hence <span class="math display">\[\dfrac{2k + 1}{(2k + 2)\sqrt{3k + 1}}
+\leq \dfrac{1}{\sqrt{3k + 4}},\]</span> meaning <span
+class="math display">\[\prod_{r = 1}^{ k+ 1} \dfrac{2r - 1}{2r} \leq
+\dfrac{1}{\sqrt{3(k+1) + 1}},\]</span> concluding our inductive step.
+<span class="math inline">\(\therefore\)</span> T by induction.</p>
+<p>Trying <a href="#bsq6" data-reference-type="eqref"
+data-reference="bsq6">[bsq6]</a> with different coefficients, we get
+<span class="math display">\[(2k + 1)^2(mk + 4) &gt; 4(mk + 1)(k +
+1)^2,\]</span> which expands out to <span class="math display">\[4mk^3 +
+(4m + 16)k^2 + (m + 16)k + 4 &gt; 4mk^3 + (8m + 4)k^2 + (4m + 8)k +
+4,\]</span> or equivalently, <span class="math display">\[(12 - 4m)k^2 +
+(8 - 3m)k &gt; 0.\]</span> Dividing by <span class="math inline">\(k
+&gt; 0,\)</span> we get <span class="math display">\[(12 - 4m)k + 8 - 3m
+&gt; 0,\]</span> which is only vacuously false if <span
+class="math display">\[\begin{align*}
+      12k  + 8 - (3 + 4k)m \leq 0 \Rightarrow m \geq \dfrac{12k +
+      8}{3 + 4k} &amp;= \dfrac{(4k + 3) \cdot 3 - 1}{4k + 3} \\
+      &amp;= 3- \dfrac{1}{4k + 3}
+    
+\end{align*}\]</span> for all <span class="math inline">\(k &gt;
+0,\)</span> requiring <span class="math inline">\(m \geq 3\)</span> to
+derive a contradiction during the inductive step.</p></li>
+<li><p>We prove that every integer hvae such a representation, and that
+such a representation is unique. We prove this via induction. Base case:
+<span class="math inline">\(N = 0\)</span> has a unique representation
+given by <span class="math inline">\(\epsilon_i = 0.\)</span></p>
+<p>Assume that all integers <span class="math inline">\(0 \leq k \leq N
+- 1\)</span> have a unique representation of that form, for some integer
+<span class="math inline">\(N\)</span>. Let <span
+class="math inline">\(n_0 = N \bmod 3.\)</span></p>
+<ul>
+<li><p>If <span class="math inline">\(n_0 = 2,\)</span> then <span
+class="math inline">\(0 \leq \dfrac{N + 1}{3} \leq N - 1\)</span> since
+<span class="math inline">\(N \geq 2,\)</span> and thus <span
+class="math inline">\(\dfrac{N + 1}{3} \in \mathbb Z\)</span> is in the
+range of our inductive hypothesis. Thus, <span
+class="math display">\[\begin{align*}
+          \dfrac{N + 1}{3} = \sum_{i \geq 0} \epsilon_i 3^{i}
+          \Rightarrow N &amp;= -1 + \sum_{i \geq 1}\epsilon_{i - 1}
+3^{i}  \\
+          &amp;= \sum_{i \geq 1} \delta_i 3^i,
+        
+\end{align*}\]</span> where <span class="math inline">\(\delta_0 =
+-1,\)</span> <span class="math inline">\(\delta_k = \epsilon_{k -
+1}\)</span> for all <span class="math inline">\(k &gt;
+0.\)</span></p></li>
+<li><p>Otherwise, if <span class="math inline">\(n_0 \in \{0,
+1\},\)</span> <span class="math inline">\(0 \leq
+        \underbrace{\lfloor N/3}_{= (N - n_0)/3}\rfloor \leq N -
+1,\)</span> and thus we have <span class="math display">\[\begin{align*}
+          \dfrac{N - n_0}{3}  = \sum_{i \geq 0}\epsilon_i 3^i,
+        
+\end{align*}\]</span> meaning <span
+class="math display">\[\begin{align*}
+          N = n_0 + \sum_{i \geq 1}\epsilon_{i - 1}3^i = \sum_{i \geq
+          0} \delta _i 3^i,
+        
+\end{align*}\]</span> where <span class="math inline">\(\delta_0 =
+n_0,\)</span> <span class="math inline">\(\delta_i = \epsilon_{i -1
+}.\)</span></p></li>
+</ul>
+<p>In either case, we can write <span class="math inline">\(N\)</span>
+in the required form, meaning such a representation exists. Conversely,
+assume that such a representation is not unique.</p>
+<ul>
+<li><p>For <span class="math inline">\(n_0 = 2,\)</span> this means we
+have two unique representations <span class="math display">\[\sum_{i
+\geq 0} \alpha_i 3^i, \qquad \sum_{i \geq 0} \beta_i 3^i,\]</span> where
+at least one <span class="math inline">\(\alpha_k \neq \beta_k.\)</span>
+Since <span class="math inline">\(N \equiv 2
+        \mod 3,\)</span> <span class="math inline">\(\alpha_0 = \beta_0
+= -1.\)</span> Then, <span class="math display">\[(N + 1)/3 = \sum_{i
+\geq 0} \alpha_{i + 1} 3^{i} = \sum_{i
+        \geq 0} \beta_{i + 1}3^{i}.\]</span> Since <span
+class="math inline">\((N + 1)/ 3\)</span> must have a unique
+representation, <span class="math inline">\(\alpha_{k} =
+\beta{k}\)</span> for all <span class="math inline">\(k \geq 1\)</span>
+but <span class="math inline">\(\alpha_0 =
+        \beta_0.\)</span> This contradicts our assumption, meaning <span
+class="math inline">\(N\)</span> has a unique representation.</p></li>
+<li><p>Similarly, for <span class="math inline">\(n_0 \in \{0,
+1\},\)</span> we need <span class="math inline">\(\alpha_0  =
+        \beta_0 = n_0,\)</span> meaning <span
+class="math display">\[\begin{align*}
+          (N - n_0 )/ 3 = \sum_{i \geq 0} \alpha_{i+ 1} 3^{i} =
+          \sum_{i \geq 0} \beta_{i + 1} 3^i.
+        
+\end{align*}\]</span> Using the same argument, this requires <span
+class="math inline">\(\alpha_k = \beta_k\)</span> for all <span
+class="math inline">\(k \geq 1\)</span> and <span
+class="math inline">\(\alpha_0 = \beta_0 = n_0,\)</span> meaning via
+contradiction <span class="math inline">\(N\)</span> must have a unique
+representation.</p></li>
+</ul>
+<p>Thus, in all cases <span class="math inline">\(N\)</span> has a
+unique representation in the given form, concluding our inductive
+step.</p>
+<p><span class="math inline">\(\therefore\)</span> by strong induction,
+all integers <span class="math inline">\(N \geq 0\)</span> has a unique
+representation in such a form. For negative integers <span
+class="math inline">\(N,\)</span> <span
+class="math inline">\(-N\)</span> has a unique representation, and thus
+<span class="math inline">\(N\)</span> has representation given by <span
+class="math inline">\(\epsilon_k^{&#39;} = -\epsilon_k,\)</span> where
+<span class="math inline">\(\epsilon_k\)</span> describes the rep. for
+<span class="math inline">\(-N.\)</span></p></li>
+<li><p><strong>Black Diamond, 11</strong> For our inductive step, notice
+that <span class="math display">\[S_{n + 1} = S_n - \dfrac{1}{n + 1} +
+\dfrac{1}{2n + 1} +
+    \dfrac{1}{2n + 2}.\]</span> Hence, we need some positive <span
+class="math inline">\(f(n)\)</span> such that <span
+class="math display">\[\frac{3}{4} - f(n) - \dfrac{1}{n + 1} +
+\dfrac{1}{2n + 1} +
+    \dfrac{1}{2n + 2}  &lt; \dfrac{3}{4} - f(n+ 1).\]</span>
+Equivalently, we need <span class="math display">\[\begin{align*}
+      f(n + 1) - f(n) &lt; \dfrac{1}{n + 1} - \dfrac{1}{2n + 2} -
+      \dfrac{1}{2n + 1}  &amp;= \dfrac{1}{2n + 2} - \dfrac{1}{2n + 1}.
+    
+\end{align*}\]</span> To make things telescope, let’s aim for a stricter
+requirement, namely <span class="math display">\[f(n + 1) - f(n) \leq
+\dfrac{1}{2n + 2} - \dfrac{1}{2n} &lt;
+    \dfrac{1}{2n + 2} - \dfrac{1}{2n + 1} \Rightarrow f(n) - f(0) =
+    \dfrac{1}{2n + 2},\]</span> which is satisfied by <span
+class="math display">\[f(n) = \dfrac{1}{2n + 2}.\]</span></p>
+<p>For a base case, consider <span class="math inline">\(S_3 = 1/4 + 1/5
++ 1/6 = 37/60 &lt; 5/8.\)</span></p>
+<p>Then, assume the statement is true for an integer <span
+class="math inline">\(3 \leq n.\)</span> Thus, <span
+class="math display">\[S_n \sum_{i = n+1}^{2n} \dfrac{1}{i} &lt;
+\dfrac{3}{4} - \dfrac{1}{2n + 2}.\]</span> Therefore, we know <span
+class="math display">\[\begin{align*}
+      s_{n + 1} = \sum_{i = n + 2}^{2n + 2} \dfrac{1}{i} &amp;&lt;
+      \dfrac{3}{4} - \dfrac{1}{2n + 2} + \dfrac{1}{2n + 2} +
+      \dfrac{1}{2n + 1} - \dfrac{1}{n + 1} \\
+      &amp;= \frac{3}{4} + \dfrac{1}{2n + 1} - \dfrac{1}{n + 1}.
+    
+\end{align*}\]</span></p>
+<p>Assume for the sake of contradiction that <span
+class="math display">\[\dfrac{1}{x + 1} - \dfrac{1}{2x + 1} &lt;
+\dfrac{1}{2x + 4}\]</span> for integers <span class="math inline">\(x
+\geq 3.\)</span> Then, <span class="math display">\[\begin{align*}
+      \dfrac{x}{(x+1)(2x+1)} &lt; \dfrac{1}{2x + 4} \Rightarrow 2x^2 +
+      4x &lt; 2x^2 + 3x + 1,
+    
+\end{align*}\]</span> implying <span class="math display">\[x &lt;
+1,\]</span> which is a contradiction. As a result, we know <span
+class="math display">\[\dfrac{1}{2n + 1} - \dfrac{1}{n + 1} \leq -
+\dfrac{1}{2n + 4}\]</span> since <span class="math inline">\(n \geq
+3,\)</span> meaning <span class="math display">\[S_{n + 1} &lt;
+\frac{3}{4} - \dfrac{1}{2n + 4},\]</span> concluding our inductive
+step.</p>
+<p><span class="math inline">\(\therefore\)</span> by induction, for
+<span class="math inline">\(n \geq 3,\)</span> <span
+class="math inline">\(S_n &lt; 3/4 - 1/(2n +
+    4) &lt; 3/4.\)</span> For <span class="math inline">\(n = 1,
+2\)</span> <span class="math inline">\(S_1 = 1/2 &lt; 3/4\)</span> and
+<span class="math inline">\(S_2 = 7/12 &lt;
+    9/12 = 3/4,\)</span> meaning for all integers <span
+class="math inline">\(n \geq 1,\)</span> <span
+class="math display">\[\dfrac{1}{n + 1} + \dfrac{1}{n + 2} + \ldots +
+\dfrac{1}{2n} &lt; \dfrac{3}{4}.\]</span></p></li>
+<li><p><strong>Black Diamond, 12</strong></p>
+<ol>
+<li><p>Consider an <span class="math inline">\(n + 2\)</span>-gon.
+Consider any arbitrary partitioning <span
+class="math inline">\(P\)</span> of this into triangles formed by
+non-intersecting diagonals, and focus on a specific edge <span
+class="math inline">\(e.\)</span></p>
+<p>Edge <span class="math inline">\(e\)</span> must be including in the
+partitioning, and there are <span class="math inline">\(n\)</span>
+unique such triangles within the <span class="math inline">\(n +
+2\)</span>-gon formed by diagonals that have edge <span
+class="math inline">\(e.\)</span> Going clockwise, label <span
+class="math inline">\(T_1\)</span> the triangle with edge <span
+class="math inline">\(e\)</span> and vertex <span
+class="math inline">\(v_1,\)</span> <span
+class="math inline">\(T_2\)</span> the triangle with edge <span
+class="math inline">\(e\)</span> and vertex <span
+class="math inline">\(v_2,\)</span> all the way up to vertex <span
+class="math inline">\(n.\)</span></p>
+<p>Triangle <span class="math inline">\(T_k\)</span> splits the <span
+class="math inline">\(n + 2\)</span>-gon into the triangle itself, a
+<span class="math inline">\(k + 1\)</span>-gon (a <span
+class="math inline">\((k -1) + 2\)</span>-gon), and an <span
+class="math inline">\(n + 2 -
+        k\)</span>-gon (a <span class="math inline">\((n - k) +
+2\)</span>-gon).</p>
+<p>Fixing <span class="math inline">\(e\)</span>, every partitioning can
+be expressed as a selection on <span class="math inline">\(T_k,\)</span>
+and a partitioning on the induced polygons. Conversely, every selection
+on <span class="math inline">\(T_k\)</span> and a partitioning on the
+induced polygons selects a single partitioning of the <span
+class="math inline">\(n + 2\)</span>-gon, meaning this is a
+bijection.</p>
+<p>Hence, the number of valid partitionings is <span
+class="math display">\[T_n = \sum_{k = 1}^{n} T_{k - 1} T_{n - k } =
+\sum_{k = 0}^{n
+        - 1} T_{k} T_{n - k -1}.\]</span></p></li>
+<li><p>We proceed via induction. For <span class="math inline">\(n =
+0,\)</span> <span class="math inline">\(T_0 = 1 =
+        \frac{1}{1} {0 \choose 0}.\)</span></p>
+<p>Now, assume this is true for all integers <span
+class="math inline">\(0 \leq k \leq n -
+        1,\)</span> where <span class="math inline">\(n \geq 1.\)</span>
+Then, we have <span class="math display">\[\begin{align*}
+          T_n &amp;= \sum_{k = 0}^{n-1}T_{k} T_{n - k - 1} \\
+        
+\end{align*}\]</span> This is the <span
+class="math inline">\(n-1\)</span>-th coefficient of the polynomial
+described by <span class="math display">\[\left(\sum_{k = 0}^{n-1}
+T_kx^k\right)^2 = \left( \sum_{k =
+        0}^{n-1} \dfrac{x^k}{k + 1} {2k \choose k} \right)^2.\]</span>
+Hence, we need to find the <span class="math inline">\(n - 1\)</span>-th
+coefficient of <span class="math display">\[f(x) = \left
+(\underbrace{\sum_{k \geq  0} {2k \choose k}
+        \dfrac{x^k}{k + 1}}_{g(x)}\right)^2.\]</span></p>
+<p>Since <span class="math display">\[(xg(x))&#39; = \sum_{k \geq 0} {2k
+\choose k}x^k,\]</span> consider the Maclaurin expansion for <span
+class="math display">\[(1+x)^{\alpha}\]</span> for real <span
+class="math inline">\(\alpha,\)</span> yielding the series <span
+class="math display">\[\sum_{k \geq 0} \dfrac{\alpha(\alpha - 1) \ldots
+(\alpha -k +
+        1)}{k!} x^{\alpha - k}.\]</span> Setting <span
+class="math inline">\(\alpha = 1/2,\)</span> we get <span
+class="math display">\[\begin{align*}
+          (1 + x)^{-1/2}
+          &amp;= \sum_{k \geq 0} \dfrac{(-1)(-3)(-5) \cdots (-(2k -
+          1))}{2^k \, k!} x^k \\
+          &amp;= \sum_{k \geq 0} \dfrac{(-1)^{k} \, 1 \cdot 3 \cdots (2k
+          - 1)}{2^k \, k!} x^k \\
+          &amp;= \sum_{k \geq 0} \dfrac{(-1)^k \, (2k)!}{2^k \, k! \cdot
+          2^k \, k!} x^k \\
+          &amp;= \sum_{k \geq 0} \dfrac{(-1)^k}{4^k} \binom{2k}{k} x^k
+        
+\end{align*}\]</span> Setting <span class="math inline">\(x =
+-4k,\)</span> we get <span class="math display">\[\dfrac{1}{\sqrt{1-4x}}
+= \sum_{k \geq 0} {2k \choose k} x^k,\]</span> meaning <span
+class="math inline">\((xg(x))&#39; = \dfrac{1}{\sqrt{1 - 4x}}.\)</span>
+Thus, <span class="math display">\[\begin{align*}
+          xg(x) = -\frac{1}{2}\sqrt{1 - 4x} + C.
+        
+\end{align*}\]</span> At <span class="math inline">\(x = 0,\)</span>
+<span class="math inline">\(-1/2 + C = 0,\)</span> meaning we have <span
+class="math display">\[\begin{align*}
+          g(x) = \frac{1}{2x}(1 - \sqrt{1 - 4x})
+        
+\end{align*}\]</span> on <span class="math inline">\(x \neq 0, |x| \leq
+1,\)</span> i.e., <span class="math display">\[\begin{align*}
+          f(x) &amp;= \dfrac{1}{2x^2} \left(
+            1 - 2x -  \sqrt{1-4x}
+          \right) \\
+          &amp;= \frac{1}{2x^2} (2xg(x) - 2x) = \dfrac{g(x) - 1}{x} \\
+          &amp;= x^{-1}\left (\sum_{k \geq 0} {2k \choose
+k}\dfrac{x^k}{k
+          + 1} -1\right) \\
+          &amp;= \sum_{k \geq 0} {2(k + 1) \choose k + 1} \dfrac{x^{k +
+1}}{k+2},
+        
+\end{align*}\]</span> whose <span class="math inline">\(n -
+1\)</span>-th coefficient is <span class="math display">\[\dfrac{{2n
+\choose n}}{n +
+        1}.\]</span> Therefore, <span class="math inline">\(T_n = {2n
+\choose n }/(n+1),\)</span> concluding our inductive step.</p></li>
+<li><p>Since <span class="math inline">\(T_n\)</span> is an integer,
+<span class="math inline">\({2n \choose n} = T_n(n + 1),\)</span> where
+<span class="math inline">\(T_n\)</span> is an integer, meaning <span
+class="math inline">\(n + 1 \mid {2n \choose n}.\)</span></p></li>
+</ol></li>
+<li><p><strong>Black Diamond, 13</strong> We have a sequence of <span
+class="math inline">\(n\)</span> integers <span
+class="math inline">\(x_1, \ldots x_n\)</span> whose sum is <span
+class="math inline">\(1.\)</span> Let <span
+class="math inline">\(S_k\)</span> be the rightmost least partial sum of
+the unshifted sequence, given by <span
+class="math display">\[\begin{align*}
+      S_k = \sum_{i =1}^{k} x_i.
+    
+\end{align*}\]</span> Then, we know <span
+class="math display">\[\begin{align*}
+      \sum_{i = k + 1}^{n} x_i = 1 - S_k.
+    
+\end{align*}\]</span></p>
+<p>Then consider the sequence <span class="math display">\[\{x_{k + 1},
+x_{k + 2}, \ldots,
+    x_{n}, x_1, \ldots, x_k\}.\]</span> Let the partial sums of this
+sequence be denoted by <span class="math inline">\(S&#39;.\)</span> If
+an arbitrary <span class="math inline">\(i\)</span>-the of the first
+<span class="math inline">\(n - k\)</span> partial sums are
+non-positive, then <span class="math inline">\(S_{k + i} = S_k +
+S&#39;_i \leq S_k,\)</span> contradicting the minimality of <span
+class="math inline">\(S_k,\)</span> since <span
+class="math inline">\(k\)</span> is the largest such minimal index.</p>
+<p>Additionally, if <span class="math inline">\(S_j&#39;
+\leq  0\)</span> for <span class="math inline">\(j &gt; n - k,\)</span>
+then <span class="math display">\[\begin{align*}
+      1 - S_k + S_{j - (n - k)} \leq  0,
+    
+\end{align*}\]</span> meaning <span
+class="math display">\[\begin{align*}
+      S_{j - (n-k)} \leq S_k - 1,
+    
+\end{align*}\]</span> which also contradicts the minimality of <span
+class="math inline">\(S_k.\)</span></p>
+<p>Hence, none of the partial sums of this modified sequence is
+negative, meaning there exists a cyclic shift of such a sequence with
+all partial sums non-negative.</p></li>
+<li><p><strong>Black Diamond, 14</strong> We prove existence via
+induction, fixing <span class="math inline">\(m.\)</span> For <span
+class="math inline">\(n = 1,\)</span> a sequence of length <span
+class="math inline">\(m + 1\)</span> has two cases:</p>
+<ul>
+<li><p>There is an increasing subsequence of length <span
+class="math inline">\(2,\)</span> in which the statement is trivially
+true,</p></li>
+<li><p>Otherwise, <span class="math inline">\(x_{k + 1} &lt;
+x_k\)</span> for all valid indices <span
+class="math inline">\(k,\)</span> meaning the sequence is strictly
+decreasing and the sequence itself is a decreasing subsequence of length
+<span class="math inline">\(m + 1.\)</span></p></li>
+</ul>
+<p>Hence, the statement is true for <span class="math inline">\(n =
+1.\)</span></p>
+<p>Assume T for all <span class="math inline">\(1 \leq n \leq k -
+1.\)</span> Consider the subsequence <span
+class="math inline">\(\mathcal K&#39;\)</span> of length <span
+class="math display">\[mk + 1,\]</span> where we are appending on <span
+class="math inline">\(m\)</span> distinct real numbers. If there is a
+decreasing subsequence of length <span class="math inline">\(k +
+1,\)</span> then the statement is T for <span class="math inline">\(n =
+k.\)</span></p>
+<p>Hence, assume we don’t have a decreasing subsequence of length <span
+class="math inline">\(k
+    + 1.\)</span> We must inductively show that in this case there is
+some increasing subsequence of length <span class="math inline">\(m +
+1\)</span> instead.</p>
+<p>Consider all subsequences of length <span
+class="math inline">\(k\)</span> in <span class="math inline">\(\mathcal
+K&#39;.\)</span> Denote <span class="math inline">\(\mathcal
+S_0\)</span> the first (leftmost starting) of these subsequences, <span
+class="math inline">\(\mathcal S_1\)</span> the next leftmost, etc.
+Denote <span class="math inline">\(N\)</span> to be the number of such
+subsequences. We have two cases:</p>
+<ul>
+<li><p>If <span class="math inline">\(N &lt; m + 1,\)</span> remove the
+first element of all <span class="math inline">\(\mathcal
+        S_i\)</span> from <span class="math inline">\(\mathcal
+K&#39;.\)</span> This leaves a sequence of length <span
+class="math inline">\(\geq m(k -1) + 1,\)</span> and we can apply our
+inductive hypothesis to an arbitrary length <span
+class="math inline">\(m(k-1) + 1\)</span> subsequence. Call such a
+sequence <span class="math inline">\(\mathcal K.\)</span> Notice that
+<span class="math inline">\(\mathcal K\)</span> cannot contain a
+decreasing subsequence of length <span class="math inline">\(k,\)</span>
+since we removed the first element of all such subsequences from <span
+class="math inline">\(\mathcal K&#39;,\)</span> and <span
+class="math inline">\(\mathcal K&#39;\)</span> contained no longer
+subsequences.</p>
+<p>Thus, by our inductive hypothesis <span
+class="math inline">\(\mathcal K\)</span> must contain an increasing
+subsequence of length <span class="math inline">\(m + 1,\)</span>
+meaning <span class="math inline">\(\mathcal K&#39;\)</span> does
+too.</p></li>
+<li><p>Otherwise, <span class="math inline">\(N \geq m + 1.\)</span> In
+this case, consider the first element of all such <span
+class="math inline">\(\mathcal S_i,\)</span> denoted <span
+class="math inline">\(a_i.\)</span> If <span class="math inline">\(a_i
+&gt; a_j\)</span> for some <span class="math inline">\(j &gt;
+i,\)</span> then we can construct a decreasing subsequence of length
+<span class="math inline">\(k + 1,\)</span> which is a contradiction.
+Thus, <span class="math inline">\(\{a_i\}\)</span> is an increasing
+subsequence of length <span class="math inline">\(\geq m + 1,\)</span>
+meaning we can find an increasing subsequence of length <span
+class="math inline">\(m + 1\)</span> in <span
+class="math inline">\(\mathcal K&#39;\)</span></p></li>
+</ul>
+<p>In all cases, we can construct either an increasing subsequence of
+length <span class="math inline">\(m + 1\)</span> in <span
+class="math inline">\(\mathcal K&#39;,\)</span> or a decreasing
+subsequence of length <span class="math inline">\(k + 1,\)</span>
+concluding our inductive hypothesis.</p>
+<p><span class="math inline">\(\therefore\)</span> by induction, a
+sequence of distinct real numbers of length <span
+class="math inline">\(mn + 1\)</span> contains either an increasing
+subsequence of length <span class="math inline">\(m\)</span> or a
+decreasing subsequence of length <span class="math inline">\(n +
+1.\)</span></p>
+<p>Now, we prove that this is the smallest such length by constructing a
+sequence of length <span class="math inline">\(mn\)</span> that violates
+the constraints, i.e., must contain neither an increasing subsequence of
+length <span class="math inline">\(m + 1,\)</span> or a decreasing
+subsequence of length <span class="math inline">\(n + 1.\)</span></p>
+<p>WLOG, assume <span class="math inline">\(m \leq n.\)</span> Define
+<span class="math inline">\(N_i = \{i + 1, i + 2, \ldots, i +
+m\},\)</span> and consider the sequence constructed as <span
+class="math display">\[\mathcal S = \{N_n; N_{m -1}; \ldots;
+N_{1}\}.\]</span> Since for <span class="math inline">\(j &gt;
+i,\)</span> all the elements in <span
+class="math inline">\(N_{j}\)</span> are less than the elements in <span
+class="math inline">\(N_{i},\)</span> the longest increasing subsequence
+is length <span class="math inline">\(m.\)</span> Additionally, since
+<span class="math inline">\(N_k\)</span> is increasing for any <span
+class="math inline">\(k,\)</span> any decreasing subsequence must have
+at most one element in each <span class="math inline">\(N_k,\)</span>
+meaning <span class="math inline">\(n\)</span> is the upper bound on the
+length of a decreasing subsequence. Hence, we’ve constructed <span
+class="math inline">\(\mathcal S\)</span> such that it has no increasing
+subsequence of length <span class="math inline">\(m + 1,\)</span> and no
+decreasing subsequence of length <span class="math inline">\(n +
+1.\)</span></p>
+<p>If otherwise, we had <span class="math inline">\(m \geq n,\)</span>
+we could similarly construct decreasing <span
+class="math inline">\(M_i,\)</span> and append those together for a
+similar argument.</p>
+<p>Thus, length <span class="math inline">\(mn + 1\)</span> is the
+smallest length to guarantee that a sequence composed of unique real
+numbers contains an increasing subsequence of length <span
+class="math inline">\(m + 1\)</span>, or a decreasing subsequence of
+length <span class="math inline">\(n + 1.\)</span></p></li>
+<li><ol>
+<li><p><strong>Note: should specify positive <span
+class="math inline">\(a_1, \ldots, a_n\)</span>.</strong> For our base
+case, <span class="math inline">\(a_1 \geq 1.\)</span> Now, assume this
+statement is true for an integer <span class="math inline">\(n \geq
+1.\)</span> Then, consider <span class="math inline">\(a_1,
+        \ldots, a_{n + 1}\)</span> with product <span
+class="math inline">\(1.\)</span></p>
+<p>Apply the hypothesis to the <span class="math inline">\(n\)</span>
+elements <span class="math display">\[\{\sqrt[n]{a_k} \cdot a_i : i \neq
+k\},\]</span> where <span class="math inline">\(a_k &gt; 0,\)</span>
+yielding <span class="math display">\[\begin{align*}
+          \sqrt[n]{a_k} \left(
+            S - a_k
+          \right) \geq n,
+        
+\end{align*}\]</span> meaning <span
+class="math display">\[\begin{align*}
+          S \geq \dfrac{n}{\sqrt[n]{a_k}} + a_k.
+        
+\end{align*}\]</span></p>
+<p>Consider the function <span class="math inline">\(f: \mathbb R^{+}
+\to \mathbb R\)</span> defined as <span class="math display">\[f(t)  =
+\dfrac{n}{t} + t^n .\]</span></p>
+<p>Differentiating, we get <span class="math display">\[\begin{align*}
+          f&#39;(t) = \dfrac{nt^{n + 1} - n}{t^2},
+        
+\end{align*}\]</span> which is minimized when <span
+class="math inline">\(t = 1.\)</span> Since <span
+class="math inline">\(f&#39;&#39;(t) =
+        n(n-1)t^{n-2} + 2nt^{-2},\)</span> we have <span
+class="math inline">\(f&#39;&#39;(1) = n(n-1) + 2n =
+        n^2 + n \geq 2,\)</span> meaning this is a local minimum.
+Therefore, <span class="math inline">\(S \geq f(1) = n + 1\)</span> as
+required for our inductive step.</p></li>
+<li><p>For arbitrary <span class="math inline">\(a_1, \ldots,
+a_n,\)</span> let <span class="math inline">\(b_i =
+        \dfrac{a_i}{\sqrt[n]{a_1 a_2 \cdot a_n}},\)</span> and thus the
+product of <span class="math inline">\(b_1, \ldots, b_n\)</span> is 1.
+As a result, we can deduce <span class="math display">\[\begin{align*}
+          \dfrac{a_1}{\sqrt[n]{a_1 a_2 \ldots a_n}} +
+          \dfrac{a_2}{\sqrt[n]{a_1 a_2 \ldots a_n}} + \ldots +
+          \dfrac{a_n}{\sqrt[n]{a_1 a_2 \ldots a_n}} \geq n,
+        
+\end{align*}\]</span> meaning <span
+class="math display">\[\begin{align*}
+          \dfrac{a_1 + \ldots + a_n}{n} \geq \sqrt[n]{a_1 a_2 \ldots
+a_n}
+        
+\end{align*}\]</span> as required.</p></li>
+<li><p>The Cauchy route is fairly intuitive, since it makes sense that
+proving <span class="math inline">\(n \to 2n\)</span> is tractable, and
+proving <span class="math inline">\(n
+        \to n - 1\)</span> requires a substitution for <span
+class="math inline">\(x_n\)</span> in terms of the other elements, but
+requires a different form of induction (forward-backward).</p>
+<p>This route requires a large jump to proving the subset of cases where
+their product is <span class="math inline">\(1\)</span> (essentially a
+change of variables), but the induction becomes more
+straightforward.</p></li>
+</ol></li>
+</ol>
+		</main>
+	</body>
+</html>

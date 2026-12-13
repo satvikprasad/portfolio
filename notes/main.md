@@ -17,3 +17,4 @@ My running ideas are scattered throughout [[idea/idea.md]]. Not really that stru
 - linear algebra: [[math3406/math3406.md]]
 - diff eq: [[math2552/math2552.md]]
 - problem solving: [[math4802/math4802.md]]
+- homework write-ups: [/brain/work](/brain/work/index.html)

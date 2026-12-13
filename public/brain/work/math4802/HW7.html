@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 4802: Homework 7</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 4802: Homework 7</h1>
+			<p class="work-meta">Converted from math4802/HW7.tex @ 9372607</p>
+<h2 id="green-circle">Green Circle</h2>
+<ol>
+<li><p>Apply AM-GM to the sequence of numbers <span
+class="math inline">\(1, 2, \ldots, n,\)</span> yielding <span
+class="math display">\[\dfrac{1 + 2+ \ldots + n}{n} &gt;
+\sqrt[n]{n!},\]</span> since <span class="math inline">\(1 \neq 2 \neq 3
+\neq \ldots \neq n,\)</span> or equivalently, <span
+class="math display">\[\dfrac{n + 1}{2}&gt; \sqrt[n]{n!} \Rightarrow n!
+&lt;
+    \left(\dfrac{n+1}{2}\right)^{n}\]</span>a for all integers <span
+class="math inline">\(n \geq 2.\)</span> 0◻</p></li>
+<li><p>Fix <span class="math inline">\(S = 2(ab + bc + ac).\)</span>
+Then, by AM-GM we know <span class="math display">\[S \geq 6\sqrt[3]{a^2
+b^2 c^2} = 6{V^{2/3}},\]</span> with equality when <span
+class="math inline">\(ab = bc = ac,\)</span> i.e., <span
+class="math inline">\(a = b = c.\)</span> Hence, <span
+class="math display">\[V \leq (S/6)^{3/2},\]</span> and when the prism
+is a cube, we have <span class="math display">\[V = \left(\dfrac{S}{6}
+\right)^{3/2}.\]</span> 0◻</p></li>
+<li><p>Notice that for any <span class="math inline">\(a, b, c &gt;
+0,\)</span> we have <span class="math display">\[(a + b + c)(a^{-1} +
+b^{-1} + c^{-1}) = 3 + \dfrac{a}{b} +
+    \dfrac{b}{a} + \dfrac{a}{c} + \dfrac{c}{a} + \dfrac{b}{c} +
+\dfrac{b}{c}.\]</span> By AM-GM, <span class="math inline">\(a/b + b/a
+\geq 2,\)</span> meaning the above is <span class="math inline">\(\geq 3
++ 3(2) = 9.\)</span></p>
+<p>Thus, we know that <span class="math display">\[[(a +b) + (b + c) +
+(c +a)]\left(\dfrac{1}{a + b} + \dfrac{1}{b +
+    c} + \dfrac{1}{c + a}\right) \geq 9.\]</span> Our left hand side
+reduces to <span class="math display">\[(a  + b + c)\left(
+      \dfrac{1}{a + b}  + \dfrac{1}{b  + c} + \dfrac{1}{c + a}
+    \right) \geq \dfrac{9}{2}.\]</span> Distributing, we get <span
+class="math display">\[3 + \dfrac{c}{a + b} + \dfrac{a}{b+c} +
+\dfrac{b}{c + a} \geq 9/2
+    \Rightarrow \dfrac{a}{b + c} + \dfrac{b}{ c + a} + \dfrac{c}{a + b}
+\geq 3/2\]</span> as required. 0◻</p>
+<p>If <span class="math inline">\(a, b, c\)</span> are sides of a
+triangle, we have <span class="math display">\[a \leq b + c, \ b \leq a
++ c, \ c \leq a + b.\]</span></p>
+<p>Thus, we get <span class="math display">\[b + c, a + b, a + c \geq (a
++ b+ c)/ 2,\]</span> meaning <span class="math display">\[T \leq 2( a+
+b+ c)/(a+b+c) = 2\]</span> as required. 0◻</p></li>
+</ol>
+<h2 id="blue-square">Blue Square</h2>
+<ol>
+<li><p>For <span class="math inline">\(a, b, c &gt; 0\)</span> we know
+that <span class="math display">\[\begin{align*}
+      a^4 + b^4 &amp;\geq 2a^2b^2 \\
+      b^4 + c^4 &amp;\geq 2b^2c^2 \\
+      c^4 + a^4 &amp;\geq 2c^2a^2,
+    
+\end{align*}\]</span> meaning <span
+class="math display">\[\begin{align*}
+      a^4 + b^4 +c ^4 \geq a^2b^2 + b^2c^2 + c^2 a^2.
+    
+\end{align*}\]</span> Equivalently, we have <span
+class="math display">\[a^4 + b^4  + c^4 \geq \dfrac{a^4 + b^4 + c^4 +
+a^2b^2 + b^2 c^2 +
+    a^2 c^2}{2}.\]</span> Then, applying AM-GM yields <span
+class="math display">\[\begin{align*}
+      a^4 + b^2 c^2 &amp;\geq 2a^2bc \\
+      b^4 + c^2 a^2 &amp;\geq 2b^2ca \\
+      c^4 + a^2 b^2 &amp;\geq 2c^2ab,
+    
+\end{align*}\]</span> and hence <span class="math display">\[a^4 + b^4 +
+c^4 \geq a^2bc + ab^2 c + abc^2 = abc( a +b + c)\]</span> as required.
+0◻</p></li>
+<li><p>Assume <span class="math inline">\(a, b &gt; 0.\)</span> Consider
+<span class="math inline">\(P(\sqrt{ab})^2.\)</span> We RTP <span
+class="math inline">\(P(\sqrt{ab})^2 \leq P(a)P(b).\)</span> We have
+<span class="math display">\[P(\sqrt{ab}) = \sum_{j = 0}^{d}
+\sqrt{c_j}a^{j/2} \cdot \sqrt{c_j}b^{j/2}.\]</span> Apply Cauchy
+Schwartz to <span class="math display">\[\{\sqrt{c_j} a^{j/2}\}_{j =
+0}^{d},  \ \{\sqrt{c_j} b^{j/2}\}_{j = 0}^{d},\]</span> yielding <span
+class="math display">\[P(\sqrt{ab})^2 \leq \left (\sum_{j =0}^{d} c_j
+a^j\right) \left (
+      \sum_{j = 0}^{d} c_j b^{j}
+    \right) = P(a) P(b).\]</span> Thus, rooting both sides (since both
+sides are non-negative), we get <span
+class="math display">\[P(\sqrt{ab})  \leq \sqrt{P(a) P(b)}\]</span> as
+required. 0◻</p></li>
+<li><p>Consider lines <span class="math inline">\(\ell_i\)</span> drawn
+from <span class="math inline">\(P\)</span> to each vertex of the
+polygon, and lines <span class="math inline">\(t_i\)</span> drawn from
+<span class="math inline">\(P\)</span> to the closest point along each
+side.</p>
+<div class="center">
+<p><img src="img/img.png" style="width:30.0%" alt="image" /></p>
+</div>
+<p>This creates <span class="math inline">\(2n\)</span> angles subtended
+between <span class="math inline">\(t_i, \ell_i\)</span> and <span
+class="math inline">\(\ell_{i - 1}, t_i.\)</span> Label the length of
+the opposite side of the triangle formed by <span
+class="math inline">\(t_i, \ell_i\)</span> as <span
+class="math inline">\(a_i.\)</span> Then, <span
+class="math display">\[\tan\left(\dfrac{a_i}{|t_i|}\right) =
+    \tan\left(\dfrac{a_i}{x_i}\right) = \angle t_i\ell_i,\]</span> and
+similarly, <span class="math display">\[\tan\left(\dfrac{1 -
+a_i}{|t_i|}\right) = \tan\left(\dfrac{1 -
+    a_i}{x_i}\right) = \angle \ell_{i-1} t_i.\]</span> Hence, summing
+over all such angles, we get <span class="math display">\[2\pi = \sum_{i
+= 1}^{n} \tan\left(\dfrac{a_i}{x_i}\right) +
+    \tan\left(\dfrac{1-a_i}{x_i}\right).\]</span> Now, since <span
+class="math inline">\(\tan x &lt; x\)</span> for all <span
+class="math inline">\(x &gt; 0,\)</span> and either <span
+class="math inline">\(a_i &gt;0\)</span> or <span
+class="math inline">\(1 - a_i &gt; 0,\)</span> we get <span
+class="math display">\[2\pi &lt; \sum_{i = 1} ^{n} a_i/x_i + (1-a_i)/
+x_i = \sum_{i =
+    1}^{n} \dfrac{1}{x_i}\]</span> as required. 0◻</p></li>
+</ol>
+<h2 id="black-diamond">Black Diamond</h2>
+<ol>
+<li><p>Rearranging, we get <span class="math display">\[a^3 + b^3 + c^3
++3abc - a^2(b+c) - b^2(a+c) - c^2(a+b) \overset{?}{\geq }0.\]</span> We
+can factor the left hand side as <span class="math display">\[S =
+a(a-b)(a-c)  + b(b-a)(b-c) + c(c- a)(c-b).\]</span> WLOG, assume <span
+class="math inline">\(a \geq b \geq c.\)</span> Then, we can write <span
+class="math inline">\(S\)</span> as <span class="math display">\[S =
+a(a-b)(a-c) - b(a-b)(b-c) + c(a-c)(b-c).\]</span></p>
+<ul>
+<li><p>If <span class="math inline">\(a = b,\)</span> then we have <span
+class="math inline">\(S = c(a-c)(b-c)\)</span> which is composed of
+terms <span class="math inline">\(\geq 0,\)</span> and thus <span
+class="math inline">\(S \geq 0.\)</span></p></li>
+<li><p>Otherwise, factoring <span class="math inline">\(a -b\)</span>
+yields <span class="math display">\[S =
+\underbrace{(a-b)}_{&gt;0}[a(a-c) - b(b-c)] +
+        \underbrace{c(a-c)(b-c)}_{\geq 0}&gt;\]</span> Since <span
+class="math inline">\(a &gt; b,\)</span> we know <span
+class="math inline">\(a(a-c) &gt; b(b-c),\)</span> and thus <span
+class="math inline">\(S &gt; 0.\)</span></p></li>
+</ul>
+<p>In either case, we get <span class="math inline">\(S \geq 0,\)</span>
+meaning <span class="math display">\[a^3 + b^3 + c^3 + 3abc \geq a^2 (b+
+c) + b^2 (c + a) + c^2 (a+b)\]</span> as required. 0◻</p>
+<p>For equality, we need <span class="math inline">\(a= b\)</span> and
+<span class="math display">\[S= c(a-c)(b-c)= 0,\]</span> since in the
+second case we never have equality.</p>
+<p>Hence, we have <span class="math inline">\(a = b\)</span> and <span
+class="math inline">\(c = 0\)</span>, or <span class="math inline">\(a =
+b= c.\)</span> Thus, by symmetry in the general case, we need <span
+class="math inline">\(a = b= c,\)</span> or any two variables equal, and
+the third <span class="math inline">\(0.\)</span> 0◻</p></li>
+<li><p>Taking both sides to the power of <span
+class="math inline">\(p,\)</span> we get <span
+class="math display">\[\sum_{i = 1}^{n}x_i^p \times \left(
+      \sum_{i = 1}^{n} y_i^q
+    \right)^{p/q} \overset{?}{\geq} \left(\sum_{i = 1}^{n}
+x_iy_i\right)^{p},\]</span> or equivalently, <span
+class="math display">\[\sum_{i = 1}^{n}x_i^p \left(
+      \sum_{i = 1}^{n} y_i^q
+    \right)^{1/q} \overset{?}{\geq} \left(\sum_{i = 1}^{n}
+    x_i\dfrac{y_i}{\sum_{i = 1}^{n} y_i^q}\right)^{p}.\]</span> To get
+weights that sum to <span class="math inline">\(1\)</span>, we write
+<span class="math display">\[\sum_{i = 1}^{n}x_i^p \left(
+      \sum_{i = 1}^{n} y_i^q
+    \right)^{1/q} \overset{?}{\geq} \left(\sum_{i = 1}^{n}
+    \dfrac{x_i}{y_i^{q-1}}\dfrac{y_i^{q-1}}{\sum_{i = 1}^{n}
+y_i^q}\right)^{p}.\]</span></p>
+<p>Thus, we apply Jensen’s to <span
+class="math inline">\(x_i/y_i^{q-1}\)</span> with weights <span
+class="math display">\[y_i^{q}/\sum_{i = 1}^{n}y_i^q.\]</span> Since
+<span class="math inline">\(x^p\)</span> is convex, we have <span
+class="math display">\[\sum_{i = 1}^{n} \dfrac{y_i^q}{\sum_{i =
+1}^{n}y_i^q}
+    \dfrac{x_i^p}{y_i^{qp - p}} \geq \left[\sum_{i = 1}^{n}
+      \dfrac{y_i^q}{\sum_{i = 1}^{n}y_i^q} \left(
+        \dfrac{x_i}{y_i^{q-1}}
+    \right)\right]^{p}.\]</span> Since <span class="math inline">\(1/p +
+1/q = 1,\)</span> we know <span class="math inline">\(p + q =
+qp,\)</span> meaning <span class="math inline">\(q + p - pq
+    = 0,\)</span> and hence the left hand side simplifies to <span
+class="math display">\[\dfrac{1}{\sum_{i = 1}^{n}y_i^q}\sum_{i = 1}^{n}
+x_i^p \geq
+    \left(\sum_{i = 1}^{n} x_i y_i\right)^p \cdot
+    \left(\dfrac{1}{\sum_{i = 1}^{n} y_i^q}\right)^{p}.\]</span>
+Rearranging, we have <span class="math display">\[\left(\sum_{i =
+1}^{n}y_i^q \right)^{p-1}  \sum_{i = 1}^{n} x_i^p
+    \geq \left(\sum_{i = 1}^{n} x_i y_i\right)^p.\]</span> Taking both
+sides to the power of <span class="math inline">\(1/p,\)</span> we have
+<span class="math display">\[\left(
+      \sum_{i = 1}^{n} x_i^p
+    \right)^{1/p} \left(\sum_{i = 1}^{n}y_i^q\right)^{1-1/p} \geq
+    \sum_{i = 1}^{n} x_i y_i.\]</span> Since <span
+class="math inline">\(1 - 1/p = 1/q,\)</span> we finally have <span
+class="math display">\[\left(
+      \sum_{i = 1}^{n} x_i^p
+    \right)^{1/p} \left(\sum_{i = 1}^{n}y_i^q\right)^{1/q} \geq
+    \sum_{i = 1}^{n} x_i y_i\]</span> as required. 0◻</p></li>
+</ol>
+<h2 id="reflection">Reflection</h2>
+<p>Had a plausible bound applying Jensen’s to <span
+class="math inline">\(x^p\)</span> to weights <span
+class="math inline">\(1/n,\)</span> with a <span
+class="math inline">\(n^{1/p + 1/q}\)</span> term reducing to <span
+class="math inline">\(1,\)</span> but this was too loose and resulted in
+RTP <span class="math display">\[\sum_{i = 1}^{n} x_i \times \sum_{i =
+1}^{n} y_i \geq n\sum_{i = 1}^{n} x_iy _i\]</span> which is not true in
+the general case.</p>
+<p>Required rearranging the statement and spotting the most natural
+selection for the weights and terms for Jensen’s, and proceding from
+there.</p>
+		</main>
+	</body>
+</html>

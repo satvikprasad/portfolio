@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 3235: Homework 5</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 3235: Homework 5</h1>
+			<p class="work-meta">Converted from math3235/HW5.tex @ 9372607</p>
+<ol>
+<li><p><span class="math inline">\(X \sim \text{Binomial}(N, p)\)</span>
+is a sum of <span class="math inline">\(N\)</span> Bernoulli trials with
+probability <span class="math inline">\(p\)</span> of success, yielding
+generating function <span class="math display">\[G_X(s) = (1-p +
+ps)^N.\]</span></p>
+<ol>
+<li><p>Since <span class="math inline">\(\mathbb E[X] =
+G_X&#39;(1),\)</span> we get <span class="math display">\[G_X&#39;(s) =
+Np(1-p + ps)^{N-1} \Rightarrow \mathbb E[X] = Np.\]</span> Similarly,
+since <span class="math inline">\(\mathbb E[X^2] - \mathbb E[X] =
+G_X&#39;&#39;(1),\)</span> we get <span class="math display">\[N(N-1)
+p^2 = \mathbb E[X^2] - Np \Rightarrow \mathbb E[X^2] =
+        N^2p^2 - Np^2 + Np,\]</span> and <span
+class="math inline">\(\text{Var}\,X = N^2p^2 - Np^2 + Np - N^2p^2 =
+Np(1-p)\)</span> as required.</p></li>
+<li><p>The probability that <span class="math inline">\(X\)</span> is
+even can be computed from <span class="math display">\[\frac{G_X(1) +
+G_X(-1)}{2},\]</span> since odd exponents cancel out. Thus, <span
+class="math display">\[\mathbb P(X \equiv 0 \pmod 2) = \dfrac{1^N +
+(1-2p)^N}{2} =
+        \dfrac{1 + (1-2p)^N}{2}.\]</span></p></li>
+<li><p>Use roots of unity such that <span class="math inline">\(\omega^2
++ \omega + 1 = 0.\)</span></p></li>
+</ol></li>
+<li><p>We have random variable <span class="math inline">\(X\)</span>
+with generating function <span class="math inline">\(G_X(s).\)</span>
+Consider <span class="math inline">\(Y = kX\)</span> for some positive
+integer <span class="math inline">\(k.\)</span> Then, <span
+class="math display">\[G_{Y}(s) = \mathbb E[s^{kX}] = \mathbb E[(s^k)^X]
+= G_X(s^k).\]</span></p>
+<p>Similarly, if <span class="math inline">\(Z = X + k,\)</span> then
+<span class="math display">\[G_Z(s) = \mathbb E[s^{X + k}] = s^k \mathbb
+E[s^X] = s^k G_X(s)\]</span> as required. 0◻</p></li>
+<li><p>The generating function for <span
+class="math inline">\(u_n\)</span> is given by <span
+class="math display">\[\begin{align*}
+      U(s) = \sum_{k = 0}^{\infty} \mathbb P(X &gt; n) s^k &amp;=
+\sum_{k =
+      0}^{\infty} \sum_{j = k + 1}^{\infty} \mathbb P(X = j) s^k \\
+      &amp;=\sum_{j = 1}^{\infty} \mathbb P(X = j) \sum_{k = 0}^{j - 1}
+s^k \\
+      &amp;= \sum_{j =1 }^\infty{} \mathbb P(X = j) \dfrac{s^{j} - 1}{s
+- 1} \\
+      &amp;= \dfrac{1}{s-1} \sum_{j = 1}^{\infty} \mathbb P(X =j) s^j -
+      \dfrac{1}{s-1} \mathbb P(X &gt; 0) \\
+      &amp;= \dfrac{1}{s-1} (G_X(s) - \mathbb P(X = 0)) - \dfrac{1}{s-1}
+      \mathbb P(X &gt; 0) \\
+      &amp;= \dfrac{1}{s-1} G_X(s) - \dfrac{1}{s-1},
+    
+\end{align*}\]</span> or equivalently, <span
+class="math display">\[(1-s) U(s) = 1 - G_X(s).\]</span> 0◻</p></li>
+<li><p>Let <span class="math inline">\(X\)</span> be the random variable
+that describes the total number of successes in <span
+class="math inline">\(N\)</span> turns. Hence, <span
+class="math inline">\(X\)</span> will be the sum of <span
+class="math inline">\(N\)</span> random variables describing the total
+number of successes in 1 turn. Let this random variable be <span
+class="math inline">\(Y.\)</span> Then, <span
+class="math display">\[G_Y(s) = \sum_{k = 0}^{\infty} p^{k} (1-p) s^{k}
+= \dfrac{1-p}{1-ps}.\]</span> Thus, <span class="math display">\[G_X(s)
+= \dfrac{(1-p)^N}{(1-sp)^N}.\]</span></p>
+<p>To find the mean, we get <span class="math display">\[\begin{align*}
+      G&#39;_X(s) = \dfrac{pN(1-p)^{N}}{(1-sp)^{N + 1}} \Rightarrow
+      \mathbb E[X] = \dfrac{Np}{1-p}
+    
+\end{align*}\]</span> as required.</p>
+<p>Differentiating a second time, we get <span
+class="math display">\[G_X&#39;&#39;(s) =
+\dfrac{p^2N(N+1)(1-p)^{N}}{(1-sp)^{N+2}} \Rightarrow
+    \mathbb E[X^2] - \mathbb E[X] =  p^2 N(N+1) (1-p)^{-2},\]</span>
+meaning <span class="math display">\[\mathbb E[X^2] = p^2N(N+1)
+(1-p)^{-2} + Np(1-p)^{-1},\]</span> i.e., <span
+class="math display">\[\begin{align*}
+      \text{Var}\, X &amp;= p^2N(N+1)(1-p)^{-2} + Np(1-p)^{-1} -
+N^2p^2(1-p)^{-2} \\
+      &amp;= p^2N(1-p)^{-2} + Np(1-p)^{-1} \\
+      &amp;= \dfrac{Np}{(1-p)^2}
+    
+\end{align*}\]</span> as required. 0◻</p></li>
+<li><ol>
+<li><p>From 1a), the answer is <span class="math inline">\(\mathbb E[X]
+= np\)</span> and <span class="math inline">\(\text{Var}\, X =
+np(1-p).\)</span></p></li>
+<li><p>From 1b), the answer is <span class="math display">\[\dfrac{1 +
+(1-2p)^{n}}{2}.\]</span></p></li>
+<li><p>Consider <span class="math display">\[\dfrac{G_X(1) + G_X(\omega)
++ G_X(\omega^2)}{3}\]</span> where <span class="math inline">\(\omega^3
+= 1, \omega \in \mathbb C \setminus \{1\}.\)</span> Since <span
+class="math inline">\(\omega^2 + \omega + 1 = 0,\)</span> only terms
+where <span class="math inline">\(k \equiv 0 \pmod
+    3\)</span> survive, meaning the above is <span
+class="math inline">\(\mathbb P(3 \mid X).\)</span></p>
+<p>Substituting, we get <span class="math display">\[\mathbb P(3 \mid X)
+= \dfrac{1 + (1 -p + p\omega)^{n} + (1-p +
+    p\omega^2)^n}{3}.\]</span> Since <span
+class="math display">\[\omega^2 = \bar \omega,\]</span> we get <span
+class="math display">\[\begin{align*}
+      (1 - p + p\omega)^n + (1- p + p \omega^2)^n &amp;= (1- p +
+      p\omega)^n + (1 - p + p \bar\omega)^n \\
+      &amp;=2 \Re (q  + p\omega)^n.
+    
+\end{align*}\]</span> Taking <span class="math inline">\(\omega = (-1 +
+\sqrt3 i)/2,\)</span> we get <span class="math display">\[1 - p +
+p\omega = 1 - \dfrac{3p}{2} + \dfrac{p\sqrt{3}}{2} i.\]</span> Hence,
+<span class="math display">\[|1 - p + p \omega| = \sqrt{\left(1 -
+\dfrac{3p}{2}\right)^2 +
+    \dfrac{3p^2}{4}} = \sqrt{1 - 3p + 3p^2}.\]</span> Let <span
+class="math display">\[\theta = \arg\left(1 - \dfrac{3p}{2} +
+\dfrac{p\sqrt3}{2} i\right),\]</span> so that <span
+class="math inline">\(1 - p + p\omega = \sqrt{1 - 3p + 3p^2}\,
+e^{i\theta}\)</span> and, by De Moivre’s theorem, <span
+class="math display">\[(1 - p + p\omega)^n = \left(1 - 3p +
+3p^2\right)^{n/2} e^{in\theta}.\]</span> Taking real parts, <span
+class="math display">\[\Re (1 - p + p\omega)^n = \left(1 - 3p +
+3p^2\right)^{n/2} \cos(n\theta).\]</span> Therefore, <span
+class="math display">\[\mathbb P(3 \mid X) = \dfrac{1 + 2\left(1 - 3p +
+    3p^2\right)^{n/2} \cos(n\theta)}{3}.\]</span> 0◻</p></li>
+</ol></li>
+</ol>
+		</main>
+	</body>
+</html>

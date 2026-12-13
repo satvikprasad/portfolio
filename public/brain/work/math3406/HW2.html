@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 3406: Homework 2</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 3406: Homework 2</h1>
+			<p class="work-meta">Converted from math3406/HW2.tex @ 9372607</p>
+<h2 id="writing-proofs">Writing Proofs</h2>
+<ol>
+<li><p>Let <span class="math inline">\(U^{\infty}\)</span> denote <span
+class="math display">\[\bigcap_{\alpha \in S}
+    U_{\alpha}.\]</span> We now need to prove it is closed under scalar
+addition, scalar multiplication, and contains the additive identity.</p>
+<ul>
+<li><p>Consider <span class="math inline">\(f \in U^{\infty}\)</span>
+and <span class="math inline">\(g \in U^{\infty}.\)</span> By
+definition, this means <span class="math inline">\(f, g \in
+U_{\alpha}\)</span> for all <span class="math inline">\(\alpha
+        \in S.\)</span> Since <span
+class="math inline">\(U_{\alpha}\)</span> is a subspace, <span
+class="math inline">\(f + g\)</span> is also in <span
+class="math inline">\(U_{\alpha},\)</span> meaning <span
+class="math inline">\(f + g \in U_{\alpha}\)</span> for all <span
+class="math inline">\(\alpha
+        \in S.\)</span> Thus, by the definition of <span
+class="math inline">\(U^{\infty},\)</span> <span class="math inline">\(f
++ g \in
+        U^{\infty},\)</span> meaning <span
+class="math inline">\(U^{\infty}\)</span> is closed under
+addition.</p></li>
+<li><p>Consider an arbitrary <span class="math inline">\(f \in
+U^{\infty}.\)</span> Then, <span class="math inline">\(f \in
+        U_{\alpha}\)</span> for all <span class="math inline">\(\alpha
+\in S.\)</span> Since <span class="math inline">\(U_\alpha\)</span> is
+closed under scalar multiplication, <span class="math display">\[\lambda
+f \in
+        U_\alpha\]</span> for all <span class="math inline">\(\alpha \in
+S,\)</span> meaning by definition <span class="math inline">\(\lambda f
+\in U^{\infty},\)</span> and hence <span
+class="math inline">\(U^{\infty}\)</span> is closed under scalar
+multiplication.</p></li>
+<li><p><span class="math inline">\(0,\)</span> the additive identity of
+<span class="math inline">\(V,\)</span> must be contained in <span
+class="math inline">\(U_\alpha\)</span> for all <span
+class="math inline">\(\alpha \in S\)</span> since <span
+class="math inline">\(U_\alpha\)</span> is a subspace, meaning by
+definition <span class="math inline">\(0 \in
+U^{\infty}.\)</span></p></li>
+<li><p>Finally, since <span class="math inline">\(U_{\alpha}\)</span> is
+a subset of <span class="math inline">\(V,\)</span> by the definition of
+the intersection, <span class="math inline">\(U^{\infty}\)</span> is a
+subset of <span class="math inline">\(V.\)</span></p></li>
+</ul>
+<p>Thus, because <span class="math inline">\(U^{\infty}\)</span>
+satisfies the above criteria, it is a subspace of <span
+class="math inline">\(V.\)</span></p></li>
+<li><p>Counterexample: <span class="math inline">\(V = \mathbb
+R^{2},\)</span> <span class="math inline">\(U = \{(x, 0) : x \in
+    \mathbb R \},\)</span> <span class="math inline">\(V_1 = \{(x, y) :
+y = -x\},\)</span> and <span class="math inline">\(V_2 = \{(x, y) :
+    y=x\}.\)</span> This is because <span
+class="math inline">\(U\)</span> and <span
+class="math inline">\(V_1\)</span> have a direct sum of <span
+class="math inline">\(V\)</span>, <span class="math inline">\(U\)</span>
+and <span class="math inline">\(V_2\)</span> have a direct sum <span
+class="math inline">\(V,\)</span> but <span class="math inline">\(V_1
+\neq V_2.\)</span></p></li>
+<li><p>Since <span class="math inline">\(v_1, v_2, v_3, v_4\)</span>
+span <span class="math inline">\(V,\)</span> we know that for all <span
+class="math inline">\(v
+    \in V,\)</span> there exists <span class="math inline">\(\lambda_i
+\in \mathbb F\)</span> such that <span
+class="math display">\[\begin{align*}
+      \lambda_1 v_1 + \lambda_2 v_2 + \lambda_3 v_3 + \lambda_4 v_4 = v.
+    
+\end{align*}\]</span> Then, consider <span class="math inline">\(\mu_1,
+\ldots, \mu_4 \in \mathbb F\)</span> such that <span
+class="math display">\[\begin{align*}
+      v_0 = \mu_1 (v_1 - v_2) + \mu_2(v_2 -v _3) + \mu_3(v_3 - v_4) +
+\mu_4 v_4.
+    
+\end{align*}\]</span> Distributing, we get <span
+class="math display">\[\begin{align*}
+      v_0 = \mu_1 v_1 + (\mu_2 - \mu_1)v_2 + (\mu_3 - \mu_2) v_3 +
+      (\mu_4 - \mu_3) v_4
+    
+\end{align*}\]</span></p>
+<p>Consider an arbitrary <span class="math inline">\(v \in V\)</span>
+defined by a linear combination of <span class="math inline">\(v_1, v_2,
+\ldots, v_4\)</span> with coefficients <span
+class="math inline">\(\lambda_1,
+    \lambda_2, \ldots, \lambda_4.\)</span> Then, for <span
+class="math inline">\(v = v_0,\)</span> there exist coefficients <span
+class="math inline">\(\mu\)</span> <span
+class="math display">\[\begin{align*}
+      \mu_1 = \lambda_1, \qquad   \mu_2 = \lambda_2 + \lambda_1,
+      \qquad \mu_3 = \lambda_3 + \lambda_2 + \lambda_1, \qquad \mu_4
+      = \lambda_1 + \lambda_2 + \lambda_3 + \lambda_4
+    
+\end{align*}\]</span> are coefficients such that <span
+class="math display">\[\begin{align*}
+      \mu_1(v_1 - v_2)  + \mu_2(v_2 - v_3) + \mu_3 (v_3 - v_4) + \mu_4
+v_4 = v.
+    
+\end{align*}\]</span> Therefore, by definition <span
+class="math inline">\(\text{span}\{v_1 - v_2, v_2 -v_3, v_3 -
+    v_4, v_4\} = V\)</span> as required.</p></li>
+<li><p>No, since <span class="math inline">\(1 - i = -i(1 + i),\)</span>
+meaning <span class="math inline">\(\{1 - i, 1 + i\}\)</span> are not
+linearly independent over <span class="math inline">\(\mathbb
+C.\)</span></p>
+<p>To prove that they’re linearly independent over <span
+class="math inline">\(\mathbb R,\)</span> assume they are not linearly
+independent, i.e there is a <span class="math inline">\(\lambda
+    \in \mathbb R\)</span> such that <span class="math inline">\((1 - i)
+= \lambda (1 + i).\)</span> Then, <span
+class="math display">\[\begin{align*}
+      \lambda = \dfrac{1 -i}{1 + i} = (1 - i)^2 / 2 = -i \not \in
+\mathbb R,
+    
+\end{align*}\]</span> which is a contradiction. Thus, <span
+class="math inline">\(\{1 + i, 1 - i\}\)</span> are linearly independent
+on <span class="math inline">\(\mathbb R.\)</span></p></li>
+<li><p>False, consider the list <span class="math inline">\(\{v_1, v_2\}
+= \{\langle 1,
+    0\rangle, \langle 0, 1\rangle\}\)</span> and <span
+class="math inline">\(\{w_1, w_2\} = \{\langle 0,
+    1\rangle, \langle 1, 0 \rangle\}\)</span> on <span
+class="math inline">\(\mathbb R^2.\)</span> The lists themselves are
+linearly independent, but <span class="math inline">\(\{v_1 + w_1, v_2 +
+    w_2\} = \{\langle 1, 1 \rangle, \langle 1, 1 \rangle\}\)</span> is
+not linearly independent, since <span
+class="math display">\[\begin{align*}
+      \langle 1, 1\rangle - \langle 1, 1\rangle = \mathbf{0}.
+    
+\end{align*}\]</span></p></li>
+</ol>
+<h2 id="evaluating-proofs">Evaluating Proofs</h2>
+<p>When we have <span class="math inline">\(\lambda(a_1 v_1 + a_2 v_2 +
+\ldots + a_m v_m) = 0,\)</span> either <span
+class="math inline">\(\lambda = 0\)</span> or <span
+class="math inline">\(a_1 v_1 + \ldots + a_m v_m,\)</span> so we can’t
+immediately conclude that <span class="math inline">\(a_1 v_1 + \ldots +
+a_m v_m = 0.\)</span></p>
+<h2 id="using-computers">Using Computers</h2>
+<div class="center">
+<p><img src="img/Screenshot_2026-09-02_at_4.26.06_pm.png"
+style="width:90.0%" alt="image" /></p>
+</div>
+<p>The claim is true. Assume we have linearly independent <span
+class="math inline">\(v_1, v_2,
+\ldots, v_n \in V,\)</span> and <span class="math inline">\(w \in
+V\)</span> such that <span class="math inline">\(v_1 + w, \ldots, v_n +
+w\)</span> are not linearly independent. Then, there are some <span
+class="math inline">\(\lambda_i\)</span> not all <span
+class="math inline">\(0\)</span> such that <span
+class="math display">\[\begin{align*}
+  \lambda_1 (v_1 + w) + \lambda_2(v_2 + w) + \ldots + \lambda_n (v_n
+  + w) &amp;= 0 \\ \Rightarrow \lambda_1 v_1 + \lambda_2 v_2 + \ldots
+  \lambda_n v_n + (\lambda_1 + \ldots + \lambda _n) w &amp;= 0,
+\end{align*}\]</span> meaning <span
+class="math display">\[\begin{align*}
+  w = -\dfrac{\lambda_1 v_1 + \lambda_2 v_2 + \ldots + \lambda_n
+  v_n}{\underbrace{\lambda_1 + \lambda_2 + \ldots + \lambda_n}_{\neq 0}}
+.
+\end{align*}\]</span> Letting <span class="math inline">\(\mu_i =
+-\dfrac{\lambda_i}{\lambda_1 + \ldots +\lambda_n},\)</span> where there
+is at least one <span class="math inline">\(\mu_i\)</span> that is
+non-zero, we see that <span class="math display">\[\begin{align*}
+  w = \mu_1 v_1 + \ldots + \mu_n v_n,
+\end{align*}\]</span> meaning <span class="math inline">\(w\)</span> is
+in the span of <span class="math inline">\(v_1, \ldots,
+v_n.\)</span></p>
+		</main>
+	</body>
+</html>

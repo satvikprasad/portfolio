@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 3406: Homework 3</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 3406: Homework 3</h1>
+			<p class="work-meta">Converted from math3406/HW3.tex @ 9372607</p>
+<h2 id="writing-proofs">Writing Proofs</h2>
+<ol>
+<li><p>We prove that <span class="math inline">\(\mathbb
+F^{\infty}\)</span> is infinite dimensional by proving that any basis of
+<span class="math inline">\(\mathbb F^{\infty}\)</span> cannot have a
+finite number of elements. Note that the <span
+class="math inline">\(0\)</span> vector of <span
+class="math inline">\(\mathbb
+    F^{\infty}\)</span> is the sequence consisting of all zeroes (zero
+of <span class="math inline">\(\mathbb F\)</span>), since by our
+definition of addition, <span class="math inline">\(0 + a = a\)</span>
+for any sequence <span class="math inline">\(a,\)</span> and a sequence
+<span class="math inline">\(0\)</span> satisfying <span
+class="math inline">\((0)_i = 0
+    \in \mathbb F.\)</span></p>
+<p>For the sake of contradiction, assume we have some basis of <span
+class="math inline">\(\mathbb F^{\infty}\)</span> with length <span
+class="math inline">\(n\)</span>, <span class="math inline">\(b_1, b_2,
+\ldots, b_n \in
+    \mathbb F^{\infty}.\)</span></p>
+<p>Consider the <span class="math inline">\(n + 1\)</span> sequences
+<span class="math inline">\(a_1, \ldots, a_{n + 1}\)</span> defined by
+<span class="math display">\[(a_{i})_j =
+    \begin{cases}
+      0 &amp; i \neq j,  \\
+      1  &amp; i = j
+    \end{cases}\]</span> for <span class="math inline">\(1 \leq i \leq n
++ 1,\)</span> <span class="math inline">\(j \geq 1.\)</span></p>
+<p>Assume for the sake of contradiction that this set of vectors is
+linearly dependent. Therefore, we can conclude there exist <span
+class="math inline">\(\mu_1, \ldots, \mu_{n+1} \in \mathbb F\)</span>
+such that <span class="math display">\[\mu_1 a_1 + \mu_2 a_2 + \ldots +
+\mu_{n+1} a_{n+1} = (\mu_1,
+    \mu_2, \ldots, \mu_{n + 1}, 0, 0 \ldots) = \mathbf{0},\]</span> and
+<span class="math inline">\((\mu_1, \ldots, \mu_{n + 1}) \neq 0 \in
+\mathbb F^{n + 1}.\)</span></p>
+<p>Since <span class="math inline">\(\mathbb F^{\infty}\)</span> is a
+vector space, it has a unique zero vector. Thus, <span
+class="math inline">\((\mu_1, \ldots, \mu_{n + 1}, 0, \ldots)\)</span>
+is composed of only <span class="math inline">\(0\)</span> entries,
+meaning <span class="math inline">\((\mu_1, \ldots, \mu_{n +
+    1}) = 0 \in \mathbb F^{n + 1},\)</span> which is a contradiction.
+Hence, <span class="math inline">\(a_1, \ldots, a_{n + 1}\)</span> are
+linearly independent.</p>
+<p>However, the length of a linearly independent list is at most the
+length of a spanning list. Since <span class="math inline">\(b_1,
+\ldots, b_{n}\)</span> are spanning, <span class="math inline">\(a_1,
+\ldots, a_{n + 1}\)</span> cannot be linearly independent, deriving a
+contradiction.</p>
+<p>Hence, we cannot have a basis of length <span
+class="math inline">\(n\)</span> for any integer <span
+class="math inline">\(n,\)</span> meaning <span
+class="math inline">\(F^{\infty}\)</span> is infinite
+dimensional.</p></li>
+<li><p>Construct the map <span class="math inline">\(T: \mathcal
+P_m(\mathbb F) \to \mathbb F\)</span> defined by <span
+class="math display">\[Tp = p(1).\]</span></p>
+<p>Note that <span class="math inline">\(T(p + q) = (p + q)(1) = p(1) +
+q(1) = Tp + Tq,\)</span> <span class="math inline">\(T(\lambda p) =
+(\lambda p)(1) = \lambda p(1) = \lambda T(p)\)</span> and <span
+class="math inline">\(Tc = c\)</span> for <span class="math inline">\(c
+\in \mathbb F,\)</span> meaning <span class="math inline">\(T\)</span>
+is a surjective linear map, mapping from a space with dimension <span
+class="math inline">\(m + 1\)</span> to a space with dimension <span
+class="math inline">\(1.\)</span></p>
+<p>Hence, the null space of <span class="math inline">\(T\)</span> has
+dimension <span class="math inline">\(m\)</span> by the rank-nullity
+theorem. The null space consists of all <span class="math inline">\(p
+\in
+    \mathcal P_m(\mathbb F)\)</span> such that <span
+class="math inline">\(p(1) = 0.\)</span> Thus, the <span
+class="math inline">\(m + 1\)</span> vectors <span
+class="math inline">\(p_0, \ldots, p_m\)</span> reside in a space of
+dimension <span class="math inline">\(m,\)</span> and thus they must be
+linearly dependent, as required.</p></li>
+<li><p>First, we prove that the vector space <span
+class="math inline">\(V = \{\mathbf{0}\},\)</span> i.e consisting of
+only the zero vector, has a single basis. First, <span
+class="math inline">\(\{\}\)</span> is a basis for <span
+class="math inline">\(V,\)</span> since <span
+class="math inline">\(\text{span}(\emptyset) = \{0\}
+    = V,\)</span> and <span class="math inline">\(\emptyset\)</span> is
+a linearly independent set.</p>
+<p>Assume <span class="math inline">\(V\)</span> has some other basis
+<span class="math inline">\(B.\)</span> Since <span
+class="math inline">\(\mathbf{0}\)</span> is the only element in <span
+class="math inline">\(V,\)</span> this basis <span
+class="math inline">\(B\)</span> must contain <span
+class="math inline">\(\mathbf{0}\)</span> at least once, i.e., <span
+class="math inline">\(B_i = \mathbf{0}.\)</span> However, then a
+non-zero linear combination of the basis <span
+class="math inline">\(B\)</span> with the coefficients <span
+class="math inline">\(\lambda_j =
+    \delta_{ij}\)</span> will produce the zero vector, meaning <span
+class="math inline">\(B\)</span> cannot be a basis.</p>
+<p>Hence, <span class="math inline">\(V\)</span>’s only basis is <span
+class="math inline">\(\emptyset,\)</span> meaning <span
+class="math inline">\(\{\mathbf{0}\}\)</span> is a vector space with a
+single basis.</p>
+<p>Then, assume we have any other vector space <span
+class="math inline">\(U \neq \{\mathbf{0}\}\)</span> over the field
+<span class="math inline">\(\mathbb R\)</span> with a single basis <span
+class="math inline">\(B.\)</span> Since <span
+class="math inline">\(\text{span}(\emptyset) = \{\mathbf{0}\} \neq
+U,\)</span> we have <span class="math inline">\(B \neq
+    \emptyset.\)</span> By definition, <span
+class="math display">\[\text{span}(B) = U,\]</span> and <span
+class="math inline">\(B\)</span> is linearly independent. Then, consider
+the set <span class="math inline">\(B&#39; =
+    \{2b : b \in B\}.\)</span> Note that <span class="math inline">\(B
+\neq \emptyset,\)</span> and <span class="math inline">\(\mathbf{0} \not
+\in B.\)</span></p>
+<p>Let <span class="math inline">\(u \in U.\)</span> Since <span
+class="math inline">\(B\)</span> spans <span
+class="math inline">\(U,\)</span> there exist <span
+class="math inline">\(b_1, \ldots, b_k
+    \in B\)</span> and <span class="math inline">\(\lambda_1, \ldots,
+\lambda_k \in \mathbb R\)</span> such that <span
+class="math display">\[u = \sum_{i=1}^{k} \lambda_i b_i = \sum_{i=1}^{k}
+    \frac{\lambda_i}{2}(2b_i) \in \text{span}(B&#39;),\]</span> so <span
+class="math inline">\(U \subseteq \text{span}(B&#39;).\)</span>
+Additionally, since <span class="math inline">\(B&#39;
+    \subseteq U\)</span> and <span class="math inline">\(U\)</span> is
+closed under linear combinations, <span
+class="math inline">\(\text{span}(B&#39;) \subseteq U,\)</span> meaning
+<span class="math inline">\(\text{span}(B&#39;) = U.\)</span></p>
+<p>Additionally, because <span class="math inline">\(B\)</span> is
+linearly independent, <span class="math display">\[\lambda_1 b_1 +
+\lambda_2 b_2 + \ldots = \mathbf{0}\]</span> has a single solution,
+which is the trivial solution. Assume that <span
+class="math inline">\(B&#39;\)</span> is linearly dependent. Then, <span
+class="math display">\[\lambda_1 (2b_1) + \lambda_2 (2b_2) + \ldots
+=   2(\lambda_1 b_1
+    + \lambda_2 b_2 + \ldots) = \mathbf{0}\]</span> has a non-trivial
+solution, meaning <span class="math display">\[\lambda_1 b_1 + \lambda_2
+b_2 + \ldots = \mathbf{0}\]</span> has a non-trivial solution, which is
+a contradiction. Thus, <span class="math inline">\(B&#39;\)</span> is
+linearly independent.</p>
+<p>Therefore, we can conclude <span
+class="math inline">\(B&#39;\)</span> is also a basis, meaning <span
+class="math inline">\(B&#39; =
+    B.\)</span> Therefore, for all <span
+class="math inline">\(b_i,\)</span> there exists some <span
+class="math inline">\(b_j\)</span> such that <span
+class="math display">\[2b_i = b_j \Rightarrow 2b_i - b_j =
+0.\]</span></p>
+<ul>
+<li><p>If <span class="math inline">\(i = j,\)</span> we must have <span
+class="math inline">\(2b_i = b_i,\)</span> which is a contradiction
+since <span class="math inline">\(b_i \neq 0\)</span> for all indices
+<span class="math inline">\(i.\)</span></p></li>
+<li><p>Otherwise, consider a single such <span class="math inline">\((i,
+j)\)</span> pair where <span class="math inline">\(i
+        \neq j\)</span>. Then the non-trivial linear combination on
+<span class="math inline">\(B\)</span> with coefficients <span
+class="math display">\[\lambda_i = 2, \lambda_j = -1, \lambda_{k\neq i,
+j} = 0\]</span> produces the zero vector, which is a
+contradiction.</p></li>
+</ul>
+<p>Thus, <span class="math inline">\(B&#39; \neq B,\)</span> and there
+are <span class="math inline">\(\geq 2\)</span> basis sets on <span
+class="math inline">\(U,\)</span> deriving a contradiction. Thus, for
+<span class="math inline">\(U\)</span> to have a single basis, it’s
+basis set must be <span
+class="math inline">\(\emptyset.\)</span></p></li>
+<li><p>Suppose that <span class="math inline">\(V\)</span> is finite
+dimensional, and we have subspaces <span class="math inline">\(U,
+W\)</span> such that <span class="math inline">\(U + W = V.\)</span>
+Consider a basis of <span class="math inline">\(U\)</span>, <span
+class="math inline">\(B_U =
+    \{u_1, \ldots, u_m\}\)</span>, and a basis of <span
+class="math inline">\(W\)</span>, <span class="math inline">\(B_W =
+\{w_1, \ldots, w_n\}.\)</span></p>
+<p>Since we have <span class="math inline">\(U + W = V\)</span>, for any
+<span class="math inline">\(v \in V\)</span>, there exist <span
+class="math inline">\(u \in
+    U\)</span> and <span class="math inline">\(w \in W\)</span> such
+that <span class="math inline">\(u + w = v.\)</span> Then, by the
+definition of a basis, there exist coefficients <span
+class="math inline">\(\lambda_1, \ldots,
+    \lambda_m\)</span> and <span class="math inline">\(\mu_1, \ldots,
+\mu_n\)</span> such that <span class="math display">\[\lambda_1 u_1 +
+\ldots + \lambda_m u_m + \mu_1 w_1 + \ldots + \mu_n w_n = v,\]</span>
+and hence the set <span class="math display">\[B&#39; = \{u_1, \ldots,
+u_m, w_1, \ldots, w_n\}\]</span> has <span
+class="math inline">\(\operatorname{span}(B&#39;) = V.\)</span></p>
+<p>Now, consider <span class="math display">\[B = \{B&#39;_i : B&#39;_i
+\notin \operatorname{span}(B&#39;_1, \ldots, B&#39;_{i-1})\}.\]</span>
+For linear independence, suppose <span
+class="math display">\[\sum_{j=1}^{r} \lambda_j B&#39;_{i_j} =
+0\]</span> for indices <span class="math inline">\(i_1 &lt; \cdots &lt;
+i_r\)</span> such that <span class="math inline">\(B&#39;_{i_j} \in
+B.\)</span> Consider the largest <span class="math inline">\(k\)</span>
+such that <span class="math inline">\(\lambda_k \neq 0.\)</span> Then,
+we can write <span class="math display">\[\sum_{j=1}^{k} \lambda_j
+B&#39;_{i_j} = 0
+    \Rightarrow
+    \lambda_k B&#39;_{i_k} = -\sum_{j=1}^{k-1} \lambda_j
+B&#39;_{i_j},\]</span> and finally <span
+class="math display">\[B&#39;_{i_k} =
+-\frac{1}{\lambda_k}\sum_{j=1}^{k-1} \lambda_j B&#39;_{i_j}.\]</span>
+Letting <span class="math inline">\(\mu_j =
+-\dfrac{\lambda_j}{\lambda_k}\)</span>, we have <span
+class="math display">\[B&#39;_{i_k} = \sum_{j=1}^{k-1} \mu_j
+B&#39;_{i_j}
+    \Rightarrow
+    B&#39;_{i_k} \in \operatorname{span}(B&#39;_{i_1}, \ldots,
+B&#39;_{i_{k-1}})
+    \subseteq
+    \operatorname{span}(B&#39;_1, \ldots, B&#39;_{i_k-1}),\]</span>
+which is a contradiction of the definition of <span
+class="math inline">\(B.\)</span> Thus, <span
+class="math inline">\(B\)</span> is linearly independent.</p>
+<p>It remains to show that <span
+class="math inline">\(\operatorname{span}(B) = V.\)</span> We show that
+every <span class="math inline">\(B&#39;_i \in B&#39;\)</span> lies in
+<span class="math inline">\(\operatorname{span}(B)\)</span> by induction
+on <span class="math inline">\(i.\)</span> Suppose that <span
+class="math display">\[B&#39;_1, \ldots, B&#39;_{i-1} \in
+\operatorname{span}(B).\]</span> If <span class="math inline">\(B&#39;_i
+\in B\)</span>, then clearly <span class="math inline">\(B&#39;_i \in
+\operatorname{span}(B).\)</span> Otherwise, by the definition of <span
+class="math inline">\(B\)</span>, <span class="math display">\[B&#39;_i
+\in \operatorname{span}(B&#39;_1, \ldots, B&#39;_{i-1}).\]</span> By the
+induction hypothesis, each <span class="math inline">\(B&#39;_1, \ldots,
+B&#39;_{i-1}\)</span> lies in <span
+class="math inline">\(\operatorname{span}(B)\)</span>, and therefore
+<span class="math display">\[B&#39;_i \in
+\operatorname{span}(B).\]</span> Thus, every element of <span
+class="math inline">\(B&#39;\)</span> lies in <span
+class="math inline">\(\operatorname{span}(B)\)</span>, so <span
+class="math display">\[\operatorname{span}(B&#39;) \subseteq
+\operatorname{span}(B).\]</span> Since <span class="math inline">\(B
+\subseteq B&#39;\)</span>, we also have <span
+class="math display">\[\operatorname{span}(B) \subseteq
+\operatorname{span}(B&#39;).\]</span> Therefore, <span
+class="math display">\[\operatorname{span}(B) =
+\operatorname{span}(B&#39;) = V.\]</span> Hence, <span
+class="math inline">\(B\)</span> is a basis of <span
+class="math inline">\(V.\)</span> Finally, since <span
+class="math display">\[B \subseteq B&#39; \subseteq U \cup W,\]</span>
+every element of <span class="math inline">\(B\)</span> lies in <span
+class="math inline">\(U \cup W.\)</span></p></li>
+<li><p>Counterexample: <span class="math inline">\(V = \mathbb
+R^{4},\)</span> <span class="math inline">\(v_1 = e_1, v_2 = e_2,
+    v_3 = e_3, v_4 = e_4,\)</span> <span class="math inline">\(U =
+\text{span}(e_1, e_2, e_3 + e_4).\)</span> Clearly <span
+class="math inline">\(e_1, e_2 \in U.\)</span></p>
+<p>We show <span class="math inline">\(e_3 \notin U.\)</span> Suppose
+<span class="math inline">\(e_3 = a e_1 + b e_2 + c(e_3 +
+    e_4)\)</span> for some <span class="math inline">\(a, b, c \in
+\mathbb R.\)</span> Comparing the third coordinate gives <span
+class="math inline">\(c = 1,\)</span> while comparing the fourth
+coordinate gives <span class="math inline">\(c = 0,\)</span> a
+contradiction. Similarly, <span class="math inline">\(e_4 \notin
+U.\)</span></p>
+<p>Since <span class="math inline">\(e_1, e_2, e_3, e_4\)</span> are
+linearly independent, <span class="math inline">\(e_1, e_2\)</span>
+cannot be a basis for <span class="math inline">\(U,\)</span> since
+<span class="math inline">\(e_3 + e_4 \in U,\)</span> and <span
+class="math inline">\(e_3 +
+    e_4 \in \text{span}(e_1, e_2)\)</span> would require <span
+class="math display">\[\lambda_1 e_1 + \lambda_2 e_2 - e_3 - e_4 =
+\mathbf{0}\]</span> for some <span class="math inline">\(\lambda_1,
+\lambda_2 \in \mathbb R,\)</span> which is a non-trivial linear
+combination of <span class="math inline">\(e_1, e_2, e_3, e_4\)</span>
+equal to <span class="math inline">\(\mathbf{0},\)</span> contradicting
+their linear independence. Hence <span class="math inline">\(v_1,
+    v_2\)</span> is not a basis of <span
+class="math inline">\(U,\)</span> so the statement is false.</p></li>
+</ol>
+<h2 id="evaluating-proofs">Evaluating Proofs</h2>
+<p>This proof is logically correct, since <span class="math inline">\(V
+\oplus U\)</span> is a direct sum only if for all <span
+class="math inline">\(v \in V\)</span> and <span class="math inline">\(u
+\in U,\)</span> <span class="math inline">\(v + u = 0\)</span> requires
+<span class="math inline">\(v =
+0\)</span> and <span class="math inline">\(u = 0.\)</span></p>
+<h2 id="using-computers">Using Computers</h2>
+<div class="center">
+<p><img src="img/Screenshot_2026-09-15_at_7.52.27_pm.png"
+style="width:90.0%" alt="image" /></p>
+</div>
+<p>This statement is true. The transformation from basis <span
+class="math inline">\(v_1, \ldots,
+v_m\)</span> to <span class="math inline">\(w_1, \ldots, w_m\)</span> is
+the matrix <span class="math inline">\(P\)</span> with <span
+class="math inline">\(1\)</span>’s only in the lower triangular entries,
+and <span class="math inline">\(0\)</span>’s everywhere else. Since this
+has a non-zero determinant and <span class="math inline">\(v_1, \ldots,
+v_m\)</span> are linearly independent, it follows that <span
+class="math inline">\(w_1, \ldots, w_m\)</span> are also linearly
+independent. Since we know the dimension of <span
+class="math inline">\(V\)</span> must be <span
+class="math inline">\(m,\)</span> then <span class="math inline">\(w_1,
+\ldots,
+w_m\)</span> must also be a basis.</p>
+		</main>
+	</body>
+</html>

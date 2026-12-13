@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 3406: Homework 7</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 3406: Homework 7</h1>
+			<p class="work-meta">Converted from math3406/HW7.tex @ 9372607</p>
+<ol>
+<li><ol>
+<li><p>Let us prove the forward direction first. Consider the case where
+we have a subspace <span class="math inline">\(U \subseteq V\)</span>
+with <span class="math inline">\(U^{0} =
+        \{0\}.\)</span> Hence, the only functional <span
+class="math inline">\(\varphi \in V&#39;\)</span> is the zero map, <span
+class="math inline">\(0.\)</span> For the sake of contradiction, assume
+<span class="math inline">\(U \neq
+        V.\)</span> Then, we have some element <span
+class="math inline">\(u_0 \in V \setminus \{0\}.\)</span> Hence, we can
+construct a linear map <span class="math inline">\(\varphi\)</span> such
+that <span class="math display">\[u \neq \mu u_0,\,  \forall \mu \in
+\mathbb F \Rightarrow
+        \varphi(u) = 0,\]</span> and <span
+class="math inline">\(\varphi(u_0) = \lambda\)</span> for some scalar
+<span class="math inline">\(\lambda \neq
+        0.\)</span> This map <span class="math inline">\(\varphi \in
+U^{0},\)</span> but is not the zero map, meaning <span
+class="math inline">\(U^{0} \neq \{0\}.\)</span> Hence, by contradiction
+<span class="math inline">\(U = V.\)</span></p>
+<p>Conversely, assume we have <span class="math inline">\(U =
+V.\)</span> Then, for all <span class="math inline">\(\varphi
+        \in U^{0},\)</span> <span class="math inline">\(\varphi(v) =
+0\)</span> for all <span class="math inline">\(v \in V,\)</span> since
+<span class="math inline">\(V =
+        U.\)</span> Therefore, the only element in <span
+class="math inline">\(U^{0}\)</span> is the zero map, <span
+class="math inline">\(0\)</span>, meaning <span
+class="math inline">\(U^{0} = \{0\}.\)</span></p></li>
+<li><p>Assume that we have <span class="math inline">\(U^{0} =
+V&#39;.\)</span> Then, assume that <span class="math inline">\(U
+        \neq \{0\},\)</span> i.e., there is some vector <span
+class="math inline">\(0\neq u_0 \in U.\)</span> Then, any map <span
+class="math inline">\(\varphi \in V&#39;\)</span> that satisfies <span
+class="math inline">\(\varphi(u_0) =
+        0\)</span> is not in <span class="math inline">\(U^{0}.\)</span>
+Since such a map always exists, <span class="math inline">\(U^{0}
+        \neq V&#39;,\)</span> since we have some <span
+class="math inline">\(\varphi \in V&#39;\)</span> and <span
+class="math inline">\(\varphi
+        \not \in U^{0}.\)</span> Therefore, by contradiction, <span
+class="math inline">\(U = \{0\}.\)</span></p>
+<p>Conversely, assume <span class="math inline">\(U = \{0\}.\)</span>
+Then, any map <span class="math inline">\(\varphi \in
+        V&#39;\)</span> satisfies <span
+class="math inline">\(\varphi(0)= 0\)</span> since <span
+class="math inline">\(\varphi\)</span> is linear, meaning <span
+class="math inline">\(V \subseteq U^{0}.\)</span> Since every element in
+<span class="math inline">\(U^{0}\)</span> is linear, we have <span
+class="math inline">\(U^{0} \subseteq V,\)</span> and hence by dual set
+containment <span class="math inline">\(U^{0} =
+V&#39;.\)</span></p></li>
+</ol></li>
+<li><ol>
+<li><p>Assume that <span class="math inline">\(T: V \to W\)</span> is
+injective, meaning <span class="math inline">\(\dim
+        \text{null}\, T = 0,\)</span> or equivalently, <span
+class="math inline">\(\dim V = \dim
+        \mathop{\mathrm{range}}T.\)</span> Then, <span
+class="math inline">\(T&#39;(\varphi) = \varphi \circ T\)</span> for all
+<span class="math inline">\(\varphi \in W&#39;.\)</span> Then, consider
+any map <span class="math inline">\(\psi \in V&#39;\)</span>. Let <span
+class="math inline">\(V\)</span> have basis <span
+class="math inline">\(v_1, v_2, \ldots, v_n.\)</span> Since <span
+class="math inline">\(T\)</span> is injective, <span
+class="math inline">\(T(v_1), T(v_2), \ldots, T(v_n)\)</span> are also
+linearly independent, and can be extended to a basis of <span
+class="math inline">\(W.\)</span> Construct such a basis, <span
+class="math display">\[T(v_1), T(v_2), \ldots,T(v_n), w_1, \ldots,
+w_m\]</span> for <span class="math inline">\(m \geq 0.\)</span> Then,
+the map <span class="math inline">\(\varphi\)</span> satisfying <span
+class="math display">\[\varphi(T(v_k)) = \psi (v_k)\]</span> and <span
+class="math inline">\(\varphi(w_k) = 0\)</span> for all such valid
+indices <span class="math inline">\(k\)</span> satisfies <span
+class="math inline">\(T&#39;(\varphi) = \psi,\)</span> meaning <span
+class="math inline">\(T&#39;\)</span> is surjective.</p></li>
+<li><p>Assume that <span class="math inline">\(T: V \to W\)</span> is
+surjective. Then, assume we have <span class="math inline">\(\varphi,
+\psi \in W&#39;\)</span> such that <span
+class="math inline">\(T(\varphi) = T(\psi),\)</span> or equivalently,
+<span class="math display">\[\varphi \circ T = \psi \circ T.\]</span>
+Hence, <span class="math display">\[\varphi(T(v)) = \psi(T(v))\]</span>
+for all <span class="math inline">\(v \in V.\)</span> Since <span
+class="math inline">\(T\)</span> is surjective, <span
+class="math inline">\(\mathop{\mathrm{range}}T
+        = W,\)</span> meaning for all <span class="math inline">\(w \in
+W\)</span> there is some <span class="math inline">\(v_0\)</span> such
+that <span class="math inline">\(T(v_0) = w.\)</span> Hence, for all
+<span class="math inline">\(w,\)</span> <span
+class="math inline">\(\varphi(w) = \psi(w),\)</span> meaning <span
+class="math inline">\(\varphi = \psi\)</span> as required, since
+functionals are unique. Thus, <span
+class="math inline">\(T&#39;\)</span> is injective, since <span
+class="math display">\[T&#39; \varphi = T &#39;
+        \psi \Rightarrow \varphi = \psi.\]</span></p></li>
+</ol></li>
+<li><ol>
+<li><p>We do this via double set containment. First, consider some
+element <span class="math inline">\(\varphi \in (U + W)^{0}.\)</span>
+Thus, for any <span class="math inline">\(x \in
+        V\)</span> such that there exists <span class="math inline">\(u
+\in U, w \in W\)</span> with <span class="math inline">\(x = u +
+        w,\)</span> we have <span class="math display">\[\varphi(x) = 0
+= \varphi(u) + \varphi(w).\]</span> Since for all <span
+class="math inline">\(u \in U,\)</span> <span class="math inline">\(w
+\in W,\)</span> <span class="math inline">\(x = u + w \in (U +
+        W)^{0},\)</span> <span class="math inline">\(\varphi(u) +
+\varphi(w) = 0\)</span> for all such <span class="math inline">\(u,
+w.\)</span> Fixing <span class="math inline">\(w = 0,\)</span> we get
+<span class="math inline">\(\varphi(u) = 0,\)</span> and fixing <span
+class="math inline">\(u = 0,\)</span> we get <span
+class="math inline">\(\varphi(w) = 0,\)</span> meaning <span
+class="math inline">\(\varphi\)</span> must send all elements of <span
+class="math inline">\(U\)</span> to <span
+class="math inline">\(0,\)</span> and all elements of <span
+class="math inline">\(W\)</span> to <span
+class="math inline">\(0.\)</span> Hence, <span
+class="math inline">\(\varphi\)</span> is in both <span
+class="math inline">\(U^{0}\)</span> and <span
+class="math inline">\(W^{0},\)</span> meaning <span
+class="math display">\[x \in U^{0} \cap W^{0},\]</span> i.e., <span
+class="math inline">\((U + W)^{0} \subseteq U^{0} \cap
+W^{0}.\)</span></p>
+<p>Conversely, consider <span class="math inline">\(\varphi \in U^{0}
+\cap W^{0}.\)</span> Then, for all <span class="math inline">\(u \in
+U\)</span> and <span class="math inline">\(w \in W,\)</span> <span
+class="math inline">\(\varphi(u + w) = \varphi(u)
+        + \varphi(w) = 0.\)</span> Hence, for all <span
+class="math inline">\(x \in U + W,\)</span> <span
+class="math inline">\(\varphi
+        (x) = 0,\)</span> meaning <span class="math inline">\(\varphi
+\in (U + W)^{0}.\)</span> Thus we know <span class="math inline">\(U^{0}
+\cap W^{0} \subseteq (U + W)^{0},\)</span> and thus <span
+class="math inline">\((U +
+        W)^{0} = U^{0} \cap W^{0}.\)</span></p></li>
+<li><p>If we have <span class="math inline">\(\varphi \in U^{0}
++W^{0},\)</span> then <span class="math inline">\(\varphi = t
+        + s\)</span> for <span class="math inline">\(t \in
+U^{0}\)</span> and <span class="math inline">\(s \in W^{0}.\)</span>
+Hence, for any <span class="math inline">\(v
+        \in U \cap W,\)</span> <span class="math inline">\(\varphi(v) =
+t(v) + s(v) = 0,\)</span> i.e., <span class="math inline">\(\varphi
+        \in (U \cap W)^{0}.\)</span> Therefore, we have <span
+class="math inline">\(U^{0} + W^{0}
+        \subseteq (U \cap W)^{0}.\)</span></p>
+<p>Notice that <span class="math display">\[\begin{align*}
+          \dim(U^{0} + W^{0}) &amp;= \dim U^{0} + \dim W^{0} - \dim
+U^{0}
+          \cap W^{0} \\
+          &amp;= 2\dim V - \dim U - \dim W-  \dim (U + W)^{0} \\
+          &amp;= 2 \dim V - \dim U - \dim W - V + \dim (U + W) \\
+          &amp;= \dim V - \dim U - \dim W + \dim U + \dim W - \dim U
+\cap W \\
+          &amp;= \dim V - \dim U \cap W = \dim (U \cap W)^{0}.
+        
+\end{align*}\]</span></p>
+<p>Since these vector spaces have the same dimension, and one is a
+subset of the other, we have <span class="math display">\[U^{0} + W^{0}
+= (U \cap W)^{0}.\]</span></p></li>
+</ol></li>
+<li><p>Let <span class="math inline">\(V&#39;&#39; =
+(V&#39;)&#39;.\)</span> Consider <span class="math inline">\(\Lambda : V
+\to V&#39;&#39;\)</span> with <span class="math inline">\((\Lambda
+v)(\varphi) = \varphi(v).\)</span></p>
+<ol>
+<li><p>Consider <span class="math inline">\(\Lambda(u + w).\)</span> By
+definition, we have <span class="math inline">\(\Lambda(u + w)(\varphi)
+= \varphi(u + w) = \varphi(u) +
+        \varphi(w)\)</span> by the linearity of <span
+class="math inline">\(\varphi.\)</span> Since <span
+class="math inline">\(\varphi(u)
+        = (\Lambda u)(\varphi),\)</span> and <span
+class="math inline">\(\varphi(w) = (\Lambda
+        w)(\varphi),\)</span> we have <span
+class="math display">\[(\Lambda(u + w))(\varphi) = (\Lambda u)(\varphi)
++ (\Lambda
+        w)(\varphi) = (\Lambda u + \Lambda w)(\varphi).\]</span> Since
+this holds for all <span class="math inline">\(\varphi \in
+V&#39;,\)</span> we get <span class="math inline">\(\Lambda (v
+        + w) = \Lambda v + \Lambda w.\)</span></p>
+<p>Similarly, consider <span class="math inline">\(\Lambda(\lambda
+v).\)</span> For all <span class="math inline">\(\varphi,\)</span> we
+have <span class="math display">\[(\Lambda(\lambda v))(\varphi)
+=\varphi(\lambda v) = \lambda
+        \varphi(v) = \lambda (\Lambda v)(\varphi).\]</span> Since <span
+class="math inline">\(\Lambda v \in V&#39;&#39;,\)</span> which is
+linear, we get <span class="math display">\[(\Lambda(\lambda
+v))(\varphi) = (\lambda \Lambda v)(\varphi)\]</span> for all <span
+class="math inline">\(\varphi,\)</span> meaning <span
+class="math display">\[\Lambda(\lambda v) = \lambda \Lambda(v).\]</span>
+Thus, <span class="math inline">\(\Lambda\)</span> is lienar.</p></li>
+<li><p>Assume we have some <span class="math inline">\(T \in \mathcal
+L(V).\)</span> Then, consider <span class="math inline">\(T&#39;&#39;
+\circ \Lambda.\)</span> By definition, <span
+class="math inline">\(T&#39;: V&#39; \to V&#39;\)</span> satisfies <span
+class="math display">\[T&#39;(\varphi) = \varphi \circ T,\]</span> and
+hence <span class="math inline">\(T&#39;&#39;(\psi) = \psi \circ
+T&#39;.\)</span> Then, for any <span class="math inline">\(v \in
+V,\)</span> <span class="math display">\[(T&#39;&#39; \circ \Lambda)(v)
+= T&#39;&#39;(\Lambda(v)) = \Lambda (v) \circ  T&#39;.\]</span>
+Therefore, by the construction of <span
+class="math inline">\(\Lambda,\)</span> we have <span
+class="math display">\[(\Lambda(v) \circ T&#39;)(\varphi) =
+\Lambda(v)(T&#39;(\varphi)) =
+        \Lambda(v)(\varphi \circ T) = (\varphi \circ T)(v) =
+        \varphi(T(v)) = \Lambda(T(v)).\]</span> Hence, for all <span
+class="math inline">\(v \in V,\)</span> we get <span
+class="math display">\[(T&#39;&#39; \circ \Lambda)(v) = (\Lambda \circ
+T)(v),\]</span> and thus <span class="math inline">\(T&#39;&#39; \circ
+\Lambda = \Lambda \circ T.\)</span></p></li>
+<li><p>Let us look at the null space of <span
+class="math inline">\(\Lambda.\)</span> Assume for an arbitrary <span
+class="math inline">\(v,\)</span> <span
+class="math display">\[\Lambda(v) = 0 \in V&#39;&#39;.\]</span> Then,
+for all <span class="math inline">\(\varphi \in V&#39;,\)</span> we have
+<span class="math display">\[(\Lambda(v))(\varphi) = 0 =
+\varphi(v),\]</span> meaning <span class="math inline">\(v \in
+\operatorname{null}\varphi\)</span> for all such <span
+class="math inline">\(\varphi.\)</span> Then, for the sake of
+contradiction assume <span class="math inline">\(v \neq 0.\)</span>
+Then, all linear functionals <span class="math inline">\(\varphi \in
+V&#39;\)</span> must have <span class="math inline">\(\varphi(v)
+=0.\)</span></p>
+<p>Now, consider the case where <span class="math inline">\(\dim V &gt;
+0\)</span>. Since <span class="math inline">\(V\)</span> is finite
+dimensional, and <span class="math inline">\(\dim V \neq 0,\)</span>
+extend <span class="math inline">\(v\)</span> into a basis <span
+class="math inline">\(v, v_1, \ldots, v_n\)</span> with <span
+class="math display">\[\varphi(v) = 1, \varphi(v_k) = 0.\]</span> This
+is a contradiction, since <span class="math inline">\(\varphi(v) =
+0\)</span> for all <span class="math inline">\(v
+        \in V,\)</span> and thus <span class="math inline">\(v =
+0.\)</span> Thus, <span class="math inline">\(\operatorname{null}\Lambda
+= 0,\)</span> and by rank-nullity, <span class="math display">\[\dim
+V&#39;&#39; = \dim V= 0 + \dim \mathop{\mathrm{range}}\Lambda = \dim
+        \mathop{\mathrm{range}}\Lambda.\]</span> Thus, <span
+class="math inline">\(\Lambda\)</span> is an isomorphism.</p>
+<p>Otherwise, if <span class="math inline">\(\dim V = 0,\)</span> then
+<span class="math inline">\(\dim V&#39;&#39; = 0  = \dim
+\operatorname{null}
+        \Lambda + \dim \mathop{\mathrm{range}}\Lambda.\)</span> Since
+<span class="math inline">\(\dim \cdot
+        \geq 0,\)</span> we have <span class="math inline">\(\dim
+\mathop{\mathrm{range}}\Lambda = 0 = \dim V,\)</span> meaning <span
+class="math inline">\(\Lambda\)</span> is till an isomorphism.</p></li>
+</ol></li>
+<li><p>Let <span class="math inline">\(\pi&#39;\)</span> be the dual map
+of <span class="math inline">\(\pi.\)</span></p>
+<ol>
+<li><p>Assume that we have <span class="math inline">\(\pi&#39;(\varphi)
+= \pi&#39;(\psi)\)</span> for <span class="math inline">\(\varphi, \psi
+\in (V/U)&#39;.\)</span> Hence, we have <span
+class="math display">\[(\varphi \circ \pi)(v) = (\psi \circ
+\pi)(v)\]</span> for all <span class="math inline">\(v \in V.\)</span>
+Equivalently, we get <span class="math display">\[\varphi(v + U) =
+\psi(v + U)\]</span> for all <span class="math inline">\(v \in
+V.\)</span> Since <span class="math inline">\(\varphi = \psi\)</span>
+over all of their domain <span class="math inline">\(V/U,\)</span> we
+get <span class="math inline">\(\varphi = \psi.\)</span></p></li>
+<li><p>For an arbitrary <span class="math inline">\(\varphi \in
+(V/U)&#39;,\)</span> we have <span
+class="math inline">\(\pi&#39;(\varphi) = \varphi \circ \pi.\)</span>
+Hence, let us consider some <span
+class="math inline">\((\pi&#39;(\varphi))(u)\)</span> for <span
+class="math inline">\(u \in U.\)</span> Then, we get <span
+class="math display">\[(\pi&#39;(\varphi))(u) = \varphi(\pi(u)) =
+\varphi(u + U) =
+        \varphi(U) = \varphi(0 + U)= 0,\]</span> since any functional
+<span class="math inline">\(x \in \mathcal L(V/U, \mathbb F)\)</span>
+must satisfy <span class="math inline">\(\varphi(U) = 0.\)</span> Hence,
+<span class="math inline">\(\pi&#39;(\varphi) \in U^{0}\)</span> for any
+<span class="math inline">\(\varphi \in (V/U)&#39;,\)</span> and thus
+<span class="math inline">\(\mathop{\mathrm{range}}\pi&#39; =
+U^{0}.\)</span></p></li>
+<li><p>Since <span class="math inline">\(\pi&#39;\)</span> is injective,
+and <span class="math inline">\(\mathop{\mathrm{range}}\pi&#39; =
+        U^{0},\)</span> then if we restrict the codomain of <span
+class="math inline">\(\pi&#39;\)</span> to <span
+class="math inline">\(U^{0},\)</span> it must be an isomorphism between
+the two spaces.</p></li>
+</ol></li>
+</ol>
+<h2 id="reading">Reading</h2>
+<ol>
+<li><ol>
+<li><p>Consider <span class="math inline">\(\mathcal P(\mathbb F) /
+U,\)</span> i.e., the set such that <span
+class="math display">\[\mathcal P(\mathbb F) /U = \{r + U : r \in
+\mathcal P(\mathbb F)\}.\]</span></p>
+<p>For simplicity, first assume <span class="math inline">\(\deg p &gt;
+0.\)</span></p>
+<p>We show that <span class="math inline">\(\dim \mathcal P(\mathbb F) /
+U = \deg p\)</span> by constructing an explicit basis. Construct the set
+<span class="math display">\[\{1 + U, z + U, z^2 + U, \ldots, z^{m - 1}
++ U\} \subseteq
+        \mathcal P_{m - 1}(\mathbb R).\]</span></p>
+<p>We prove that this set is both linearly independent and spanning.</p>
+<ul>
+<li><p>For linear independence, assume we have <span
+class="math display">\[\lambda_0(1 + U) + \ldots + \lambda_{m - 1}(z^{m
+- 1} + U) = 0 + U\]</span> for coefficients <span
+class="math inline">\(\lambda_0, \ldots, \lambda_{m - 1} \in
+            \mathbb F.\)</span> Then, we get <span
+class="math display">\[(\lambda_0 + \lambda_1 z + \ldots + \lambda_{m
+            -1}z^{m-1}) + U = 0 + U.\]</span> Hence, we need <span
+class="math inline">\(\lambda_0 + \lambda_1 z + \ldots +
+            \lambda_{m-1}z^{m-1} \in U,\)</span> i.e., we must be able
+to write it as <span class="math inline">\(pq\)</span> for some <span
+class="math inline">\(q \in \mathcal P(\mathbb F).\)</span> Assume for
+the sake of contradiction that <span class="math inline">\(p, q \neq
+0.\)</span> Then, this polynomial has degree <span
+class="math inline">\(m - 1,\)</span> and <span
+class="math inline">\(p\)</span> has degree <span
+class="math inline">\(m,\)</span> meaning <span
+class="math inline">\(pq\)</span> must have degree <span
+class="math inline">\(\geq m,\)</span> which is a contradiction. Thus,
+<span class="math inline">\(p\)</span> or <span
+class="math inline">\(q\)</span> is the zero polynomial, meaning <span
+class="math display">\[\lambda_0 + \ldots +
+            \lambda_{m-1}z^{m -1} = 0,\]</span> and thus the
+coefficients satisfy <span class="math inline">\(\lambda_0 = \ldots =
+\lambda_{m-1} = 0.\)</span> This means the set must be linearly
+independent.</p></li>
+<li><p>For spanning, consider an arbitrary <span class="math inline">\(x
+\in \mathcal
+            P(\mathbb F) / U,\)</span> i.e, <span
+class="math inline">\(x = r + U\)</span> for some <span
+class="math inline">\(r \in
+            \mathcal  P(\mathbb F).\)</span> Consider cases on <span
+class="math inline">\(\deg r\)</span>:</p>
+<ul>
+<li><p>If <span class="math inline">\(\deg r \geq m,\)</span> using the
+division algorithm we can write <span class="math inline">\(r = pq +
+r&#39;\)</span> for some <span class="math inline">\(\deg r&#39;&lt;
+m,\)</span> and <span class="math inline">\(q \in \mathcal P(\mathbb
+F)\)</span> Then, since <span class="math inline">\(1, z,
+                \ldots, z^{m-1}\)</span> is a basis for <span
+class="math inline">\(\mathcal
+                P_{m-1}(\mathbb F),\)</span> we can write <span
+class="math display">\[r= pq + \sum_{k=0}^{m-1} \lambda_k
+z^{k},\]</span> i.e., <span class="math display">\[x = \left(\sum_{k =
+0}^{m -1} \lambda_{k} z^{k} + pq\right) + U.\]</span> Since <span
+class="math inline">\(pq \in U,\)</span> we get <span
+class="math display">\[x = \sum_{k = 0}^{m-1} \lambda_k (z^{k} +
+U),\]</span> meaning <span class="math inline">\(x\)</span> can be
+written as a linear combination of our proposed basis.</p></li>
+<li><p>Otherwise, if <span class="math inline">\(\deg r &lt; m\)</span>
+we choose <span class="math inline">\(q = 0\)</span> in the above, and
+still yield <span class="math display">\[x = \sum_{k = 0}^{m-1}
+                \lambda_k(z^{k} + U)\]</span> for some coefficients
+<span class="math inline">\(\lambda_k \in \mathbb F.\)</span></p></li>
+</ul>
+<p>In either case, <span class="math inline">\(x \in
+\text{span}(\cdot),\)</span> for all <span class="math inline">\(x
+            \in \mathcal P(\mathbb F) / U,\)</span> meaning the set is
+spanning.</p></li>
+</ul>
+<p>Hence, the set <span class="math inline">\(\{z^{k} + U : 0 \leq k
+&lt; m, k \in \mathbb
+        Z\}\)</span> is a basis on <span class="math inline">\(\mathcal
+P(\mathbb F) / U.\)</span> Since it has size <span
+class="math inline">\(m = \deg p,\)</span> we conclude that <span
+class="math display">\[\dim \mathcal P(\mathbb F) / U = \deg
+p.\]</span></p></li>
+<li><p>By the above, <span class="math display">\[\{z^{k} + U : 0 \leq k
+&lt; m, k \in \mathbb Z\}\]</span> is a basis.</p></li>
+</ol></li>
+</ol>
+		</main>
+	</body>
+</html>

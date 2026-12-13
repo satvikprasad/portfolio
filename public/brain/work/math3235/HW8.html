@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 3235: Homework 8</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 3235: Homework 8</h1>
+			<p class="work-meta">Converted from math3235/HW8.tex @ 9372607</p>
+<ol>
+<li><p>We have <span class="math inline">\(f(x, y)\)</span> with joint
+density <span class="math display">\[f(x, y) =
+    \begin{cases}
+      \dfrac{1}{2}(x+y)e^{-(x+y)} &amp; x, y &gt; 0 \\
+      0 &amp; \text{otherwise}
+    \end{cases}.\]</span> We find density of <span
+class="math inline">\(Z = X + Y\)</span> using a change of variables map
+<span class="math inline">\(T: \mathbb R^{2} \to \mathbb R^{2}\)</span>
+defined by <span class="math display">\[T(x, y) = (x + y, y)\]</span>
+with inverse <span class="math display">\[T^{-1}(z, u) = (z - u,
+u).\]</span> This map has Jacobian <span class="math display">\[J =
+    \begin{vmatrix}
+      1 &amp; - 1 \\
+      0 &amp; 1
+    \end{vmatrix} = 1,\]</span> and thus for random variables <span
+class="math inline">\(Z = X + Y, U = Y\)</span> we get joint density
+<span class="math inline">\(g(z, v)\)</span> <span
+class="math display">\[g(z, v) =
+    \begin{cases}
+      \dfrac{1}{2}  ze^{-z} &amp;  z - u, u &gt; 0  \\
+      0 &amp; \text{otherwise}
+    \end{cases}.\]</span> Finding the marginal, since we have support on
+<span class="math inline">\(z &gt; u,\)</span> we get <span
+class="math display">\[f_Z(z) = \int_{0}^{z} \dfrac{1}{2}z e^{-z} \, du
+= \dfrac{1}{2}z^{2} e^{-z}\]</span> when <span class="math inline">\(z
+&gt; 0,\)</span> and <span class="math inline">\(0\)</span>
+otherwise.</p></li>
+<li><p>Since the uniform distribution is continuous, and the Bernoulli
+distribution is discrete, we work with CDFs.</p>
+<p>We know <span class="math display">\[\mathbb P(X + Y \leq z) =
+\mathbb P(X + 1 \leq z  \mid
+    Y = 1) \mathbb P(Y = 1) + \mathbb P(X \leq z \mid Y = 0) \mathbb P(Y
+= 0).\]</span></p>
+<p>Since <span class="math inline">\(X, Y\)</span> are independent, we
+can drop the conditionals, yielding <span
+class="math display">\[\begin{align*}
+      F_Z(z) = \mathbb P(X + Y \leq Z) &amp;= \dfrac{1}{3}F_X(z - 1)  +
+      \dfrac{2}{3} F_X(z) \\
+      &amp;=
+      \begin{cases}
+        \dfrac{z+2}{6} &amp; -2 &lt; z \leq -1 \\
+        \dfrac{z}{4} + \dfrac{5}{12}  &amp; -1 &lt; z \leq 2 \\
+        \dfrac{z}{12} + \dfrac{3}{4} &amp; 2 &lt;  z \leq 3 \\
+        0 &amp; z \leq -2 \\
+        1 &amp; z &gt; 3
+      \end{cases}.
+    
+\end{align*}\]</span> Differentiable points have measure 0, so,
+differentiating at differentiable points yields <span
+class="math display">\[f_Z(z) =
+    \begin{cases}
+      \dfrac{1}{6} &amp; -2 &lt; z &lt; -1\\
+      \dfrac{1}{4}&amp;  -2 &lt; z &lt; 2 \\
+      \dfrac{1}{12}  &amp; 2 &lt; z &lt; 3 \\
+      0 &amp; \text{otherwise}
+    \end{cases}.\]</span></p></li>
+<li><p>The change of variables satisfies map <span
+class="math display">\[T(x, y) = ((x-y)/ 2, y),\]</span> and hence has
+inverse <span class="math display">\[T^{-1}(u, v) = (2u + v,
+v).\]</span></p>
+<p>Thus, we have Jacobian <span class="math display">\[J =
+    \begin{vmatrix}
+      2 &amp; 1 \\
+      0 &amp; 1
+    \end{vmatrix} = 2.\]</span> <span class="math inline">\(X,
+Y\)</span> have support on <span class="math inline">\(x, y &gt;
+0,\)</span> meaning <span class="math inline">\(v &gt; 0\)</span> and
+<span class="math inline">\(v &gt; - 2u\)</span> are our only
+constraints. Thus, <span class="math inline">\(U, V\)</span> have joint
+density <span class="math display">\[f_{U, V}(u, v) =
+    \begin{cases}
+      \dfrac{1}{2} e^{-(u + v)} &amp; v&gt; \max(0, -2u)  \\
+      0 &amp; \text{otherwise}
+    \end{cases}.\]</span></p>
+<p>Integrating to find the marginal of <span
+class="math inline">\(U,\)</span> we get <span
+class="math display">\[f_U(u) = \int_{\max(0, -2u)}^{\infty}
+\dfrac{1}{2} e^{-(u + v)} \, dv.\]</span> Thus, if <span
+class="math inline">\(u \geq 0,\)</span> we have <span
+class="math display">\[f_U(u) = \dfrac{1}{2}e^{-u}\int_{0}^{\infty}
+e^{-v} \, dv =
+    \dfrac{1}{2}e^{-u} = \dfrac{1}{2}e^{-|u|}.\]</span> Otherwise, if
+<span class="math inline">\(u &lt; 0,\)</span> we get <span
+class="math display">\[\begin{align*}
+      f_U(u) &amp;= \dfrac{1}{2}e^{-u}\int_{-2u}^{\infty}  e^{-v} \, dv
+\\
+      &amp;= \dfrac{1}{2}e^{-u} e^{2u} = \dfrac{1}{2} e^{u} =
+\dfrac{1}{2}e^{-|u|}.
+    
+\end{align*}\]</span></p>
+<p>Hence, regardless our marginal density for <span
+class="math inline">\(U\)</span> satisfies <span
+class="math display">\[f_U(u) = \dfrac{1}{2}e^{-|u|}, \qquad u \in
+\mathbb R.\]</span></p></li>
+<li><ol>
+<li><p>We compute the marginal density: <span
+class="math display">\[\begin{align*}
+          f_X(x)= \int_{-\infty}^{\infty} f(x, y)\  dy.
+        
+\end{align*}\]</span> At <span class="math inline">\(X = x,\)</span>
+<span class="math inline">\(Y\)</span> is supported on the interval
+<span class="math inline">\([-\sqrt{1-x^2},
+        \sqrt{1-x^2}],\)</span> meaning we have <span
+class="math display">\[f_X(x) = \dfrac{2\sqrt{1-x^2}}{\pi}\, \qquad x
+\in [-1, 1]\]</span> and <span class="math inline">\(0\)</span>
+elsewhere.</p>
+<figure data-latex-placement="h">
+<img class="work-figure" src="fig/031691588e3e813d.svg" />
+<figcaption>Marginal density of <span class="math inline">\(X\)</span>
+when <span class="math inline">\((X,Y)\)</span> is uniform on the unit
+disc.</figcaption>
+</figure></li>
+<li><p>The friend is applying the factorization theorem. However, the
+factorisation theorem requires the factorization to hold over all of
+<span class="math inline">\(\mathbb R^2,\)</span> but the given
+factorization is only valid over <span class="math inline">\(D.\)</span>
+Hence, it can’t be applied.</p></li>
+<li><p>Here, the argument would work because we can find such <span
+class="math inline">\(g, h\)</span> with definition <span
+class="math display">\[g(x) = \mathbbm 1_{[-1/2, 1/2]}(x), \qquad
+\mathbbm 1_{[-1/2, 1/2]}(y)\]</span> that factor the density.</p></li>
+</ol></li>
+<li><ol>
+<li><p>We compute <span class="math inline">\(\mathbb E[R]\)</span>
+using the law of the unconscious statisticiain: <span
+class="math display">\[\begin{align*}
+          \mathbb E[R] = \iint_{D} \dfrac{\sqrt{x^2 + y^2}}{\pi} \, dx
+\, dy.
+        
+\end{align*}\]</span></p>
+<p>Using polar coordinates, with the map <span
+class="math inline">\(T^{-1}(r, \theta) = (r
+        \cos \theta, r \sin \theta),\)</span> and Jacobian <span
+class="math display">\[J =
+        \begin{vmatrix}
+          \cos \theta &amp; -r \sin \theta  \\
+          \sin \theta &amp; r \cos \theta
+        \end{vmatrix} = r,\]</span> we get integral <span
+class="math display">\[\mathbb E[R] = \dfrac{1}\pi{}\int_{0}^{2\pi}
+\int_{0}^{1} r^2
+        \, dr \, d\theta = \dfrac{1}{\pi} \int_{0}^{2\pi}
+        \dfrac{1}{3} \, d\theta = \dfrac{2}{3}.\]</span></p></li>
+<li><p>For <span class="math inline">\(\{R \leq r\},\)</span> we have
+probability <span class="math display">\[F_R(r) = \dfrac{\pi r^2}{\pi} =
+r^2,\]</span> and for <span class="math inline">\(\{R^2 \leq
+r\},\)</span> we have probability <span
+class="math display">\[F_{R^2}(r) = F_{R}(\sqrt{r}) = r.\]</span> on
+<span class="math inline">\(r \in [0, 1]\)</span> and <span
+class="math inline">\(1\)</span> if <span class="math inline">\(r &gt;
+1,\)</span> <span class="math inline">\(0\)</span> otherwise.</p></li>
+<li><p>We compute pdfs via differentiating <span
+class="math display">\[\begin{align*}
+          f_R(r) = 2r, \qquad f_{R^2}(r) = 1.
+        
+\end{align*}\]</span></p></li>
+<li><ul>
+<li><p>We have <span class="math display">\[\begin{align*}
+              \mathbb E[R] = \int_{0}^{1} r (2r) \, dr = \dfrac{2}{3}.
+            
+\end{align*}\]</span></p></li>
+<li><p>Alternatively, we have <span class="math display">\[\mathbb E[R]
+= \int_{0}^{1} \sqrt{r} \cdot 1 \, dr = \dfrac{2}{3}.\]</span></p></li>
+</ul></li>
+</ol></li>
+</ol>
+		</main>
+	</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>CS 3511: Homework 7</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>CS 3511: Homework 7</h1>
+			<p class="work-meta">Converted from cs3511/HW7.tex @ 9372607</p>
+<ol>
+<li><ol>
+<li><p>We have <span class="math inline">\(v_i, w_i\)</span> binary
+strings of length <span class="math inline">\(d.\)</span> Consider some
+<span class="math inline">\(v_i, w_j.\)</span> Consider any index <span
+class="math inline">\(k\)</span> for which <span
+class="math inline">\((v_i)_k =
+        1.\)</span> Assume for the sake of contradiction that <span
+class="math inline">\((w_j)_k = 1.\)</span> Then, since every term in
+the dot product <span class="math inline">\(v_i \cdot w_j\)</span> is
+<span class="math inline">\(\geq 0,\)</span> and we have a term <span
+class="math inline">\((v_i)_k(w_i)_k = 1,\)</span> the dot product <span
+class="math inline">\(v_i \cdot w_j \geq 1 &gt; 0,\)</span> meaning
+<span class="math inline">\(v_i, w_j\)</span> are not orthogonal.</p>
+<p>Hence, we need <span class="math inline">\((w_i)_k = 0\)</span> for
+all such <span class="math inline">\(k\)</span>. This is also
+sufficient, since the dot product will be <span
+class="math inline">\(0.\)</span> Then, to determine if <span
+class="math inline">\(v_i\)</span> is orthogonal to any of <span
+class="math inline">\(w_1, w_2, \ldots,
+        w_n.\)</span> construct the regular expression <span
+class="math inline">\(s_i\)</span>, defined by <span
+class="math display">\[(s_i)[k] =
+        \begin{cases}
+          \cdot &amp;  (v_i)_k = 0 \\
+          0 &amp; (v_i)_k = 1
+        \end{cases}.\]</span> Such a regular expression will match
+string <span class="math inline">\(w_j\)</span> if and only if <span
+class="math inline">\(w_j \perp v_i.\)</span> Thus, we can use match
+string <span class="math inline">\(s_i\)</span> against string <span
+class="math inline">\([w_1 ; w_2 ; \ldots ;w_n]\)</span> where <span
+class="math inline">\(;\)</span> denotes concatentation seperated by
+some placeholder character <span class="math inline">\(\star
+        \not \in \{0, 1\}\)</span> that ensures we never match on a
+crossing boundary of two different <span class="math inline">\(w_i,
+w_j.\)</span> This works since there is a match if and only if some
+<span class="math inline">\(w_j \perp v_i.\)</span></p>
+<p>Then, we can construct the regular expression <span
+class="math display">\[s = ((0|1)*\star)*((s_1) | (s_2) | \ldots |
+(s_n))\]</span> of length <span class="math inline">\(nd + (n-1
+)\)</span> that will match if and only if there is some <span
+class="math inline">\(i, j\)</span> such that <span
+class="math inline">\(v_i \perp w_j.\)</span> More concretely, if we
+have a match then at least one of the matching groups had a match, which
+reduces to our previous case. Conversely, if there is some orthogonal
+pair, then one of our matching groups will match.</p>
+<p>Thus, we can determine if there is an orthogonal pair by checking if
+there is a match between a string of length <span
+class="math inline">\((n +
+        1)d - 1\)</span> and a match string of length <span
+class="math inline">\(n(d+ 3) + 11.\)</span> Constructing both strings
+can be done in <span class="math inline">\(\mathcal O(nd)\)</span> time,
+and matching can be done in <span class="math inline">\(\mathcal
+O(T((n+1)d - 1,
+        (n+1)d - 1))\)</span> time. Since <span
+class="math inline">\(T\)</span> is an asymptotic complexity, <span
+class="math display">\[T((n+1)d - 1, (n+1)d  -1) = T(nd, nd),\]</span>
+meaning we can solve OV in <span class="math display">\[\mathcal O(T(nd,
+nd) + nd)\]</span> time.</p></li>
+<li><p>Let us assume the OV conjecture is true. Then, there is no
+algorithm for the OV problem with time complexity <span
+class="math display">\[\mathcal O(n^{2 - \epsilon}
+\text{poly}(d))\]</span> for any <span class="math inline">\(\epsilon
+&gt; 0.\)</span> However, we can solve OV in <span
+class="math inline">\(\mathcal O(T(nd, nd) + nd)\)</span> time, meaning
+<span class="math display">\[\mathcal O(T(nd, nd) + nd) =
+\Omega(n^{2-\epsilon} \text{poly}(d))\]</span> for any <span
+class="math inline">\(\epsilon &gt; 0,\)</span> since otherwise the OV
+conjecture would be false.</p>
+<p>Look at the cases <span class="math inline">\(0 &lt; \epsilon &lt;
+1.\)</span> Then, since <span class="math inline">\(nd =
+        O(n^{2-\epsilon}\text{poly}(d)),\)</span> we need <span
+class="math display">\[T(nd, nd) = \Omega(n^{2 -
+\epsilon}\text{poly}(d))\]</span> for any <span class="math inline">\(0
+&lt; \epsilon &lt; 1.\)</span> Thus, we cannot have <span
+class="math display">\[T(n, m) = \mathcal O (n^{0.99}m)\ \lor \ T(n, m)
+= \mathcal
+        O(nm^{0.99}),\]</span> since then <span
+class="math inline">\(T(nd, nd) =\mathcal O( n^{1.99}d^{1.99}) = o(n^{2
+        - 0.01} \text{poly}(d)),\)</span> which is a contradiction of
+the OV conjecture. I.e., OV conjecture reduces to regex.</p></li>
+</ol></li>
+<li><ol>
+<li><p>Assume there is an APSP algorithm that on <span
+class="math inline">\(n\)</span>-node graphs in <span
+class="math inline">\(T(n)\)</span> time. Then, consider <span
+class="math inline">\(n \times n\)</span> matrices <span
+class="math inline">\(\mathbf{A}, \mathbf{B}.\)</span></p>
+<p>Construct graph <span class="math inline">\(G\)</span> with vertices
+<span class="math inline">\(a_1, \ldots, a_n, b_1,
+        \ldots, b_n, c_1, \ldots, c_n.\)</span> Additionally, construct
+edge set <span class="math display">\[E =\{
+          (a_i, b_j, \mathbf{A}_{ij}): 1 \leq i, j \leq n
+        \}  \cup \{
+          (b_i, c_j, \mathbf{B}_{ij}) : 1 \leq i, j \leq n
+        \}.\]</span></p>
+<p>Then, run APSP on this graph <span class="math inline">\(G\)</span>
+in <span class="math inline">\(T(3n) = \mathcal
+        O(T(n))\)</span> time. Look at shortest paths <span
+class="math inline">\(a_i \to c_j\)</span> for all <span
+class="math inline">\((i, j).\)</span></p>
+<p>Any path from <span class="math inline">\(a_i \to c_j\)</span> must
+take some intermediate vertex <span class="math inline">\(b_k.\)</span>
+Hence, the shortest path has weight <span
+class="math display">\[\min(w(a_i, k) + w(k, c_j)) = \min_{1 \leq k \leq
+n}(\mathbf{A}_{ik} + \mathbf{B}_{kj}) = (\mathbf{A} \star
+\mathbf{B})_{ij}.\]</span> Hence, we can fill the <span
+class="math inline">\(n^2\)</span> entries of <span
+class="math inline">\((\mathbf{A} \star \mathbf{B})_{ij}\)</span> by
+looking at the shortest paths from <span
+class="math inline">\(a_i\)</span> to <span
+class="math inline">\(c_j\)</span> for any valid <span
+class="math inline">\(i, j.\)</span> This requires <span
+class="math inline">\(\mathcal O(T(n) + n^2)\)</span> time. Since <span
+class="math inline">\(T(n) \geq n^2,\)</span> we have a <span
+class="math inline">\(\mathcal O(T(n))\)</span> time algorithm to
+compute the <span class="math inline">\((\min, +)\)</span>
+product.</p></li>
+<li><p>Assume we have some <span class="math inline">\((\min,
++)\)</span> product algorithm in <span
+class="math inline">\(T(n)\)</span> time. Then, consider adjacency
+matrix <span class="math inline">\(\mathbf{A}\)</span> for our graph
+<span class="math inline">\(G\)</span> that we desire to run APSP on.
+First, notice that for a graph <span class="math inline">\(G\)</span>,
+the shortest path from vertex <span class="math inline">\(v_i\)</span>
+to vertex <span class="math inline">\(v_j\)</span> will never be forced
+to contain a loop <span class="math inline">\((v, v,
+        c)\)</span> unless <span class="math inline">\(c &lt;
+0,\)</span> in which case APSP is not well-defined. Thus, force <span
+class="math inline">\(\mathbf{A}_{ii} = 0\)</span> for all vertices
+<span class="math inline">\(v_i.\)</span></p>
+<p>Assume that we have matrix <span
+class="math inline">\(\mathbf{M}\)</span> containing APSP for all paths
+of length <span class="math inline">\(\leq k.\)</span> Consider <span
+class="math inline">\(\mathbf{M}&#39; = \mathbf{M} \star
+        \mathbf{M}.\)</span> Any shortest path <span
+class="math inline">\(p\)</span> of length <span class="math inline">\(L
+\leq 2k\)</span> from vertex <span class="math inline">\(v_i\)</span> to
+vertex <span class="math inline">\(v_j\)</span> has some <span
+class="math inline">\(L/2\)</span>-th intermediate vertex <span
+class="math inline">\(u.\)</span> Additionally, since <span
+class="math inline">\(L/2 \leq k,\)</span> the length of the chosen
+paths <span class="math inline">\(p_1  :v_i \to u\)</span> and <span
+class="math inline">\(p_2 : u \to v_j\)</span> must be <span
+class="math inline">\(\leq k/2.\)</span> If <span
+class="math inline">\(p_1\)</span> or <span
+class="math inline">\(p_2\)</span> are not their respective minimal
+paths of length <span class="math inline">\(\leq k\)</span> then <span
+class="math inline">\(p\)</span> cannot be the shortest path, meaning
+<span class="math inline">\(p_1\)</span> and <span
+class="math inline">\(p_2\)</span> must correspond to some entries <span
+class="math inline">\(\mathbf{M}_{ik}\)</span> and <span
+class="math inline">\(\mathbf{M}_{kj}.\)</span> Thus, the shortest path
+<span class="math inline">\(p\)</span> of length <span
+class="math inline">\(L \leq 2k\)</span> from any two vertices <span
+class="math inline">\(v_i\)</span> to <span
+class="math inline">\(v_j\)</span> has weight <span
+class="math display">\[\min_{1 \leq k \leq n} \mathbf{M}_{ik} +
+\mathbf{M}_{kj} = (\mathbf{M}
+        \star \mathbf{M})_{ij},\]</span> meaning <span
+class="math inline">\(\mathbf{M} \star \mathbf{M}\)</span> contains APSP
+for all paths of length <span class="math inline">\(\leq
+2k.\)</span></p>
+<p>In our graph <span class="math inline">\(G,\)</span> the maximum
+length of a shortest path is <span class="math inline">\(n
+        - 1,\)</span> since otherwise the path will re-visit vertices
+and we can eliminate a cycle (that must have positive weight by
+well-definedness) and yield a shorter path. By the above, <span
+class="math display">\[\underbrace{\mathbf{A} \star \mathbf{A} \star
+\ldots \star \mathbf{A}}_{\times n - 1}\]</span> is the APSP matrix.
+Defining <span class="math inline">\(\mathbf{C}_1 =
+        \mathbf{A}\)</span> and <span class="math inline">\(\mathbf{C}_k
+= \mathbf{C}_{k - 1} \times \mathbf{C}_{k - 1}\)</span> for <span
+class="math inline">\(k \geq 2,\)</span> we will have <span
+class="math inline">\(\mathbf{C}_{\lceil \log n \rceil}\)</span>
+containing APSPs between vertices in <span
+class="math inline">\(G.\)</span> Since we can compute each product in
+<span class="math inline">\(T(n)\)</span> time, and we have <span
+class="math inline">\(\log n\)</span> such products, we can hence solve
+APSP in <span class="math display">\[\mathcal O(T(n) \log n)\]</span>
+time.</p></li>
+</ol></li>
+<li><ol>
+<li><p>Assume we have a <span class="math inline">\(T(|V|, |E|)\)</span>
+runtime algorithm for ST-diameter. Then, let us solve OV on <span
+class="math inline">\(v_1, \ldots, v_n, w_1,
+        \ldots, w_n\)</span> with the following.</p>
+<p>As discussed above, for <span class="math inline">\(v_i \perp
+w_j,\)</span> we need <span class="math inline">\((w_j)_k =
+        0\)</span> for all <span class="math inline">\(k\)</span> with
+<span class="math inline">\((v_i)_k = 1.\)</span> Construct an
+equivalent graph with vertices <span class="math inline">\(\bar v_1,
+\ldots, \bar v_n, \bar w_1,
+        \ldots, \bar w_n, D_1, \ldots, D_d\)</span> with edges <span
+class="math display">\[E = \{(v_i, D_k) : (v_i)_k = 1\}  \cup \{(D_k,
+w_j) : ( w_j)_k = 1\}.\]</span></p>
+<p>Then, set <span class="math inline">\(S = \{\bar v_1, \ldots, \bar
+v_n\}\)</span> and <span class="math inline">\(T =
+        \{\bar w_1, \ldots, \bar w_n\},\)</span> and run ST-diameter
+with <span class="math inline">\(k
+        = 2.\)</span> Then, if there exists such a pair <span
+class="math inline">\(\bar v_i, \bar w_j,\)</span> there can be no
+intermediate vertex <span class="math inline">\(D_k\)</span> with both
+<span class="math inline">\((\bar
+        v_i, D_k) \in E\)</span> and <span class="math inline">\((D_k,
+\bar w_j) \in E,\)</span> since otherwise there is a path of length
+<span class="math inline">\(2\)</span> between them through <span
+class="math inline">\(D_k.\)</span> Hence, for all indices <span
+class="math inline">\(k,\)</span> either <span
+class="math inline">\((v_i)_k = 0\)</span> or <span
+class="math inline">\((w_i)_k
+        = 0,\)</span> meaning <span class="math inline">\(v_i \perp
+w_j.\)</span></p>
+<p>Conversely, if <span class="math inline">\(v_i \perp w_j,\)</span>
+then there can be no such index <span class="math inline">\(k,\)</span>
+and hence there is no path with length <span
+class="math inline">\(2\)</span> from <span class="math inline">\(v_i
+\to w_j.\)</span> Any path from <span class="math inline">\(v_i \to
+w_j\)</span> is either length <span class="math inline">\(2\)</span> or
+length <span class="math inline">\(\infty.\)</span> Hence, there is an
+orthogonal pair <span class="math inline">\(v_i \perp w_j\)</span> iff
+the ST-diameter has some shortest path of length <span
+class="math inline">\(&gt; k.\)</span></p>
+<p>Graph <span class="math inline">\(G\)</span> has <span
+class="math inline">\(2n + d= \mathcal O(n + d)\)</span> vertices, and
+<span class="math inline">\(\mathcal O(nd)\)</span> edges. Thus, we can
+solve OV in <span class="math inline">\(T(\mathcal
+        O(n + d), \mathcal O(nd)) = \mathcal O(T(n, n d))\)</span>
+time.</p></li>
+<li><p>If we believe the OV conjecture, then if we can solve ST-diameter
+in such a time, we can solve OV in <span class="math inline">\(\mathcal
+        O(n^{2 - 0.001}d )\)</span> time, which violates the OV
+conjecture.</p></li>
+</ol></li>
+<li><ol>
+<li><p>The output of <span
+class="math inline">\(\textrm{ReduceAToB}\)</span> has size at most
+<span class="math inline">\(T(n),\)</span> since each step we can write
+at most on element. Thus, the worst possible time complexity is <span
+class="math inline">\(F(T(n)).\)</span></p></li>
+<li><p>Under these assumptions, we have <span class="math inline">\(T(n)
+= \mathcal O(n^c)\)</span> and <span class="math inline">\(F(n) =
+\mathcal O(n^d)\)</span> for suitable constants <span
+class="math inline">\(c, d.\)</span> Thus, <span
+class="math inline">\(F(T(n)) = \mathcal O(\mathcal O(n^c)^d) = \mathcal
+        O(n^{cd}),\)</span> which is also polynomial time, meaning we
+can solve <span class="math inline">\(A\)</span> in polynomial
+time.</p></li>
+</ol></li>
+</ol>
+		</main>
+	</body>
+</html>

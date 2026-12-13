@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 4802: Homework 6</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 4802: Homework 6</h1>
+			<p class="work-meta">Converted from math4802/HW6.tex @ 9372607</p>
+<h2 id="green-circle">Green Circle</h2>
+<ol>
+<li><p>Let <span class="math inline">\(m = \max(a_1, \ldots,
+a_k).\)</span> Then, for any integer <span class="math inline">\(n
+    \geq 1,\)</span> we have <span class="math display">\[(a_1^n + a_2^n
++ \ldots +a_k^n)^{1/n} = m((a_1/m)^n + \ldots +
+    (a_k/m)^n)^{1/n}.\]</span> Let us assume that we have <span
+class="math inline">\(j \in \mathbb Z\)</span> elements satisfying <span
+class="math inline">\(a_i = m,\)</span> and the remaining with <span
+class="math inline">\(a_i &lt; m\)</span> since <span
+class="math inline">\(m\)</span> is the maximum. Then, as <span
+class="math inline">\(n \to \infty,\)</span> <span
+class="math inline">\((a_i / m)^n \to 0\)</span> if <span
+class="math inline">\(a_i &lt;
+    m,\)</span> and <span class="math inline">\(a_i /m \to 1\)</span>
+otherwise.</p>
+<p>Thus, we have <span class="math display">\[\lim_{n \to \infty}(a_1^n
++ \ldots + a_k^n)^{1/n} = m \lim_{n \to
+    \infty} (j)^{1/n} =  m \lim_{n \to \infty} \sqrt[n]j{} = m.\]</span>
+since <span class="math inline">\(j \geq 1.\)</span></p>
+<p>Thus, this limit <span class="math inline">\(L = \max(a_1, \ldots,
+a_n).\)</span></p></li>
+<li><p>Consider all continuous functions <span class="math inline">\(f:
+\mathbb R \to
+    \mathbb R\)</span> with <span class="math inline">\(f(2x) - f(x) =
+x,\)</span> and <span class="math inline">\(f(0) = 1.\)</span> I.e.,
+<span class="math display">\[f(x) = \dfrac{1}{2}x + f(x/2).\]</span></p>
+<p>Let <span class="math inline">\(a_k = f(x/2^k)\)</span> be terms of
+the sequence <span class="math inline">\(\{a_k\}_{k \geq
+    0}.\)</span> Then, we get <span class="math display">\[a_n = x/2^{n
++ 1} + a_{n + 1}.\]</span> Then, the limit of this series is <span
+class="math display">\[\lim_{n \to \infty}a_n =  \lim_{n \to \infty}
+f(x/2^n) = f(0) = 1.\]</span> since <span
+class="math inline">\(f\)</span> is continuous.</p>
+<p>Expanding out the recurrence, we have <span
+class="math display">\[a_n = x/2^{n + 1} + x/2^{n + 2} + \ldots + x/2^{n
++ k} + a_{n + k}\]</span> for all <span class="math inline">\(k \geq
+1.\)</span></p>
+<p>Taking <span class="math inline">\(k \to \infty\)</span> on both
+sides, we have <span class="math display">\[\begin{align*}
+      a_n = \lim_{k \to \infty}\dfrac{x}{2^{n + 1}}\sum_{j = 0}^{k - 1}
+\left(
+        \dfrac{1}{2} + 1
+      \right)^{j} + 1 &amp;= \dfrac{x}{2^{n + 1}} \dfrac{1}{1 - 1/2} + 1
+\\
+      &amp;= \dfrac{x}{2^{n}}  +1 = f(x/2^{n})
+    
+\end{align*}\]</span></p>
+<p>Letting <span class="math inline">\(n = 0,\)</span> we have <span
+class="math inline">\(f(x) = x+ 1.\)</span> 0◻</p></li>
+<li><p>Using partial fractions, we can write <span
+class="math display">\[\dfrac{1}{n(n + 1)(n+2)} = \dfrac{1}{2n} -
+\dfrac1{n + 1} +
+    \dfrac{1}{2(n + 2)}.\]</span> Hence, our sum becomes <span
+class="math display">\[\begin{align*}
+      S &amp;= \sum_{n = 1}^{\infty} \dfrac{1}{2n} - \dfrac{1}{n + 1} +
+      \dfrac{1}{2(n+2)} \\
+      &amp;= \dfrac{1}2{}\sum_{n = 1}^{\infty} \dfrac{1}n{} +
+      \dfrac{1}{2} \sum_{n = 3}^{\infty}\dfrac{1}{n} - \sum_{n =
+      2}^{\infty}\dfrac{1}{n} \\
+      &amp;= \dfrac{1}{2} \left(
+        1 + \dfrac{1}{2}
+      \right) + \sum_{n = 3}^{\infty} \dfrac{1}n{} - \dfrac{1}2{} -
+      \sum_{n = 3}^{\infty} \dfrac{1}{n} \\
+      &amp;= \dfrac{1}{2}\left(1 + \dfrac{1}{2}\right) - \dfrac{1}{2} =
+\dfrac{1}4{}
+    
+\end{align*}\]</span></p></li>
+</ol>
+<h2 id="blue-square">Blue Square</h2>
+<ol>
+<li><p>We are given a sequence <span class="math inline">\((a_n)_{n \geq
+0}\)</span> satisfying <span class="math display">\[2a_n &lt; a_{n -2} +
+a_{n - 1},\]</span> meaning <span class="math display">\[2a_{n} + a_{n -
+1} &lt; 2a_{n -1} + a_{n - 2}.\]</span></p>
+<p>Letting <span class="math inline">\(b_n = 2a_n + a_{n - 1},\)</span>
+we get <span class="math inline">\(b_n &lt; b_{n - 1}.\)</span> Since
+<span class="math inline">\(b_n &gt; 0,\)</span> and <span
+class="math inline">\((b_n)_{n \geq 0}\)</span> is monotonically
+decreasing, it must converge.</p>
+<p>Since <span class="math inline">\(a_n &lt; 2a_n + a_{n - 1} =
+b_n\)</span> (<span class="math inline">\(a_n &gt; 0\)</span>), we know
+as a result that <span class="math inline">\(a_n\)</span> must converge
+too.</p></li>
+<li><p>We use the substitution <span class="math inline">\(x =
+(1-t)/(1+t),\)</span> with differentials <span class="math display">\[dx
+= -\dfrac{2}{(1+t)^2},\]</span> yielding <span
+class="math display">\[\begin{align*}
+      I &amp;= -2\int_{1}^{0} \dfrac{\ln(2) - \ln(1+t)}{(2 + 2t^2)} \,
+dt
+      = \int_{0}^{1} \dfrac{\ln 2 - \ln(1+t)}{1 + t^2} \, dt \\
+      &amp;= \ln 2\int_{0}^{1} \dfrac{1}{1+t^2} \, dt - I.
+    
+\end{align*}\]</span> Therefore, <span class="math display">\[I =
+\dfrac{\pi\ln 2}{8}.\]</span></p></li>
+</ol>
+<h2 id="black-diamond">Black Diamond</h2>
+<ol>
+<li><p>Consider the Maclaurin series for <span
+class="math inline">\(e^x\)</span> with infinite radius of convergence.
+Then, we have <span class="math display">\[f_0(x) = \sum_{k = 0}
+^{\infty} \dfrac{x^k}{k!}.\]</span> Assume <span
+class="math inline">\(f_n\)</span> has Maclaurin series <span
+class="math display">\[\sum_{k = 0}^{\infty} F_kx^{k}.\]</span> with
+infinite radius of convergence. Then, <span class="math inline">\(f_{n +
+1}\)</span> will have Maclaurin series <span
+class="math display">\[\sum_{k = 0}^{\infty} kF_k x^{k}\]</span> with
+infinite radius of convergence, since the derivative has an infinite
+radius of convergence.</p>
+<p>Inductively, the Maclaurin series for <span
+class="math inline">\(f_n\)</span> satisfies <span
+class="math display">\[f_n(x) = \sum_{k = 0}^{\infty} \dfrac{k^{n}
+x^{k}}{k!},\]</span> since both the base case and inductive step are
+satisfied. As a result, we have <span class="math display">\[f_n(1) =
+\sum_{k = 0}^{\infty} \dfrac{k^n}{k!},\]</span> meaning <span
+class="math display">\[\begin{align*}
+      \sum_{n = 0}^{\infty} \dfrac{f_n(1)}{n!} &amp;= \sum_{n =
+      0}^{\infty} \sum_{k = 0}^{\infty} \dfrac{k^n}{n! k!} \\
+      &amp;= \sum_{k = 0}^{\infty} \dfrac{1}{k!}\sum_{n = 0}^{\infty}
+      \dfrac{k^n}{n!} \\
+      &amp;= \sum_{k = 0}^{\infty} \dfrac{e^k}{k!} = e^{e}
+    
+\end{align*}\]</span> from the Maclaurin series of <span
+class="math inline">\(e^x.\)</span></p></li>
+</ol>
+<h2 id="reflection">Reflection</h2>
+<p>Black Diamond 11 requires dealing with Maclaurin series, and requires
+infinite radii of convergence for all the series involved, that requires
+formal statement.</p>
+		</main>
+	</body>
+</html>

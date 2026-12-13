@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>CS 3511: Homework 8</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>CS 3511: Homework 8</h1>
+			<p class="work-meta">Converted from cs3511/HW8.tex @ 9372607</p>
+<ol>
+<li><ol>
+<li><p>D reduces to all of {C, F, E, G}, meaning if D is NP-hard {C, D,
+E, F, G} must be NP-hard.</p></li>
+<li><p>If <span class="math inline">\(P \neq NP,\)</span> then no
+NP-hard problem can be in P, otherwise all of NP is in P. Thus, {A, B,
+H} can be in P.</p></li>
+</ol></li>
+<li><ol>
+<li><p>To prove B is NP-complete, we need to prove it is NP-hard since B
+is already in NP. Hence, we need to show that all of NP reduces to B. We
+can do this by showing A reduces to B, since A is already
+NP-hard.</p></li>
+<li><p>If the reductions don’t have a polynomial time complexity, then
+the statement <span class="math inline">\(A \to B\)</span> in <span
+class="math inline">\(\omega(\text{poly}(n))\)</span> doesn’t
+necessarily imply <span class="math inline">\(A\)</span> is in P if B is
+in P, since the reduction itself takes longer than polynomial
+time.</p></li>
+<li><p>For there to be a reduction <span class="math inline">\(A \to
+B,\)</span> we want to be able to identify all solutions of <span
+class="math inline">\(A\)</span> by solving <span
+class="math inline">\(B.\)</span> Hence, if there is a YES-instance of
+inputA, running our algorithm on <span class="math inline">\(B\)</span>
+should produce a YES-instance of inputB, meaning all YES-instances on A
+are YES-instances on B. Conversely, we don’t want to mis-identify any
+non-solutions, meaning if we get a YES-instance on inputB, it better be
+a YES-instance on inputA. Hence, we need a YES-instance on inputA iff we
+have a YES-instance on inputB.</p></li>
+</ol></li>
+<li><p>The decision "is there a path of length <span
+class="math inline">\(\geq k\)</span>" is monotonic (non-decreasing) on
+<span class="math inline">\(k.\)</span> That is, if there is a path of
+length <span class="math inline">\(\geq k,\)</span> there is a path of
+length <span class="math inline">\(\geq r\)</span> for <span
+class="math inline">\(r &lt; k.\)</span> Similarly, if there is no path
+of length <span class="math inline">\(\geq k,\)</span> there is no path
+for length <span class="math inline">\(r &gt; k,\)</span> meaning there
+is some decision boundary.</p>
+<ul>
+<li><p>Assume we have <span
+class="math inline">\(\texttt{DecideLongestPath}(G, k)\)</span> that
+runs in <span class="math inline">\(T(|V|, |E|)\)</span> time. Then, we
+can binary search on <span class="math inline">\(k,\)</span> with the
+update rule <span class="math inline">\(r \gets \texttt{mid} -
+1\)</span> if NO, and <span class="math inline">\(l \gets \texttt{mid} +
+1\)</span> if YES. The final answer will be <span
+class="math inline">\(k_\text{longest} = l - 1\)</span>.</p>
+<p>Our initial range on <span class="math inline">\(k\)</span> is <span
+class="math inline">\([0, |V| - 1],\)</span> since any path with <span
+class="math inline">\(&gt; n -1\)</span> edges must be incident on <span
+class="math inline">\(&gt; n\)</span> vertices, and we cannot re-visit
+vertices. Since this requires <span class="math inline">\(O( \log
+        |V|)\)</span> iterations of <span
+class="math inline">\(\texttt{DecideLongestPath},\)</span> this
+algorithm runs in <span class="math display">\[\mathcal O(T(|V|, |E|)
+\cdot \log |V|)\]</span> time.</p></li>
+<li><p>First, we run the above algorithm to determine the length of the
+longest path, call this <span class="math inline">\(L.\)</span> Then, we
+can iterate through every edge of the graph, remove it from <span
+class="math inline">\(G,\)</span> and run <span
+class="math inline">\(\texttt{DecideLongestPath}.\)</span> If the result
+<span class="math inline">\(= L,\)</span> we know there is a longest
+path that does not take the edge, and we can remove this. We continue
+this process until we have <span class="math inline">\(L\)</span> edges
+left, at which point we can BFS from a vertex along this path to reach
+an endpoint, and BFS from there.</p>
+<h4 id="justification">Justification</h4>
+<p>We prove that every edge only needs to be iterated a single time.
+Consider a step of the iteration over edge <span
+class="math inline">\(e.\)</span> We have two cases:</p>
+<ul>
+<li><p>Edge <span class="math inline">\(e\)</span> is not taken on any
+longest path in this graph, or there are multiple such longest paths. In
+this case, we permanently remove <span class="math inline">\(e\)</span>
+from <span class="math inline">\(G,\)</span> and it won’t recur in our
+iteration.</p></li>
+<li><p>There is a single longest path in what remains of <span
+class="math inline">\(G\)</span> (after modifications), and edge <span
+class="math inline">\(e\)</span> is along this path. In this case, we
+know we must keep <span class="math inline">\(e\)</span> since it is
+along our only remaining longest path (that we wish to detect), and we
+don’t need to iterate over it again.</p></li>
+</ul>
+<p>Hence, we can find the longest path in <span
+class="math display">\[\mathcal O(T(|V|, |E|) \cdot \log |V| + T(|V|,
+|E|) \cdot |E|
+        + |V| + |E|) = \mathcal O(T(|V|, |E|) \cdot (|E| + \log
+|E|))\]</span> time since <span class="math inline">\(\mathcal O(\log
+|V|) = \mathcal O(\log |E|),\)</span> and <span
+class="math inline">\(\mathcal O(|V|) = \mathcal O(|E|)\)</span> as
+required.</p></li>
+</ul></li>
+<li><h4 id="the-bounded-spanning-tree-problem-bst-is-in-np">The bounded
+spanning tree problem (BST) is in NP</h4>
+<p><img class="work-figure" src="fig/fb336f643733222b.svg" alt="image" /> Such an algorithm
+verifies that the tree is an spanning tree, and has bounded degree in
+polynomial time, meaning BST <span class="math inline">\(\in\)</span>
+NP.</p>
+<h4 id="bst-is-np-hard">BST is NP hard</h4>
+<p>We reduce HamPath to BST. Notice that any tree <span
+class="math inline">\(T\)</span> where every vertex <span
+class="math inline">\(v\)</span> has degree <span
+class="math inline">\(\leq 2\)</span> must be a path:</p>
+<ul>
+<li><p>There is a vertex <span class="math inline">\(v \in T\)</span>
+with degree <span class="math inline">\(0.\)</span> Since this is a
+tree, there are no other vertices in the tree (otherwise this vertex
+would be disconnected and <span class="math inline">\(T\)</span> no
+longer a tree), and the tree is a lone vertex. In this case, <span
+class="math inline">\(T\)</span> is a path.</p></li>
+<li><p><span class="math inline">\(T\)</span> is not a lone vertex.
+Then, <span class="math inline">\(T\)</span> has vertices with degree
+<span class="math inline">\(1\)</span> or <span
+class="math inline">\(2.\)</span> We continue via induction.</p>
+<p>Assume all trees <span class="math inline">\(T\)</span> with <span
+class="math inline">\(n = k \geq 2\)</span> vertices and all vertices
+with degree <span class="math inline">\(\leq 2\)</span> are paths. Then,
+consider an arbitrary tree <span class="math inline">\(T\)</span> with
+<span class="math inline">\(k + 1\)</span> vertices and degree <span
+class="math inline">\(2.\)</span></p>
+<p>There must be a vertex in <span class="math inline">\(T\)</span> with
+degree <span class="math inline">\(1.\)</span> Otherwise, we can
+construct a cycle by starting at some start vertex, and taking the
+vertex that we are not incident from. Since there are <span
+class="math inline">\(k + 1\)</span> vertices this process must
+eventually repeat a vertex, at which point we have a cycle.</p>
+<p>Hence, take this vertex <span class="math inline">\(u\)</span> with
+degree <span class="math inline">\(1\)</span> and remove it. We are left
+with a graph with <span class="math inline">\(\geq 2\)</span> vertices
+with degree <span class="math inline">\(2,\)</span> meaning it is a
+path. The vertex incident from <span class="math inline">\(u\)</span>,
+<span class="math inline">\(u^\star,\)</span> previously had degree
+<span class="math inline">\(2\)</span> (otherwise if it had degree <span
+class="math inline">\(1\)</span>, would be <span
+class="math inline">\(P_2\)</span>), and hence by our inductive
+hypothesis <span class="math inline">\(T \setminus \{u\}\)</span> is a
+path with endpoint <span class="math inline">\(u^\star.\)</span> Then,
+<span class="math inline">\(T\)</span> adds edge <span
+class="math inline">\(\{u, u^\star\},\)</span> and since <span
+class="math inline">\(u^\star\)</span> was an endpoint, <span
+class="math inline">\(T\)</span> is still a path, concluding the
+inductive step.</p>
+<p>For our base case, the only tree with <span
+class="math inline">\(2\)</span> vertices is <span
+class="math inline">\(P_2,\)</span> which is a path</p></li>
+</ul>
+<p>In all cases, <span class="math inline">\(T\)</span> with degree
+bounded by 2 is a path. Hence, if <span class="math inline">\(T\)</span>
+is spanning and degree bounded by 2, <span
+class="math inline">\(T\)</span> is a path incident on all vertices,
+meaning <span class="math inline">\(T\)</span> is a Hamiltonian path.
+Conversely, if <span class="math inline">\(P\)</span> is a Hamiltonian
+path, every vertex must have degree <span class="math inline">\(\leq
+    2,\)</span> and the path must be spanning, meaning <span
+class="math inline">\(P\)</span> is also a spanning tree with degree
+<span class="math inline">\(\leq 2.\)</span></p>
+<p>Thus, if Hamiltonian path exists in <span
+class="math inline">\(G,\)</span> then a spanning tree with degree <span
+class="math inline">\(k\leq 2\)</span> also exists, and vice versa.</p>
+<p>Therefore, we can solve HamPath by simply running BST on our graph
+<span class="math inline">\(G\)</span> with <span
+class="math inline">\(k = 2.\)</span> The reduction is <span
+class="math inline">\(\mathcal O(|V|, |E|).\)</span> By definition,
+since HamPath is NP-hard, and it reduces to BST, all problems in NP must
+reduce to BST, meaning BST is NP-hard.</p>
+<p>Hence, BST is NP-hard and in NP, i.e., BST is NP complete.</p></li>
+</ol>
+		</main>
+	</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 3406: Homework 11</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 3406: Homework 11</h1>
+			<p class="work-meta">Converted from math3406/HW11.tex @ 9372607</p>
+<h2 id="writing-proofs">Writing Proofs</h2>
+<ol>
+<li><ol>
+<li><p>Since <span class="math inline">\(\operatorname{null}T^* =
+(\mathop{\mathrm{range}}T)^\perp,\)</span> and <span
+class="math inline">\(\dim (\mathop{\mathrm{range}}T)^\perp = \dim W -
+\dim \mathop{\mathrm{range}}T,\)</span> we can conclude <span
+class="math display">\[\begin{align*}
+          \dim \operatorname{null}T^* = \dim  W - (\dim V - \dim
+\operatorname{null}T)
+        
+\end{align*}\]</span> via rank-nullity on <span
+class="math inline">\(T,\)</span> meaning <span
+class="math display">\[\dim \operatorname{null}T^* = \dim
+\operatorname{null}T + \dim W - \dim V\]</span> as required.</p></li>
+<li><p>By rank-nullity on <span class="math inline">\(T^*,\)</span> we
+know <span class="math inline">\(\dim \mathop{\mathrm{range}}T^* = \dim
+W - \dim \operatorname{null}T^*.\)</span> Consequently, by the above we
+get <span class="math display">\[\dim \mathop{\mathrm{range}}T^* = \dim
+V - \dim \operatorname{null}T,\]</span> and via rank-nullity on <span
+class="math inline">\(T,\)</span> we conclude <span
+class="math inline">\(\dim \mathop{\mathrm{range}}T^* = \dim
+\mathop{\mathrm{range}}T\)</span> as required.</p></li>
+</ol></li>
+<li><ol>
+<li><p>We have <span class="math inline">\(\mathbb F^2\)</span> with the
+Euclidean inner product. Thus, for <span
+class="math inline">\(S^*\)</span> we know for all <span
+class="math inline">\(v = (a, b) \in \mathbb F^2,\)</span> and <span
+class="math inline">\(w = (p, q) \in \mathbb F^2\)</span> <span
+class="math display">\[\begin{align*}
+          \langle S(a, b), (p, q) \rangle = \langle (a, b), S^*(p,
+q)\rangle.
+        
+\end{align*}\]</span></p>
+<p>Hence, for all <span class="math inline">\(a, b \in \mathbb
+F,\)</span> we have <span class="math display">\[\begin{align*}
+          -b\overline{p} + a\overline{q} = a\overline{S^*(p, q)_1} +
+b\overline{S^*(p, q)_2},
+        
+\end{align*}\]</span> or equivalently, for all <span
+class="math inline">\(v \in \mathbb F^2,\)</span> <span
+class="math display">\[\begin{align*}
+          \langle v, (q, -p) - S^*(p, q)\rangle = 0.
+        
+\end{align*}\]</span></p>
+<p>Setting <span class="math inline">\(v = (q, -p) - S^*(p, q),\)</span>
+we get <span class="math display">\[\|(q, -p) - S^*(p, q)\|^2 = 0
+\Rightarrow S^*(p, q) = (q, -p)\]</span> as required.</p></li>
+<li><p>Checking <span class="math inline">\(S S^*,\)</span> we have
+<span class="math display">\[\begin{align*}
+          S S^\star(a, b) =S(b, -a) = (a, b).
+        
+\end{align*}\]</span> Similarly, <span class="math display">\[S^* S (a,
+b)= S^*(-b, a) = (a, b),\]</span> meaning <span
+class="math inline">\(S^* S(v) = SS^*\)</span> for all <span
+class="math inline">\(v \in \mathbb F^2,\)</span> and hence <span
+class="math inline">\(S^* S = S S^*,\)</span> meaning <span
+class="math inline">\(S\)</span> is normal.</p>
+<p>However, <span class="math inline">\(S(1, 1) = (-1, 1) \neq (1, -1)
+=  S^*(1, 1),\)</span> meaning <span class="math inline">\(S \neq
+S^*,\)</span> and hence <span class="math inline">\(S\)</span> is not
+self-adjoint</p></li>
+</ol></li>
+<li><ol>
+<li><p>Let <span class="math inline">\(D \in \mathcal L(V)\)</span> be
+the operator <span class="math inline">\(Df = f&#39;.\)</span> Then,
+<span class="math inline">\(D^*\)</span> is defined such that for all
+<span class="math inline">\(v, w \in V,\)</span> we have <span
+class="math display">\[\begin{align*}
+          \langle Dv, w \rangle = \langle v, D^* w\rangle.
+        
+\end{align*}\]</span></p>
+<p>Expanding the definition, we have <span
+class="math display">\[\begin{align*}
+          \int_{-\pi}^{\pi}  w(x) \, dv(x) = \int_{-\pi}^{\pi} v(x) D^*w
+(x) \, dx.
+        
+\end{align*}\]</span></p>
+<p>Using integration by parts, we have <span
+class="math display">\[\begin{align*}
+          w(x) v(x) \bigg \vert_{-\pi}^{\pi} -\int_{-\pi}^{\pi} Dw(x)
+v(x) \, dx = \langle v, D^* w \rangle.
+        
+\end{align*}\]</span></p>
+<p>Since <span class="math inline">\(\cos(n\pi) = \cos(-n\pi)\)</span>
+for any integer <span class="math inline">\(n \geq 0,\)</span> <span
+class="math display">\[w(x) v(x) \bigg \vert_{-\pi}^{\pi} = 0,\]</span>
+meaning we have <span class="math display">\[\begin{align*}
+          - \langle v, Dw \rangle = \langle v, D^*w\rangle \Rightarrow
+\langle v, D w + D^\star w\rangle = 0
+        
+\end{align*}\]</span> for all <span class="math inline">\(v, w \in
+V.\)</span> Therefore, this implies <span class="math display">\[D w +
+D^* w = 0\]</span> for all <span class="math inline">\(w \in V,\)</span>
+meaning <span class="math inline">\(D^* = -D.\)</span> Since <span
+class="math inline">\(D\)</span> commutes with any polynomial of <span
+class="math inline">\(D,\)</span> this means <span
+class="math inline">\(D^*D = DD^*,\)</span> and hence <span
+class="math inline">\(D\)</span> is normal. 0◻</p></li>
+<li><p>Let <span class="math inline">\(T \in \mathcal L(V)\)</span> be
+the operator <span class="math inline">\(Tf = f&#39;&#39;.\)</span>
+Then, <span class="math inline">\(T^*\)</span> is defined such that for
+all <span class="math inline">\(v, w \in V,\)</span> we have <span
+class="math display">\[\begin{align*}
+          \langle Tv, w \rangle = \langle v, T^* w\rangle.
+        
+\end{align*}\]</span></p>
+<p>Expanding the definition, we have <span
+class="math display">\[\begin{align*}
+          \int_{-\pi}^{\pi} v&#39;&#39;(x) w(x) \, dx =
+\int_{-\pi}^{\pi} v(x) T^*w(x) \, dx.
+        
+\end{align*}\]</span></p>
+<p>Using integration by parts twice, we have <span
+class="math display">\[\begin{align*}
+          \int_{-\pi}^{\pi} v&#39;&#39;(x) w(x) \, dx &amp;= v&#39;(x)
+w(x) \bigg \vert_{-\pi}^{\pi} - \int_{-\pi}^{\pi} v&#39;(x) w&#39;(x) \,
+dx \\
+          &amp;= v&#39;(x) w(x) \bigg \vert_{-\pi}^{\pi} - v(x)
+w&#39;(x) \bigg \vert_{-\pi}^{\pi} + \int_{-\pi}^{\pi} v(x)
+w&#39;&#39;(x) \, dx.
+        
+\end{align*}\]</span></p>
+<p>Since <span class="math inline">\(\cos(k\pi) = \cos(-k\pi)\)</span>
+and <span class="math inline">\(\sin(k\pi) = \sin(-k\pi)\)</span> for
+any integer <span class="math inline">\(k \geq 0,\)</span> every <span
+class="math inline">\(f \in V\)</span> satisfies <span
+class="math inline">\(f(\pi) = f(-\pi).\)</span> Since <span
+class="math inline">\(D \in \mathcal L(V),\)</span> <span
+class="math inline">\(v&#39;\)</span> and <span
+class="math inline">\(w&#39;\)</span> are also in <span
+class="math inline">\(V,\)</span> so both boundary terms vanish, meaning
+we have <span class="math display">\[\begin{align*}
+          \langle v, Tw \rangle = \langle v, T^*w\rangle \Rightarrow
+\langle v, T w - T^* w\rangle = 0
+        
+\end{align*}\]</span> for all <span class="math inline">\(v, w \in
+V.\)</span> Therefore, this implies <span class="math display">\[T w -
+T^* w = 0\]</span> for all <span class="math inline">\(w \in V,\)</span>
+meaning <span class="math inline">\(T^* = T,\)</span> and hence <span
+class="math inline">\(T\)</span> is self-adjoint. 0◻</p></li>
+</ol></li>
+<li><p>For the forward direction, assume <span
+class="math inline">\(T\)</span> is normal and has eigenvalues in <span
+class="math inline">\(\{0, 1\}.\)</span> Since <span
+class="math inline">\(T\)</span> is normal, we know <span
+class="math inline">\(T T^* = T^* T.\)</span> Because <span
+class="math inline">\(T\)</span> has eigenvalues in <span
+class="math inline">\(\{0, 1\},\)</span> <span class="math inline">\(Tu
+= \lambda u\)</span> for any <span class="math inline">\(u \in
+V\)</span> implies <span class="math inline">\(\lambda \in \{0,
+1\}.\)</span></p>
+<p>Since <span class="math inline">\(T\)</span> is normal, by the
+complex spectral theorem, <span class="math inline">\(V\)</span> has
+some orthonormal basis consisting of only eigenvectors of <span
+class="math inline">\(T\)</span>, and these eigenvectors each have
+eigenvalues in <span class="math inline">\(\{0, 1\}\)</span> by our
+hypothesis. Label the basis <span class="math inline">\(\beta = \{v_1,
+\ldots, v_m, w_1, \ldots, w_k\}\)</span> where <span
+class="math inline">\(v_j\)</span> has corresponding eigenvalue <span
+class="math inline">\(0,\)</span> and <span
+class="math inline">\(w_j\)</span> has corresponding eigenvalue <span
+class="math inline">\(1.\)</span></p>
+<p>Then, for any <span class="math inline">\(u \in V,\)</span> <span
+class="math display">\[u = \sum_{j = 1}^{m} \mu_j v_j + \sum_{j = 1}^{k}
+\lambda_j w_j,\]</span> since <span class="math inline">\(\beta\)</span>
+is a basis. Applying <span class="math inline">\(T\)</span> to <span
+class="math inline">\(u\)</span> yields <span
+class="math display">\[\begin{align*}
+      T u = \sum_{j = 1}^{k} \lambda_j w_j.
+    
+\end{align*}\]</span></p>
+<p>Label <span class="math inline">\(U = \mathop{\mathrm{span}}(w_1,
+\ldots, w_k).\)</span> Then, since <span
+class="math inline">\(\beta\)</span> is an orthonormal basis, <span
+class="math inline">\(\sum_{j = 1}^{m} \mu_j v_j \in U^\perp,\)</span>
+and <span class="math inline">\(\sum_{j = 1}^{k} \lambda_j w_j \in
+U,\)</span> and since <span class="math inline">\(Tu = \sum_{j = 1}^{k}
+\lambda_j w_j \in U,\)</span> by definition for all <span
+class="math inline">\(u \in V,\)</span> <span class="math inline">\(T =
+P_U u,\)</span> meaning <span class="math inline">\(T = P_U\)</span> as
+required.</p>
+<p>Conversely, assume <span class="math inline">\(T = P_U\)</span> for
+some subspace <span class="math inline">\(U\)</span> of <span
+class="math inline">\(V.\)</span> Then, for any eigenvalue <span
+class="math inline">\(\lambda,\)</span> <span class="math inline">\(P_U
+v = \lambda v\)</span> for some <span class="math inline">\(v \in V
+\setminus \{0\}.\)</span> Applying <span
+class="math inline">\(P_U\)</span> to both sides, we have <span
+class="math display">\[\begin{align*}
+      P_U^2 v = P_u\lambda v = \lambda P_U v = \lambda^2 v.
+    
+\end{align*}\]</span> Since <span class="math inline">\(P_U^2 =
+P_U,\)</span> we get <span class="math display">\[\begin{align*}
+      \lambda v = P_U v = \lambda^2 v,
+    
+\end{align*}\]</span> meaning either <span class="math inline">\(\lambda
+= 0\)</span> or <span class="math inline">\(\lambda = 1\)</span> as
+required.</p>
+<p>Therefore, if <span class="math inline">\(T\)</span> is normal then
+<span class="math inline">\(T\)</span> has only eigenvalues in <span
+class="math inline">\(\{0, 1\}\)</span> iff there is some subspace <span
+class="math inline">\(U\)</span> in <span
+class="math inline">\(V\)</span> with <span class="math inline">\(T =
+P_U.\)</span> 0◻</p></li>
+<li><ol>
+<li><p>Assume that <span class="math inline">\(T\)</span> is
+self-adjoint, and <span class="math inline">\(U\)</span> is invariant
+under <span class="math inline">\(T.\)</span> Consider some <span
+class="math inline">\(v \in U^\perp,\)</span> i.e., <span
+class="math inline">\(\langle v, u \rangle = 0\)</span> for all <span
+class="math inline">\(u \in U.\)</span> Then, for all <span
+class="math inline">\(w \in U,\)</span> <span
+class="math inline">\(\langle Tv, w \rangle = \langle v, T^* w \rangle =
+\langle v, Tw\rangle .\)</span></p>
+<p>Since <span class="math inline">\(U\)</span> is invariant under <span
+class="math inline">\(T,\)</span> for all <span class="math inline">\(w
+\in U\)</span> we have <span class="math inline">\(Tw \in U,\)</span>
+meaning <span class="math inline">\(\langle Tv, w\rangle = \langle v, u
+\rangle  = 0\)</span> for some <span class="math inline">\(Tw = u \in
+U,\)</span> meaning <span class="math inline">\(Tv \in U^\perp.\)</span>
+Hence, <span class="math inline">\(U^\perp\)</span> is invariant under
+<span class="math inline">\(T.\)</span> 0◻</p></li>
+<li><p>Since <span class="math inline">\(T\)</span> is self-adjoint, for
+all <span class="math inline">\(v \in V\)</span> we know <span
+class="math inline">\(Tv = T^* v.\)</span> Therefore, for all <span
+class="math inline">\(u \in U\)</span> we know <span
+class="math inline">\(T u = T^* u,\)</span> meaning <span
+class="math display">\[T|_U = (T^*)|_{U}.\]</span></p>
+<p>Thus, it remains to prove that <span class="math inline">\((T^*)|_{U}
+= (T|_{U})^*.\)</span> By the definition of the adjoint, we know for all
+<span class="math inline">\(v, u \in U,\)</span> <span
+class="math display">\[\begin{align*}
+          \langle Tv, u \rangle = \langle T|_{U}v, u \rangle  = \langle
+v, (T|_{U})^* u \rangle,
+        
+\end{align*}\]</span> and hence we get for all <span
+class="math inline">\(v \in U,\)</span> <span
+class="math display">\[\langle v, (T|_{U})^* u \rangle = \langle v, T^*
+u\rangle.\]</span></p>
+<p>Rearranging, we know for all <span class="math inline">\(v, u \in
+U\)</span> that <span class="math display">\[\langle v, (T|_{U})^* u -
+T^* u \rangle = 0&lt;\]</span> Since <span class="math inline">\(T^* u =
+Tu \in U,\)</span> we have <span class="math inline">\((T|_{U})^* u -
+T^* u \in U,\)</span> forcing <span class="math display">\[(T|_{U})^* u
+- (T^*)|_{U}u = (T|_{U})^* u - T^*u = 0\]</span> for all <span
+class="math inline">\(u \in U.\)</span></p>
+<p>Hence, for all <span class="math inline">\(u \in U\)</span> we have
+<span class="math display">\[(T|_U)^* u = (T^*)|_{U} u \Rightarrow
+(T|_U)^* = (T^*)|_U,\]</span> and thus finally <span
+class="math display">\[T|_U = (T|_{U})^*,\]</span> meaning <span
+class="math inline">\(T|_U\)</span> is self-adjoint.</p></li>
+<li><p>By part (a), <span class="math inline">\(U^\perp\)</span> is
+invariant under <span class="math inline">\(T,\)</span> so <span
+class="math inline">\(T|_{U^\perp}\)</span> is an operator on <span
+class="math inline">\(U^\perp.\)</span> The argument in part (b) used
+only that <span class="math inline">\(T\)</span> is self-adjoint and
+that <span class="math inline">\(U\)</span> is invariant under <span
+class="math inline">\(T,\)</span> so applying it with <span
+class="math inline">\(U^\perp\)</span> in place of <span
+class="math inline">\(U\)</span> gives <span
+class="math display">\[T|_{U^\perp} = (T^*)|_{U^\perp} \quad \text{and}
+\quad (T|_{U^\perp})^* = (T^*)|_{U^\perp}.\]</span> Hence <span
+class="math inline">\(T|_{U^\perp} = (T|_{U^\perp})^*,\)</span> meaning
+<span class="math inline">\(T|_{U^\perp}\)</span> is self-adjoint.
+0◻</p></li>
+</ol></li>
+</ol>
+<h2 id="evaluating-proofs">Evaluating Proofs</h2>
+<p>This argument is invalid, since an eigenvalue <span
+class="math inline">\(\lambda\)</span> can be a root of the minimal
+polynomial with multiplicity <span class="math inline">\(&gt;
+1.\)</span></p>
+<h2 id="using-computers">Using Computers</h2>
+<p>The columns of <span class="math inline">\(A\)</span> are orthonormal
+iff <span class="math inline">\(A^* A = I,\)</span> and the rows are
+orthonormal iff <span class="math inline">\(A A^* = I.\)</span> The
+following code generates random <span class="math inline">\(A \in
+\mathbb{C}^{n \times n}\)</span> with orthonormal columns (via a QR
+factorisation of a random complex matrix) and checks both
+conditions:</p>
+<pre><code>import numpy as np
+
+rng = np.random.default_rng(0)
+worst = 0
+for _ in range(10_000):
+    n = rng.integers(1, 10)
+    Z = rng.standard_normal((n, n)) + 1j * rng.standard_normal((n, n))
+    A, _ = np.linalg.qr(Z)                       # columns of A: orthonormal basis of C^n
+    cols = np.abs(A.conj().T @ A - np.eye(n)).max()
+    rows = np.abs(A @ A.conj().T - np.eye(n)).max()
+    worst = max(worst, cols, rows)
+print(&quot;max deviation from I over all trials:&quot;, worst)</code></pre>
+<p>which outputs</p>
+<pre><code>max deviation from I over all trials: 1.5543122344752192e-15</code></pre>
+<p>Across <span class="math inline">\(10{,}000\)</span> random trials,
+<span class="math inline">\(A A^*\)</span> agrees with <span
+class="math inline">\(I\)</span> up to floating-point error whenever
+<span class="math inline">\(A^* A = I,\)</span> so the claim appears to
+be true. This makes sense, for square <span
+class="math inline">\(A,\)</span> <span class="math inline">\(A^* A =
+I\)</span> means <span class="math inline">\(A^*\)</span> is a left
+inverse of <span class="math inline">\(A,\)</span> hence also a right
+inverse, giving <span class="math inline">\(A A^* = I\)</span> (and the
+converse follows by the same argument).</p>
+		</main>
+	</body>
+</html>

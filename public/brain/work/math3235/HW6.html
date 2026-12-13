@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 3235: Homework 6</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 3235: Homework 6</h1>
+			<p class="work-meta">Converted from math3235/HW6.tex @ 9372607</p>
+<ol>
+<li><p>First consider the case where <span
+class="math inline">\(X\)</span> is discrete.</p>
+<p>By the definition of the CDF, <span class="math display">\[F_X(s) =
+\sum_{k \leq s} P(X = k),\]</span> and <span
+class="math display">\[\lim_{\epsilon \downarrow 0}F_X(s - \epsilon) =
+    \lim_{\epsilon \downarrow 0} \sum_{k \leq s - \epsilon} \mathbb P(X
+= k).\]</span></p>
+<p>Since for all <span class="math inline">\(\epsilon &gt; 0,\)</span>
+<span class="math inline">\(s - \epsilon &lt; s,\)</span> <span
+class="math inline">\(F_X(s)\)</span> is not a part of the sum. Let
+<span class="math inline">\(a\)</span> be the largest real number
+satisfying <span class="math inline">\(a &lt; s\)</span> and <span
+class="math inline">\(a \in \mathop{\mathrm{range}}X.\)</span> Then,
+with <span class="math inline">\(\epsilon = s - a,\)</span> we have
+<span class="math display">\[\sum_{k \leq s - \epsilon} \mathbb P(X = k)
+= \sum_{k \leq a}
+    \mathbb P(X = k).\]</span> For all <span
+class="math inline">\(\epsilon &lt; s- a,\)</span> since <span
+class="math inline">\(a\)</span> is maximal, there is no <span
+class="math inline">\(a &lt;
+    b &lt; s\)</span> such that <span class="math inline">\(b \in
+\mathop{\mathrm{range}}X,\)</span> and thus <span
+class="math inline">\(\sum_{k \leq
+    s - \epsilon} \mathbb P(X = k) = \sum_{k \leq a} \mathbb P(X =
+    k)\)</span> for all <span class="math inline">\(\epsilon &lt; s -
+a.\)</span> Therefore, by the definition of the limit, this limit <span
+class="math inline">\(L\)</span> is exactly defined by <span
+class="math display">\[L = \sum_{k \leq a } \mathbb P(X =
+k).\]</span></p>
+<p>Thus, <span class="math display">\[F_X(s) - \lim_{e \downarrow }
+F_{X}(s -\epsilon) =
+    \mathbb P(X = s)\]</span> for discrete <span
+class="math inline">\(X.\)</span></p>
+<p>Otherwise, we have <span class="math inline">\(X\)</span> continuous.
+Then, <span class="math inline">\(\mathbb P(X = s) = 0,\)</span> meaning
+we need to show that <span
+class="math display">\[\lim_{\epsilon\downarrow 0} F_X(s - \epsilon ) =
+F_X(s).\]</span> By the definition of a continuous random variable,
+<span class="math inline">\(F_X\)</span> is continuous, and thus left
+continuous, meaning this is trivially true. Hence, for continuous <span
+class="math inline">\(X,\)</span> this statement holds too.</p>
+<p>Finally, since <span class="math inline">\(F_X(s)  = \lim_{\epsilon
+\downarrow 0}F_X(s +
+    \epsilon),\)</span> we have <span class="math display">\[\mathbb P(X
+=s ) = F_X(s) - \lim_{\epsilon \downarrow 0} F_X(s
+    -\epsilon) = \lim_{\epsilon \downarrow 0} F_X(s + \epsilon) +
+    \lim_{\epsilon \downarrow 0} F_X(s - \epsilon)\]</span> for all
+random variables <span class="math inline">\(X\)</span> as required.
+0◻</p></li>
+<li><p>We know <span class="math inline">\(X\)</span> has density
+function <span class="math inline">\(f: \mathbb R \to \mathbb
+    R\)</span> defined by <span class="math display">\[f(x) =
+\dfrac{1}{2} e^{-|x|}.\]</span> Then, <span
+class="math inline">\(F_X(s)\)</span> is defined by <span
+class="math display">\[F_X(s) = \dfrac{1}{2}\int_{-\infty}^{s} e^{-|x|}
+\, dx.\]</span></p>
+<p>When <span class="math inline">\(x \leq 0,\)</span> <span
+class="math inline">\(f(x) = \frac{1}{2}e^{x},\)</span> and <span
+class="math inline">\(\frac{1}{2}e^{-x}\)</span> otherwise. Hence, when
+<span class="math inline">\(s \leq 0,\)</span> we have <span
+class="math display">\[F_X(s) = \dfrac{1}{2}\int_{-\infty}^{s} e^{x} \,
+dx = \dfrac{e^{s}}{2}.\]</span></p>
+<p>Otherwise, when <span class="math inline">\(s &gt; 0,\)</span> we
+have <span class="math display">\[\begin{align*}
+      F_X(s) &amp;= F_X(0) + \dfrac{1}{2}\int_{0}^{s} e^{-x} \, dx \\
+      &amp;= \dfrac{1}{2} + \dfrac{1 - e^{-s}}{2} = 1 -
+\dfrac{e^{-s}}{2}.
+    
+\end{align*}\]</span></p>
+<p>Therefore, the distribution function is <span
+class="math inline">\(F_X : \mathbb R \to [0, 1]\)</span> <span
+class="math display">\[F_X(s) =
+    \begin{cases}
+      \dfrac{e^s}{2}  &amp; s \leq 0 \\
+      1 - \dfrac{e^{-s}}{2} &amp; s &gt; 0
+    \end{cases} .\]</span> 0◻</p></li>
+<li><p>We first find the distribution function <span
+class="math inline">\(F_Y(s).\)</span> We know <span
+class="math display">\[\mathbb P(Y &lt; s) = \mathbb P(|X| &lt; s) =
+\mathbb P(-s &lt; X &lt; s),\]</span> or equivalently, <span
+class="math display">\[\mathbb P(\{X &lt; s\} \setminus \{X \leq -s\}) =
+F_X(s) - F_X(-s).\]</span> Therefore, <span
+class="math inline">\(f_Y(s)\)</span> satisfies <span
+class="math display">\[f_Y(s) = F&#39;_Y(s) = f_x(s) + f_X(-s) =
+\dfrac{2}{\sqrt{2\pi}} e^{-s^2/2}.\]</span> when <span
+class="math inline">\(s \geq 0,\)</span> and <span
+class="math inline">\(0\)</span> otherwise.</p>
+<p>Thus, the mean satisfies <span class="math display">\[\begin{align*}
+      \mu &amp;=
+-\dfrac{2}{\sqrt{2\pi}}\int_{0}^{\infty}(-x)  e^{-x^2/2} \, dx \\
+      &amp;= - \dfrac{2}{\sqrt{2\pi}} [0 - 1] = \sqrt{\dfrac{2}{\pi}}
+    
+\end{align*}\]</span></p>
+<p>For the variance, we compute <span class="math display">\[E[Y^2] =
+\mathbb E[|X|^2] = \mathbb E[X^2] = \text{Var}[X] +
+    \mathbb E[X]^2 = 1.\]</span> Thus, <span
+class="math display">\[\text{Var}[Y] = \mathbb E[Y^2] - \mu^2=  1-
+\dfrac{2}{\pi}.\]</span></p></li>
+<li><ol>
+<li><p>Assume we have some <span class="math inline">\(X \sim
+\text{Exp}(\lambda).\)</span> Then, <span class="math display">\[F_X(s)
+=
+        \begin{cases}
+          1 - e^{-\lambda s} &amp; s \geq 0, \\
+          0 &amp; \text{otherwise}
+        \end{cases}.\]</span></p>
+<p>Then, for <span class="math inline">\(s, t \geq 0,\)</span> <span
+class="math display">\[\mathbb P(X \geq s + t \mid X \geq s) =
+\dfrac{\mathbb P(X
+        \geq s + t)}{\mathbb P(X \geq s)}.\]</span></p>
+<p>Hence, this is equal to <span class="math display">\[\dfrac{1 - F_X(s
++ t)}{1 - F_X(s)}  = \dfrac{e^{-\lambda(s +
+        t)}}{e^{-\lambda(s)}} = e^{-\lambda t} = 1- (1 - e^{-\lambda
+        t}) = \mathbb P(X \geq t)\]</span> as required. 0◻</p></li>
+<li><ol>
+<li><p>Assume we have some continuous memoryless <span
+class="math inline">\(X.\)</span> Then, by definition, <span
+class="math display">\[\mathbb P(X \geq s + t) = \mathbb P(X \geq t)
+\mathbb P(X \geq s).\]</span> Since <span class="math inline">\(mt =
+\underbrace{t + t + \ldots + t}_{\times
+            m},\)</span>we can recurse <span
+class="math inline">\(m\)</span> times, yielding <span
+class="math display">\[\mathbb P(X \geq mt) = \mathbb P(X \geq
+t)^{m}.\]</span></p></li>
+<li><p>Alternatively, consider <span class="math display">\[\mathbb P(X
+\geq t/n)^{n} = \mathbb P(X \geq
+            \underbrace{t/n + t/n + \ldots + t/n}_{t}) = \mathbb P(X
+\geq t),\]</span> meaning <span class="math display">\[\mathbb P(X \geq
+t/ n) = \mathbb P(X \geq t)^{1/n}.\]</span></p></li>
+<li><p>Then, assume we have some rational <span class="math inline">\(q
+&gt; 0.\)</span> Hence, <span class="math inline">\(q\)</span> can be
+expressed as a ratio of <span class="math inline">\(a, b &gt; 0 \in
+\mathbb
+            Z\)</span> with <span class="math inline">\(\gcd(a, b) =
+1\)</span>. Thus, <span class="math display">\[\mathbb P(X \geq qt) =
+\mathbb P(X \geq at/b) = \mathbb
+            P(X \geq at)^{1/b} = \mathbb P(X \geq t)^{a/b} = \mathbb
+            P(X \geq t)^{q}\]</span> as required.</p></li>
+<li><p>N.A.</p></li>
+<li><p>Thus, for every <span class="math inline">\(s &gt; 0,\)</span> we
+can write <span class="math display">\[\mathbb P(X \geq s) = \mathbb P(X
+\geq s(1)) = \mathbb
+            P(X \geq 1)^{s}.\]</span> Since <span
+class="math inline">\(X\)</span> is supported on <span
+class="math inline">\([0, \infty),\)</span> <span
+class="math inline">\(F_X(0) = 0.\)</span> Using this result, we also
+know <span class="math display">\[F_X(s) = 1- \mathbb P(X \geq s) = 1 -
+\mathbb P(X \geq 1)^{s}\]</span> whenever <span class="math inline">\(s
+&gt; 0.\)</span> Letting <span class="math inline">\(\lambda = -\ln
+\mathbb P(X
+            \geq 1),\)</span> we get <span class="math display">\[F_X(s)
+=
+            \begin{cases}
+              0 &amp; s = 0 \\
+              1 - e^{-\lambda s} &amp; s &gt; 0
+            \end{cases} = 1-e^{-\lambda s}\]</span> on <span
+class="math inline">\([0, \infty)\)</span> as required. This is the
+distribution for <span
+class="math inline">\(\text{Exp}(\lambda),\)</span> meaning <span
+class="math inline">\(X\)</span> memoryless and continuous forces <span
+class="math inline">\(X \sim \text{Exp}(\lambda)\)</span> for some <span
+class="math inline">\(\lambda = - \ln \mathbb P(X \geq
+1).\)</span></p></li>
+</ol></li>
+</ol></li>
+<li><ol>
+<li><p>Let <span class="math inline">\(X \sim \mathcal N(\mu,
+\sigma^2)\)</span> and fix some <span class="math inline">\(k &gt;
+        0.\)</span> Then, <span class="math inline">\(X\)</span> has
+density <span class="math display">\[f_X(x) =
+\dfrac{1}{\sigma\sqrt{2\pi}} e^{-(x - \mu)^2/(2\sigma^2)},\]</span>
+meaning <span class="math display">\[\mathbb P(\mu - k\sigma \leq X \leq
+\mu + k\sigma) =
+        \int_{\mu - k\sigma}^{\mu + k\sigma}
+        \dfrac{1}{\sigma\sqrt{2\pi}} e^{-(x - \mu)^2/(2\sigma^2)} \,
+dx.\]</span> Substituting <span class="math inline">\(z = (x -
+\mu)/\sigma,\)</span> we have <span class="math inline">\(dx = \sigma \,
+        dz,\)</span> and the bounds <span class="math inline">\(x = \mu
+\pm k\sigma\)</span> become <span class="math inline">\(z = \pm
+k.\)</span> Hence, <span class="math display">\[\begin{align*}
+          \mathbb P(\mu - k\sigma \leq X \leq \mu + k\sigma) &amp;=
+          \int_{-k}^{k} \dfrac{1}{\sigma\sqrt{2\pi}} e^{-z^2/2} \,
+          \sigma \, dz \\
+          &amp;= \int_{-k}^{k} \dfrac{1}{\sqrt{2\pi}} e^{-z^2/2} \, dz =
+          \mathbb P(-k \leq \mathcal N(0, 1) \leq k),
+        
+\end{align*}\]</span> which does not depend on <span
+class="math inline">\(\mu\)</span> or <span
+class="math inline">\(\sigma.\)</span> Evaluating these integrals
+numerically for <span class="math inline">\(k = 1, 2, 3\)</span> gives
+<span class="math display">\[\begin{align*}
+          \mathbb P(-1 \leq \mathcal N(0, 1) \leq 1) &amp;\approx 0.6827
+          \approx 68\%, \\
+          \mathbb P(-2 \leq \mathcal N(0, 1) \leq 2) &amp;\approx 0.9545
+          \approx 95\%, \\
+          \mathbb P(-3 \leq \mathcal N(0, 1) \leq 3) &amp;\approx 0.9973
+          \approx 99.7\%
+        
+\end{align*}\]</span> as required. 0◻</p></li>
+<li><p>Assume <span class="math inline">\(X \sim \text{Exp}(1).\)</span>
+From the previous question, <span class="math inline">\(\mathbb E[X] =
+1/\lambda = 1\)</span> and <span class="math inline">\(\text{Var}[X] =
+        1/\lambda^2 = 1,\)</span> so <span class="math inline">\(\mu =
+\sigma = 1.\)</span> Since <span class="math inline">\(X\)</span> is
+supported on <span class="math inline">\([0, \infty),\)</span> and <span
+class="math inline">\(\mu - k\sigma = 1 - k \leq
+        0\)</span> for <span class="math inline">\(k \geq 1,\)</span> we
+have <span class="math display">\[\mathbb P(\mu - k\sigma \leq X \leq
+\mu + k\sigma) = \mathbb
+        P(0 \leq X \leq 1 + k) = \int_{0}^{1 + k} e^{-x} \, dx.\]</span>
+Computing these numerically with</p>
+<pre><code>from scipy.integrate import quad
+import math
+
+lam = 1
+mu = sigma = 1 / lam
+for k in (1, 2, 3):
+    p, _ = quad(lambda x: lam * math.exp(-lam * x),
+                max(0, mu - k * sigma), mu + k * sigma)
+    print(k, p)</code></pre>
+<p>gives <span class="math display">\[\begin{align*}
+          \mathbb P(0 \leq X \leq 2) &amp;\approx 0.8647 \approx 86\%,
+\\
+          \mathbb P(0 \leq X \leq 3) &amp;\approx 0.9502 \approx 95\%,
+\\
+          \mathbb P(0 \leq X \leq 4) &amp;\approx 0.9817 \approx 98\%.
+        
+\end{align*}\]</span></p></li>
+<li><p>Assume <span class="math inline">\(X \sim \text{Exp}(2).\)</span>
+Then, <span class="math inline">\(\mu = \sigma =
+        1/2,\)</span> and again <span class="math inline">\(\mu -
+k\sigma \leq 0\)</span> for <span class="math inline">\(k \geq
+1,\)</span> so the intervals are <span class="math inline">\([0, 1], [0,
+3/2], [0, 2].\)</span> Setting <code>lam = 2</code> in the code above
+gives <span class="math display">\[\begin{align*}
+          \mathbb P(0 \leq X \leq 1) &amp;= \int_0^1 2e^{-2x} \, dx
+          \approx 0.8647 \approx 86\%, \\
+          \mathbb P(0 \leq X \leq 3/2) &amp;= \int_0^{3/2} 2e^{-2x} \,
+dx
+          \approx 0.9502 \approx 95\%, \\
+          \mathbb P(0 \leq X \leq 2) &amp;= \int_0^2 2e^{-2x} \, dx
+          \approx 0.9817 \approx 98\%,
+        
+\end{align*}\]</span> which are the same values as for <span
+class="math inline">\(\text{Exp}(1).\)</span></p></li>
+<li><p>There is a single rule. Assume <span class="math inline">\(X \sim
+        \text{Exp}(\lambda)\)</span> for any <span
+class="math inline">\(\lambda &gt; 0.\)</span> Then, <span
+class="math inline">\(\mu =
+        \sigma = 1/\lambda,\)</span> and for <span
+class="math inline">\(k \geq 1,\)</span> <span class="math inline">\(\mu
+- k\sigma = (1
+        - k)/\lambda \leq 0.\)</span> Hence, <span
+class="math display">\[\begin{align*}
+          \mathbb P(\mu - k\sigma \leq X \leq \mu + k\sigma) &amp;=
+          \mathbb P\left(0 \leq X \leq \dfrac{1 + k}{\lambda}\right) \\
+          &amp;= F_X\left(\dfrac{1 + k}{\lambda}\right) = 1 -
+e^{-\lambda
+          (1 + k)/\lambda} = 1 - e^{-(1 + k)},
+        
+\end{align*}\]</span> which does not depend on <span
+class="math inline">\(\lambda.\)</span></p>
+<p>For <span class="math inline">\(k = 1, 2, 3,\)</span> this gives
+<span class="math display">\[1 - e^{-2} \approx 86.5\%, \quad 1 - e^{-3}
+\approx 95.0\%,
+        \quad 1 - e^{-4} \approx 98.2\%,\]</span> so it should be called
+something like the 86–95–98 rule.</p></li>
+</ol></li>
+</ol>
+		</main>
+	</body>
+</html>

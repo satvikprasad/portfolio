@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 3235: Homework 4</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 3235: Homework 4</h1>
+			<p class="work-meta">Converted from math3235/HW4.tex @ 9372607</p>
+<ol>
+<li><ol>
+<li><p>If <span class="math inline">\(X \sim
+\text{Bernoulli}(p)\)</span> for <span class="math inline">\(0 \leq p
+\leq 1,\)</span> then we have <span
+class="math display">\[\begin{align*}
+          \mathbb E[X] &amp;= 0 \cdot \mathbb P(X = 0) + 1 \cdot \mathbb
+P(X = 1) \\
+          &amp;= p.
+        
+\end{align*}\]</span></p>
+<p>Similarly, for <span class="math inline">\(\mathbb E[X^2]\)</span> we
+get <span class="math display">\[\mathbb E[X^2] = p,\]</span> meaning
+<span class="math inline">\(\text{Var}(X) = p - p^2 =
+p(1-p).\)</span></p></li>
+<li><p>If <span class="math inline">\(X \sim \text{Binomial}(n,
+p),\)</span> we have <span class="math display">\[\mathbb P(X = k) = {n
+\choose k} p^{k} (1-p)^{n - k}.\]</span> Thus, we know <span
+class="math display">\[\begin{align*}
+          \mathbb E[X^2] &amp;= \sum_{k = 0}^{n} k^2 {n \choose k} p^k
+          (1- p)^{n - k}  \\
+          &amp;= \sum_{k = 0}^{n} k(k-1) {n \choose k} p^k(1-p)^{n - k}
++
+          \mathbb E[X] \\
+          &amp;= \mathbb E[X] + (1-p)^{n - 2} p^2 \sum_{k = 0}^{n}
+k(k-1)
+          {n \choose k} \left(\frac{p}{1-p}\right)^{k - 2} \\
+          &amp;= E[X] + (1-p)^{n - 2} p^2 \dfrac{d^2}{dx^2} \left[
+            \sum_{k = 0}^{n} {n \choose k} x^k
+          \right]_{x = \frac{p}{1-p}} \\
+          &amp;= E[X] + (1-p)^{n - 2}p^2 \dfrac{d}{dx}[\left(1 +
+          x\right)^n]_{x = p/(1-p)} \\
+          &amp;= E[X] + (1-p)^{n-2} p^2 \cdot
+          n(n-1)\left(\frac{1}{1-p}\right)^{n-2} \\
+          &amp;= E[X] + n(n-1)p^2
+        
+\end{align*}\]</span> Similarly, for <span
+class="math inline">\(E[X]\)</span>, <span
+class="math display">\[\begin{align*}
+          E[X] &amp;= \sum_{k = 0}^{n} k {n \choose k} p^k (1-p)^{n - k}
+\\
+          &amp;= (1-p)^{n-1} p \sum_{k = 0}^{n} k {n \choose k} \left(
+            \frac{p}{1-p}
+          \right)^{k-1} \\
+          &amp;= (1-p)^{n-1} p \dfrac{d}{dx}\left[
+            (1 + x)^n
+          \right]_{x = \frac{p}{1-p}} \\
+          &amp;= (1-p)^{n - 1} p \cdot n
+\left(\frac{1}{1-p}\right)^{n-1} \\
+          &amp;= np
+        
+\end{align*}\]</span></p>
+<p>Hence, we have <span class="math display">\[\text{Var}(X) = np +
+n(n-1)p^2 - n^2 p^2 = np -np^2 = np(1-p)\]</span> as required.</p></li>
+<li><p>For the Poisson distribution, we have <span
+class="math display">\[\mathbb P(X = x) = \dfrac{\lambda^x
+e^{-\lambda}}{x!},\]</span> meaning the expectation yields <span
+class="math display">\[\begin{align*}
+          \mathbb E[X] &amp;= \sum_{k = 1}^{\infty} \dfrac{\lambda^k
+          e^{-\lambda}}{(k-1)!} = \lambda e^{-\lambda} \sum_{k =
+          1}^{\infty} \dfrac{\lambda^{k-1}}{(k-1)!} \\
+          &amp;= \lambda e^{-\lambda} \sum_{k = 0}^{\infty}
+\dfrac{\lambda^k}{k!} \\
+          &amp;= \lambda e^{-\lambda} e^{\lambda} = \lambda,
+        
+\end{align*}\]</span> as required.</p>
+<p>For <span class="math inline">\(\mathbb E[X^2],\)</span> we get <span
+class="math display">\[\begin{align*}
+          \mathbb E[X^2] &amp;= e^{-\lambda}\sum_{k = 1}^{\infty}
+          \dfrac{k\lambda^k }{(k-1)!} \\
+          &amp;= \lambda e^{-\lambda} \sum_{k = 1}^{\infty} \dfrac{k
+          \lambda^{k-1}}{(k-1)!} \\
+          &amp;= \lambda e^{-\lambda} \dfrac{d}{dx} \left[
+            \sum_{k= 1}^{\infty} \dfrac{x^k}{(k-1)!}
+          \right]_{x = \lambda} \\
+          &amp;= \lambda e^{-\lambda} \dfrac{d}{dx} \left[
+            x \sum_{k= 0}^{\infty} \dfrac{x^k}{k!}
+          \right]_{x = \lambda} \\
+          &amp;= \lambda e^{-\lambda} \dfrac{d}{dx} \left[
+            x e^{x}
+          \right]_{x = \lambda} \\
+          &amp;= \lambda e^{-\lambda }[e^x (1+x)]_{x = \lambda} \\
+          &amp;= \lambda (1 + \lambda),
+        
+\end{align*}\]</span> meaning <span class="math inline">\(\text{Var}(X)
+= \lambda(1 + \lambda) - \lambda^2 = \lambda.\)</span></p></li>
+<li><p>For <span class="math inline">\(X \sim
+\text{Geometric}(p),\)</span> we have <span
+class="math display">\[\mathbb P(X = x) = (1-p)^{x - 1} p.\]</span>
+Hence, for <span class="math inline">\(\mathbb E[X],\)</span> we get
+<span class="math display">\[\begin{align*}
+          \mathbb E[X] &amp;= \sum_{k = 1}^{\infty} k (1-p)^{k - 1} p \\
+          &amp;= p \dfrac{d}{dx} \left [ \sum_{k = 1}^{\infty} x^k
+          \right]_{x = 1 - p} \\
+          &amp;= p \dfrac{d}{dx} \left [ \dfrac{x}{1-x}\right]_{x = 1-p}
+\\
+          &amp;= p \left(
+            \dfrac{1}{(1-x)^2}
+          \right)_{x = 1- p} \\
+          &amp;= \dfrac{1}{p}.
+        
+\end{align*}\]</span> Similarly, for <span class="math inline">\(\mathbb
+E[X^2],\)</span> we have <span class="math display">\[\begin{align*}
+          \mathbb E[X^2] &amp;= \sum_{k = 1}^{\infty} k^2 (1-p)^{k -1 }p
+\\
+          &amp;= p\sum_{k = 1}^{\infty} k(k-1) (1-p)^{k-1} + \mathbb
+E[X] \\
+          &amp;= \frac{1}{p} + p(1-p) \sum_{k = 1}^{\infty} k(k-1)
+(1-p)^{k-2} \\
+          &amp;= \frac{1}{p}  + p(1-p) \dfrac{d^2}{dx^2} \left [
+            \dfrac{x}{1-x}
+          \right]_{x = 1-p}  \\
+          &amp;= \frac{1}{p} + p(1-p) \left [
+            \dfrac{2}{p^3}
+          \right] \\
+          &amp;= \frac{1}{p} + \frac{2(1-p)}{p^2} \\
+          &amp;= \frac{2}{p^2} - \frac{1}{p},
+        
+\end{align*}\]</span> yielding <span
+class="math display">\[\text{Var}(X) = \frac{1}{p^2} - \frac{1}{p} =
+\frac{1-p}{p^2}.\]</span></p></li>
+</ol></li>
+<li><ol>
+<li><p>Let <span class="math inline">\(X : \Omega \to \{0, 1,
+\ldots\}\)</span> be a random variable. By the definition of
+expectation, <span class="math display">\[\begin{align*}
+          \mathbb E[X] &amp;= \sum_{k = 0}^{\infty} k \mathbb P(X = k)
+\\
+          &amp;= \sum_{k = 0}^{\infty} \sum_{j = 1}^{k} \mathbb P(X = k)
+\\
+          &amp;= \sum_{j = 1}^{\infty} \sum_{k = j}^{\infty} \mathbb P(X
+= k) \\
+          &amp;= \sum_{j = 1}^{\infty} \mathbb P(X \geq j) \\
+          &amp;= \sum_{j = 0}^{\infty} \mathbb P(X &gt; j)
+        
+\end{align*}\]</span> as required.</p></li>
+<li><p>For <span class="math inline">\(X \sim
+\text{Geometric}(p),\)</span> we have <span
+class="math display">\[\begin{align*}
+          \mathbb P(X &gt; x) &amp;= \sum_{k = x + 1}^{\infty}
+(1-p)^{k-1} p \\
+          &amp;= \sum_{k = x}^{\infty} (1-p)^{k} p \\
+          &amp;= p \dfrac{(1-p)^x}{p} = (1-p)^x,
+        
+\end{align*}\]</span> yielding <span class="math display">\[\mathbb E[X]
+= \sum_{k = 0}^{\infty} (1-p)^k =
+        \dfrac{1}{1-(1-p)} = \frac{1}{p}.\]</span></p></li>
+</ol></li>
+<li><p>Let <span class="math inline">\(X_j: \Omega \to \{1, 2, \ldots,
+c\}\)</span> be the random variable representing the type of the <span
+class="math inline">\(j\)</span>-th coupon. We want to find the
+probability that the first <span class="math inline">\(n\)</span>
+coupons do not form a complete set. Let <span
+class="math inline">\(A_j\)</span> represent the event that the first
+<span class="math inline">\(n\)</span> coupons do not contain coupon of
+type <span class="math inline">\(j.\)</span> Then, we aim to find <span
+class="math display">\[p = \mathbb P\left(\bigcup_{k = 1}^{c}
+A_k\right).\]</span> Using inclusion-exclusion, the <span
+class="math inline">\(j\)</span>-th term will look like <span
+class="math display">\[(-1)^{j + 1}{c \choose j} \left(\dfrac{c -
+j}{c}\right)^{n},\]</span> i.e., <span class="math display">\[p =
+\dfrac{1}{c^n}\sum_{j = 1}^{c} (-1)^{j + 1} { c \choose j}
+(c-j)^n.\]</span></p>
+<p>Then, let <span class="math inline">\(X : \Omega \to \{1, 2,
+\ldots\}\)</span> be the number of coupons it takes to form a complete
+set for outcome <span class="math inline">\(\omega.\)</span> Using the
+formula for expectation, <span class="math display">\[\mathbb E[X] =
+\sum_{k = 0}^{\infty} \mathbb P(X &gt; k),\]</span> where <span
+class="math inline">\(\mathbb P(X &gt; k)\)</span> is our quantity above
+(incomplete after <span class="math inline">\(k\)</span> tries).</p>
+<p>Hence, we get <span class="math display">\[\begin{align*}
+      \mathbb E[X] &amp;= \sum_{k = 0}^{\infty} \sum_{j = 1}^{c} (-1)^{j
+      + 1} {c \choose j} \left(1 - \frac{j}{c}\right)^k \\
+      &amp;= \sum_{j = 1}^{c} (-1)^{j + 1} {c \choose j} \sum_{k =
+      0}^{\infty}  \left(1-\frac{j}c{}\right)^{k} \\
+      &amp;= \sum_{j = 1}^{c} (-1)^{j + 1} {c \choose j} \dfrac{c}{j}\\
+      &amp;= \sum_{j = 1}^{c} (-1)^{j + 1} {c \choose j} \dfrac{c}{j}.
+    
+\end{align*}\]</span></p></li>
+<li><p>Let <span class="math inline">\(Y = 1\)</span> with probability
+<span class="math inline">\(1\)</span>, and let <span
+class="math display">\[\mathbb P(X = 0) = 0.999, \qquad \mathbb P(X =
+10^7) = 0.001,\]</span> i.e. the joint pmf is <span
+class="math inline">\(p_{X,Y}(0,1) = 0.999\)</span> and <span
+class="math inline">\(p_{X,Y}(10^7,
+    1) = 0.001\)</span>. Then <span class="math display">\[\mathbb E[X]
+= 0.001 \cdot 10^7 = 10^4 &gt; 1000 = 1000\,\mathbb E[Y],\]</span> but
+<span class="math inline">\(Y &gt; X\)</span> exactly when <span
+class="math inline">\(X = 0\)</span>, so <span
+class="math inline">\(\mathbb P(Y &gt; X) = 0.999\)</span>.</p></li>
+<li><ol>
+<li><p>When <span class="math inline">\(g = 0,\)</span> we have <span
+class="math display">\[\begin{align*}
+          p_{X, G}(x, 0) &amp;= \mathbb P(X = x \cap G  = 0) = \mathbb
+          P(X = x \mid G = 0) \mathbb P(G =0) \\
+          &amp;= {n \choose x}b^{x}(1-b)^{n - x}(1-p).
+        
+\end{align*}\]</span></p>
+<p>Alternatively, when <span class="math inline">\(g =1\)</span> we have
+<span class="math display">\[\begin{align*}
+          p_{X, G}(x, 1) &amp;= \mathbb P(X = x \mid G = 1) \mathbb P(G
+= 1) \\
+          &amp;=  {n \choose x} g^{x} (1-g)^{n -x }p
+        
+\end{align*}\]</span></p></li>
+<li><p>The marginal pmf of <span class="math inline">\(X,\)</span> <span
+class="math inline">\(p_X(x)\)</span> is given by <span
+class="math display">\[\sum_{g = 0, 1} p_{X, G}(x, g) = {n \choose x}
+\left[
+          b^x(1-b)^{n-x}(1-p) + g^x (1-g)^{n-x}p
+        \right].\]</span></p></li>
+<li><p>Using the definition of conditional probability, we have <span
+class="math display">\[\begin{align*}
+          \mathbb P(G = 1 \mid X = k) &amp;= \dfrac{p_{X, G}(k,
+1)}{p_{X}(k)} \\
+          &amp;= \dfrac{g^{k} (1-g)^{n -k }p}{
+            b^k(1-b)^{n-k}(1-p) + g^k (1-g)^{n-k}p
+          }.
+        
+\end{align*}\]</span></p></li>
+<li><p>This produces the following scatters:</p>
+<div class="center">
+<p><img src="img/posterior_scatter.png" style="width:75.0%"
+alt="image" /></p>
+</div>
+<p>Shape is justified since if <span class="math inline">\(g = 1/2 =
+b,\)</span> then there is no way to tell the difference between the good
+doctor and the bad doctor from just the number of successes. Otherwise,
+when <span class="math inline">\(g = 0.8\)</span> and <span
+class="math inline">\(b = 0.2,\)</span> the higher the number of
+successes, the more likely it was the good doctor who achieved them.
+When <span class="math inline">\(X = n/2,\)</span> both doctors are
+equally likely.</p></li>
+</ol></li>
+</ol>
+		</main>
+	</body>
+</html>

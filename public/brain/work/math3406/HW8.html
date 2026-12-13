@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>MATH 3406: Homework 8</title>
+		<link rel="icon" href="/favicon.ico" type="image/x-icon">
+		<script>
+			window.MathJax = {
+				tex: {
+					macros: {
+						mathbbm: ["\\mathbb{#1}", 1],
+						mathds: ["\\mathbb{#1}", 1],
+						textnormal: ["\\text{#1}", 1]
+					}
+				},
+				chtml: { displayOverflow: "scroll" }
+			};
+		</script>
+		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+		<style>
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-size: 18px;
+				line-height: 1.65;
+				color: #000;
+				background: #fff;
+				margin: 0 auto;
+				padding: 2rem 1.25rem 5rem;
+				max-width: 44rem;
+			}
+			a {
+				color: #155dfc;
+			}
+			.work-nav ul {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 1.5rem;
+				margin: 0 0 1.5rem;
+				padding: 0;
+				font-size: 16px;
+			}
+			.work-nav a {
+				text-decoration: none;
+			}
+			.work-nav a:hover {
+				text-decoration: underline;
+			}
+			h1, h2, h3, h4 {
+				line-height: 1.25;
+				margin: 2rem 0 0.75rem;
+			}
+			h1 {
+				font-size: 2rem;
+				margin-top: 0;
+			}
+			.work-meta {
+				font-size: 16px;
+				margin: 0 0 2rem;
+			}
+			p {
+				margin: 0.75rem 0;
+			}
+			ol, ul {
+				padding-left: 1.5rem;
+			}
+			li {
+				margin: 0.5rem 0;
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+			}
+			.work-figure {
+				display: block;
+				margin: 1rem auto;
+			}
+			pre {
+				overflow-x: auto;
+				font-size: 15px;
+			}
+			table {
+				border-collapse: collapse;
+				display: block;
+				overflow-x: auto;
+			}
+			td, th {
+				padding: 0.2rem 0.6rem;
+			}
+			.center {
+				text-align: center;
+			}
+			mjx-container[display="true"] {
+				overflow-x: auto;
+				overflow-y: hidden;
+				max-width: 100%;
+			}
+			.statement {
+				border-left: 3px solid #000;
+				padding-left: 1rem;
+				margin: 1rem 0;
+			}
+			.work-index ul {
+				list-style: none;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.5rem;
+			}
+			.work-index li {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="work-nav">
+			<ul>
+				<li><a href="/">home</a></li>
+				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/work/">work</a></li>
+			</ul>
+		</nav>
+		<main>
+			<h1>MATH 3406: Homework 8</h1>
+			<p class="work-meta">Converted from math3406/HW8.tex @ 9372607</p>
+<h2 id="writing-proofs">Writing Proofs</h2>
+<ol>
+<li><p>Assume we have such a subspace <span
+class="math inline">\(U,\)</span> with some non-zero element <span
+class="math inline">\(u \in U,\)</span> and some element <span
+class="math inline">\(v \not \in U,\)</span> with <span
+class="math inline">\(v \in
+    V.\)</span> Then, we can always construct some map <span
+class="math inline">\(T\)</span> with <span class="math inline">\(Tu =
+v,\)</span> meaning there’s some map where <span
+class="math inline">\(U\)</span> is not invariant. Hence, either there
+is no such <span class="math inline">\(u\)</span>, or no such <span
+class="math inline">\(v.\)</span></p>
+<p>If there is no such <span class="math inline">\(u,\)</span> then
+<span class="math inline">\(U = \{0\}.\)</span> Alternatively, if there
+is no such <span class="math inline">\(v,\)</span> we have <span
+class="math inline">\(U = V\)</span> as required.</p></li>
+<li><p>For <span class="math inline">\(v \in V\)</span> to be an
+eigenvalue of <span class="math inline">\(P,\)</span> we have <span
+class="math inline">\(Pv =
+    \lambda v\)</span> for some <span class="math inline">\(\lambda \in
+\mathbb F,\)</span> and <span class="math inline">\(v \neq 0.\)</span>
+Since <span class="math inline">\(U \oplus W  = V\)</span> is a direct
+sum, there are some unique <span class="math inline">\(u, w\)</span>
+with <span class="math inline">\(u + w = v,\)</span> and <span
+class="math inline">\(u \in U,\)</span> <span class="math inline">\(w
+\in W.\)</span></p>
+<p>Therefore, we have <span class="math display">\[u = \lambda(u + w)
+\Rightarrow (\lambda - 1)u + \lambda w = 0.\]</span> By the properties
+of the direct sum, this is only the case when <span
+class="math inline">\((\lambda - 1)u = 0\)</span> or <span
+class="math inline">\(\lambda w = 0.\)</span> Hence, we have cases:</p>
+<ul>
+<li><p>If <span class="math inline">\(u = 0,\)</span> then <span
+class="math inline">\(w \neq 0,\)</span> meaning <span
+class="math inline">\(\lambda = 0\)</span> and <span
+class="math inline">\(w
+        \in W \setminus\{0\}\)</span> is free.</p></li>
+<li><p>If <span class="math inline">\(\lambda = 1,\)</span> then <span
+class="math inline">\(w = 0,\)</span> meaning <span
+class="math inline">\(u \in U
+        \setminus \{0\}\)</span> is free.</p></li>
+</ul>
+<p>Thus, we have eigenvalues <span class="math inline">\(0, 1\)</span>
+with eigenvectors <span class="math inline">\(w \in W\)</span> and <span
+class="math inline">\(u \in U\)</span> respectively (excluding the
+trivial <span class="math inline">\(0\)</span> vector).</p></li>
+<li><ul>
+<li><p>Let us assume <span class="math inline">\(T\)</span> has an
+eigenvalue of <span class="math inline">\(\lambda \in
+        \mathbb F.\)</span> Then, there exists some non-zero <span
+class="math inline">\(v\)</span> such that <span
+class="math inline">\(Tv = \lambda v.\)</span> Applying a left-inverse,
+we have <span class="math display">\[v = \lambda T^{-1} v \Rightarrow
+T^{-1}v = \dfrac{1}{\lambda } v,\]</span> meaning <span
+class="math inline">\(T^{-1}\)</span> has an eigenvalue of <span
+class="math inline">\(\lambda^{-1}.\)</span></p>
+<p>Conversely, if <span class="math inline">\(T^{-1}\)</span> has
+eigenvalue <span class="math inline">\(1/\lambda,\)</span> we know for
+some <span class="math inline">\(v \neq 0\)</span> <span
+class="math display">\[T^{-1} v = \dfrac{1}{\lambda}{v} \Rightarrow
+\lambda v = Tv,\]</span> and hence <span
+class="math inline">\(\lambda\)</span> is an eigenvalue of <span
+class="math inline">\(T\)</span> as required.</p></li>
+<li><p>Assume <span class="math inline">\(T\)</span> has some
+eigenvector <span class="math inline">\(v.\)</span> Then by the above,
+<span class="math inline">\(T^{-1}\)</span> has eigenvector <span
+class="math inline">\(v.\)</span> By the above, the converse is also
+true. Hence, <span class="math inline">\(T\)</span> has eigenvector
+<span class="math inline">\(v\)</span> if and only if <span
+class="math inline">\(T^{-1}\)</span> has eigenvector <span
+class="math inline">\(v,\)</span> meaning <span class="math inline">\(T,
+T^{-1}\)</span> have the same eigenvectors.</p></li>
+</ul></li>
+<li><p>Apply <span class="math inline">\(T\)</span> to some vector <span
+class="math inline">\(v\)</span> repeatedly until the list becomes
+linearly dependent. Hence, we have <span class="math display">\[Iv = (w,
+z), \qquad Tv = (-z, w), \qquad T^2v = (-w, -z).\]</span> For a linear
+combination to be <span class="math inline">\(0,\)</span> we need <span
+class="math display">\[\begin{align*}
+      (\lambda_1 -1)w - \lambda_2 z  &amp;= 0, \\
+      (\lambda_1 -1)z + \lambda_2 w  &amp;= 0, \\
+    
+\end{align*}\]</span> for all <span class="math inline">\(w, z.\)</span>
+This is true for all <span class="math inline">\(\lambda_1 = 1\)</span>
+and <span class="math inline">\(\lambda_2 = 0,\)</span> meaning <span
+class="math display">\[I + T^2 = 0,\]</span> i.e., minimal polynomial is
+<span class="math inline">\(p \in \mathcal P_2(\mathbb F)\)</span> with
+<span class="math inline">\(p(x) = 1+ x^2.\)</span></p></li>
+<li><p>Suppose that we have finite dimensional <span
+class="math inline">\(V,\)</span> and some map <span
+class="math inline">\(T
+    \in \mathcal L(V),\)</span> with minimal polynomial <span
+class="math inline">\(p \in \mathcal
+    P(\mathbb F).\)</span> I.e., <span class="math display">\[p(T) v =
+0\]</span> for all <span class="math inline">\(v \in V.\)</span></p>
+<p>Then, let us look at <span class="math inline">\(p(T&#39;)
+\varphi\)</span> for some arbitrary <span class="math inline">\(\varphi
+    \in V&#39;.\)</span> Let us write <span
+class="math inline">\(p(T&#39;)\)</span> as <span
+class="math display">\[p(T&#39;)\varphi = \left(\sum_{k = 0}^{m} a_k
+(T&#39;)^{k} \right) \varphi\]</span> for <span class="math inline">\(m
+= \deg p.\)</span> Hence, we get <span class="math display">\[p(T&#39;)
+\varphi = \sum_{k = 0}^{m} a_k (\varphi \circ T^{k} ) =
+    \varphi \circ \left(
+      \sum_{k = 0}^{m} a_k T^{k}
+    \right) = \varphi \circ p(T) = \varphi \circ 0 = 0.\]</span> Hence,
+<span class="math inline">\(p\)</span> is also a minimal polynomial for
+<span class="math inline">\(T&#39;.\)</span> Since minimal polynomials
+are unique, <span class="math inline">\(T\)</span> and <span
+class="math inline">\(T&#39;\)</span> have the same minimal
+polynomials.</p></li>
+</ol>
+<h2 id="evaluating-proofs">Evaluating Proofs</h2>
+<p>In the forward direction, we correctly derive that for some <span
+class="math inline">\(v \neq
+0,\)</span> <span class="math inline">\((T&#39;\varphi)(v) = \lambda
+\varphi(v).\)</span> However, for <span class="math inline">\(T&#39;
+\varphi =
+\lambda \varphi,\)</span> we need this to hold for all <span
+class="math inline">\(v.\)</span> Thus, the forward direction is
+insufficient.</p>
+<p>Additionally, in the reverse direction we derive that for some <span
+class="math inline">\(\varphi \in V&#39;,\)</span> any <span
+class="math inline">\(v \in V\)</span> satisfies <span
+class="math display">\[\varphi(\lambda v) = \varphi(Tv).\]</span>
+However, <span class="math inline">\(\varphi \in V&#39;\)</span> is not
+necessarily injective, meaning we can’t derive <span
+class="math inline">\(Tv = \lambda v\)</span> for some <span
+class="math inline">\(v \neq 0,\)</span> and hence our proof fails.’</p>
+<h2 id="using-computers">Using Computers</h2>
+<div class="center">
+<p><img src="img/blah.png" style="width:90.0%" alt="image" /></p>
+</div>
+<p>Based on the code’s output, the eigenvectors point in incredibly
+similar directions, and the ratio of the magnitude of the eigenvalues is
+very high too, suggesting the claim is correct.</p>
+		</main>
+	</body>
+</html>
