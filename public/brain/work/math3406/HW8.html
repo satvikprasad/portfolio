@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>MATH 3406: Homework 8</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -129,137 +132,225 @@
 			<p class="work-meta">Converted from math3406/HW8.tex @ 9372607</p>
 <h2 id="writing-proofs">Writing Proofs</h2>
 <ol>
-<li><p>Assume we have such a subspace <span
-class="math inline">\(U,\)</span> with some non-zero element <span
-class="math inline">\(u \in U,\)</span> and some element <span
-class="math inline">\(v \not \in U,\)</span> with <span
-class="math inline">\(v \in
-    V.\)</span> Then, we can always construct some map <span
-class="math inline">\(T\)</span> with <span class="math inline">\(Tu =
-v,\)</span> meaning there’s some map where <span
-class="math inline">\(U\)</span> is not invariant. Hence, either there
-is no such <span class="math inline">\(u\)</span>, or no such <span
-class="math inline">\(v.\)</span></p>
-<p>If there is no such <span class="math inline">\(u,\)</span> then
-<span class="math inline">\(U = \{0\}.\)</span> Alternatively, if there
-is no such <span class="math inline">\(v,\)</span> we have <span
-class="math inline">\(U = V\)</span> as required.</p></li>
-<li><p>For <span class="math inline">\(v \in V\)</span> to be an
-eigenvalue of <span class="math inline">\(P,\)</span> we have <span
-class="math inline">\(Pv =
-    \lambda v\)</span> for some <span class="math inline">\(\lambda \in
-\mathbb F,\)</span> and <span class="math inline">\(v \neq 0.\)</span>
-Since <span class="math inline">\(U \oplus W  = V\)</span> is a direct
-sum, there are some unique <span class="math inline">\(u, w\)</span>
-with <span class="math inline">\(u + w = v,\)</span> and <span
-class="math inline">\(u \in U,\)</span> <span class="math inline">\(w
-\in W.\)</span></p>
-<p>Therefore, we have <span class="math display">\[u = \lambda(u + w)
-\Rightarrow (\lambda - 1)u + \lambda w = 0.\]</span> By the properties
-of the direct sum, this is only the case when <span
-class="math inline">\((\lambda - 1)u = 0\)</span> or <span
-class="math inline">\(\lambda w = 0.\)</span> Hence, we have cases:</p>
+<li><p>Assume we have such a subspace
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">U,</annotation></semantics></math>
+with some non-zero element
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>U</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">u \in U,</annotation></semantics></math>
+and some element
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∉</mo><mi>U</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v \not \in U,</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>V</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v \in
+    V.</annotation></semantics></math> Then, we can always construct
+some map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>u</mi><mo>=</mo><mi>v</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">Tu = v,</annotation></semantics></math>
+meaning there’s some map where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+is not invariant. Hence, either there is no such
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>,
+or no such
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v.</annotation></semantics></math></p>
+<p>If there is no such
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">u,</annotation></semantics></math>
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">U = \{0\}.</annotation></semantics></math>
+Alternatively, if there is no such
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v,</annotation></semantics></math>
+we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">U = V</annotation></semantics></math>
+as required.</p></li>
+<li><p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">v \in V</annotation></semantics></math>
+to be an eigenvalue of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">P,</annotation></semantics></math>
+we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>v</mi><mo>=</mo><mi>λ</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">Pv =
+    \lambda v</annotation></semantics></math> for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>∈</mo><mi>𝔽</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\lambda \in \mathbb F,</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≠</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">v \neq 0.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>⊕</mo><mi>W</mi><mo>=</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">U \oplus W  = V</annotation></semantics></math>
+is a direct sum, there are some unique
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">u, w</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>+</mo><mi>w</mi><mo>=</mo><mi>v</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">u + w = v,</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>U</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">u \in U,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>∈</mo><mi>W</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">w \in W.</annotation></semantics></math></p>
+<p>Therefore, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>+</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>⇒</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>u</mi><mo>+</mo><mi>λ</mi><mi>w</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">u = \lambda(u + w) \Rightarrow (\lambda - 1)u + \lambda w = 0.</annotation></semantics></math>
+By the properties of the direct sum, this is only the case when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>u</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(\lambda - 1)u = 0</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>w</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\lambda w = 0.</annotation></semantics></math>
+Hence, we have cases:</p>
 <ul>
-<li><p>If <span class="math inline">\(u = 0,\)</span> then <span
-class="math inline">\(w \neq 0,\)</span> meaning <span
-class="math inline">\(\lambda = 0\)</span> and <span
-class="math inline">\(w
-        \in W \setminus\{0\}\)</span> is free.</p></li>
-<li><p>If <span class="math inline">\(\lambda = 1,\)</span> then <span
-class="math inline">\(w = 0,\)</span> meaning <span
-class="math inline">\(u \in U
-        \setminus \{0\}\)</span> is free.</p></li>
+<li><p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">u = 0,</annotation></semantics></math>
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>≠</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">w \neq 0,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda = 0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>∈</mo><mi>W</mi><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">w
+        \in W \setminus\{0\}</annotation></semantics></math> is
+free.</p></li>
+<li><p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\lambda = 1,</annotation></semantics></math>
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">w = 0,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>U</mi><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">u \in U
+        \setminus \{0\}</annotation></semantics></math> is
+free.</p></li>
 </ul>
-<p>Thus, we have eigenvalues <span class="math inline">\(0, 1\)</span>
-with eigenvectors <span class="math inline">\(w \in W\)</span> and <span
-class="math inline">\(u \in U\)</span> respectively (excluding the
-trivial <span class="math inline">\(0\)</span> vector).</p></li>
+<p>Thus, we have eigenvalues
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0, 1</annotation></semantics></math>
+with eigenvectors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>∈</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">w \in W</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">u \in U</annotation></semantics></math>
+respectively (excluding the trivial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+vector).</p></li>
 <li><ul>
-<li><p>Let us assume <span class="math inline">\(T\)</span> has an
-eigenvalue of <span class="math inline">\(\lambda \in
-        \mathbb F.\)</span> Then, there exists some non-zero <span
-class="math inline">\(v\)</span> such that <span
-class="math inline">\(Tv = \lambda v.\)</span> Applying a left-inverse,
-we have <span class="math display">\[v = \lambda T^{-1} v \Rightarrow
-T^{-1}v = \dfrac{1}{\lambda } v,\]</span> meaning <span
-class="math inline">\(T^{-1}\)</span> has an eigenvalue of <span
-class="math inline">\(\lambda^{-1}.\)</span></p>
-<p>Conversely, if <span class="math inline">\(T^{-1}\)</span> has
-eigenvalue <span class="math inline">\(1/\lambda,\)</span> we know for
-some <span class="math inline">\(v \neq 0\)</span> <span
-class="math display">\[T^{-1} v = \dfrac{1}{\lambda}{v} \Rightarrow
-\lambda v = Tv,\]</span> and hence <span
-class="math inline">\(\lambda\)</span> is an eigenvalue of <span
-class="math inline">\(T\)</span> as required.</p></li>
-<li><p>Assume <span class="math inline">\(T\)</span> has some
-eigenvector <span class="math inline">\(v.\)</span> Then by the above,
-<span class="math inline">\(T^{-1}\)</span> has eigenvector <span
-class="math inline">\(v.\)</span> By the above, the converse is also
-true. Hence, <span class="math inline">\(T\)</span> has eigenvector
-<span class="math inline">\(v\)</span> if and only if <span
-class="math inline">\(T^{-1}\)</span> has eigenvector <span
-class="math inline">\(v,\)</span> meaning <span class="math inline">\(T,
-T^{-1}\)</span> have the same eigenvectors.</p></li>
+<li><p>Let us assume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+has an eigenvalue of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>∈</mo><mi>𝔽</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\lambda \in
+        \mathbb F.</annotation></semantics></math> Then, there exists
+some non-zero
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>v</mi><mo>=</mo><mi>λ</mi><mi>v</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">Tv = \lambda v.</annotation></semantics></math>
+Applying a left-inverse, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>λ</mi><msup><mi>T</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>v</mi><mo>⇒</mo><msup><mi>T</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>v</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>λ</mi></mfrac></mstyle><mi>v</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v = \lambda T^{-1} v \Rightarrow T^{-1}v = \dfrac{1}{\lambda } v,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>T</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">T^{-1}</annotation></semantics></math>
+has an eigenvalue of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>λ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\lambda^{-1}.</annotation></semantics></math></p>
+<p>Conversely, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>T</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">T^{-1}</annotation></semantics></math>
+has eigenvalue
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>λ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">1/\lambda,</annotation></semantics></math>
+we know for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v \neq 0</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>v</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>λ</mi></mfrac></mstyle><mi>v</mi><mo>⇒</mo><mi>λ</mi><mi>v</mi><mo>=</mo><mi>T</mi><mi>v</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">T^{-1} v = \dfrac{1}{\lambda}{v} \Rightarrow \lambda v = Tv,</annotation></semantics></math>
+and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+is an eigenvalue of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+as required.</p></li>
+<li><p>Assume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+has some eigenvector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v.</annotation></semantics></math>
+Then by the above,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>T</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">T^{-1}</annotation></semantics></math>
+has eigenvector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v.</annotation></semantics></math>
+By the above, the converse is also true. Hence,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+has eigenvector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+if and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>T</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">T^{-1}</annotation></semantics></math>
+has eigenvector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>,</mo><msup><mi>T</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">T, T^{-1}</annotation></semantics></math>
+have the same eigenvectors.</p></li>
 </ul></li>
-<li><p>Apply <span class="math inline">\(T\)</span> to some vector <span
-class="math inline">\(v\)</span> repeatedly until the list becomes
-linearly dependent. Hence, we have <span class="math display">\[Iv = (w,
-z), \qquad Tv = (-z, w), \qquad T^2v = (-w, -z).\]</span> For a linear
-combination to be <span class="math inline">\(0,\)</span> we need <span
-class="math display">\[\begin{align*}
+<li><p>Apply
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+to some vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+repeatedly until the list becomes linearly dependent. Hence, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>v</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>T</mi><mi>v</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>z</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>T</mi><mn>2</mn></msup><mi>v</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>w</mi><mo>,</mo><mi>−</mi><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">Iv = (w, z), \qquad Tv = (-z, w), \qquad T^2v = (-w, -z).</annotation></semantics></math>
+For a linear combination to be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">0,</annotation></semantics></math>
+we need
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">(</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>w</mi><mo>−</mo><msub><mi>λ</mi><mn>2</mn></msub><mi>z</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">(</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>z</mi><mo>+</mo><msub><mi>λ</mi><mn>2</mn></msub><mi>w</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       (\lambda_1 -1)w - \lambda_2 z  &amp;= 0, \\
       (\lambda_1 -1)z + \lambda_2 w  &amp;= 0, \\
     
-\end{align*}\]</span> for all <span class="math inline">\(w, z.\)</span>
-This is true for all <span class="math inline">\(\lambda_1 = 1\)</span>
-and <span class="math inline">\(\lambda_2 = 0,\)</span> meaning <span
-class="math display">\[I + T^2 = 0,\]</span> i.e., minimal polynomial is
-<span class="math inline">\(p \in \mathcal P_2(\mathbb F)\)</span> with
-<span class="math inline">\(p(x) = 1+ x^2.\)</span></p></li>
-<li><p>Suppose that we have finite dimensional <span
-class="math inline">\(V,\)</span> and some map <span
-class="math inline">\(T
-    \in \mathcal L(V),\)</span> with minimal polynomial <span
-class="math inline">\(p \in \mathcal
-    P(\mathbb F).\)</span> I.e., <span class="math display">\[p(T) v =
-0\]</span> for all <span class="math inline">\(v \in V.\)</span></p>
-<p>Then, let us look at <span class="math inline">\(p(T&#39;)
-\varphi\)</span> for some arbitrary <span class="math inline">\(\varphi
-    \in V&#39;.\)</span> Let us write <span
-class="math inline">\(p(T&#39;)\)</span> as <span
-class="math display">\[p(T&#39;)\varphi = \left(\sum_{k = 0}^{m} a_k
-(T&#39;)^{k} \right) \varphi\]</span> for <span class="math inline">\(m
-= \deg p.\)</span> Hence, we get <span class="math display">\[p(T&#39;)
-\varphi = \sum_{k = 0}^{m} a_k (\varphi \circ T^{k} ) =
+\end{align*}</annotation></semantics></math> for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>,</mo><mi>z</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">w, z.</annotation></semantics></math>
+This is true for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda_1 = 1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\lambda_2 = 0,</annotation></semantics></math>
+meaning
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>+</mo><msup><mi>T</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">I + T^2 = 0,</annotation></semantics></math>
+i.e., minimal polynomial is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∈</mo><msub><mi>𝒫</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>𝔽</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p \in \mathcal P_2(\mathbb F)</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">p(x) = 1+ x^2.</annotation></semantics></math></p></li>
+<li><p>Suppose that we have finite dimensional
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">V,</annotation></semantics></math>
+and some map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∈</mo><mi>ℒ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">T
+    \in \mathcal L(V),</annotation></semantics></math> with minimal
+polynomial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∈</mo><mi>𝒫</mi><mo stretchy="false" form="prefix">(</mo><mi>𝔽</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">p \in \mathcal
+    P(\mathbb F).</annotation></semantics></math> I.e.,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mi>v</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p(T) v = 0</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>V</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v \in V.</annotation></semantics></math></p>
+<p>Then, let us look at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>T</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mi>φ</mi></mrow><annotation encoding="application/x-tex">p(T&#39;) \varphi</annotation></semantics></math>
+for some arbitrary
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo>∈</mo><msup><mi>V</mi><mo>′</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\varphi
+    \in V&#39;.</annotation></semantics></math> Let us write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>T</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(T&#39;)</annotation></semantics></math>
+as
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>T</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mi>φ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>m</mi></munderover><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>T</mi><mo>′</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>φ</mi></mrow><annotation encoding="application/x-tex">p(T&#39;)\varphi = \left(\sum_{k = 0}^{m} a_k (T&#39;)^{k} \right) \varphi</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mrow><mi mathvariant="normal">deg</mi><mo>&#8289;</mo></mrow><mi>p</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">m = \deg p.</annotation></semantics></math>
+Hence, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>T</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mi>φ</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>m</mi></munderover><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>φ</mi><mo>∘</mo><msup><mi>T</mi><mi>k</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>φ</mi><mo>∘</mo><mrow><mo stretchy="true" form="prefix">(</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>m</mi></munderover><msub><mi>a</mi><mi>k</mi></msub><msup><mi>T</mi><mi>k</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>φ</mi><mo>∘</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>φ</mi><mo>∘</mo><mn>0</mn><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">p(T&#39;) \varphi = \sum_{k = 0}^{m} a_k (\varphi \circ T^{k} ) =
     \varphi \circ \left(
       \sum_{k = 0}^{m} a_k T^{k}
-    \right) = \varphi \circ p(T) = \varphi \circ 0 = 0.\]</span> Hence,
-<span class="math inline">\(p\)</span> is also a minimal polynomial for
-<span class="math inline">\(T&#39;.\)</span> Since minimal polynomials
-are unique, <span class="math inline">\(T\)</span> and <span
-class="math inline">\(T&#39;\)</span> have the same minimal
-polynomials.</p></li>
+    \right) = \varphi \circ p(T) = \varphi \circ 0 = 0.</annotation></semantics></math>
+Hence,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is also a minimal polynomial for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mo>′</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">T&#39;.</annotation></semantics></math>
+Since minimal polynomials are unique,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>T</mi><mo>′</mo></msup><annotation encoding="application/x-tex">T&#39;</annotation></semantics></math>
+have the same minimal polynomials.</p></li>
 </ol>
 <h2 id="evaluating-proofs">Evaluating Proofs</h2>
-<p>In the forward direction, we correctly derive that for some <span
-class="math inline">\(v \neq
-0,\)</span> <span class="math inline">\((T&#39;\varphi)(v) = \lambda
-\varphi(v).\)</span> However, for <span class="math inline">\(T&#39;
-\varphi =
-\lambda \varphi,\)</span> we need this to hold for all <span
-class="math inline">\(v.\)</span> Thus, the forward direction is
-insufficient.</p>
-<p>Additionally, in the reverse direction we derive that for some <span
-class="math inline">\(\varphi \in V&#39;,\)</span> any <span
-class="math inline">\(v \in V\)</span> satisfies <span
-class="math display">\[\varphi(\lambda v) = \varphi(Tv).\]</span>
-However, <span class="math inline">\(\varphi \in V&#39;\)</span> is not
-necessarily injective, meaning we can’t derive <span
-class="math inline">\(Tv = \lambda v\)</span> for some <span
-class="math inline">\(v \neq 0,\)</span> and hence our proof fails.’</p>
+<p>In the forward direction, we correctly derive that for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≠</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">v \neq
+0,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>T</mi><mo>′</mo></msup><mi>φ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>λ</mi><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(T&#39;\varphi)(v) = \lambda \varphi(v).</annotation></semantics></math>
+However, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mo>′</mo></msup><mi>φ</mi><mo>=</mo><mi>λ</mi><mi>φ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">T&#39; \varphi =
+\lambda \varphi,</annotation></semantics></math> we need this to hold
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v.</annotation></semantics></math>
+Thus, the forward direction is insufficient.</p>
+<p>Additionally, in the reverse direction we derive that for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo>∈</mo><msup><mi>V</mi><mo>′</mo></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\varphi \in V&#39;,</annotation></semantics></math>
+any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">v \in V</annotation></semantics></math>
+satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\varphi(\lambda v) = \varphi(Tv).</annotation></semantics></math>
+However,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo>∈</mo><msup><mi>V</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">\varphi \in V&#39;</annotation></semantics></math>
+is not necessarily injective, meaning we can’t derive
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>v</mi><mo>=</mo><mi>λ</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">Tv = \lambda v</annotation></semantics></math>
+for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≠</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">v \neq 0,</annotation></semantics></math>
+and hence our proof fails.’</p>
 <h2 id="using-computers">Using Computers</h2>
 <div class="center">
-<p><img src="img/blah.png" style="width:90.0%" alt="image" /></p>
+<p><img loading="lazy" decoding="async" src="img/blah.webp" style="width:90.0%" alt="image" /></p>
 </div>
 <p>Based on the code’s output, the eigenvectors point in incredibly
 similar directions, and the ratio of the magnitude of the eigenvalues is

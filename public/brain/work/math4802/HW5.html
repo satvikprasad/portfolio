@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>MATH 4802: Homework 5</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -129,233 +132,298 @@
 			<p class="work-meta">Converted from math4802/HW5.tex @ 9372607</p>
 <h2 id="green-circle">Green Circle</h2>
 <ol>
-<li><p>The expression <span class="math display">\[\sum_{k = 0}^{\lfloor
-n/ 2\rfloor} {n \choose 2 j}\]</span> counts the number of even sized
-subsets of <span class="math inline">\([n].\)</span> Using a generating
-function, we can see <span class="math display">\[(1+x)^n = \sum_{k =
-0}^{n} {n \choose k} x^k, \qquad (1-x)^n
-    =\sum_{k = 0}^{n} {n \choose k}(-1)^k x^k.\]</span> Since we want
-odd terms to cancel out, we get <span
-class="math display">\[\dfrac{(1+x)^n + (1-x)^n}{2} = \sum_{j =
-0}^{\lfloor n/2 \rfloor
-    }{n \choose 2j} x^k,\]</span> and letting <span
-class="math inline">\(x = 1\)</span> we get <span
-class="math display">\[2^{n-1} = \sum_{j = 0}^{\lfloor n /2 \rfloor} {n
-\choose 2j}.\]</span></p></li>
-<li><p>We desire to evaluate <span class="math display">\[C_n = \sum_{k
-= 0}^{n}(-1)^k{n \choose k}^2 = \sum_{k = 0}^{n}
-    (-1)^k {n \choose k}{n \choose n - k }\]</span> for every <span
-class="math inline">\(n \geq k.\)</span></p>
-<p>Consider the two generating functions <span
-class="math display">\[A(x) = \sum_{k = 0}^{n} (-1)^k{n \choose k}x^k,
-\qquad B(x) =
-    \sum_{k = 0}^{n} {n \choose k} x^k.\]</span></p>
-<p>Then, <span class="math display">\[[x^{n}](AB) = \sum_{k = 0}^{n}
-(-1)^k {n \choose k}{n
-    \choose n - k} = C_n.\]</span></p>
-<p>Simplifying <span class="math inline">\(A, B,\)</span> we get <span
-class="math display">\[A(x) = (1-x)^n, \qquad B(x) = (1+x)^n,\]</span>
-meaning we have <span class="math display">\[C_n = [x^n] (1-x^2)^n =
-[x^n] \sum_{k = 0}^{n} (-1)^k {n \choose k} x^{2k}.\]</span> Thus, if
-<span class="math inline">\(n \equiv 0 \pmod 2,\)</span> then <span
-class="math display">\[C_n = (-1)^{n/2} {n \choose n/2}\]</span>
-otherwise <span class="math inline">\(C_n = 0.\)</span></p></li>
-<li><p>We have <span class="math inline">\(a_0 = 0\)</span> and <span
-class="math inline">\(a_n = 2a_{n -1} + 1\)</span> for <span
-class="math inline">\(n \geq
-    1.\)</span> Define the generating function <span
-class="math display">\[\begin{align*}
+<li><p>The expression
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mrow><mn>2</mn><mi>j</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_{k = 0}^{\lfloor n/ 2\rfloor} {n \choose 2 j}</annotation></semantics></math>
+counts the number of even sized subsets of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>n</mi><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">[n].</annotation></semantics></math>
+Using a generating function, we can see
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>x</mi><mi>k</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><msup><mi>x</mi><mi>k</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">(1+x)^n = \sum_{k = 0}^{n} {n \choose k} x^k, \qquad (1-x)^n
+    =\sum_{k = 0}^{n} {n \choose k}(-1)^k x^k.</annotation></semantics></math>
+Since we want odd terms to cancel out, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup></mrow><mn>2</mn></mfrac></mstyle><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mrow><mn>2</mn><mi>j</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>x</mi><mi>k</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\dfrac{(1+x)^n + (1-x)^n}{2} = \sum_{j = 0}^{\lfloor n/2 \rfloor
+    }{n \choose 2j} x^k,</annotation></semantics></math> and letting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x = 1</annotation></semantics></math>
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mrow><mn>2</mn><mi>j</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">2^{n-1} = \sum_{j = 0}^{\lfloor n /2 \rfloor} {n \choose 2j}.</annotation></semantics></math></p></li>
+<li><p>We desire to evaluate
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>n</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C_n = \sum_{k = 0}^{n}(-1)^k{n \choose k}^2 = \sum_{k = 0}^{n}
+    (-1)^k {n \choose k}{n \choose n - k }</annotation></semantics></math>
+for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mi>k</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">n \geq k.</annotation></semantics></math></p>
+<p>Consider the two generating functions
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>x</mi><mi>k</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>x</mi><mi>k</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">A(x) = \sum_{k = 0}^{n} (-1)^k{n \choose k}x^k, \qquad B(x) =
+    \sum_{k = 0}^{n} {n \choose k} x^k.</annotation></semantics></math></p>
+<p>Then,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msup><mi>x</mi><mi>n</mi></msup><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>C</mi><mi>n</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">[x^{n}](AB) = \sum_{k = 0}^{n} (-1)^k {n \choose k}{n
+    \choose n - k} = C_n.</annotation></semantics></math></p>
+<p>Simplifying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">A, B,</annotation></semantics></math>
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">A(x) = (1-x)^n, \qquad B(x) = (1+x)^n,</annotation></semantics></math>
+meaning we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>n</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><msup><mi>x</mi><mi>n</mi></msup><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo>=</mo><mo stretchy="false" form="prefix">[</mo><msup><mi>x</mi><mi>n</mi></msup><mo stretchy="false" form="postfix">]</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>x</mi><mrow><mn>2</mn><mi>k</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">C_n = [x^n] (1-x^2)^n = [x^n] \sum_{k = 0}^{n} (-1)^k {n \choose k} x^{2k}.</annotation></semantics></math>
+Thus, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≡</mo><mn>0</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">n \equiv 0 \pmod 2,</annotation></semantics></math>
+then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>n</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>n</mi><mi>/</mi><mn>2</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mrow><mi>n</mi><mi>/</mi><mn>2</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C_n = (-1)^{n/2} {n \choose n/2}</annotation></semantics></math>
+otherwise
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>n</mi></msub><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">C_n = 0.</annotation></semantics></math></p></li>
+<li><p>We have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a_0 = 0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mn>2</mn><msub><mi>a</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a_n = 2a_{n -1} + 1</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">n \geq
+    1.</annotation></semantics></math> Define the generating function
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>k</mi><mo>≥</mo><mn>0</mn></mrow></munder><msub><mi>a</mi><mi>k</mi></msub><msup><mi>x</mi><mi>k</mi></msup></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mo>∑</mo><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow></munder><msub><mi>a</mi><mi>k</mi></msub><msup><mi>x</mi><mi>k</mi></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mo>∑</mo><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow></munder><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msub><mi>a</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msup><mi>x</mi><mi>k</mi></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>2</mn><mi>x</mi><munder><mo>∑</mo><mrow><mi>k</mi><mo>≥</mo><mn>0</mn></mrow></munder><msub><mi>a</mi><mi>k</mi></msub><msup><mi>x</mi><mi>k</mi></msup><mo>+</mo><munder><mo>∑</mo><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow></munder><msup><mi>x</mi><mi>k</mi></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       A(x) = \sum_{k \geq 0} a_k x^k &amp;= \sum_{k \geq 1} a_kx^k \\
       &amp;= \sum_{k \geq 1} (2a_{k - 1} + 1)x^k \\
       &amp;=2x\sum_{k \geq 0} a_{k} x^k + \sum_{k \geq 1} x^k.
     
-\end{align*}\]</span> For <span class="math inline">\(|x| &lt;
-1,\)</span> we get <span class="math display">\[A(x)  = 2xA(x) +
-\dfrac{x}{1-x},\]</span> or equivalently, <span
-class="math display">\[A(x) = \dfrac{x}{(1-x)(1-2x)} = \dfrac{1}{1-2x} -
-\dfrac{1}{1-x},\]</span> producing generating function <span
-class="math display">\[A(x) = \sum_{k \geq 0} (2x)^k - x^k = \sum_{k
-\geq 0}(2^k - 1) x^k,\]</span> yielding <span class="math inline">\(a_k
-= 2^k -1 .\)</span></p></li>
+\end{align*}</annotation></semantics></math> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">|x| &lt; 1,</annotation></semantics></math>
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mstyle displaystyle="true"><mfrac><mi>x</mi><mrow><mn>1</mn><mo>−</mo><mi>x</mi></mrow></mfrac></mstyle><mo>,</mo></mrow><annotation encoding="application/x-tex">A(x)  = 2xA(x) + \dfrac{x}{1-x},</annotation></semantics></math>
+or equivalently,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mi>x</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>x</mi></mrow></mfrac></mstyle><mo>−</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>x</mi></mrow></mfrac></mstyle><mo>,</mo></mrow><annotation encoding="application/x-tex">A(x) = \dfrac{x}{(1-x)(1-2x)} = \dfrac{1}{1-2x} - \dfrac{1}{1-x},</annotation></semantics></math>
+producing generating function
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>k</mi><mo>≥</mo><mn>0</mn></mrow></munder><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mo>−</mo><msup><mi>x</mi><mi>k</mi></msup><mo>=</mo><munder><mo>∑</mo><mrow><mi>k</mi><mo>≥</mo><mn>0</mn></mrow></munder><mo stretchy="false" form="prefix">(</mo><msup><mn>2</mn><mi>k</mi></msup><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msup><mi>x</mi><mi>k</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">A(x) = \sum_{k \geq 0} (2x)^k - x^k = \sum_{k \geq 0}(2^k - 1) x^k,</annotation></semantics></math>
+yielding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>k</mi></msub><mo>=</mo><msup><mn>2</mn><mi>k</mi></msup><mo>−</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">a_k = 2^k -1 .</annotation></semantics></math></p></li>
 </ol>
 <h2 id="blue-square">Blue Square</h2>
 <ol>
-<li><p>We look for a simple formula for <span
-class="math display">\[\sum_{j = 0}^{\lfloor n/3 \rfloor} {n \choose
-3j}.\]</span> We can achieve this by summing generating functions where
-only the terms with <span class="math inline">\(k \equiv 0 \pmod
-3\)</span> survive.</p>
-<p>Notice that if we have <span class="math display">\[\omega^3 =
-1\]</span> for some complex <span class="math inline">\(\omega,\)</span>
-rearranging yields <span class="math display">\[(\omega - 1)(\omega^2 +
-\omega + 1) = 0.\]</span> Given <span class="math inline">\(\omega \neq
-1,\)</span> we have <span class="math display">\[\omega^2 + \omega + 1 =
-0.\]</span></p>
-<p>Consider <span class="math inline">\(\omega^{2k} + \omega^k +
-1\)</span> for some integer <span class="math inline">\(k.\)</span>
-Then, if <span class="math inline">\(k \equiv 0 \pmod 3,\)</span> we
-have <span class="math inline">\(\omega^{2k} + \omega + 1 = 1 +
-    1 + 1 = 3.\)</span> Otherwise, if <span class="math inline">\(k
-\equiv 1\)</span> or <span class="math inline">\(k \equiv 2 \pmod
-3,\)</span> then <span class="math inline">\(\{w^{2k}, w^{k}\} = \{w^2,
-w\},\)</span> meaning <span class="math display">\[w^{2k} + w^{k} + 1 =
-0.\]</span></p>
-<p>Thus, using this we can show <span class="math display">\[(1 + 1)^n +
-(1 + \omega)^n + (1 + \omega^2)^n = \sum_{k = 0}^{n}
+<li><p>We look for a simple formula for
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">⌋</mo></mrow></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mrow><mn>3</mn><mi>j</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{j = 0}^{\lfloor n/3 \rfloor} {n \choose 3j}.</annotation></semantics></math>
+We can achieve this by summing generating functions where only the terms
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≡</mo><mn>0</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">k \equiv 0 \pmod 3</annotation></semantics></math>
+survive.</p>
+<p>Notice that if we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ω</mi><mn>3</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\omega^3 = 1</annotation></semantics></math>
+for some complex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\omega,</annotation></semantics></math>
+rearranging yields
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>ω</mi><mn>2</mn></msup><mo>+</mo><mi>ω</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">(\omega - 1)(\omega^2 + \omega + 1) = 0.</annotation></semantics></math>
+Given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>≠</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\omega \neq 1,</annotation></semantics></math>
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ω</mi><mn>2</mn></msup><mo>+</mo><mi>ω</mi><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\omega^2 + \omega + 1 = 0.</annotation></semantics></math></p>
+<p>Consider
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ω</mi><mrow><mn>2</mn><mi>k</mi></mrow></msup><mo>+</mo><msup><mi>ω</mi><mi>k</mi></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\omega^{2k} + \omega^k + 1</annotation></semantics></math>
+for some integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">k.</annotation></semantics></math>
+Then, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≡</mo><mn>0</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">k \equiv 0 \pmod 3,</annotation></semantics></math>
+we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ω</mi><mrow><mn>2</mn><mi>k</mi></mrow></msup><mo>+</mo><mi>ω</mi><mo>+</mo><mn>1</mn><mo>=</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>3</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\omega^{2k} + \omega + 1 = 1 +
+    1 + 1 = 3.</annotation></semantics></math> Otherwise, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≡</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k \equiv 1</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≡</mo><mn>2</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">k \equiv 2 \pmod 3,</annotation></semantics></math>
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msup><mi>w</mi><mrow><mn>2</mn><mi>k</mi></mrow></msup><mo>,</mo><msup><mi>w</mi><mi>k</mi></msup><mo stretchy="false" form="postfix">}</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><msup><mi>w</mi><mn>2</mn></msup><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\{w^{2k}, w^{k}\} = \{w^2, w\},</annotation></semantics></math>
+meaning
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mrow><mn>2</mn><mi>k</mi></mrow></msup><mo>+</mo><msup><mi>w</mi><mi>k</mi></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">w^{2k} + w^{k} + 1 = 0.</annotation></semantics></math></p>
+<p>Thus, using this we can show
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>ω</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>ω</mi><mn>2</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>ω</mi><mi>k</mi></msup><mo>+</mo><msup><mi>ω</mi><mrow><mn>2</mn><mi>k</mi></mrow></msup><mo stretchy="false" form="postfix">)</mo><msup><mi>x</mi><mi>k</mi></msup><mo>=</mo><mn>3</mn><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">⌋</mo></mrow></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>x</mi><mi>k</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">(1 + 1)^n + (1 + \omega)^n + (1 + \omega^2)^n = \sum_{k = 0}^{n}
     {n \choose k} (1 + \omega^k + \omega^{2k})x^k = 3\sum_{k =
-    0}^{\lfloor n/3 \rfloor } {n \choose k}x^k,\]</span> meaning <span
-class="math display">\[\sum_{j = 0}^{ \lfloor n/3 \rfloor} {n \choose
-3j} = \dfrac{2^n +
-    (1 + e^{i\pi/3})^n + (1 + e^{-i\pi/3})^n}{3}.\]</span></p>
-<p>Simplifying, we have <span class="math display">\[\begin{align*}
+    0}^{\lfloor n/3 \rfloor } {n \choose k}x^k,</annotation></semantics></math>
+meaning
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">⌋</mo></mrow></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mrow><mn>3</mn><mi>j</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi><mi>/</mi><mn>3</mn></mrow></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>i</mi><mi>π</mi><mi>/</mi><mn>3</mn></mrow></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup></mrow><mn>3</mn></mfrac></mstyle><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{j = 0}^{ \lfloor n/3 \rfloor} {n \choose 3j} = \dfrac{2^n +
+    (1 + e^{i\pi/3})^n + (1 + e^{-i\pi/3})^n}{3}.</annotation></semantics></math></p>
+<p>Simplifying, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msup><mi>e</mi><mfrac><mrow><mi>i</mi><mi>n</mi><mi>π</mi></mrow><mn>6</mn></mfrac></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi mathvariant="normal">cos</mi><mfrac><mi>π</mi><mn>6</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi></msup><mo>+</mo><msup><mi>e</mi><mrow><mi>−</mi><mfrac><mrow><mi>i</mi><mi>n</mi><mi>π</mi></mrow><mn>6</mn></mfrac></mrow></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi mathvariant="normal">cos</mi><mfrac><mi>π</mi><mn>6</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi></msup></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msup><mn>3</mn><mfrac><mi>n</mi><mn>2</mn></mfrac></msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>e</mi><mfrac><mrow><mi>i</mi><mi>n</mi><mi>π</mi></mrow><mn>6</mn></mfrac></msup><mo>+</mo><msup><mi>e</mi><mrow><mi>−</mi><mfrac><mrow><mi>i</mi><mi>n</mi><mi>π</mi></mrow><mn>6</mn></mfrac></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msup><mn>3</mn><mfrac><mi>n</mi><mn>2</mn></mfrac></msup><mo>⋅</mo><mn>2</mn><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>n</mi><mi>π</mi></mrow><mn>6</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       e^{\frac{in\pi}{6}}\left(2\cos\frac{\pi}{6}\right)^n +
       e^{-\frac{in\pi}{6}}\left(2\cos\frac{\pi}{6}\right)^n
       &amp;= 3^{\frac{n}{2}}\left(e^{\frac{in\pi}{6}} +
       e^{-\frac{in\pi}{6}}\right) \\
       &amp;= 3^{\frac{n}{2}} \cdot 2\cos\left(\frac{n\pi}{6}\right).
     
-\end{align*}\]</span></p></li>
-<li><p>We have <span class="math inline">\(c_n\)</span> counting colored
-compositions of sum <span class="math inline">\(n.\)</span></p>
-<p>Any such composition will have a last element <span
-class="math inline">\(k\)</span> with <span
-class="math inline">\(k\)</span> different options for its color. Hence,
-we have <span class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math></p></li>
+<li><p>We have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>n</mi></msub><annotation encoding="application/x-tex">c_n</annotation></semantics></math>
+counting colored compositions of sum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">n.</annotation></semantics></math></p>
+<p>Any such composition will have a last element
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+different options for its color. Hence, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>c</mi><mi>n</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>k</mi><msub><mi>c</mi><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msub></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       c_n = \sum_{k = 1}^{n} k c_{n - k}
     
-\end{align*}\]</span> for all <span class="math inline">\(n \geq
-1.\)</span></p>
-<p>Defining a generating function, we get <span
-class="math display">\[C(x) = 1 + \sum_{k \geq 1} c_k x^k = 1 + \sum_{k
-\geq 1} \sum_{j
-    = 1}^{k} jc_{k - j} x^k.\]</span> Swapping the order of summation,
-we get <span class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">n \geq 1.</annotation></semantics></math></p>
+<p>Defining a generating function, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><munder><mo>∑</mo><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow></munder><msub><mi>c</mi><mi>k</mi></msub><msup><mi>x</mi><mi>k</mi></msup><mo>=</mo><mn>1</mn><mo>+</mo><munder><mo>∑</mo><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow></munder><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><mi>j</mi><msub><mi>c</mi><mrow><mi>k</mi><mo>−</mo><mi>j</mi></mrow></msub><msup><mi>x</mi><mi>k</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">C(x) = 1 + \sum_{k \geq 1} c_k x^k = 1 + \sum_{k \geq 1} \sum_{j
+    = 1}^{k} jc_{k - j} x^k.</annotation></semantics></math> Swapping
+the order of summation, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>1</mn><mo>+</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>≥</mo><mn>1</mn></mrow></munder><mi>j</mi><munder><mo>∑</mo><mrow><mi>k</mi><mo>≥</mo><mi>j</mi></mrow></munder><msub><mi>c</mi><mrow><mi>k</mi><mo>−</mo><mi>j</mi></mrow></msub><msup><mi>x</mi><mi>k</mi></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>1</mn><mo>+</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>≥</mo><mn>1</mn></mrow></munder><mi>j</mi><msup><mi>x</mi><mi>j</mi></msup><munder><mo>∑</mo><mrow><mi>k</mi><mo>≥</mo><mn>0</mn></mrow></munder><msub><mi>c</mi><mi>k</mi></msub><msup><mi>x</mi><mi>k</mi></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>1</mn><mo>+</mo><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>≥</mo><mn>1</mn></mrow></munder><mi>j</mi><msup><mi>x</mi><mi>j</mi></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>1</mn><mo>+</mo><mi>x</mi><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>≥</mo><mn>0</mn></mrow></munder><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msup><mi>x</mi><mi>j</mi></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>1</mn><mo>+</mo><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mstyle displaystyle="true"><mfrac><mi>x</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       C(x) &amp;= 1 + \sum_{j \geq 1} j\sum_{k \geq j} c_{k -j} x^k \\
       &amp;=1 +  \sum_{j \geq 1} jx ^j\sum_{k \geq 0} c_{k} x^{k} \\
       &amp;= 1 + C(x)\sum_{j \geq 1} jx^j \\
       &amp;= 1+ xC(x) \sum_{j \geq 0} (j+1)x^{j} \\
       &amp;= 1 + C(x) \dfrac{x}{(1-x)^2}
     
-\end{align*}\]</span> for all <span class="math inline">\(|x| &lt;
-1.\)</span> Hence, we get <span class="math display">\[\begin{align*}
-      C(x) = \dfrac{(1-x)^2}{(1-x)^2 - x} &amp;= 1 + \dfrac{x}{x^2 -3x +
-1} \\
+\end{align*}</annotation></semantics></math> for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">|x| &lt; 1.</annotation></semantics></math>
+Hence, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><mi>x</mi></mrow></mfrac></mstyle></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>1</mn><mo>+</mo><mstyle displaystyle="true"><mfrac><mi>x</mi><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mstyle></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>1</mn><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><msqrt><mn>5</mn></msqrt></mfrac></mstyle><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>α</mi><mi>x</mi></mrow></mfrac></mstyle><mo>−</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>β</mi><mi>x</mi></mrow></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      C(x) = \dfrac{(1-x)^2}{(1-x)^2 - x} &amp;= 1 + \dfrac{x}{x^2 -3x + 1} \\
       &amp;= 1  + \dfrac{1}{\sqrt{5}} \left(
         \dfrac{1}{1 - \alpha x} - \dfrac{1}{1-\beta x}
       \right),
     
-\end{align*}\]</span> where <span class="math inline">\(\alpha = (3 +
-\sqrt 5)/2,\)</span> and <span class="math inline">\(\beta = (3 - \sqrt
-5)/2.\)</span> Expanding, we get <span class="math display">\[C(x) = 1 +
-\sum_{j \geq 0} \dfrac{\alpha^j - \beta^j}{\sqrt 5} x^j,\]</span>
-yielding <span class="math display">\[c_0 = 1, \qquad c_j = \dfrac{(3 +
-\sqrt 5 )^j - (3 - \sqrt
-    5)^j}{2^j\sqrt 5}.\]</span></p>
-<p>Since <span class="math inline">\(\alpha^2 = 3\alpha -1\)</span> and
-<span class="math inline">\(\beta^ 2 = 3\beta - 1,\)</span> ewe get
-<span class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>+</mo><msqrt><mn>5</mn></msqrt><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\alpha = (3 + \sqrt 5)/2,</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>−</mo><msqrt><mn>5</mn></msqrt><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\beta = (3 - \sqrt 5)/2.</annotation></semantics></math>
+Expanding, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>≥</mo><mn>0</mn></mrow></munder><mstyle displaystyle="true"><mfrac><mrow><msup><mi>α</mi><mi>j</mi></msup><mo>−</mo><msup><mi>β</mi><mi>j</mi></msup></mrow><msqrt><mn>5</mn></msqrt></mfrac></mstyle><msup><mi>x</mi><mi>j</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">C(x) = 1 + \sum_{j \geq 0} \dfrac{\alpha^j - \beta^j}{\sqrt 5} x^j,</annotation></semantics></math>
+yielding
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>c</mi><mi>j</mi></msub><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>+</mo><msqrt><mn>5</mn></msqrt><msup><mo stretchy="false" form="postfix">)</mo><mi>j</mi></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>−</mo><msqrt><mn>5</mn></msqrt><msup><mo stretchy="false" form="postfix">)</mo><mi>j</mi></msup></mrow><mrow><msup><mn>2</mn><mi>j</mi></msup><msqrt><mn>5</mn></msqrt></mrow></mfrac></mstyle><mi>.</mi></mrow><annotation encoding="application/x-tex">c_0 = 1, \qquad c_j = \dfrac{(3 + \sqrt 5 )^j - (3 - \sqrt
+    5)^j}{2^j\sqrt 5}.</annotation></semantics></math></p>
+<p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>α</mi><mn>2</mn></msup><mo>=</mo><mn>3</mn><mi>α</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha^2 = 3\alpha -1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>β</mi><mn>2</mn></msup><mo>=</mo><mn>3</mn><mi>β</mi><mo>−</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\beta^ 2 = 3\beta - 1,</annotation></semantics></math>
+ewe get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>c</mi><mi>n</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><msup><mi>α</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>α</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msup><mi>β</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>β</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><msqrt><mn>5</mn></msqrt></mfrac></mstyle></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>3</mn><mstyle displaystyle="true"><mfrac><mrow><msup><mi>α</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><msup><mi>β</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><msqrt><mn>5</mn></msqrt></mfrac></mstyle><mo>−</mo><mstyle displaystyle="true"><mfrac><mrow><msup><mi>α</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup><mo>−</mo><msup><mi>β</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup></mrow><msqrt><mn>5</mn></msqrt></mfrac></mstyle></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>3</mn><msub><mi>c</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>c</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       c_n &amp;= \dfrac{\alpha^{n-2}(3 \alpha - 1) - \beta^{n-2}(3 \beta
       - 1)}{\sqrt 5} \\
       &amp;=3 \dfrac{\alpha^{n-1} - \beta^{n-1}}{\sqrt 5} -
       \dfrac{\alpha^{n-2} - \beta^{n-2}}{\sqrt 5} \\
       &amp;= 3 c_{n-1} - c_{n-2}
     
-\end{align*}\]</span> as required.</p></li>
+\end{align*}</annotation></semantics></math> as required.</p></li>
 </ol>
 <h2 id="black-diamond">Black Diamond</h2>
 <ol>
 <li><p>Write the generating function for the number of ways to get sum
-<span class="math inline">\(k\)</span> when rolling two distinct dice as
-<span class="math display">\[G(x) = (x + \ldots +x ^6)^2 = x^2 (1 +
-\ldots + x^5)^2.\]</span> We want to find an alternative factorization
-of this generating function. Write <span class="math display">\[1 +
-\ldots + x^5 = \dfrac{x^6 - 1}{x - 1}.\]</span> If we have <span
-class="math inline">\(x^6 = 1,\)</span> we get <span
-class="math inline">\(x^6 = e^{2k\pi i},\)</span> meaning <span
-class="math display">\[x = e^{k\pi i/3},\]</span> yielding factorization
-<span class="math display">\[(x - e^{i\pi/3}) (x - e^{-i\pi/3}) (x -
-e^{2i\pi/3})(x -
-    e^{-2i\pi/3}) (x + 1),\]</span> or equivalently, <span
-class="math display">\[(x^2 - x + 1)(x^2 + x +1)(x + 1),\]</span> and
-<span class="math display">\[G(x) = (x^2 - x + 1)^2 (x^2 + x+1)^2
-(x+1)^2 x^2.\]</span> Hence, to construct an alternative factorization,
-let us take factors <span class="math display">\[G_1(x) = (x^2 - x+
-1)^2(x^2 + x+ 1) (x+1) x = x^8 + x^6 + x^5 +
-    x^4 + x^3 + x,\]</span> and <span class="math display">\[G_2(x) =
-(x^2 + x+ 1)(x+1)x = x^4 + 2x^3 + 2x^2 + x,\]</span> corresponding to
-the dice with faces <span class="math inline">\(\{8,6, 5, 4, 3,
-1\}\)</span> and <span class="math inline">\(\{1, 2, 2, 3, 3,
-4\}.\)</span></p></li>
-<li><p>For odd primes <span class="math inline">\(p,\)</span> we want to
-find the number of subsets of <span class="math inline">\([p]\)</span>
-such that their sum is divisible by <span
-class="math inline">\(p.\)</span> The term in the generating function
-<span class="math display">\[[z^k]\underbrace{\prod_{j = 1}^{j = p}
-(1  + z^{j})}_{:=G(z)}\]</span> will count the number of ways to get a
-subset with sum <span class="math inline">\(k.\)</span> Hence, we want
-to find <span class="math display">\[C_p = \sum_{k = 0}^{(p + 1) / 2}
-[z^{kp}] \prod_{j = 1}^{j = p} (1 + z^j).\]</span></p>
-<p>Notice that the root of unity <span class="math inline">\(\omega^{p}
-= 1\)</span> can help us cancel out terms that are not divisible by
-<span class="math inline">\(p.\)</span> Let <span
-class="math inline">\(\omega = e^{2\pi i /p}.\)</span> Then, <span
-class="math display">\[1 + \omega^k + (\omega^k)^2 + \ldots +
-(\omega^k)^{p - 1} = 0.\]</span> for all <span class="math inline">\(k
-\not \equiv 0 \pmod p,\)</span> and <span class="math inline">\(p -
-1\)</span> otherwise. Thus, <span class="math display">\[\sum_{j =
-0}^{p-1}G(w^j) = \sum_{k = 0}^{(p + 1)/2} (p-1)[z^{kp}]
-    G(z) = (p-1)C_p.\]</span></p>
-<p>Note that <span class="math display">\[G(1) = \prod_{j = 1}^{p}
-(1+1^j) = 2^p.\]</span></p>
-<p>Otherwise, <span class="math display">\[\begin{align*}
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+when rolling two distinct dice as
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>…</mi><mo>+</mo><msup><mi>x</mi><mn>6</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>…</mi><mo>+</mo><msup><mi>x</mi><mn>5</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">G(x) = (x + \ldots +x ^6)^2 = x^2 (1 + \ldots + x^5)^2.</annotation></semantics></math>
+We want to find an alternative factorization of this generating
+function. Write
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>…</mi><mo>+</mo><msup><mi>x</mi><mn>5</mn></msup><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><msup><mi>x</mi><mn>6</mn></msup><mo>−</mo><mn>1</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle><mi>.</mi></mrow><annotation encoding="application/x-tex">1 + \ldots + x^5 = \dfrac{x^6 - 1}{x - 1}.</annotation></semantics></math>
+If we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>6</mn></msup><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">x^6 = 1,</annotation></semantics></math>
+we get
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>6</mn></msup><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>k</mi><mi>π</mi><mi>i</mi></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">x^6 = e^{2k\pi i},</annotation></semantics></math>
+meaning
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>k</mi><mi>π</mi><mi>i</mi><mi>/</mi><mn>3</mn></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">x = e^{k\pi i/3},</annotation></semantics></math>
+yielding factorization
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>π</mi><mi>/</mi><mn>3</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>i</mi><mi>π</mi><mi>/</mi><mn>3</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>i</mi><mi>π</mi><mi>/</mi><mn>3</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>i</mi><mi>π</mi><mi>/</mi><mn>3</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">(x - e^{i\pi/3}) (x - e^{-i\pi/3}) (x - e^{2i\pi/3})(x -
+    e^{-2i\pi/3}) (x + 1),</annotation></semantics></math> or
+equivalently,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">(x^2 - x + 1)(x^2 + x +1)(x + 1),</annotation></semantics></math>
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><msup><mi>x</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">G(x) = (x^2 - x + 1)^2 (x^2 + x+1)^2 (x+1)^2 x^2.</annotation></semantics></math>
+Hence, to construct an alternative factorization, let us take factors
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>x</mi><mo>=</mo><msup><mi>x</mi><mn>8</mn></msup><mo>+</mo><msup><mi>x</mi><mn>6</mn></msup><mo>+</mo><msup><mi>x</mi><mn>5</mn></msup><mo>+</mo><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mi>x</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">G_1(x) = (x^2 - x+ 1)^2(x^2 + x+ 1) (x+1) x = x^8 + x^6 + x^5 +
+    x^4 + x^3 + x,</annotation></semantics></math> and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>x</mi><mo>=</mo><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">G_2(x) = (x^2 + x+ 1)(x+1)x = x^4 + 2x^3 + 2x^2 + x,</annotation></semantics></math>
+corresponding to the dice with faces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>8</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{8,6, 5, 4, 3, 1\}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\{1, 2, 2, 3, 3, 4\}.</annotation></semantics></math></p></li>
+<li><p>For odd primes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">p,</annotation></semantics></math>
+we want to find the number of subsets of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>p</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[p]</annotation></semantics></math>
+such that their sum is divisible by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">p.</annotation></semantics></math>
+The term in the generating function
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msup><mi>z</mi><mi>k</mi></msup><mo stretchy="false" form="postfix">]</mo><munder><munder><mrow><munderover><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>j</mi><mo>=</mo><mi>p</mi></mrow></munderover><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>z</mi><mi>j</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><mo accent="true">⏟</mo></munder><mrow><mo>:=</mo><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder></mrow><annotation encoding="application/x-tex">[z^k]\underbrace{\prod_{j = 1}^{j = p} (1  + z^{j})}_{:=G(z)}</annotation></semantics></math>
+will count the number of ways to get a subset with sum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">k.</annotation></semantics></math>
+Hence, we want to find
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>p</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow></munderover><mo stretchy="false" form="prefix">[</mo><msup><mi>z</mi><mrow><mi>k</mi><mi>p</mi></mrow></msup><mo stretchy="false" form="postfix">]</mo><munderover><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>j</mi><mo>=</mo><mi>p</mi></mrow></munderover><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>z</mi><mi>j</mi></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">C_p = \sum_{k = 0}^{(p + 1) / 2} [z^{kp}] \prod_{j = 1}^{j = p} (1 + z^j).</annotation></semantics></math></p>
+<p>Notice that the root of unity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ω</mi><mi>p</mi></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\omega^{p} = 1</annotation></semantics></math>
+can help us cancel out terms that are not divisible by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">p.</annotation></semantics></math>
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mi>/</mi><mi>p</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\omega = e^{2\pi i /p}.</annotation></semantics></math>
+Then,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><msup><mi>ω</mi><mi>k</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>ω</mi><mi>k</mi></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mi>…</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>ω</mi><mi>k</mi></msup><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">1 + \omega^k + (\omega^k)^2 + \ldots + (\omega^k)^{p - 1} = 0.</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≢</mo><mn>0</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">k \not \equiv 0 \pmod p,</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p - 1</annotation></semantics></math>
+otherwise. Thus,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></munderover><mi>G</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>w</mi><mi>j</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow></munderover><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">[</mo><msup><mi>z</mi><mrow><mi>k</mi><mi>p</mi></mrow></msup><mo stretchy="false" form="postfix">]</mo><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msub><mi>C</mi><mi>p</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{j = 0}^{p-1}G(w^j) = \sum_{k = 0}^{(p + 1)/2} (p-1)[z^{kp}]
+    G(z) = (p-1)C_p.</annotation></semantics></math></p>
+<p>Note that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mn>1</mn><mi>j</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mn>2</mn><mi>p</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">G(1) = \prod_{j = 1}^{p} (1+1^j) = 2^p.</annotation></semantics></math></p>
+<p>Otherwise,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>G</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>ω</mi><mi>r</mi></msup><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>ω</mi><mi>r</mi></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>j</mi></msup><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>2</mn><munderover><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></munderover><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>ω</mi><mrow><mi>r</mi><mi>j</mi></mrow></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       G(\omega^r) &amp;= \prod_{j = 1}^{p}(1 + (\omega^r)^j) \\
       &amp;= 2 \prod_{j = 1}^{p-1} (1 + \omega^{rj}).
     
-\end{align*}\]</span></p>
-<p>Given an integer <span class="math inline">\(1 \leq r \leq
-p-1,\)</span> let us look at <span class="math inline">\(jr \pmod
-p\)</span> for all <span class="math inline">\(1 \leq j \leq p -
-1.\)</span> Assume for the sake of contradiction that there are two
-<span class="math inline">\(1 \leq j_1 &lt;  j_2 \leq p - 1\)</span>
-such that <span class="math display">\[j_1r \equiv  j_2 r \pmod
-p.\]</span> Then, <span class="math display">\[r(j_2 - j_1) \equiv  0
-\pmod p,\]</span> meaning <span class="math inline">\(p\)</span> either
-divides <span class="math inline">\(r\)</span> or <span
-class="math inline">\(j_2 - j_1\)</span> by Euclid’s lemma. Neither is
-possible, since both quantities are within <span
-class="math inline">\([1, p -
-    1].\)</span> Thus, the image of <span class="math inline">\(jr \pmod
-p\)</span> must be <span class="math inline">\(\{1, 2, \ldots, p -
-1\}.\)</span></p>
-<p>Hence, we can write <span class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math></p>
+<p>Given an integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>r</mi><mo>≤</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">1 \leq r \leq p-1,</annotation></semantics></math>
+let us look at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi>r</mi><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">jr \pmod p</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>j</mi><mo>≤</mo><mi>p</mi><mo>−</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">1 \leq j \leq p - 1.</annotation></semantics></math>
+Assume for the sake of contradiction that there are two
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><msub><mi>j</mi><mn>1</mn></msub><mo>&lt;</mo><msub><mi>j</mi><mn>2</mn></msub><mo>≤</mo><mi>p</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1 \leq j_1 &lt;  j_2 \leq p - 1</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>j</mi><mn>1</mn></msub><mi>r</mi><mo>≡</mo><msub><mi>j</mi><mn>2</mn></msub><mi>r</mi><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">j_1r \equiv  j_2 r \pmod p.</annotation></semantics></math>
+Then,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>j</mi><mn>2</mn></msub><mo>−</mo><msub><mi>j</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>≡</mo><mn>0</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">r(j_2 - j_1) \equiv  0 \pmod p,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+either divides
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>j</mi><mn>2</mn></msub><mo>−</mo><msub><mi>j</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">j_2 - j_1</annotation></semantics></math>
+by Euclid’s lemma. Neither is possible, since both quantities are within
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">[1, p -
+    1].</annotation></semantics></math> Thus, the image of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi>r</mi><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">jr \pmod p</annotation></semantics></math>
+must be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\{1, 2, \ldots, p - 1\}.</annotation></semantics></math></p>
+<p>Hence, we can write
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>G</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>ω</mi><mi>r</mi></msup><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>2</mn><munderover><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></munderover><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>ω</mi><mi>j</mi></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       G(\omega^r) &amp;= 2 \prod_{j = 1}^{p-1} (1 + \omega^{j}).
     
-\end{align*}\]</span> Since <span class="math display">\[\prod_{j =
-1}^{p-1} (x-\omega^j)\]</span> has roots <span
-class="math inline">\(\omega, \omega^2, \ldots, \omega^{p-1},\)</span>
-we can conclude it is equal to <span class="math display">\[\dfrac{x^p -
-1}{x- 1} = 1 + x + \ldots + x^{p-1}.\]</span> Letting <span
-class="math inline">\(x = -1,\)</span> we have <span
-class="math display">\[(-1)^{p-1}\prod_{j = 1}^{p-1}(x + \omega^j) = 1
--  x + \ldots +
-    (-1)^{p-1}x^{p-1}.\]</span> Since <span
-class="math inline">\(p\)</span> is odd, we finally get <span
-class="math display">\[\prod_{j = 1}^{p-1}(1 + \omega^j) = 1,\]</span>
-i.e., <span class="math inline">\(G(\omega^r) = 2\)</span> for <span
-class="math inline">\(1 \leq r \leq p -1.\)</span> Finally, this means
-<span class="math display">\[C_p = \dfrac{2^p + (p-1) \cdot 2  }{p-1} =
-\dfrac{2^p}{p-1} + 2.\]</span></p></li>
+\end{align*}</annotation></semantics></math> Since
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></munderover><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><msup><mi>ω</mi><mi>j</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\prod_{j = 1}^{p-1} (x-\omega^j)</annotation></semantics></math>
+has roots
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>,</mo><msup><mi>ω</mi><mn>2</mn></msup><mo>,</mo><mi>…</mi><mo>,</mo><msup><mi>ω</mi><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\omega, \omega^2, \ldots, \omega^{p-1},</annotation></semantics></math>
+we can conclude it is equal to
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mrow><msup><mi>x</mi><mi>p</mi></msup><mo>−</mo><mn>1</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle><mo>=</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>+</mo><mi>…</mi><mo>+</mo><msup><mi>x</mi><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\dfrac{x^p - 1}{x- 1} = 1 + x + \ldots + x^{p-1}.</annotation></semantics></math>
+Letting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">x = -1,</annotation></semantics></math>
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><munderover><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></munderover><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><msup><mi>ω</mi><mi>j</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo>+</mo><mi>…</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>x</mi><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">(-1)^{p-1}\prod_{j = 1}^{p-1}(x + \omega^j) = 1 -  x + \ldots +
+    (-1)^{p-1}x^{p-1}.</annotation></semantics></math> Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is odd, we finally get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></munderover><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>ω</mi><mi>j</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\prod_{j = 1}^{p-1}(1 + \omega^j) = 1,</annotation></semantics></math>
+i.e.,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>ω</mi><mi>r</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">G(\omega^r) = 2</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>r</mi><mo>≤</mo><mi>p</mi><mo>−</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">1 \leq r \leq p -1.</annotation></semantics></math>
+Finally, this means
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>p</mi></msub><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><msup><mn>2</mn><mi>p</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mn>2</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><msup><mn>2</mn><mi>p</mi></msup><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle><mo>+</mo><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">C_p = \dfrac{2^p + (p-1) \cdot 2  }{p-1} = \dfrac{2^p}{p-1} + 2.</annotation></semantics></math></p></li>
 </ol>
 <h2 id="reflection">Reflection</h2>
 <p>Had to use lots of roots of unity for this problem set, which I
-learned back in high-school and forgot after that. Got <span
-class="math display">\[\sum_{k = 1}^{p - 1} (1 + \cos(2\pi i
-j/p))\]</span> as one of my polynomials by multiplying conjugate pairs,
-but realized that the easier way to solve it was to write <span
-class="math inline">\(\prod_{j =1}^{p-1} 1 +
-\omega^j\)</span> as a value on the polynomial <span
-class="math display">\[\dfrac{x^p - 1}{x-1}\]</span> sincee <span
-class="math inline">\(\omega\)</span> is a root of unity.</p>
+learned back in high-school and forgot after that. Got
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></munderover><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>π</mi><mi>i</mi><mi>j</mi><mi>/</mi><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sum_{k = 1}^{p - 1} (1 + \cos(2\pi i j/p))</annotation></semantics></math>
+as one of my polynomials by multiplying conjugate pairs, but realized
+that the easier way to solve it was to write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msubsup><mn>1</mn><mo>+</mo><msup><mi>ω</mi><mi>j</mi></msup></mrow><annotation encoding="application/x-tex">\prod_{j =1}^{p-1} 1 +
+\omega^j</annotation></semantics></math> as a value on the polynomial
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mrow><msup><mi>x</mi><mi>p</mi></msup><mo>−</mo><mn>1</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{x^p - 1}{x-1}</annotation></semantics></math>
+sincee
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>
+is a root of unity.</p>
 		</main>
 	</body>
 </html>

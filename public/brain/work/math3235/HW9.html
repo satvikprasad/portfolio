@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>MATH 3235: Homework 9</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -128,93 +131,123 @@
 			<h1>MATH 3235: Homework 9</h1>
 			<p class="work-meta">Converted from math3235/HW9.tex @ 9372607</p>
 <ol>
-<li><p>We know <span class="math inline">\(X, Y\)</span> are independent
-random variables such that <span class="math inline">\(X,
-    Y \sim \text{Exp}(\lambda).\)</span> We want to find the joint
-density of <span class="math inline">\(U = X, V = X + Y.\)</span></p>
-<p>Define the map <span class="math inline">\(T: \mathbb [0, \infty)^2
-\to D\)</span> such that <span class="math display">\[T(x, y) = (x, x +
-y),\]</span> with inverse <span class="math inline">\(T^{-1}: D \to [0,
-\infty)^2\)</span> <span class="math display">\[T^{-1}(u, v) = (u, v -
-u).\]</span></p>
-<p>For our domain, we need <span class="math inline">\(u \geq 0\)</span>
-and <span class="math inline">\(v \geq u,\)</span> meaning <span
-class="math inline">\(D =
-    \{(u, v) : u \geq 0, v \geq u\}\)</span> as required.</p>
-<p>This map has Jacobian <span class="math display">\[J =
+<li><p>We know
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>,</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X, Y</annotation></semantics></math>
+are independent random variables such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>,</mo><mi>Y</mi><mo>∼</mo><mtext mathvariant="normal">Exp</mtext><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">X,
+    Y \sim \text{Exp}(\lambda).</annotation></semantics></math> We want
+to find the joint density of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mi>X</mi><mo>,</mo><mi>V</mi><mo>=</mo><mi>X</mi><mo>+</mo><mi>Y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">U = X, V = X + Y.</annotation></semantics></math></p>
+<p>Define the map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>:</mo><mi mathvariant="double-struck">[</mi><mn>0</mn><mo>,</mo><mi>∞</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>→</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">T: \mathbb [0, \infty)^2 \to D</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">T(x, y) = (x, x + y),</annotation></semantics></math>
+with inverse
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>:</mo><mi>D</mi><mo>→</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>∞</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">T^{-1}: D \to [0, \infty)^2</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>−</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">T^{-1}(u, v) = (u, v - u).</annotation></semantics></math></p>
+<p>For our domain, we need
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u \geq 0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≥</mo><mi>u</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v \geq u,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>:</mo><mi>u</mi><mo>≥</mo><mn>0</mn><mo>,</mo><mi>v</mi><mo>≥</mo><mi>u</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">D =
+    \{(u, v) : u \geq 0, v \geq u\}</annotation></semantics></math> as
+required.</p>
+<p>This map has Jacobian
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">J =
     \begin{vmatrix}
       1 &amp; 0 \\
       -1 &amp; 1
-    \end{vmatrix} =  1,\]</span> and thus our joint density for <span
-class="math inline">\(U, V\)</span> satisfies <span
-class="math display">\[f_{U, V}(u, v) = f_{X, Y}(u, v - u).\]</span> the
-joint density for <span class="math inline">\(X, Y\)</span> is the
-following, since <span class="math inline">\(X, Y\)</span> independent:
-<span class="math display">\[f_{X, Y}(x, y) =
+    \end{vmatrix} =  1,</annotation></semantics></math> and thus our
+joint density for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>,</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">U, V</annotation></semantics></math>
+satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>U</mi><mo>,</mo><mi>V</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>f</mi><mrow><mi>X</mi><mo>,</mo><mi>Y</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>−</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">f_{U, V}(u, v) = f_{X, Y}(u, v - u).</annotation></semantics></math>
+the joint density for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>,</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X, Y</annotation></semantics></math>
+is the following, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>,</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X, Y</annotation></semantics></math>
+independent:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>X</mi><mo>,</mo><mi>Y</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><msup><mi>λ</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup></mtd><mtd columnalign="left" style="text-align: left"><mi>x</mi><mo>≥</mo><mn>0</mn><mo>,</mo><mi>y</mi><mo>≥</mo><mn>0</mn></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">otherwise</mtext></mtd></mtr></mtable></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">f_{X, Y}(x, y) =
     \begin{cases}
       \lambda^2e^{-\lambda( x + y)} &amp; x \geq 0, y \geq 0 \\
       0 &amp; \text{otherwise}
-    \end{cases},\]</span> meaning we get <span
-class="math display">\[f_{U, V}(u, v) =
+    \end{cases},</annotation></semantics></math> meaning we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>U</mi><mo>,</mo><mi>V</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><msup><mi>λ</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><mi>v</mi></mrow></msup></mtd><mtd columnalign="left" style="text-align: left"><mi>v</mi><mo>≥</mo><mi>u</mi><mo>≥</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">otherwise</mtext></mtd></mtr></mtable></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">f_{U, V}(u, v) =
     \begin{cases}
       \lambda^2 e^{-\lambda v} &amp; v \geq u \geq 0,  \\
       0 &amp; \text{otherwise}
-    \end{cases}.\]</span></p>
-<p>Then, we want to find the conditional density of <span
-class="math inline">\(U \mid V = a,\)</span> which satisfies <span
-class="math display">\[f_{U \mid V = a}(u) = \dfrac{f_{U, V}(u,
-a)}{f_V(a)}.\]</span> Computing the marginals, when <span
-class="math inline">\(v \geq 0\)</span> we have <span
-class="math display">\[f_V(v) = \int_{0}^{v} \lambda^2 e^{-\lambda v} \,
-du = v\lambda^2
-    e^{-\lambda v},\]</span> yielding conditional density <span
-class="math display">\[f_{U \mid V = a}(u)  = \dfrac{\lambda^2
-e^{-\lambda a}}{a
-    \lambda^2 e^{-\lambda a}} = \dfrac{1}{a}\]</span> when <span
-class="math inline">\(0 \leq u \leq a,\)</span> and <span
-class="math inline">\(0\)</span> otherwise. Therefore, <span
-class="math inline">\((U \mid V
-    = a) \sim \text{Uniform}(0, a)\)</span> as required.</p></li>
-<li><p>Computing the MGF of <span class="math inline">\(X \sim
-\text{Uniform}(a, b),\)</span> we have <span class="math display">\[M(s)
-= \int_{a}^{b} \dfrac{e^{st}}{b - a} \, dt = \dfrac{e^{bs} -
-    e^{as}}{s(b- a)} = \dfrac{1}{b-a} (s^{-1}e^{bs} - s^{-1}
-e^{as}).\]</span></p>
-<p>To find the <span class="math inline">\(k\)</span>-th moment, we can
-write <span class="math display">\[e^{bs} - e^{as} = \sum_{j =
-1}^{\infty} \dfrac{b^j - a^j}{j!} s^j,\]</span> yielding <span
-class="math display">\[M(s) = \dfrac{1}{b-a} \sum_{j = 0}^{\infty}
-\dfrac{b^{j + 1}
-    -a^{j + 1}}{(j + 1)!}s^{j}.\]</span> This yields <span
-class="math inline">\(k\)</span>-th derivative <span
-class="math display">\[\begin{align*}
+    \end{cases}.</annotation></semantics></math></p>
+<p>Then, we want to find the conditional density of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>∣</mo><mi>V</mi><mo>=</mo><mi>a</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">U \mid V = a,</annotation></semantics></math>
+which satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>U</mi><mo>∣</mo><mi>V</mi><mo>=</mo><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><msub><mi>f</mi><mrow><mi>U</mi><mo>,</mo><mi>V</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msub><mi>f</mi><mi>V</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle><mi>.</mi></mrow><annotation encoding="application/x-tex">f_{U \mid V = a}(u) = \dfrac{f_{U, V}(u, a)}{f_V(a)}.</annotation></semantics></math>
+Computing the marginals, when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v \geq 0</annotation></semantics></math>
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>V</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>v</mi></msubsup><msup><mi>λ</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><mi>v</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mo>=</mo><mi>v</mi><msup><mi>λ</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><mi>v</mi></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">f_V(v) = \int_{0}^{v} \lambda^2 e^{-\lambda v} \, du = v\lambda^2
+    e^{-\lambda v},</annotation></semantics></math> yielding conditional
+density
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>U</mi><mo>∣</mo><mi>V</mi><mo>=</mo><mi>a</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><msup><mi>λ</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><mi>a</mi></mrow></msup></mrow><mrow><mi>a</mi><msup><mi>λ</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><mi>a</mi></mrow></msup></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>a</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">f_{U \mid V = a}(u)  = \dfrac{\lambda^2 e^{-\lambda a}}{a
+    \lambda^2 e^{-\lambda a}} = \dfrac{1}{a}</annotation></semantics></math>
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>u</mi><mo>≤</mo><mi>a</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">0 \leq u \leq a,</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+otherwise. Therefore,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo>∣</mo><mi>V</mi><mo>=</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>∼</mo><mtext mathvariant="normal">Uniform</mtext><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(U \mid V
+    = a) \sim \text{Uniform}(0, a)</annotation></semantics></math> as
+required.</p></li>
+<li><p>Computing the MGF of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∼</mo><mtext mathvariant="normal">Uniform</mtext><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">X \sim \text{Uniform}(a, b),</annotation></semantics></math>
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mstyle displaystyle="true"><mfrac><msup><mi>e</mi><mrow><mi>s</mi><mi>t</mi></mrow></msup><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mstyle><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><msup><mi>e</mi><mrow><mi>b</mi><mi>s</mi></mrow></msup><mo>−</mo><msup><mi>e</mi><mrow><mi>a</mi><mi>s</mi></mrow></msup></mrow><mrow><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><msup><mi>s</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>e</mi><mrow><mi>b</mi><mi>s</mi></mrow></msup><mo>−</mo><msup><mi>s</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>e</mi><mrow><mi>a</mi><mi>s</mi></mrow></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">M(s) = \int_{a}^{b} \dfrac{e^{st}}{b - a} \, dt = \dfrac{e^{bs} -
+    e^{as}}{s(b- a)} = \dfrac{1}{b-a} (s^{-1}e^{bs} - s^{-1} e^{as}).</annotation></semantics></math></p>
+<p>To find the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-th
+moment, we can write
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>b</mi><mi>s</mi></mrow></msup><mo>−</mo><msup><mi>e</mi><mrow><mi>a</mi><mi>s</mi></mrow></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mo accent="false">∞</mo></munderover><mstyle displaystyle="true"><mfrac><mrow><msup><mi>b</mi><mi>j</mi></msup><mo>−</mo><msup><mi>a</mi><mi>j</mi></msup></mrow><mrow><mi>j</mi><mi>!</mi></mrow></mfrac></mstyle><msup><mi>s</mi><mi>j</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">e^{bs} - e^{as} = \sum_{j = 1}^{\infty} \dfrac{b^j - a^j}{j!} s^j,</annotation></semantics></math>
+yielding
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mstyle><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><mstyle displaystyle="true"><mfrac><mrow><msup><mi>b</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>−</mo><msup><mi>a</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><msup><mi>s</mi><mi>j</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">M(s) = \dfrac{1}{b-a} \sum_{j = 0}^{\infty} \dfrac{b^{j + 1}
+    -a^{j + 1}}{(j + 1)!}s^{j}.</annotation></semantics></math> This
+yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-th
+derivative
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msup><mi>M</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mstyle><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mi>k</mi></mrow><mo accent="false">∞</mo></munderover><mstyle displaystyle="true"><mfrac><mrow><msup><mi>b</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>−</mo><msup><mi>a</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><mstyle displaystyle="true"><mfrac><mrow><mi>j</mi><mi>!</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><msup><mi>s</mi><mrow><mi>j</mi><mo>−</mo><mi>k</mi></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mstyle><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><mstyle displaystyle="true"><mfrac><mrow><msup><mi>b</mi><mrow><mi>j</mi><mo>+</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>−</mo><msup><mi>a</mi><mrow><mi>j</mi><mo>+</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>+</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><msup><mi>s</mi><mi>j</mi></msup><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       M^{(k)}(s) &amp;= \dfrac{1}{b-a} \sum_{j = k}^{\infty} \dfrac{b^{j
       + 1} - a^{j + 1}}{(j+1)!} \dfrac{j!}{(j - k)!} s^{j - k} \\
       &amp;= \dfrac{1}{b-a} \sum_{j = 0}^{\infty} \dfrac{b^{j +k +  1} -
       a^{j +k +  1}}{(j+k  + 1)(j)!} s^{j},
     
-\end{align*}\]</span> meaning <span
-class="math inline">\(M^{(k)}(0)\)</span> satisfies <span
-class="math display">\[M^{(k)}(0) =  \dfrac{b^{k+1} - a^{k+1}}{(b-a)(k +
-1)} = \mathbb E[X^k]\]</span> as required.</p></li>
-<li><p>Define <span class="math inline">\(S = X_1 + \ldots +
-X_n\)</span> where <span class="math inline">\(N\)</span> is an RV with
-PGF <span class="math inline">\(G(s).\)</span> Conditioning on <span
-class="math inline">\(N,\)</span> we have <span
-class="math display">\[\mathbb P(S \leq s \mid N  = n) = \mathbb P(X_1 +
-X_2 + \ldots +
-    X_n \leq s).\]</span> Thus, we have <span
-class="math display">\[\mathbb P(S \leq s) = \sum_{n = 0}^{\infty}
-\mathbb P(X_1 +
+\end{align*}</annotation></semantics></math> meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>M</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M^{(k)}(0)</annotation></semantics></math>
+satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>M</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><msup><mi>b</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>−</mo><msup><mi>a</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle><mo>=</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>X</mi><mi>k</mi></msup><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">M^{(k)}(0) =  \dfrac{b^{k+1} - a^{k+1}}{(b-a)(k + 1)} = \mathbb E[X^k]</annotation></semantics></math>
+as required.</p></li>
+<li><p>Define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>X</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">S = X_1 + \ldots + X_n</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+is an RV with PGF
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">G(s).</annotation></semantics></math>
+Conditioning on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">N,</annotation></semantics></math>
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>≤</mo><mi>s</mi><mo>∣</mo><mi>N</mi><mo>=</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><msub><mi>X</mi><mn>2</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>X</mi><mi>n</mi></msub><mo>≤</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb P(S \leq s \mid N  = n) = \mathbb P(X_1 + X_2 + \ldots +
+    X_n \leq s).</annotation></semantics></math> Thus, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>≤</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>X</mi><mi>n</mi></msub><mo>≤</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>=</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>n</mi></msub><mo>≤</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>=</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb P(S \leq s) = \sum_{n = 0}^{\infty} \mathbb P(X_1 +
     \ldots + X_n \leq s) \mathbb P(N = n) = \sum_{n = 0}^{\infty}
-    \mathbb P(S_n \leq s) \mathbb P(N = n).\]</span> Consider the random
-variable <span class="math inline">\(S_n = X_1 + \ldots + X_n.\)</span>
-The MGF of <span class="math inline">\(S_n\)</span> satisfies <span
-class="math inline">\(M_n(s) = \mathbb E[e^{sS_n}] =
-M(s)^{n}.\)</span></p>
-<p>By the above, we know <span class="math display">\[f_S(s) = \sum_{n =
-0}^{\infty} f_{S_n}(s) \mathbb P(N = n).\]</span> Computing our MGF, we
-have <span class="math display">\[\begin{align*}
+    \mathbb P(S_n \leq s) \mathbb P(N = n).</annotation></semantics></math>
+Consider the random variable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub><mo>=</mo><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>X</mi><mi>n</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">S_n = X_1 + \ldots + X_n.</annotation></semantics></math>
+The MGF of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>n</mi></msub><annotation encoding="application/x-tex">S_n</annotation></semantics></math>
+satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>e</mi><mrow><mi>s</mi><msub><mi>S</mi><mi>n</mi></msub></mrow></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">M_n(s) = \mathbb E[e^{sS_n}] = M(s)^{n}.</annotation></semantics></math></p>
+<p>By the above, we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>S</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><msub><mi>f</mi><msub><mi>S</mi><mi>n</mi></msub></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>=</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">f_S(s) = \sum_{n = 0}^{\infty} f_{S_n}(s) \mathbb P(N = n).</annotation></semantics></math>
+Computing our MGF, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>M</mi><mi>S</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msubsup><mo>∫</mo><mrow><mi>−</mi><mi>∞</mi></mrow><mi>∞</mi></msubsup><msup><mi>e</mi><mrow><mi>s</mi><mi>t</mi></mrow></msup><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><msub><mi>f</mi><msub><mi>S</mi><mi>n</mi></msub></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>=</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>=</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><msub><mo>∫</mo><mi>ℝ</mi></msub><msup><mi>e</mi><mrow><mi>s</mi><mi>t</mi></mrow></msup><msub><mi>f</mi><msub><mi>S</mi><mi>n</mi></msub></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>=</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>M</mi><msub><mi>S</mi><mi>n</mi></msub></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>=</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       M_S(t) &amp;= \int_{-\infty}^{\infty} e^{st} \sum_{n = 0}^{\infty}
       f_{S_n}(s) \mathbb P(N = n) \, ds \\
       &amp;= \sum_{n = 0}^{\infty} \mathbb P(N = n)\int_{\mathbb R}
@@ -223,117 +256,136 @@ have <span class="math display">\[\begin{align*}
       &amp;= \sum_{n = 0}^{\infty} \mathbb P(N = n) M(t)^n \\
       &amp;= G(M(t))
     
-\end{align*}\]</span> as required.</p></li>
+\end{align*}</annotation></semantics></math> as required.</p></li>
 <li><ol>
-<li><p>We know <span
-class="math inline">\(\mathop{\mathrm{Cov}}\left(X,\,Y\right) = \mathbb
-E[(X - \mu)(Y - \lambda)]\)</span> where <span class="math inline">\(\mu
-= \mathbb E[X]\)</span> and <span class="math inline">\(\lambda =
-\mathbb E[Y].\)</span> By the linearity of expectation, <span
-class="math display">\[\mathbb E[X] = \sum_{k = 1}^{n} \mathbb E[X_k],
-\qquad
-        \mathbb E[Y] = \sum_{k = 1}^{n} \mathbb E[Y_k].\]</span></p>
-<p>Substituting, we get <span
-class="math display">\[\mathop{\mathrm{Cov}}\left(X,\,Y\right) = \mathbb
-E[XY] - \mathbb E[X] \mathbb E[Y] =
+<li><p>We know
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mspace width="0.167em"></mspace><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>−</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>−</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\mathop{\mathrm{Cov}}\left(X,\,Y\right) = \mathbb E[(X - \mu)(Y - \lambda)]</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\mu = \mathbb E[X]</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>Y</mi><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\lambda = \mathbb E[Y].</annotation></semantics></math>
+By the linearity of expectation,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>Y</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>Y</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb E[X] = \sum_{k = 1}^{n} \mathbb E[X_k], \qquad
+        \mathbb E[Y] = \sum_{k = 1}^{n} \mathbb E[Y_k].</annotation></semantics></math></p>
+<p>Substituting, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mspace width="0.167em"></mspace><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mi>Y</mi><mo stretchy="false" form="postfix">]</mo><mo>−</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>Y</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>X</mi><mi>i</mi></msub><msub><mi>Y</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">]</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>Y</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathop{\mathrm{Cov}}\left(X,\,Y\right) = \mathbb E[XY] - \mathbb E[X] \mathbb E[Y] =
         \mathbb E\left[\sum_{k = 1}^{n}\sum_{j = 1}^{n} X_i
         Y_j\right] - \sum_{k = 1}^{n} \sum_{j = 1}^{n} \mathbb E[X_k]
-        \mathbb E[Y_j].\]</span> Since <span
-class="math inline">\(X_i\)</span> and <span
-class="math inline">\(Y_j\)</span> are independent when <span
-class="math inline">\(i \neq j,\)</span> we can write <span
-class="math display">\[\begin{align*}
-          \mathop{\mathrm{Cov}}\left(X,\,Y\right) &amp;= \sum_{k =
-1}^{n} \sum_{j = 1}^{n} \mathbb
+        \mathbb E[Y_j].</annotation></semantics></math> Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>i</mi></msub><annotation encoding="application/x-tex">X_i</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>j</mi></msub><annotation encoding="application/x-tex">Y_j</annotation></semantics></math>
+are independent when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>≠</mo><mi>j</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">i \neq j,</annotation></semantics></math>
+we can write
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mspace width="0.167em"></mspace><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mi>i</mi></msub><msub><mi>Y</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>−</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">]</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>Y</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">]</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mi>k</mi></msub><msub><mi>Y</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>−</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">]</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>Y</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>k</mi></msub><mo>,</mo><mspace width="0.167em"></mspace><msub><mi>Y</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+          \mathop{\mathrm{Cov}}\left(X,\,Y\right) &amp;= \sum_{k = 1}^{n} \sum_{j = 1}^{n} \mathbb
           E[X_i Y_j] - \mathbb E[X_k] \mathbb E[Y_j] \\
           &amp;= \sum_{k = 1}^{n} \mathbb E[X_k Y_k] - \mathbb E[X_k]
-          \mathbb E[Y_k] = \sum_{k =
-1}^{n}\mathop{\mathrm{Cov}}\left(X_k,\,Y_k\right)
+          \mathbb E[Y_k] = \sum_{k = 1}^{n}\mathop{\mathrm{Cov}}\left(X_k,\,Y_k\right)
         
-\end{align*}\]</span> as required.</p></li>
-<li><p>Let <span class="math inline">\(X_k\)</span> be the number of
-points scored by player <span class="math inline">\(A\)</span> in game
-<span class="math inline">\(k,\)</span> and equivalently for <span
-class="math inline">\(Y_k.\)</span> Then, <span
-class="math inline">\(X_i\)</span> and <span
-class="math inline">\(Y_j\)</span> are independent whenever <span
-class="math inline">\(i \neq j,\)</span> meaning if <span
-class="math inline">\(A = X_1 +
-        \ldots + X_n\)</span> and <span class="math inline">\(B = Y_1 +
-\ldots + Y_n,\)</span> we have <span
-class="math display">\[\begin{align*}
-          \mathop{\mathrm{Cov}}\left(A,\,B\right) &amp;= \sum_{i =
-1}^{n} \mathop{\mathrm{Cov}}\left(X_i,\,Y_i\right) \\
+\end{align*}</annotation></semantics></math> as required.</p></li>
+<li><p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>k</mi></msub><annotation encoding="application/x-tex">X_k</annotation></semantics></math>
+be the number of points scored by player
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+in game
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">k,</annotation></semantics></math>
+and equivalently for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>k</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">Y_k.</annotation></semantics></math>
+Then,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>i</mi></msub><annotation encoding="application/x-tex">X_i</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>j</mi></msub><annotation encoding="application/x-tex">Y_j</annotation></semantics></math>
+are independent whenever
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>≠</mo><mi>j</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">i \neq j,</annotation></semantics></math>
+meaning if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>X</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">A = X_1 +
+        \ldots + X_n</annotation></semantics></math> and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><msub><mi>Y</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">B = Y_1 + \ldots + Y_n,</annotation></semantics></math>
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>,</mo><mspace width="0.167em"></mspace><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.167em"></mspace><msub><mi>Y</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mn>2</mn><mi>p</mi><mi>q</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msup><mi>p</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>p</mi><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msup><mi>q</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>p</mi><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mn>2</mn><mi>p</mi><mi>q</mi><mo>−</mo><mn>4</mn><mi>p</mi><mi>q</mi><mo>=</mo><mi>−</mi><mn>2</mn><mi>n</mi><mi>p</mi><mi>q</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+          \mathop{\mathrm{Cov}}\left(A,\,B\right) &amp;= \sum_{i = 1}^{n} \mathop{\mathrm{Cov}}\left(X_i,\,Y_i\right) \\
           &amp;= \sum_{i = 1}^{n} 2pq - (2p^2 + 2pq)(2q^2 + 2pq) \\
           &amp;= \sum_{i = 1}^{n} 2pq - 4pq = -2npq
         
-\end{align*}\]</span> as required.</p></li>
+\end{align*}</annotation></semantics></math> as required.</p></li>
 </ol></li>
 <li><ol>
-<li><p>Partition on <span class="math inline">\(X &gt; Y,\)</span>
-yielding <span class="math display">\[\begin{align*}
+<li><p>Partition on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>&gt;</mo><mi>Y</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">X &gt; Y,</annotation></semantics></math>
+yielding
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>k</mi><mo>∩</mo><mrow><mi>X</mi><mo>&gt;</mo><mi>Y</mi></mrow><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mi>+</mi><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>k</mi><mo>∩</mo><mrow><mi>X</mi><mo>≤</mo><mi>Y</mi></mrow><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>+</mo><mi>X</mi><mo>≤</mo><mi>k</mi><mo>∩</mo><mi>X</mi><mo>&gt;</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>+</mo><mi>Y</mi><mo>≤</mo><mi>k</mi><mo>∩</mo><mi>X</mi><mo>≤</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           \mathbb P(\min(X, Y) + \max(X, Y) \leq k) &amp;= \mathbb P(
           \min(X, Y) + \max(X, Y) \leq k \cap {X &gt; Y})  \\
-          &amp;+ \mathbb P( \min(X, Y) + \max(X, Y) \leq k \cap {X \leq
-Y}) \\
-          &amp;= \mathbb P(Y + X\leq k \cap X &gt; Y) + \mathbb P(X + Y
-\leq
+          &amp;+ \mathbb P( \min(X, Y) + \max(X, Y) \leq k \cap {X \leq Y}) \\
+          &amp;= \mathbb P(Y + X\leq k \cap X &gt; Y) + \mathbb P(X + Y \leq
           k \cap X \leq Y).
         
-\end{align*}\]</span> Since these events are disjoint, we therefore know
-<span class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> Since these events are
+disjoint, we therefore know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>+</mo><mi>Y</mi><mo>≤</mo><mi>k</mi><mo>∩</mo><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mi>Y</mi><mo>∪</mo><mi>X</mi><mo>≤</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>+</mo><mi>Y</mi><mo>≤</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           \mathbb P(\min(X, Y) + \max(X, Y) \leq k) &amp;= \mathbb P(X +
           Y \leq k \cap (X &gt; Y \cup X \leq Y)) \\
           &amp;= \mathbb P(X + Y \leq k)&lt;
         
-\end{align*}\]</span> for all <span class="math inline">\(k,\)</span>
-implying <span class="math inline">\(\min(X, Y) + \max(X, Y) = X +
-Y.\)</span></p></li>
-<li><p>Write <span class="math inline">\(X, Y \sim\)</span>
-Bernoulli(1/2) be independent, with <span class="math inline">\(M
-        = \max(X, Y)\)</span> and <span class="math inline">\(m =
-\min(X, Y),\)</span> yielding <span
-class="math inline">\(\mathop{\mathrm{Cov}}\left(M,\,m\right) =
-        1/16 \neq 0 = \mathop{\mathrm{Cov}}\left(X,\,Y\right).\)</span>
+\end{align*}</annotation></semantics></math> for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">k,</annotation></semantics></math>
+implying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>X</mi><mo>+</mo><mi>Y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\min(X, Y) + \max(X, Y) = X + Y.</annotation></semantics></math></p></li>
+<li><p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>,</mo><mi>Y</mi><mo>∼</mo></mrow><annotation encoding="application/x-tex">X, Y \sim</annotation></semantics></math>
+Bernoulli(1/2) be independent, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M
+        = \max(X, Y)</annotation></semantics></math> and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">m = \min(X, Y),</annotation></semantics></math>
+yielding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><mo>,</mo><mspace width="0.167em"></mspace><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mn>16</mn><mo>≠</mo><mn>0</mn><mo>=</mo><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mspace width="0.167em"></mspace><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathop{\mathrm{Cov}}\left(M,\,m\right) =
+        1/16 \neq 0 = \mathop{\mathrm{Cov}}\left(X,\,Y\right).</annotation></semantics></math>
 Thus, this is a counterexample.</p></li>
 </ol></li>
 <li><ol>
-<li><p>We have <span class="math inline">\(\mathbb E[X]\)</span>
-satisfying <span class="math display">\[\begin{align*}
-          \mathbb E[X] = \mathbb E[S|U|] &amp;= 1/2  \cdot \mathbb
-E[S|U|
+<li><p>We have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\mathbb E[X]</annotation></semantics></math>
+satisfying
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">]</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>⋅</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo><mi>∣</mi><mi>S</mi><mo>=</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>⋅</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo><mi>∣</mi><mi>S</mi><mo>=</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>⋅</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">|</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mo stretchy="false" form="prefix">|</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>0</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+          \mathbb E[X] = \mathbb E[S|U|] &amp;= 1/2  \cdot \mathbb E[S|U|
           \mid S = 1] + 1/2 \cdot \mathbb E[S|U| \mid S = -1] \\
           &amp;=\dfrac{1}{2} \cdot \mathbb E[|U| - |U|] = 0.
         
-\end{align*}\]</span></p>
-<p>Similarly, we have <span class="math display">\[\mathbb E[X^2] =
-\mathbb E[S^2 U^2] =
-        \mathbb E[U^2] = \mathop{\mathrm{Var}}\left(U\right) + \mathbb
-E[U]^2 = \mathop{\mathrm{Var}}\left(U\right) = 1,\]</span> meaning <span
-class="math inline">\(\mathop{\mathrm{Var}}\left(X\right) = 1\)</span>
+\end{align*}</annotation></semantics></math></p>
+<p>Similarly, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>S</mi><mn>2</mn></msup><msup><mi>U</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>U</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mrow><mi mathvariant="normal">Var</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>U</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>U</mi><msup><mo stretchy="false" form="postfix">]</mo><mn>2</mn></msup><mo>=</mo><mrow><mi mathvariant="normal">Var</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>U</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb E[X^2] = \mathbb E[S^2 U^2] =
+        \mathbb E[U^2] = \mathop{\mathrm{Var}}\left(U\right) + \mathbb E[U]^2 = \mathop{\mathrm{Var}}\left(U\right) = 1,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Var</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathop{\mathrm{Var}}\left(X\right) = 1</annotation></semantics></math>
 as required.</p></li>
-<li><p>We have <span class="math display">\[\mathbb P(0 &lt; X &lt; x) =
-\dfrac{1}{2} \mathbb P(0 &lt; U &lt;x) +
-        \dfrac{1}{2} \mathbb P(-x &lt; U&lt; 0),\]</span> which by
-symmetry of the Guassian distribution, we have <span
-class="math display">\[\mathbb P(0 &lt; X&lt; x) = 2 \cdot \dfrac{1}{2}
-\cdot \mathbb P(0
-        &lt; U &lt; x) = \mathbb P(0 &lt; \mathcal N(0, 1)  &lt;
-x).\]</span></p></li>
-<li><p>Computing <span class="math inline">\(\mathbb E[XY],\)</span> we
-have <span class="math display">\[\mathbb E[XY] = \mathbb E[S^2 |U|||V]
-= \mathbb E[|U||V|] =
-        \mathbb E[|U|] \mathbb [|V|] = \dfrac{2}{\pi}\]</span> since
-<span class="math inline">\(U, V\)</span> independent, yielding <span
-class="math display">\[\mathbb E[XY] = 2/\pi.\]</span></p>
-<p>Hence, we have <span
-class="math inline">\(\mathop{\mathrm{Cov}}\left(X,\,Y\right) = 2/\pi -
-(0)(0) = 2/\pi\)</span> as required.</p></li>
-<li><p>The pair <span class="math inline">\((X, Y)\)</span> have support
-on <span class="math inline">\([0, \infty)^2 \cup
-        (-\infty, 0]^2 \neq \mathbb R^2,\)</span> meaning they cannot be
-jointly normal, since the joint normal distribution has support on <span
-class="math inline">\(\mathbb R^2.\)</span></p></li>
+<li><p>We have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>&lt;</mo><mi>X</mi><mo>&lt;</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>&lt;</mo><mi>U</mi><mo>&lt;</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo>&lt;</mo><mi>U</mi><mo>&lt;</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb P(0 &lt; X &lt; x) = \dfrac{1}{2} \mathbb P(0 &lt; U &lt;x) +
+        \dfrac{1}{2} \mathbb P(-x &lt; U&lt; 0),</annotation></semantics></math>
+which by symmetry of the Guassian distribution, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>&lt;</mo><mi>X</mi><mo>&lt;</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mo>⋅</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>⋅</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>&lt;</mo><mi>U</mi><mo>&lt;</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>&lt;</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb P(0 &lt; X&lt; x) = 2 \cdot \dfrac{1}{2} \cdot \mathbb P(0
+        &lt; U &lt; x) = \mathbb P(0 &lt; \mathcal N(0, 1)  &lt; x).</annotation></semantics></math></p></li>
+<li><p>Computing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mi>Y</mi><mo stretchy="false" form="postfix">]</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb E[XY],</annotation></semantics></math>
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mi>Y</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>S</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">|</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo><mi>V</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">|</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo><mi>V</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">|</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">]</mo><mi mathvariant="double-struck">[</mi><mo stretchy="false" form="prefix">|</mo><mi>V</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>2</mn><mi>π</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\mathbb E[XY] = \mathbb E[S^2 |U|||V] = \mathbb E[|U||V|] =
+        \mathbb E[|U|] \mathbb [|V|] = \dfrac{2}{\pi}</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>,</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">U, V</annotation></semantics></math>
+independent, yielding
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mi>Y</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>2</mn><mi>/</mi><mi>π</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb E[XY] = 2/\pi.</annotation></semantics></math></p>
+<p>Hence, we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>,</mo><mspace width="0.167em"></mspace><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>/</mi><mi>π</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>/</mi><mi>π</mi></mrow><annotation encoding="application/x-tex">\mathop{\mathrm{Cov}}\left(X,\,Y\right) = 2/\pi - (0)(0) = 2/\pi</annotation></semantics></math>
+as required.</p></li>
+<li><p>The pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(X, Y)</annotation></semantics></math>
+have support on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>∞</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>∪</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>∞</mi><mo>,</mo><mn>0</mn><msup><mo stretchy="false" form="postfix">]</mo><mn>2</mn></msup><mo>≠</mo><msup><mi>ℝ</mi><mn>2</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">[0, \infty)^2 \cup
+        (-\infty, 0]^2 \neq \mathbb R^2,</annotation></semantics></math>
+meaning they cannot be jointly normal, since the joint normal
+distribution has support on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ℝ</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb R^2.</annotation></semantics></math></p></li>
 </ol></li>
 </ol>
 		</main>

@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>MATH 3406: Homework 1</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -130,11 +133,14 @@
 <h2 id="writing-proofs">Writing Proofs</h2>
 <ol>
 <li><p>Let us assume for the sake of contradiction that there exists
-such a <span class="math inline">\(\lambda \in \mathbb C\)</span> that
-satisfies <span class="math display">\[\lambda(2 - 3i, 5 + 4i, -6+7i) =
-(12 -5i, 7 + 22i, -32 - 9i).\]</span> By the definition of scalar
-multiplication on <span class="math inline">\(\mathbb C^{3},\)</span>
-this implies <span class="math display">\[\begin{pmatrix}
+such a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>∈</mo><mi>ℂ</mi></mrow><annotation encoding="application/x-tex">\lambda \in \mathbb C</annotation></semantics></math>
+that satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mn>3</mn><mi>i</mi><mo>,</mo><mn>5</mn><mo>+</mo><mn>4</mn><mi>i</mi><mo>,</mo><mi>−</mi><mn>6</mn><mo>+</mo><mn>7</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>12</mn><mo>−</mo><mn>5</mn><mi>i</mi><mo>,</mo><mn>7</mn><mo>+</mo><mn>22</mn><mi>i</mi><mo>,</mo><mi>−</mi><mn>32</mn><mo>−</mo><mn>9</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\lambda(2 - 3i, 5 + 4i, -6+7i) = (12 -5i, 7 + 22i, -32 - 9i).</annotation></semantics></math>
+By the definition of scalar multiplication on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ℂ</mi><mn>3</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb C^{3},</annotation></semantics></math>
+this implies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mn>3</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>+</mo><mn>4</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>6</mn><mo>+</mo><mn>7</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>12</mn><mo>−</mo><mn>5</mn><mi>i</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>7</mn><mo>+</mo><mn>22</mn><mi>i</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>32</mn><mo>−</mo><mn>9</mn><mi>i</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\begin{pmatrix}
       \lambda (2 -3 i) \\
       \lambda(5 + 4 i) \\
       \lambda(-6 + 7 i)
@@ -143,179 +149,245 @@ this implies <span class="math display">\[\begin{pmatrix}
       12 - 5i \\
       7 + 22i \\
       -32 - 9i
-    \end{pmatrix}.\]</span></p>
-<p>From the first coordinate, we know <span
-class="math display">\[\begin{align*}
-      \lambda = \dfrac{12 - 5i}{2 - 3i} &amp;= \dfrac{(12 -
-5i)(2+3i)}{(2
+    \end{pmatrix}.</annotation></semantics></math></p>
+<p>From the first coordinate, we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>λ</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mn>12</mn><mo>−</mo><mn>5</mn><mi>i</mi></mrow><mrow><mn>2</mn><mo>−</mo><mn>3</mn><mi>i</mi></mrow></mfrac></mstyle></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>12</mn><mo>−</mo><mn>5</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mn>3</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>3</mn><mo>+</mo><mn>2</mn><mi>i</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      \lambda = \dfrac{12 - 5i}{2 - 3i} &amp;= \dfrac{(12 - 5i)(2+3i)}{(2
       - 3i)(2 + 3i)} \\
       &amp;= 3 + 2i.
     
-\end{align*}\]</span></p>
-<p>Plugging this into the third coordinate, this implies <span
-class="math display">\[(3+2i)(-6+7i) = -32-9i \Leftrightarrow  -32 +9i =
--32-9i
-    \Leftrightarrow 18i = 0,\]</span> implying <span
-class="math inline">\(i = 0,\)</span> which is a contradiction.</p>
-<p>Thus, there is no such <span class="math inline">\(\lambda \in
-\mathbb C\)</span> that satisfies the constraints.</p></li>
-<li><p>Consider the element <span class="math display">\[x =
-\dfrac{1}{3}(w - v).\]</span> By the properties of <span
-class="math inline">\(V,\)</span> we know <span class="math display">\[v
-+ 3x  = v + 3 \cdot \dfrac{1}{3}(w-v) = v + w - v = w,\]</span> meaning
-there is an <span class="math inline">\(x \in V\)</span> such that <span
-class="math inline">\(v + 3x = w.\)</span></p></li>
-<li><p>Let us define addition such that given <span
-class="math inline">\(f \in V^{S}\)</span> and <span
-class="math inline">\(g
-    \in V^{S},\)</span> <span class="math inline">\(f + g \in \mathbb
-V^{S}\)</span> is the function such that <span class="math display">\[(f
-\oplus g)(x) = f(x) + g(x)\]</span> for all <span
-class="math inline">\(x \in S,\)</span> where <span
-class="math inline">\(+\)</span> denotes the addition operator in <span
-class="math inline">\(\mathbb F^{S}.\)</span></p>
-<p>Similarly, define multiplication as <span
-class="math display">\[(\lambda \otimes f)(x) =
-    \lambda \cdot f(x)\]</span> for <span
-class="math inline">\(\lambda\)</span> in the underlying field of <span
-class="math inline">\(V,\)</span> <span class="math inline">\(\mathbb
-F,\)</span> where <span class="math inline">\(\cdot\)</span> denotes the
-underlying scalar multiplication on <span class="math inline">\(\mathbb
-F^{S}.\)</span></p>
+\end{align*}</annotation></semantics></math></p>
+<p>Plugging this into the third coordinate, this implies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>+</mo><mn>2</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>6</mn><mo>+</mo><mn>7</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>32</mn><mo>−</mo><mn>9</mn><mi>i</mi><mo>⇔</mo><mi>−</mi><mn>32</mn><mo>+</mo><mn>9</mn><mi>i</mi><mo>=</mo><mi>−</mi><mn>32</mn><mo>−</mo><mn>9</mn><mi>i</mi><mo>⇔</mo><mn>18</mn><mi>i</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">(3+2i)(-6+7i) = -32-9i \Leftrightarrow  -32 +9i = -32-9i
+    \Leftrightarrow 18i = 0,</annotation></semantics></math> implying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">i = 0,</annotation></semantics></math>
+which is a contradiction.</p>
+<p>Thus, there is no such
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>∈</mo><mi>ℂ</mi></mrow><annotation encoding="application/x-tex">\lambda \in \mathbb C</annotation></semantics></math>
+that satisfies the constraints.</p></li>
+<li><p>Consider the element
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo>−</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">x = \dfrac{1}{3}(w - v).</annotation></semantics></math>
+By the properties of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">V,</annotation></semantics></math>
+we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>+</mo><mn>3</mn><mi>x</mi><mo>=</mo><mi>v</mi><mo>+</mo><mn>3</mn><mo>⋅</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo>−</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>v</mi><mo>+</mo><mi>w</mi><mo>−</mo><mi>v</mi><mo>=</mo><mi>w</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v + 3x  = v + 3 \cdot \dfrac{1}{3}(w-v) = v + w - v = w,</annotation></semantics></math>
+meaning there is an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">x \in V</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>+</mo><mn>3</mn><mi>x</mi><mo>=</mo><mi>w</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v + 3x = w.</annotation></semantics></math></p></li>
+<li><p>Let us define addition such that given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>∈</mo><msup><mi>V</mi><mi>S</mi></msup></mrow><annotation encoding="application/x-tex">f \in V^{S}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>∈</mo><msup><mi>V</mi><mi>S</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">g
+    \in V^{S},</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>+</mo><mi>g</mi><mo>∈</mo><msup><mi>𝕍</mi><mi>S</mi></msup></mrow><annotation encoding="application/x-tex">f + g \in \mathbb V^{S}</annotation></semantics></math>
+is the function such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo>⊕</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(f \oplus g)(x) = f(x) + g(x)</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>S</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">x \in S,</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math>
+denotes the addition operator in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>𝔽</mi><mi>S</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb F^{S}.</annotation></semantics></math></p>
+<p>Similarly, define multiplication as
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>⊗</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>λ</mi><mo>⋅</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\lambda \otimes f)(x) =
+    \lambda \cdot f(x)</annotation></semantics></math> for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+in the underlying field of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">V,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔽</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb F,</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⋅</mi><annotation encoding="application/x-tex">\cdot</annotation></semantics></math>
+denotes the underlying scalar multiplication on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>𝔽</mi><mi>S</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb F^{S}.</annotation></semantics></math></p>
 <ul>
-<li><p>Since <span class="math inline">\(f + g \in V^{S},\)</span> <span
-class="math inline">\(V^{S}\)</span> is closed under addition.</p></li>
-<li><p><span class="math inline">\((g + f)(x) = g(x) + f(x) = f(x) +
-g(x) = (f + g)(x),\)</span> meaning <span class="math inline">\(g + f =
-f+ g,\)</span> and hence addition on <span
-class="math inline">\(V^{S}\)</span> is commutative.</p></li>
-<li><p>Since <span class="math display">\[\begin{align*}
+<li><p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>+</mo><mi>g</mi><mo>∈</mo><msup><mi>V</mi><mi>S</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">f + g \in V^{S},</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>V</mi><mi>S</mi></msup><annotation encoding="application/x-tex">V^{S}</annotation></semantics></math>
+is closed under addition.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo>+</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo>+</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">(g + f)(x) = g(x) + f(x) = f(x) + g(x) = (f + g)(x),</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>+</mo><mi>f</mi><mo>=</mo><mi>f</mi><mo>+</mo><mi>g</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">g + f = f+ g,</annotation></semantics></math>
+and hence addition on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>V</mi><mi>S</mi></msup><annotation encoding="application/x-tex">V^{S}</annotation></semantics></math>
+is commutative.</p></li>
+<li><p>Since
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>+</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>+</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           (a + (b + c))(x) &amp;= a(x) + (b+c)(x) \\
           &amp;= a(x) + b(x) + c(x) \\
           &amp;= (a(x) + b(x)) + c(x) \\
           &amp;= (a + b)(x) + c(x) \\
           &amp;= ((a + b) + c)(x),
         
-\end{align*}\]</span> we know <span class="math inline">\(a + (b+ c) =
-(a+ b) + c,\)</span> meaning addition is associative.</p></li>
-<li><p>Defining <span class="math inline">\(0\)</span> as the function
-in <span class="math inline">\(V^{S}\)</span> s.t <span
-class="math inline">\(0(x) = 0 \in
-        V,\)</span> we know <span class="math display">\[(f + 0)(x) =
-f(x) + 0(x) = f(x) + 0 = f(x),\]</span> meaning <span
-class="math inline">\(f + 0 = f,\)</span> and thus there is an additive
-identity.</p></li>
-<li><p>Given <span class="math inline">\(f,\)</span> <span
-class="math inline">\(-f \in V^{S}\)</span> such that <span
-class="math inline">\((-f)(x) = -f(x)\)</span> satisfies <span
-class="math display">\[( f + (-f))(x) = f(x) - f(x) = 0 = 0(x),\]</span>
-meaning <span class="math inline">\(f + (-f) = 0,\)</span> and every
-element in <span class="math inline">\(V^{S}\)</span> has an additive
-inverse.</p></li>
-<li><p>Since <span class="math inline">\(\lambda f \in V^{S},\)</span>
-<span class="math inline">\(V^{S}\)</span> is closed under scalar
-multiplication.</p></li>
-<li><p>Since <span class="math display">\[\begin{align*}
-          (\lambda(\mu f))(x) =  \lambda (\mu f)(x) &amp;= \lambda \mu
-f(x)  \\
+\end{align*}</annotation></semantics></math> we know
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>+</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>c</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">a + (b+ c) = (a+ b) + c,</annotation></semantics></math>
+meaning addition is associative.</p></li>
+<li><p>Defining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+as the function in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>V</mi><mi>S</mi></msup><annotation encoding="application/x-tex">V^{S}</annotation></semantics></math>
+s.t
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>∈</mo><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">0(x) = 0 \in
+        V,</annotation></semantics></math> we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo>+</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0</mn><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0</mn><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">(f + 0)(x) = f(x) + 0(x) = f(x) + 0 = f(x),</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>+</mo><mn>0</mn><mo>=</mo><mi>f</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">f + 0 = f,</annotation></semantics></math>
+and thus there is an additive identity.</p></li>
+<li><p>Given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">f,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>f</mi><mo>∈</mo><msup><mi>V</mi><mi>S</mi></msup></mrow><annotation encoding="application/x-tex">-f \in V^{S}</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-f)(x) = -f(x)</annotation></semantics></math>
+satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>=</mo><mn>0</mn><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">( f + (-f))(x) = f(x) - f(x) = 0 = 0(x),</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">f + (-f) = 0,</annotation></semantics></math>
+and every element in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>V</mi><mi>S</mi></msup><annotation encoding="application/x-tex">V^{S}</annotation></semantics></math>
+has an additive inverse.</p></li>
+<li><p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>f</mi><mo>∈</mo><msup><mi>V</mi><mi>S</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\lambda f \in V^{S},</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>V</mi><mi>S</mi></msup><annotation encoding="application/x-tex">V^{S}</annotation></semantics></math>
+is closed under scalar multiplication.</p></li>
+<li><p>Since
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>λ</mi><mi>μ</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+          (\lambda(\mu f))(x) =  \lambda (\mu f)(x) &amp;= \lambda \mu f(x)  \\
           &amp;= (\lambda \mu) f(x) \\
           &amp;= ((\lambda \mu) f)(x) \\
         
-\end{align*}\]</span> we can conclude <span
-class="math inline">\(\lambda (\mu f) = (\mu \lambda) f,\)</span> and
-hence scalar multiplication is associative.</p></li>
-<li><p>Multiplying by the identity on <span
-class="math inline">\(\mathbb F,\)</span> <span
-class="math inline">\(1,\)</span> yields <span class="math display">\[(1
-\cdot f)(x) = 1 \cdot f(x) = f(x),\]</span> meaning <span
-class="math inline">\(1 \cdot f = f,\)</span> and we have a
-multiplicative identity on <span
-class="math inline">\(V^{S}.\)</span></p></li>
-<li><p>Since <span class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> we can conclude
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mi>f</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\lambda (\mu f) = (\mu \lambda) f,</annotation></semantics></math>
+and hence scalar multiplication is associative.</p></li>
+<li><p>Multiplying by the identity on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔽</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb F,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">1,</annotation></semantics></math>
+yields
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>⋅</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>⋅</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">(1 \cdot f)(x) = 1 \cdot f(x) = f(x),</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>⋅</mo><mi>f</mi><mo>=</mo><mi>f</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">1 \cdot f = f,</annotation></semantics></math>
+and we have a multiplicative identity on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>V</mi><mi>S</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">V^{S}.</annotation></semantics></math></p></li>
+<li><p>Since
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo>+</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>μ</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo>+</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>μ</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>μ</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>μ</mi><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mi>f</mi><mo>+</mo><mi>μ</mi><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           (\mu (f + g) )(x) &amp;= \mu (f+g)(x) \\
           &amp;= \mu (f(x) + g(x)) \\
           &amp;= \mu f(x) + \mu g(x) \\
           &amp;= (\mu f)(x) + (\mu g)(x) \\
           &amp;= (\mu f+ \mu g)(x),
         
-\end{align*}\]</span> we know <span class="math inline">\(\mu(f + g) =
-\mu f + \mu g,\)</span> meaning scalar multiplication distributes under
-addition on <span class="math inline">\(V^{S}\)</span>.</p></li>
-<li><p>Finally, we know <span class="math display">\[\begin{align*}
-          ((\lambda + \mu)f)(x) = (\lambda + \mu)f(x) &amp;= \lambda
-f(x)
+\end{align*}</annotation></semantics></math> we know
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo>+</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>μ</mi><mi>f</mi><mo>+</mo><mi>μ</mi><mi>g</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\mu(f + g) = \mu f + \mu g,</annotation></semantics></math>
+meaning scalar multiplication distributes under addition on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>V</mi><mi>S</mi></msup><annotation encoding="application/x-tex">V^{S}</annotation></semantics></math>.</p></li>
+<li><p>Finally, we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>+</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>+</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>λ</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>μ</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mi>f</mi><mo>+</mo><mi>μ</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+          ((\lambda + \mu)f)(x) = (\lambda + \mu)f(x) &amp;= \lambda f(x)
           + \mu f(x) \\
           &amp;= (\lambda f + \mu f)(x),
         
-\end{align*}\]</span> we can conclude that <span
-class="math inline">\((\lambda + \mu)f = \lambda f + \mu
-f.\)</span></p></li>
+\end{align*}</annotation></semantics></math> we can conclude that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>+</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mi>f</mi><mo>=</mo><mi>λ</mi><mi>f</mi><mo>+</mo><mi>μ</mi><mi>f</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">(\lambda + \mu)f = \lambda f + \mu f.</annotation></semantics></math></p></li>
 </ul>
-<p>Since <span class="math inline">\(V^{S}\)</span> satisfies the axioms
-of a vector space, it is a vector space.</p></li>
-<li><p>Let <span class="math inline">\(U^{\infty}\)</span> denote <span
-class="math display">\[\bigcap_{\alpha \in S}
-    U_{\alpha}.\]</span> We now need to prove it is closed under scalar
-addition, scalar multiplication, and contains the additive identity.</p>
+<p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>V</mi><mi>S</mi></msup><annotation encoding="application/x-tex">V^{S}</annotation></semantics></math>
+satisfies the axioms of a vector space, it is a vector space.</p></li>
+<li><p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>U</mi><mi>∞</mi></msup><annotation encoding="application/x-tex">U^{\infty}</annotation></semantics></math>
+denote
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>⋂</mo><mrow><mi>α</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>U</mi><mi>α</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\bigcap_{\alpha \in S}
+    U_{\alpha}.</annotation></semantics></math> We now need to prove it
+is closed under scalar addition, scalar multiplication, and contains the
+additive identity.</p>
 <ul>
-<li><p>Consider <span class="math inline">\(f \in U^{\infty}\)</span>
-and <span class="math inline">\(g \in U^{\infty}.\)</span> By
-definition, this means <span class="math inline">\(f, g \in
-U_{\alpha}\)</span> for all <span class="math inline">\(\alpha
-        \in S.\)</span> Since <span
-class="math inline">\(U_{\alpha}\)</span> is a subspace, <span
-class="math inline">\(f + g\)</span> is also in <span
-class="math inline">\(U_{\alpha},\)</span> meaning <span
-class="math inline">\(f + g \in U_{\alpha}\)</span> for all <span
-class="math inline">\(\alpha
-        \in S.\)</span> Thus, by the definition of <span
-class="math inline">\(U^{\infty},\)</span> <span class="math inline">\(f
-+ g \in
-        U^{\infty},\)</span> meaning <span
-class="math inline">\(U^{\infty}\)</span> is closed under
-addition.</p></li>
-<li><p>Consider an arbitrary <span class="math inline">\(f \in
-U^{\infty}.\)</span> Then, <span class="math inline">\(f \in
-        U_{\alpha}\)</span> for all <span class="math inline">\(\alpha
-\in S.\)</span> Since <span class="math inline">\(U_\alpha\)</span> is
-closed under scalar multiplication, <span class="math display">\[\lambda
-f \in
-        U_\alpha\]</span> for all <span class="math inline">\(\alpha \in
-S,\)</span> meaning by definition <span class="math inline">\(\lambda f
-\in U^{\infty},\)</span> and hence <span
-class="math inline">\(U^{\infty}\)</span> is closed under scalar
-multiplication.</p></li>
-<li><p><span class="math inline">\(0,\)</span> the additive identity of
-<span class="math inline">\(V,\)</span> must be contained in <span
-class="math inline">\(U_\alpha\)</span> for all <span
-class="math inline">\(\alpha \in S\)</span> since <span
-class="math inline">\(U_\alpha\)</span> is a subspace, meaning by
-definition <span class="math inline">\(0 \in
-U^{\infty}.\)</span></p></li>
-<li><p>Finally, since <span class="math inline">\(U_{\alpha}\)</span> is
-a subset of <span class="math inline">\(V,\)</span> by the definition of
-the intersection, <span class="math inline">\(U^{\infty}\)</span> is a
-subset of <span class="math inline">\(V.\)</span></p></li>
+<li><p>Consider
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>∈</mo><msup><mi>U</mi><mi>∞</mi></msup></mrow><annotation encoding="application/x-tex">f \in U^{\infty}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>∈</mo><msup><mi>U</mi><mi>∞</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">g \in U^{\infty}.</annotation></semantics></math>
+By definition, this means
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>,</mo><mi>g</mi><mo>∈</mo><msub><mi>U</mi><mi>α</mi></msub></mrow><annotation encoding="application/x-tex">f, g \in U_{\alpha}</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><mi>S</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha
+        \in S.</annotation></semantics></math> Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>α</mi></msub><annotation encoding="application/x-tex">U_{\alpha}</annotation></semantics></math>
+is a subspace,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>+</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">f + g</annotation></semantics></math>
+is also in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>α</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">U_{\alpha},</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>+</mo><mi>g</mi><mo>∈</mo><msub><mi>U</mi><mi>α</mi></msub></mrow><annotation encoding="application/x-tex">f + g \in U_{\alpha}</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><mi>S</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha
+        \in S.</annotation></semantics></math> Thus, by the definition
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mi>∞</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">U^{\infty},</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>+</mo><mi>g</mi><mo>∈</mo><msup><mi>U</mi><mi>∞</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">f + g \in
+        U^{\infty},</annotation></semantics></math> meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>U</mi><mi>∞</mi></msup><annotation encoding="application/x-tex">U^{\infty}</annotation></semantics></math>
+is closed under addition.</p></li>
+<li><p>Consider an arbitrary
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>∈</mo><msup><mi>U</mi><mi>∞</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">f \in U^{\infty}.</annotation></semantics></math>
+Then,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>∈</mo><msub><mi>U</mi><mi>α</mi></msub></mrow><annotation encoding="application/x-tex">f \in
+        U_{\alpha}</annotation></semantics></math> for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><mi>S</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha \in S.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>α</mi></msub><annotation encoding="application/x-tex">U_\alpha</annotation></semantics></math>
+is closed under scalar multiplication,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>f</mi><mo>∈</mo><msub><mi>U</mi><mi>α</mi></msub></mrow><annotation encoding="application/x-tex">\lambda f \in
+        U_\alpha</annotation></semantics></math> for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><mi>S</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\alpha \in S,</annotation></semantics></math>
+meaning by definition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>f</mi><mo>∈</mo><msup><mi>U</mi><mi>∞</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\lambda f \in U^{\infty},</annotation></semantics></math>
+and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>U</mi><mi>∞</mi></msup><annotation encoding="application/x-tex">U^{\infty}</annotation></semantics></math>
+is closed under scalar multiplication.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">0,</annotation></semantics></math>
+the additive identity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">V,</annotation></semantics></math>
+must be contained in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>α</mi></msub><annotation encoding="application/x-tex">U_\alpha</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">\alpha \in S</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>α</mi></msub><annotation encoding="application/x-tex">U_\alpha</annotation></semantics></math>
+is a subspace, meaning by definition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>∈</mo><msup><mi>U</mi><mi>∞</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">0 \in U^{\infty}.</annotation></semantics></math></p></li>
+<li><p>Finally, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>α</mi></msub><annotation encoding="application/x-tex">U_{\alpha}</annotation></semantics></math>
+is a subset of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">V,</annotation></semantics></math>
+by the definition of the intersection,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>U</mi><mi>∞</mi></msup><annotation encoding="application/x-tex">U^{\infty}</annotation></semantics></math>
+is a subset of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V.</annotation></semantics></math></p></li>
 </ul>
-<p>Thus, because <span class="math inline">\(U^{\infty}\)</span>
-satisfies the above criteria, it is a subspace of <span
-class="math inline">\(V.\)</span></p></li>
-<li><p>Counterexample: <span class="math inline">\(V = \mathbb
-R^{2},\)</span> <span class="math inline">\(U = \{(x, 0) : x \in
-    \mathbb R \},\)</span> <span class="math inline">\(V_1 = \{(x, y) :
-y = -x\},\)</span> and <span class="math inline">\(V_2 = \{(x, y) :
-y=x\}.\)</span></p></li>
+<p>Thus, because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>U</mi><mi>∞</mi></msup><annotation encoding="application/x-tex">U^{\infty}</annotation></semantics></math>
+satisfies the above criteria, it is a subspace of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V.</annotation></semantics></math></p></li>
+<li><p>Counterexample:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><msup><mi>ℝ</mi><mn>2</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">V = \mathbb R^{2},</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>:</mo><mi>x</mi><mo>∈</mo><mi>ℝ</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">U = \{(x, 0) : x \in
+    \mathbb R \},</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>:</mo><mi>y</mi><mo>=</mo><mi>−</mi><mi>x</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">V_1 = \{(x, y) : y = -x\},</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>2</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>:</mo><mi>y</mi><mo>=</mo><mi>x</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">V_2 = \{(x, y) : y=x\}.</annotation></semantics></math></p></li>
 </ol>
 <h2 id="evaluating-proofs">Evaluating Proofs</h2>
-<p>The addition operation <span class="math inline">\(+\)</span> is
-defined on the vector space <span class="math inline">\(V,\)</span> not
-only on the subspaces <span class="math inline">\(V_1\)</span> and <span
-class="math inline">\(V_2,\)</span> and hence <span
-class="math inline">\(v_1 + v_2\)</span> is defined, and the argument is
-invalid.</p>
+<p>The addition operation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math>
+is defined on the vector space
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">V,</annotation></semantics></math>
+not only on the subspaces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>1</mn></msub><annotation encoding="application/x-tex">V_1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>2</mn></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">V_2,</annotation></semantics></math>
+and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><msub><mi>v</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">v_1 + v_2</annotation></semantics></math>
+is defined, and the argument is invalid.</p>
 <h2 id="using-computers">Using Computers</h2>
-<p><img src="img/using_computers.png" style="width:50.0%" alt="image" />
-<img src="img/Screenshot_2026-08-25_at_8.45.56_am.png"
+<p><img loading="lazy" decoding="async" src="img/using_computers.webp" style="width:50.0%"
+alt="image" /> <img loading="lazy" decoding="async" src="img/Screenshot_2026-08-25_at_8.45.56_am.webp"
 style="width:50.0%" alt="image" /></p>
 		</main>
 	</body>

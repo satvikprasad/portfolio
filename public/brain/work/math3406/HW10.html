@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>MATH 3406: Homework 10</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -130,8 +133,8 @@
 <h2 id="writing-proofs">Writing Proofs</h2>
 <ol>
 <li><p>Since the inner product is linear in the first argument and
-conjugate linear in the second, we have <span
-class="math display">\[\begin{align*}
+conjugate linear in the second, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>S</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>:=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy="false" form="prefix">⟨</mo><msub><mi>v</mi><mi>i</mi></msub><mo>,</mo><msub><mi>v</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy="false" form="prefix">⟨</mo><msub><mi>v</mi><mi>i</mi></msub><mo>,</mo><msub><mi>v</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mrow><mo stretchy="true" form="prefix">⟨</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow></munder><msub><mi>v</mi><mi>i</mi></msub><mo>,</mo><msub><mi>v</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">⟩</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mo stretchy="true" form="prefix">⟨</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>v</mi><mi>i</mi></msub><mo>,</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>v</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">⟩</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mrow><mo stretchy="true" form="prefix">|</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>≥</mo><mn>0</mn><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       S &amp;:= \sum_{i = 1} ^{n} \sum_{j = 1}^{n} \langle v_i, v_j
       \rangle = \sum_{j = 1}^{n} \sum_{i = 1}^{n} \langle v_i,
       v_j\rangle = \sum_{j = 1}^{n} \left\langle \sum_{i = 1}v_i, v_j
@@ -140,152 +143,195 @@ class="math display">\[\begin{align*}
       v_j\right\rangle = \left|\left| \sum_{i =
       1}^{n}v_i\right|\right|^2 \geq 0,
     
-\end{align*}\]</span> and hence <span class="math inline">\(S \geq
-0\)</span> as required.</p></li>
-<li><p>Starting from the RHS, we have <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S \geq 0</annotation></semantics></math>
+as required.</p></li>
+<li><p>Starting from the RHS, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mtext mathvariant="normal">RHS</mtext><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo><mi>u</mi><mo>+</mo><mi>v</mi><mo stretchy="false" form="prefix">|</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>−</mo><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo><mi>u</mi><mo>−</mo><mi>v</mi><mo stretchy="false" form="prefix">|</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup></mrow><mn>4</mn></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>+</mo><mi>v</mi><mo>,</mo><mi>u</mi><mo>+</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mo>−</mo><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>−</mo><mi>v</mi><mo>,</mo><mi>u</mi><mo>−</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><mn>4</mn></mfrac></mstyle><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       \text{RHS} =  \dfrac{||u + v||^2 - ||u - v||^2}{4} =
-      \dfrac{\langle u + v, u + v\rangle - \langle u - v, u -
-v\rangle}{4}.
+      \dfrac{\langle u + v, u + v\rangle - \langle u - v, u - v\rangle}{4}.
     
-\end{align*}\]</span> By linearity in the first argument and conjugate
-linearity in the second, we have <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> By linearity in the first
+argument and conjugate linearity in the second, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mtext mathvariant="normal">RHS</mtext></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>,</mo><mi>u</mi><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><mo stretchy="false" form="prefix">⟨</mo><mi>v</mi><mo>,</mo><mi>u</mi><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><mo stretchy="false" form="prefix">⟨</mo><mi>v</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>,</mo><mi>u</mi><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><mo stretchy="false" form="prefix">⟨</mo><mi>v</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mo>−</mo><mo stretchy="false" form="prefix">⟨</mo><mi>v</mi><mo>,</mo><mi>u</mi><mo stretchy="false" form="postfix">⟩</mo><mo>−</mo><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">)</mo></mrow><mn>4</mn></mfrac></mstyle></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mn>2</mn><mo stretchy="false" form="prefix">⟨</mo><mi>v</mi><mo>,</mo><mi>u</mi><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><mn>2</mn><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><mn>4</mn></mfrac></mstyle><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       \text{RHS}  &amp;= \dfrac{\langle u, u \rangle + \langle v, u
         \rangle + \langle u, v \rangle + \langle v, v \rangle -
         (\langle u, u \rangle + \langle v, v \rangle - \langle v, u
       \rangle - \langle u, v \rangle )}{4} \\
       &amp;= \dfrac{2 \langle v, u \rangle + 2 \langle u, v\rangle}{4}.
     
-\end{align*}\]</span> Since the field is over <span
-class="math inline">\(\mathbb R,\)</span> <span
-class="math inline">\(\bar \lambda = \lambda,\)</span> meaning the inner
-product is symmetric, yielding <span class="math display">\[\text{RHS} =
-\dfrac{4 \langle u, v \rangle}4{} = \langle u, v
-    \rangle = \text{LHS}\]</span> as required.</p></li>
+\end{align*}</annotation></semantics></math> Since the field is over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℝ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb R,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>λ</mi><mo accent="true">‾</mo></mover><mo>=</mo><mi>λ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\bar \lambda = \lambda,</annotation></semantics></math>
+meaning the inner product is symmetric, yielding
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">RHS</mtext><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mn>4</mn><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><mn>4</mn></mfrac></mstyle><mrow></mrow><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mtext mathvariant="normal">LHS</mtext></mrow><annotation encoding="application/x-tex">\text{RHS} = \dfrac{4 \langle u, v \rangle}4{} = \langle u, v
+    \rangle = \text{LHS}</annotation></semantics></math> as
+required.</p></li>
 <li><ol>
-<li><p>Starting from the LHS, we have <span
-class="math display">\[\begin{align*}
+<li><p>Starting from the LHS, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mstyle displaystyle="true"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mstyle><mo stretchy="false" form="prefix">⟨</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mstyle><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>f</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>g</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           \dfrac{d}{dt} \langle f(t), g(t) \rangle = \dfrac{d}{dt}
           \sum_{i = 1}^{n} f_i(t) g_i(t).
         
-\end{align*}\]</span> Using the product rule, we get <span
-class="math display">\[\dfrac{d}{dt} \langle f(t), g(t) \rangle =
-\sum_{i = 1}^{n}
-        f_i(t) g_i&#39;(t) + f_i&#39;(t) g_i(t) = \sum_{i = 1}^{n}
-f_i(t)
-        g_i&#39;(t) + \sum_{i = 1}^{n} f_i&#39;(t) g(t).\]</span>
-Therefore, we conclude <span class="math display">\[\dfrac{d}{dt}
-\langle f(t), g(t)\rangle = \langle f&#39;(t),
-        g(t)\rangle + \langle f(t),g&#39;(t)\rangle\]</span> as
-required.</p></li>
-<li><p>Suppose we have a <span class="math inline">\(c &gt; 0\)</span>
-for which <span class="math inline">\(||f(t)|| = c\)</span> for all
-<span class="math inline">\(t \in \mathbb R.\)</span> Then, <span
-class="math inline">\(\langle f(t), f(t) \rangle =
-        c^2,\)</span> and differentiating yields <span
-class="math display">\[\langle f&#39;(t), f(t)\rangle + \langle f(t),
-f&#39;(t)\rangle = 0.\]</span> Since this is over the field <span
-class="math inline">\(\mathbb R\)</span>, the inner product is
-symmetric, and we can therefore conclude <span
-class="math display">\[\langle f&#39;(t), f(t)\rangle = 0\]</span> for
-all <span class="math inline">\(t \in \mathbb R.\)</span></p></li>
+\end{align*}</annotation></semantics></math> Using the product rule, we
+get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mstyle><mo stretchy="false" form="prefix">⟨</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>f</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>g</mi><msup><mi>i</mi><mo>′</mo></msup></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>f</mi><msup><mi>i</mi><mo>′</mo></msup></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>g</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>f</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>g</mi><msup><mi>i</mi><mo>′</mo></msup></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>f</mi><msup><mi>i</mi><mo>′</mo></msup></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\dfrac{d}{dt} \langle f(t), g(t) \rangle = \sum_{i = 1}^{n}
+        f_i(t) g_i&#39;(t) + f_i&#39;(t) g_i(t) = \sum_{i = 1}^{n} f_i(t)
+        g_i&#39;(t) + \sum_{i = 1}^{n} f_i&#39;(t) g(t).</annotation></semantics></math>
+Therefore, we conclude
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mstyle><mo stretchy="false" form="prefix">⟨</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msup><mi>f</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><mo stretchy="false" form="prefix">⟨</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msup><mi>g</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\dfrac{d}{dt} \langle f(t), g(t)\rangle = \langle f&#39;(t),
+        g(t)\rangle + \langle f(t),g&#39;(t)\rangle</annotation></semantics></math>
+as required.</p></li>
+<li><p>Suppose we have a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c &gt; 0</annotation></semantics></math>
+for which
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">||f(t)|| = c</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mi>ℝ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">t \in \mathbb R.</annotation></semantics></math>
+Then,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\langle f(t), f(t) \rangle =
+        c^2,</annotation></semantics></math> and differentiating yields
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msup><mi>f</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo><mo>+</mo><mo stretchy="false" form="prefix">⟨</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msup><mi>f</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\langle f&#39;(t), f(t)\rangle + \langle f(t), f&#39;(t)\rangle = 0.</annotation></semantics></math>
+Since this is over the field
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℝ</mi><annotation encoding="application/x-tex">\mathbb R</annotation></semantics></math>,
+the inner product is symmetric, and we can therefore conclude
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msup><mi>f</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\langle f&#39;(t), f(t)\rangle = 0</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mi>ℝ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">t \in \mathbb R.</annotation></semantics></math></p></li>
 <li><p>Tangent vector to curve is orthogonal to displacement.</p></li>
 </ol></li>
 <li><p>Let us prove the forward direction first. Extend the orthonormal
-list <span class="math inline">\(e_1, e_2, \ldots, e_m\)</span> to an
-orthonormal basis <span class="math inline">\(e_1, \ldots, e_n,\)</span>
-where <span class="math inline">\(n \geq m.\)</span> Then, we have <span
-class="math inline">\(v = v_1 e_1
-    + \ldots + v_n e_n\)</span> for some <span class="math inline">\(v_k
-\in \mathbb F.\)</span> Hence, <span class="math display">\[\sum_{i =
-1}^{m} |\langle v, e_i\rangle |^2 = \sum_{i = 1}^{m} v_i \bar
-v_i.\]</span> By our hypothesis, this is equal to <span
-class="math display">\[v_1 \bar v_1 + v_2 \bar v_2 + \ldots + v_n \bar
-v_n,\]</span> meaning <span class="math inline">\(v_{m + 1} \bar v_{m +
-1} + \ldots + v_{n} \bar v_{n}=
-    0.\)</span> Each term is non-negative, meaning we need <span
-class="math display">\[v_{i} \bar v_i = 0, \ \forall m + 1 \leq i  \leq
-n,\]</span> which forces <span class="math inline">\(v_i =
-0.\)</span></p>
-<p>Therefore, <span class="math inline">\(v = v_1 e_1 + \ldots + v_m e_m
-\in \text{span}(e_1,
-    \ldots, e_m).\)</span></p>
-<p>Conversely, assume <span class="math inline">\(v \in \text{span}(e_1,
-\ldots, e_m),\)</span> meaning for some <span class="math inline">\(v_j
-\in \mathbb F,\)</span> <span class="math inline">\(v = v_1 e_1 + \ldots
-+ v_me_m.\)</span> Then, the inner product <span
-class="math inline">\(\langle v, e_j \rangle\)</span> resolves to <span
-class="math inline">\(v_j\)</span> since <span
-class="math inline">\(\langle e_i, e_j \rangle = 0\)</span> whenever
-<span class="math inline">\(i \neq j.\)</span> Hence, we have <span
-class="math display">\[\sum_{i = 1}^{m} | \langle v, e_i \rangle|^2 =
-\sum_{i = 1}^{m}
-    v_i \bar v_i = ||v||^2\]</span> where <span class="math inline">\(||
-\cdot ||\)</span> is the standard norm over <span
-class="math inline">\(\mathbb F.\)</span></p>
-<p>Therefore, <span class="math display">\[\begin{align*}
+list
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>1</mn></msub><mo>,</mo><msub><mi>e</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>e</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">e_1, e_2, \ldots, e_m</annotation></semantics></math>
+to an orthonormal basis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>e</mi><mi>n</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">e_1, \ldots, e_n,</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mi>m</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">n \geq m.</annotation></semantics></math>
+Then, we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msub><mi>v</mi><mn>1</mn></msub><msub><mi>e</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>v</mi><mi>n</mi></msub><msub><mi>e</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">v = v_1 e_1
+    + \ldots + v_n e_n</annotation></semantics></math> for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>k</mi></msub><mo>∈</mo><mi>𝔽</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v_k \in \mathbb F.</annotation></semantics></math>
+Hence,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">⟨</mo><mi>v</mi><mo>,</mo><msub><mi>e</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">⟩</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><msub><mi>v</mi><mi>i</mi></msub><msub><mover><mi>v</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{i = 1}^{m} |\langle v, e_i\rangle |^2 = \sum_{i = 1}^{m} v_i \bar v_i.</annotation></semantics></math>
+By our hypothesis, this is equal to
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><msub><mover><mi>v</mi><mo accent="true">‾</mo></mover><mn>1</mn></msub><mo>+</mo><msub><mi>v</mi><mn>2</mn></msub><msub><mover><mi>v</mi><mo accent="true">‾</mo></mover><mn>2</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>v</mi><mi>n</mi></msub><msub><mover><mi>v</mi><mo accent="true">‾</mo></mover><mi>n</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">v_1 \bar v_1 + v_2 \bar v_2 + \ldots + v_n \bar v_n,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>m</mi><mo>+</mo><mn>1</mn></mrow></msub><msub><mover><mi>v</mi><mo accent="true">‾</mo></mover><mrow><mi>m</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>v</mi><mi>n</mi></msub><msub><mover><mi>v</mi><mo accent="true">‾</mo></mover><mi>n</mi></msub><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">v_{m + 1} \bar v_{m + 1} + \ldots + v_{n} \bar v_{n}=
+    0.</annotation></semantics></math> Each term is non-negative,
+meaning we need
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><msub><mover><mi>v</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><mo>∀</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mi>n</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v_{i} \bar v_i = 0, \ \forall m + 1 \leq i  \leq n,</annotation></semantics></math>
+which forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">v_i = 0.</annotation></semantics></math></p>
+<p>Therefore,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msub><mi>v</mi><mn>1</mn></msub><msub><mi>e</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>v</mi><mi>m</mi></msub><msub><mi>e</mi><mi>m</mi></msub><mo>∈</mo><mtext mathvariant="normal">span</mtext><mo stretchy="false" form="prefix">(</mo><msub><mi>e</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>e</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">v = v_1 e_1 + \ldots + v_m e_m \in \text{span}(e_1,
+    \ldots, e_m).</annotation></semantics></math></p>
+<p>Conversely, assume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mtext mathvariant="normal">span</mtext><mo stretchy="false" form="prefix">(</mo><msub><mi>e</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>e</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">v \in \text{span}(e_1, \ldots, e_m),</annotation></semantics></math>
+meaning for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>j</mi></msub><mo>∈</mo><mi>𝔽</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v_j \in \mathbb F,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msub><mi>v</mi><mn>1</mn></msub><msub><mi>e</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>v</mi><mi>m</mi></msub><msub><mi>e</mi><mi>m</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">v = v_1 e_1 + \ldots + v_me_m.</annotation></semantics></math>
+Then, the inner product
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>v</mi><mo>,</mo><msub><mi>e</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle v, e_j \rangle</annotation></semantics></math>
+resolves to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>j</mi></msub><annotation encoding="application/x-tex">v_j</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>e</mi><mi>i</mi></msub><mo>,</mo><msub><mi>e</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\langle e_i, e_j \rangle = 0</annotation></semantics></math>
+whenever
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>≠</mo><mi>j</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">i \neq j.</annotation></semantics></math>
+Hence, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">⟨</mo><mi>v</mi><mo>,</mo><msub><mi>e</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">⟩</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><msub><mi>v</mi><mi>i</mi></msub><msub><mover><mi>v</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo><mi>v</mi><mo stretchy="false" form="prefix">|</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sum_{i = 1}^{m} | \langle v, e_i \rangle|^2 = \sum_{i = 1}^{m}
+    v_i \bar v_i = ||v||^2</annotation></semantics></math> where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo><mi>⋅</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|| \cdot ||</annotation></semantics></math>
+is the standard norm over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔽</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb F.</annotation></semantics></math></p>
+<p>Therefore,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">⟨</mo><mi>v</mi><mo>,</mo><msub><mi>e</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">⟩</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><msub><mi>v</mi><mi>i</mi></msub><msub><mover><mi>v</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       \sum_{i = 1}^{m} |\langle v, e_i\rangle |^2 = \sum_{i = 1}^{m}
       v_i \bar v_i.
     
-\end{align*}\]</span> if and only if <span class="math display">\[v \in
-\text{span}(e_1, \ldots, e_m)\]</span> as required.</p></li>
-<li><p>By the Riesz Representation Theorem, any linear functional <span
-class="math inline">\(\varphi \in V&#39;\)</span> can be written in the
-form <span class="math inline">\(\phi(v) = \langle v,
-    u \rangle\)</span> for some <span class="math inline">\(u \in
-V.\)</span></p>
-<p>Consider the dual basis <span class="math inline">\(\{\delta_{i}\}_{i
-= 1}^{n}\)</span> satisfying <span class="math inline">\(\delta_i(v_j) =
-1\)</span> if <span class="math inline">\(i =j,\)</span> and <span
-class="math inline">\(0\)</span> otherwise. By the Riesz representation
-theorem, for every such <span class="math inline">\(\delta_i\)</span>
-there is some <span class="math inline">\(u_i\)</span> such that for all
-<span class="math inline">\(v \in V,\)</span> <span
-class="math inline">\(\delta_i(v) = \langle v, u_i
-    \rangle,\)</span> meaning <span class="math display">\[\langle v_j,
-u_i \rangle = \delta_i(v_j) =
+\end{align*}</annotation></semantics></math> if and only if
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mtext mathvariant="normal">span</mtext><mo stretchy="false" form="prefix">(</mo><msub><mi>e</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>e</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v \in \text{span}(e_1, \ldots, e_m)</annotation></semantics></math>
+as required.</p></li>
+<li><p>By the Riesz Representation Theorem, any linear functional
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo>∈</mo><msup><mi>V</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">\varphi \in V&#39;</annotation></semantics></math>
+can be written in the form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>v</mi><mo>,</mo><mi>u</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\phi(v) = \langle v,
+    u \rangle</annotation></semantics></math> for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>V</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">u \in V.</annotation></semantics></math></p>
+<p>Consider the dual basis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>δ</mi><mi>i</mi></msub><msubsup><mo stretchy="false" form="postfix">}</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup></mrow><annotation encoding="application/x-tex">\{\delta_{i}\}_{i = 1}^{n}</annotation></semantics></math>
+satisfying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\delta_i(v_j) = 1</annotation></semantics></math>
+if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mi>j</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">i =j,</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+otherwise. By the Riesz representation theorem, for every such
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>δ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\delta_i</annotation></semantics></math>
+there is some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>i</mi></msub><annotation encoding="application/x-tex">u_i</annotation></semantics></math>
+such that for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v \in V,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>v</mi><mo>,</mo><msub><mi>u</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\delta_i(v) = \langle v, u_i
+    \rangle,</annotation></semantics></math> meaning
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>v</mi><mi>j</mi></msub><mo>,</mo><msub><mi>u</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><msub><mi>δ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn></mtd><mtd columnalign="left" style="text-align: left"><mi>i</mi><mo>=</mo><mi>j</mi></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">otherwise</mtext></mtd></mtr></mtable></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\langle v_j, u_i \rangle = \delta_i(v_j) =
     \begin{cases}
       1 &amp; i = j \\
       0 &amp; \text{otherwise}
-    \end{cases}.\]</span></p>
-<p>Thus, it remains to prove that <span class="math inline">\(\{u_j\}_{j
-= 1}^{n}\)</span> is a basis. Assume <span
-class="math display">\[\sum_{i = 1}^{n}\lambda_i u_i = 0\]</span> for
-some <span class="math inline">\(\lambda_j \in \mathbb F.\)</span> Then,
-taking the inner product with an arbitrary <span
-class="math inline">\(v,\)</span> and using conjugate linearity, we have
-<span class="math display">\[\sum_{i = 1}^{n}\bar \lambda_i\langle v,
-u_i \rangle = 0\]</span> for all <span class="math inline">\(v \in
-V,\)</span> or equivalently, <span class="math display">\[\left(\sum_{i
-= 1}^{n} \bar \lambda_i \delta_i\right)(v) = 0\]</span> for all <span
-class="math inline">\(v,\)</span> implying <span
-class="math display">\[\sum_{i = 1}^{n} \bar \lambda_i \delta_i = 0 \in
-V&#39;.\]</span> Since <span class="math inline">\(\{\delta_i\}_{i =
-1}^{n}\)</span> is a basis, this forces <span class="math inline">\(\bar
-    \lambda_i = 0\)</span> for all <span
-class="math inline">\(i,\)</span> meaning <span
-class="math inline">\(\lambda_i = 0\)</span> over all <span
-class="math inline">\(i\)</span>, and hence <span
-class="math inline">\(u_j\)</span> is linearly independent. Any linearly
-independent set of size <span class="math inline">\(\dim V\)</span> is a
-basis over <span class="math inline">\(V,\)</span> meaning <span
-class="math inline">\(\{u_i\}_{i =
-    1}^{n}\)</span> is a basis.</p>
-<p>Hence, there exists a basis <span class="math inline">\(\{u_i\}_{i
-=1}^{n}\)</span> with <span class="math display">\[\begin{cases}
+    \end{cases}.</annotation></semantics></math></p>
+<p>Thus, it remains to prove that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>u</mi><mi>j</mi></msub><msubsup><mo stretchy="false" form="postfix">}</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup></mrow><annotation encoding="application/x-tex">\{u_j\}_{j = 1}^{n}</annotation></semantics></math>
+is a basis. Assume
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>λ</mi><mi>i</mi></msub><msub><mi>u</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum_{i = 1}^{n}\lambda_i u_i = 0</annotation></semantics></math>
+for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>j</mi></msub><mo>∈</mo><mi>𝔽</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\lambda_j \in \mathbb F.</annotation></semantics></math>
+Then, taking the inner product with an arbitrary
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v,</annotation></semantics></math>
+and using conjugate linearity, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mover><mi>λ</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mo stretchy="false" form="prefix">⟨</mo><mi>v</mi><mo>,</mo><msub><mi>u</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum_{i = 1}^{n}\bar \lambda_i\langle v, u_i \rangle = 0</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v \in V,</annotation></semantics></math>
+or equivalently,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mover><mi>λ</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><msub><mi>δ</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\left(\sum_{i = 1}^{n} \bar \lambda_i \delta_i\right)(v) = 0</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v,</annotation></semantics></math>
+implying
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mover><mi>λ</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><msub><mi>δ</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mo>∈</mo><msup><mi>V</mi><mo>′</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{i = 1}^{n} \bar \lambda_i \delta_i = 0 \in V&#39;.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>δ</mi><mi>i</mi></msub><msubsup><mo stretchy="false" form="postfix">}</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup></mrow><annotation encoding="application/x-tex">\{\delta_i\}_{i = 1}^{n}</annotation></semantics></math>
+is a basis, this forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>λ</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\bar
+    \lambda_i = 0</annotation></semantics></math> for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">i,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda_i = 0</annotation></semantics></math>
+over all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>,
+and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>j</mi></msub><annotation encoding="application/x-tex">u_j</annotation></semantics></math>
+is linearly independent. Any linearly independent set of size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">\dim V</annotation></semantics></math>
+is a basis over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">V,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>u</mi><mi>i</mi></msub><msubsup><mo stretchy="false" form="postfix">}</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup></mrow><annotation encoding="application/x-tex">\{u_i\}_{i =
+    1}^{n}</annotation></semantics></math> is a basis.</p>
+<p>Hence, there exists a basis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>u</mi><mi>i</mi></msub><msubsup><mo stretchy="false" form="postfix">}</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup></mrow><annotation encoding="application/x-tex">\{u_i\}_{i =1}^{n}</annotation></semantics></math>
+with
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn></mtd><mtd columnalign="left" style="text-align: left"><mi>i</mi><mo>=</mo><mi>j</mi></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">otherwise</mtext></mtd></mtr></mtable></mrow><annotation encoding="application/x-tex">\begin{cases}
       1 &amp; i = j \\
       0 &amp; \text{otherwise}
-    \end{cases}\]</span> as required. 0◻</p></li>
+    \end{cases}</annotation></semantics></math> as required. 0◻</p></li>
 </ol>
 <h2 id="evaluating-proofs">Evaluating Proofs</h2>
 <p>The structure of the proof is correct, but you need roots, i.e.,
-<span class="math inline">\(x = (a_1, a_2\sqrt2, a_3 \sqrt 3,
-\ldots)\)</span> and <span class="math inline">\(b = (a_1, a_2/\sqrt 2,
-a_2 / \sqrt 3, \ldots).\)</span></p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><msub><mi>a</mi><mn>2</mn></msub><msqrt><mn>2</mn></msqrt><mo>,</mo><msub><mi>a</mi><mn>3</mn></msub><msqrt><mn>3</mn></msqrt><mo>,</mo><mi>…</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x = (a_1, a_2\sqrt2, a_3 \sqrt 3, \ldots)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><msub><mi>a</mi><mn>2</mn></msub><mi>/</mi><msqrt><mn>2</mn></msqrt><mo>,</mo><msub><mi>a</mi><mn>2</mn></msub><mi>/</mi><msqrt><mn>3</mn></msqrt><mo>,</mo><mi>…</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">b = (a_1, a_2/\sqrt 2, a_2 / \sqrt 3, \ldots).</annotation></semantics></math></p>
 <h2 id="using-computers">Using Computers</h2>
 <div class="center">
-<p><img src="img/Screenshot_2026-11-19_at_7.01.58_pm.png"
+<p><img loading="lazy" decoding="async" src="img/Screenshot_2026-11-19_at_7.01.58_pm.webp"
 style="width:75.0%" alt="image" /></p>
 </div>
 <p>The claim is correct.</p>

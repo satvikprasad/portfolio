@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>MATH 3235: Homework 10</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -128,103 +131,126 @@
 			<h1>MATH 3235: Homework 10</h1>
 			<p class="work-meta">Converted from math3235/HW10.tex @ 9372607</p>
 <ol>
-<li><p>A fair die is thrown 12000 times, and let <span
-class="math inline">\(S\)</span> denote the number of sixes thrown.
-Define sample space <span class="math inline">\(\Omega = \{1, 2, \ldots,
-6\}^{12000}.\)</span> For <span class="math inline">\(1 \leq i \leq
-12000,\)</span> let <span class="math inline">\(X_i : \Omega \to \mathbb
-R\)</span> be defined such that <span
-class="math display">\[\begin{align*}
+<li><p>A fair die is thrown 12000 times, and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+denote the number of sixes thrown. Define sample space
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>6</mn><msup><mo stretchy="false" form="postfix">}</mo><mn>12000</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\Omega = \{1, 2, \ldots, 6\}^{12000}.</annotation></semantics></math>
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mn>12000</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">1 \leq i \leq 12000,</annotation></semantics></math>
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>:</mo><mi mathvariant="normal">Ω</mi><mo>→</mo><mi>ℝ</mi></mrow><annotation encoding="application/x-tex">X_i : \Omega \to \mathbb R</annotation></semantics></math>
+be defined such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn></mtd><mtd columnalign="left" style="text-align: left"><msub><mi>ω</mi><mi>i</mi></msub><mo>=</mo><mn>6</mn></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">otherwise</mtext></mtd></mtr></mtable></mrow></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       X_i(\omega)  =
       \begin{cases}
         1 &amp; \omega_i = 6 \\
         0 &amp; \text{otherwise}
       \end{cases}
     
-\end{align*}\]</span></p>
-<p>Then, <span class="math display">\[S = \sum_{i = 1}^{12000}
-X_i,\]</span> and applying the CLT yields <span class="math inline">\(S
-\approx 12000\mu + \sigma \sqrt{12000}Z = 2000 + 20\sigma \sqrt{30}
-Z.\)</span></p>
-<p>Finding the variance of a single <span
-class="math inline">\(X_i,\)</span> we get <span
-class="math display">\[\mathbb E[X_i^2] = 1/6 \Rightarrow \sigma^2 = 1/6
-- (1/6)^2 = 5/36.\]</span></p>
-<p>Thus, we have <span class="math display">\[f_S(x) \approx f_{2000 +
-\frac{50}{3} \sqrt{6} \cdot Z}(x),\]</span> where <span
-class="math inline">\(Z \sim \mathcal N(0, 1).\)</span></p>
-<p>Hence, the probability satisfies <span
-class="math display">\[\begin{align*}
-      \mathbb P(1900 &lt; S &lt; 2200) \approx \mathbb P\left(-\sqrt{6}
-&lt; Z &lt; 2 \sqrt{6}\right) = \int_{-\sqrt{6}}^{2 \sqrt{6}}
-\dfrac{1}{\sqrt{2\pi}} e^{- \frac{1}{2}x^2} \, dx
+\end{align*}</annotation></semantics></math></p>
+<p>Then,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>12000</mn></munderover><msub><mi>X</mi><mi>i</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">S = \sum_{i = 1}^{12000} X_i,</annotation></semantics></math>
+and applying the CLT yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>≈</mo><mn>12000</mn><mi>μ</mi><mo>+</mo><mi>σ</mi><msqrt><mn>12000</mn></msqrt><mi>Z</mi><mo>=</mo><mn>2000</mn><mo>+</mo><mn>20</mn><mi>σ</mi><msqrt><mn>30</mn></msqrt><mi>Z</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">S \approx 12000\mu + \sigma \sqrt{12000}Z = 2000 + 20\sigma \sqrt{30} Z.</annotation></semantics></math></p>
+<p>Finding the variance of a single
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">X_i,</annotation></semantics></math>
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msubsup><mi>X</mi><mi>i</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>1</mn><mi>/</mi><mn>6</mn><mo>⇒</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mi>/</mi><mn>6</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>6</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mn>5</mn><mi>/</mi><mn>36</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb E[X_i^2] = 1/6 \Rightarrow \sigma^2 = 1/6 - (1/6)^2 = 5/36.</annotation></semantics></math></p>
+<p>Thus, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>S</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><msub><mi>f</mi><mrow><mn>2000</mn><mo>+</mo><mfrac><mn>50</mn><mn>3</mn></mfrac><msqrt><mn>6</mn></msqrt><mo>⋅</mo><mi>Z</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">f_S(x) \approx f_{2000 + \frac{50}{3} \sqrt{6} \cdot Z}(x),</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">Z \sim \mathcal N(0, 1).</annotation></semantics></math></p>
+<p>Hence, the probability satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mn>1900</mn><mo>&lt;</mo><mi>S</mi><mo>&lt;</mo><mn>2200</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><msqrt><mn>6</mn></msqrt><mo>&lt;</mo><mi>Z</mi><mo>&lt;</mo><mn>2</mn><msqrt><mn>6</mn></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mrow><mi>−</mi><msqrt><mn>6</mn></msqrt></mrow><mrow><mn>2</mn><msqrt><mn>6</mn></msqrt></mrow></msubsup><mstyle displaystyle="true"><mfrac><mn>1</mn><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mfrac></mstyle><msup><mi>e</mi><mrow><mi>−</mi><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      \mathbb P(1900 &lt; S &lt; 2200) \approx \mathbb P\left(-\sqrt{6} &lt; Z &lt; 2 \sqrt{6}\right) = \int_{-\sqrt{6}}^{2 \sqrt{6}} \dfrac{1}{\sqrt{2\pi}} e^{- \frac{1}{2}x^2} \, dx
     
-\end{align*}\]</span> as required. 0◻</p></li>
+\end{align*}</annotation></semantics></math> as required. 0◻</p></li>
 <li><ol>
-<li><p>Suppose <span class="math inline">\(X_n \to X\)</span> in <span
-class="math inline">\(L^2\)</span>, meaning we have some RV <span
-class="math inline">\(X\)</span> such that <span
-class="math display">\[\begin{align*}
+<li><p>Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>n</mi></msub><mo>→</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">X_n \to X</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>2</mn></msup><annotation encoding="application/x-tex">L^2</annotation></semantics></math>,
+meaning we have some RV
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>0</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           \lim_{n \to \infty} \mathbb E[(X_n - X)^2] = 0.
         
-\end{align*}\]</span></p>
-<p>By Jensen’s inequality, since <span class="math inline">\(f: \mathbb
-R \to \mathbb R, \ f(x) = x^2\)</span> is convex, we know <span
-class="math display">\[\mathbb E[|X_n - X|^2] \geq \mathbb E[|X_n -
-X|]^2 \geq 0,\]</span> since <span class="math inline">\(|X_n -
-X|\)</span> is always positive.</p>
+\end{align*}</annotation></semantics></math></p>
+<p>By Jensen’s inequality, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>ℝ</mi><mo>→</mo><mi>ℝ</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f: \mathbb R \to \mathbb R, \ f(x) = x^2</annotation></semantics></math>
+is convex, we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>≥</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo><msup><mo stretchy="false" form="postfix">]</mo><mn>2</mn></msup><mo>≥</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb E[|X_n - X|^2] \geq \mathbb E[|X_n - X|]^2 \geq 0,</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|X_n - X|</annotation></semantics></math>
+is always positive.</p>
 <p>Applying limits to both sides, by the squeeze theorem we must have
-<span class="math display">\[\lim_{n \to \infty} \mathbb E[|X_n - X|]^2
-= 0 \Rightarrow \lim_{n \to \infty} \mathbb E[|X_n - X|] =
-0.\]</span></p>
-<p>Once again, by convexity of <span class="math inline">\(f: \mathbb R
-\to \mathbb R^{+}, \ f(x) = |x|,\)</span> we know <span
-class="math display">\[\mathbb E[|X_n - X|] \geq |\mathbb E[X_n - X]| =
-|\mathbb E[X_n] - \mathbb E[X]| \geq 0,\]</span> and by the squeeze
-theorem again, <span class="math display">\[\lim_{n \to \infty} |\mathbb
-E[X_n] - \mathbb E[X]| = 0 \Rightarrow \lim_{n \to \infty} \mathbb
-E[X_n] = \mathbb E[X]\]</span> as required. 0◻</p></li>
-<li><p>If <span class="math inline">\(X_n \to X\)</span> in probability,
-we know for every <span class="math inline">\(\epsilon &gt; 0,\)</span>
-<span class="math display">\[\lim_{n \to \infty} \mathbb P(|X_n - X|
-\geq \epsilon) = 0.\]</span></p>
-<p>Take counterexample <span class="math inline">\(X_n = n\)</span> with
-probability <span class="math inline">\(1/n,\)</span> and <span
-class="math inline">\(0\)</span> otherwise. Then, <span
-class="math inline">\(\mathbb E[X_n] = 1,\)</span> but <span
-class="math inline">\(X_n\)</span> converges to <span
-class="math inline">\(0\)</span> in probability. 0◻</p></li>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo><msup><mo stretchy="false" form="postfix">]</mo><mn>2</mn></msup><mo>=</mo><mn>0</mn><mo>⇒</mo><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\lim_{n \to \infty} \mathbb E[|X_n - X|]^2 = 0 \Rightarrow \lim_{n \to \infty} \mathbb E[|X_n - X|] = 0.</annotation></semantics></math></p>
+<p>Once again, by convexity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>ℝ</mi><mo>→</mo><msup><mi>ℝ</mi><mo>+</mo></msup><mo>,</mo><mspace width="0.222em"></mspace><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">f: \mathbb R \to \mathbb R^{+}, \ f(x) = |x|,</annotation></semantics></math>
+we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">]</mo><mo>≥</mo><mo stretchy="false" form="prefix">|</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>−</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb E[|X_n - X|] \geq |\mathbb E[X_n - X]| = |\mathbb E[X_n] - \mathbb E[X]| \geq 0,</annotation></semantics></math>
+and by the squeeze theorem again,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mo stretchy="false" form="prefix">|</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>−</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mn>0</mn><mo>⇒</mo><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\lim_{n \to \infty} |\mathbb E[X_n] - \mathbb E[X]| = 0 \Rightarrow \lim_{n \to \infty} \mathbb E[X_n] = \mathbb E[X]</annotation></semantics></math>
+as required. 0◻</p></li>
+<li><p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>n</mi></msub><mo>→</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">X_n \to X</annotation></semantics></math>
+in probability, we know for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\epsilon &gt; 0,</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\lim_{n \to \infty} \mathbb P(|X_n - X| \geq \epsilon) = 0.</annotation></semantics></math></p>
+<p>Take counterexample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>n</mi></msub><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">X_n = n</annotation></semantics></math>
+with probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>n</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">1/n,</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+otherwise. Then,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>X</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb E[X_n] = 1,</annotation></semantics></math>
+but
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>n</mi></msub><annotation encoding="application/x-tex">X_n</annotation></semantics></math>
+converges to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+in probability. 0◻</p></li>
 </ol></li>
-<li><p>Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be
-independent random variables, each having the uniform distribution on
-the interval <span class="math inline">\((0, a),\)</span> and let <span
-class="math inline">\(Z_n = \max\{X_1, X_2, \ldots, X_n\}.\)</span></p>
+<li><p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>,</mo><msub><mi>X</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">X_1, X_2, \ldots</annotation></semantics></math>
+be independent random variables, each having the uniform distribution on
+the interval
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">(0, a),</annotation></semantics></math>
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>n</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>X</mi><mn>1</mn></msub><mo>,</mo><msub><mi>X</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>X</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">Z_n = \max\{X_1, X_2, \ldots, X_n\}.</annotation></semantics></math></p>
 <ol>
-<li><p>Finding the CDF for <span class="math inline">\(Z_n,\)</span> we
-know <span class="math display">\[\mathbb P(Z_n \leq z) = \mathbb
-P(\max\{X_1, X_2, \ldots, X_{n}\} \leq z).\]</span> Conditioning on
-<span class="math inline">\(X_n,\)</span> we have <span
-class="math display">\[\mathbb P(Z_n \leq z)
-=  \dfrac{1}{a}\int_{0}^{a}\mathbb P(\max\{X_1, X_2, \ldots, X_{n-1}, t
-\}\leq z)\, dt.\]</span></p>
-<p>Then, partitioning on <span class="math inline">\(Z_{n -1} \leq
-t,\)</span> we have <span class="math display">\[\mathbb P(Z_n \leq z) =
-\dfrac{1}{a} \int_{0}^{a} \mathbbm{1}\left\{t \leq z\right\} \mathbb
-P(Z_{n-1} \leq t) + \mathbb P(t \leq Z_{n - 1} \leq z) \,
-dt.\]</span></p>
-<p>Letting <span class="math inline">\(F_n(z) = \mathbb P(Z_n \leq
-z),\)</span> we get <span class="math display">\[\begin{align*}
-          F_n(z) &amp;= \dfrac{1}{a} \int_{0}^{z} F_{n - 1}(t) + F_{n -
-1}(z) - F_{n-1}(t) \, dt \\
+<li><p>Finding the CDF for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>n</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">Z_n,</annotation></semantics></math>
+we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Z</mi><mi>n</mi></msub><mo>≤</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>X</mi><mn>1</mn></msub><mo>,</mo><msub><mi>X</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>X</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">}</mo><mo>≤</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb P(Z_n \leq z) = \mathbb P(\max\{X_1, X_2, \ldots, X_{n}\} \leq z).</annotation></semantics></math>
+Conditioning on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>n</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">X_n,</annotation></semantics></math>
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Z</mi><mi>n</mi></msub><mo>≤</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>a</mi></mfrac></mstyle><msubsup><mo>∫</mo><mn>0</mn><mi>a</mi></msubsup><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>X</mi><mn>1</mn></msub><mo>,</mo><msub><mi>X</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>X</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">}</mo><mo>≤</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb P(Z_n \leq z) =  \dfrac{1}{a}\int_{0}^{a}\mathbb P(\max\{X_1, X_2, \ldots, X_{n-1}, t \}\leq z)\, dt.</annotation></semantics></math></p>
+<p>Then, partitioning on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>≤</mo><mi>t</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">Z_{n -1} \leq t,</annotation></semantics></math>
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Z</mi><mi>n</mi></msub><mo>≤</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>a</mi></mfrac></mstyle><msubsup><mo>∫</mo><mn>0</mn><mi>a</mi></msubsup><mn>𝟙</mn><mrow><mo stretchy="true" form="prefix">{</mo><mi>t</mi><mo>≤</mo><mi>z</mi><mo stretchy="true" form="postfix">}</mo></mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Z</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>≤</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>≤</mo><msub><mi>Z</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>≤</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb P(Z_n \leq z) = \dfrac{1}{a} \int_{0}^{a} \mathbb{1}\left\{t \leq z\right\} \mathbb P(Z_{n-1} \leq t) + \mathbb P(t \leq Z_{n - 1} \leq z) \, dt.</annotation></semantics></math></p>
+<p>Letting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Z</mi><mi>n</mi></msub><mo>≤</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">F_n(z) = \mathbb P(Z_n \leq z),</annotation></semantics></math>
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>F</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>a</mi></mfrac></mstyle><msubsup><mo>∫</mo><mn>0</mn><mi>z</mi></msubsup><msub><mi>F</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>F</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>F</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><mi>z</mi><mi>a</mi></mfrac></mstyle><msub><mi>F</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+          F_n(z) &amp;= \dfrac{1}{a} \int_{0}^{z} F_{n - 1}(t) + F_{n - 1}(z) - F_{n-1}(t) \, dt \\
           &amp;= \dfrac{z}{a} F_{n-1}(z)
         
-\end{align*}\]</span> for <span class="math inline">\(n \geq 2.\)</span>
-When <span class="math inline">\(n = 1\)</span>, <span
-class="math inline">\(F_{1}(z) = \dfrac{z}{a}\)</span> for <span
-class="math inline">\(0 \leq z \leq a,\)</span> <span
-class="math inline">\(1\)</span> above, and <span
-class="math inline">\(0\)</span> below. Therefore, we have <span
-class="math display">\[F_n(z) =
+\end{align*}</annotation></semantics></math> for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">n \geq 2.</annotation></semantics></math>
+When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n = 1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mi>z</mi><mi>a</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">F_{1}(z) = \dfrac{z}{a}</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>z</mi><mo>≤</mo><mi>a</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">0 \leq z \leq a,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+above, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+below. Therefore, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mstyle displaystyle="true"><mfrac><msup><mi>z</mi><mi>n</mi></msup><msup><mi>a</mi><mi>n</mi></msup></mfrac></mstyle></mtd><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>≤</mo><mi>z</mi><mo>≤</mo><mi>a</mi></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn></mtd><mtd columnalign="left" style="text-align: left"><mi>z</mi><mo>&lt;</mo><mn>0</mn></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn></mtd><mtd columnalign="left" style="text-align: left"><mi>z</mi><mo>≥</mo><mi>a</mi></mtd></mtr></mtable></mrow><mo>⇒</mo><msub><mi>f</mi><msub><mi>Z</mi><mi>n</mi></msub></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mstyle displaystyle="true"><mfrac><mi>n</mi><msup><mi>a</mi><mi>n</mi></msup></mfrac></mstyle><msup><mi>z</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mtd><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>≤</mo><mi>z</mi><mo>≤</mo><mi>a</mi></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">otherwise</mtext></mtd></mtr></mtable></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">F_n(z) =
         \begin{cases}
           \dfrac{z^n}{a^n} &amp; 0 \leq z \leq a \\
           0 &amp; z &lt; 0 \\
@@ -233,188 +259,216 @@ class="math display">\[F_n(z) =
         \begin{cases}
           \dfrac{n}{a^n}z^{n-1} &amp; 0 \leq z \leq a \\
           0 &amp; \text{otherwise}
-        \end{cases}.\]</span></p>
-<p>Hence, for <span class="math inline">\(a \geq \epsilon &gt;
-0,\)</span> we know <span class="math display">\[\begin{align*}
-          \mathbb P(|Z_n - a| \geq \epsilon) &amp;= \mathbb P(\{Z_n \geq
-a + \epsilon\} \cup \{Z_n \leq a - \epsilon \})  \\
+        \end{cases}.</annotation></semantics></math></p>
+<p>Hence, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≥</mo><mi>ϵ</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">a \geq \epsilon &gt; 0,</annotation></semantics></math>
+we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>Z</mi><mi>n</mi></msub><mo>−</mo><mi>a</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>Z</mi><mi>n</mi></msub><mo>≥</mo><mi>a</mi><mo>+</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">}</mo><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>Z</mi><mi>n</mi></msub><mo>≤</mo><mi>a</mi><mo>−</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>0</mn><mo>+</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Z</mi><mi>n</mi></msub><mo>≤</mo><mi>a</mi><mo>−</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mrow><mi>a</mi><mo>−</mo><mi>ϵ</mi></mrow></msubsup><mstyle displaystyle="true"><mfrac><mi>n</mi><msup><mi>a</mi><mi>n</mi></msup></mfrac></mstyle><msup><mi>z</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>z</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>ϵ</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup></mrow><msup><mi>a</mi><mi>n</mi></msup></mfrac></mstyle></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mstyle displaystyle="true"><mfrac><mi>ϵ</mi><mi>a</mi></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+          \mathbb P(|Z_n - a| \geq \epsilon) &amp;= \mathbb P(\{Z_n \geq a + \epsilon\} \cup \{Z_n \leq a - \epsilon \})  \\
           &amp;= 0 + \mathbb P(Z_n \leq a - \epsilon) \\
-          &amp;= \int_{0}^{a - \epsilon} \dfrac{n}{a^{n}} z^{n-1} \, dz
-\\
+          &amp;= \int_{0}^{a - \epsilon} \dfrac{n}{a^{n}} z^{n-1} \, dz \\
           &amp;= \dfrac{(a - \epsilon)^n}{a^n} \\
           &amp;= \left(1 - \dfrac{\epsilon}{a}\right)^n.
         
-\end{align*}\]</span></p>
-<p>Taking the limit as <span class="math inline">\(n \to \infty\)</span>
-yields <span class="math display">\[\begin{align*}
-          \lim_{n \to \infty} \mathbb P(|Z_n - a| \geq \epsilon) =
-\lim_{n \to \infty} \left(1 - \dfrac{\epsilon}{a}\right)^n  = 0
+\end{align*}</annotation></semantics></math></p>
+<p>Taking the limit as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">n \to \infty</annotation></semantics></math>
+yields
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>Z</mi><mi>n</mi></msub><mo>−</mo><mi>a</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mstyle displaystyle="true"><mfrac><mi>ϵ</mi><mi>a</mi></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi></msup><mo>=</mo><mn>0</mn></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+          \lim_{n \to \infty} \mathbb P(|Z_n - a| \geq \epsilon) = \lim_{n \to \infty} \left(1 - \dfrac{\epsilon}{a}\right)^n  = 0
         
-\end{align*}\]</span> whenever <span class="math inline">\(\epsilon &gt;
-0,\)</span> since <span class="math inline">\(1 - \epsilon / a &lt;
-1.\)</span> When <span class="math inline">\(\epsilon &gt; a,\)</span>
-probability is always <span class="math inline">\(0\)</span>
+\end{align*}</annotation></semantics></math> whenever
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\epsilon &gt; 0,</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>ϵ</mi><mi>/</mi><mi>a</mi><mo>&lt;</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">1 - \epsilon / a &lt; 1.</annotation></semantics></math>
+When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>&gt;</mo><mi>a</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\epsilon &gt; a,</annotation></semantics></math>
+probability is always
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
 (trivial).</p>
-<p>Therefore, <span class="math inline">\(Z_n \to a\)</span> in
-probability as <span class="math inline">\(n \to \infty.\)</span>
+<p>Therefore,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>n</mi></msub><mo>→</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">Z_n \to a</annotation></semantics></math>
+in probability as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>→</mo><mi>∞</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">n \to \infty.</annotation></semantics></math>
 0◻</p></li>
-<li><p>Similarly for positive <span class="math inline">\(0 &lt;
-\epsilon \leq \sqrt{a}\)</span> we know <span
-class="math display">\[\begin{align*}
-          \mathbb P(|\sqrt{Z_n} - \sqrt{a}| \geq \epsilon) &amp;=
-\mathbb P(\sqrt{Z_n} \geq \sqrt{a} + \epsilon) + \mathbb P(\sqrt{Z_n}
-\leq \sqrt{a} - \epsilon) \\
+<li><p>Similarly for positive
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ϵ</mi><mo>≤</mo><msqrt><mi>a</mi></msqrt></mrow><annotation encoding="application/x-tex">0 &lt; \epsilon \leq \sqrt{a}</annotation></semantics></math>
+we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msqrt><msub><mi>Z</mi><mi>n</mi></msub></msqrt><mo>−</mo><msqrt><mi>a</mi></msqrt><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msqrt><msub><mi>Z</mi><mi>n</mi></msub></msqrt><mo>≥</mo><msqrt><mi>a</mi></msqrt><mo>+</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msqrt><msub><mi>Z</mi><mi>n</mi></msub></msqrt><mo>≤</mo><msqrt><mi>a</mi></msqrt><mo>−</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msub><mi>F</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><msqrt><mi>a</mi></msqrt><mo>−</mo><mi>ϵ</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><msqrt><mi>a</mi></msqrt><mo>−</mo><mi>ϵ</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>2</mn><mi>n</mi></mrow></msup></mrow><msup><mi>a</mi><mi>n</mi></msup></mfrac></mstyle></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mstyle displaystyle="true"><mfrac><mi>ϵ</mi><msqrt><mi>a</mi></msqrt></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>2</mn><mi>n</mi></mrow></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+          \mathbb P(|\sqrt{Z_n} - \sqrt{a}| \geq \epsilon) &amp;= \mathbb P(\sqrt{Z_n} \geq \sqrt{a} + \epsilon) + \mathbb P(\sqrt{Z_n} \leq \sqrt{a} - \epsilon) \\
           &amp;= F_n((\sqrt{a} - \epsilon)^2) \\
           &amp;= \dfrac{(\sqrt{a} - \epsilon)^{2n}}{a^n} \\
           &amp;= \left (1 - \dfrac{\epsilon}{\sqrt{a}}\right)^{2n}.
         
-\end{align*}\]</span></p>
-<p>For <span class="math inline">\(0 &lt; \epsilon \leq
-\sqrt{a},\)</span> the inside term is bounded between 0 (inclusive) and
-1 (exclusive), meaning in the limit we have <span
-class="math display">\[\begin{align*}
-          \lim_{n \to \infty} \mathbb P(|\sqrt{Z_n} - \sqrt{a}| \geq
-\epsilon) = 0
+\end{align*}</annotation></semantics></math></p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ϵ</mi><mo>≤</mo><msqrt><mi>a</mi></msqrt><mo>,</mo></mrow><annotation encoding="application/x-tex">0 &lt; \epsilon \leq \sqrt{a},</annotation></semantics></math>
+the inside term is bounded between 0 (inclusive) and 1 (exclusive),
+meaning in the limit we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msqrt><msub><mi>Z</mi><mi>n</mi></msub></msqrt><mo>−</mo><msqrt><mi>a</mi></msqrt><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+          \lim_{n \to \infty} \mathbb P(|\sqrt{Z_n} - \sqrt{a}| \geq \epsilon) = 0
         
-\end{align*}\]</span> for all <span class="math inline">\(\epsilon &gt;
-0.\)</span> Hence, <span class="math inline">\(\sqrt{Z_n} \to
-\sqrt{a}\)</span> in probability as <span class="math inline">\(n \to
-\infty.\)</span> 0◻</p></li>
-<li><p>Let <span class="math inline">\(U_n = n(1 - Z_n)\)</span> and
-<span class="math inline">\(a = 1.\)</span> Then, we have <span
-class="math display">\[\begin{align*}
-          \mathbb P(U_n \leq x) &amp;= \mathbb P\left(1 - Z_n \leq
-\dfrac{x}{n}\right) = \mathbb P\left(Z_n \geq 1 - \dfrac{x}{n}\right) \\
+\end{align*}</annotation></semantics></math> for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\epsilon &gt; 0.</annotation></semantics></math>
+Hence,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><msub><mi>Z</mi><mi>n</mi></msub></msqrt><mo>→</mo><msqrt><mi>a</mi></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{Z_n} \to \sqrt{a}</annotation></semantics></math>
+in probability as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>→</mo><mi>∞</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">n \to \infty.</annotation></semantics></math>
+0◻</p></li>
+<li><p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>n</mi></msub><mo>=</mo><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>Z</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">U_n = n(1 - Z_n)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">a = 1.</annotation></semantics></math>
+Then, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>U</mi><mi>n</mi></msub><mo>≤</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>Z</mi><mi>n</mi></msub><mo>≤</mo><mstyle displaystyle="true"><mfrac><mi>x</mi><mi>n</mi></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Z</mi><mi>n</mi></msub><mo>≥</mo><mn>1</mn><mo>−</mo><mstyle displaystyle="true"><mfrac><mi>x</mi><mi>n</mi></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>1</mn><mo>−</mo><mi>ℙ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Z</mi><mi>n</mi></msub><mo>&lt;</mo><mn>1</mn><mo>−</mo><mstyle displaystyle="true"><mfrac><mi>x</mi><mi>n</mi></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>F</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mstyle displaystyle="true"><mfrac><mi>x</mi><mi>n</mi></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mstyle displaystyle="true"><mfrac><mi>x</mi><mi>n</mi></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+          \mathbb P(U_n \leq x) &amp;= \mathbb P\left(1 - Z_n \leq \dfrac{x}{n}\right) = \mathbb P\left(Z_n \geq 1 - \dfrac{x}{n}\right) \\
           &amp;= 1- \mathbb P\left(Z_n &lt; 1 - \dfrac{x}{n}\right) \\
           &amp;= 1 - F_n\left(1 - \dfrac{x}{n}\right) \\
           &amp;= 1-\left(1 - \dfrac{x}{n}\right)^{n}.
         
-\end{align*}\]</span></p>
-<p>Since <span class="math display">\[e^{x} = \lim_{n \to \infty}
-\left(1 + \dfrac{x}{n}\right)^{n},\]</span> we conclude that in the
-limit, <span class="math display">\[\lim_{n \to \infty} \mathbb P(U_n
-\leq x) = 1- e^{-x}\]</span> as required. 0◻</p></li>
+\end{align*}</annotation></semantics></math></p>
+<p>Since
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup><mo>=</mo><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mstyle displaystyle="true"><mfrac><mi>x</mi><mi>n</mi></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">e^{x} = \lim_{n \to \infty} \left(1 + \dfrac{x}{n}\right)^{n},</annotation></semantics></math>
+we conclude that in the limit,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>U</mi><mi>n</mi></msub><mo>≤</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\lim_{n \to \infty} \mathbb P(U_n \leq x) = 1- e^{-x}</annotation></semantics></math>
+as required. 0◻</p></li>
 </ol></li>
-<li><p>Remember that if <span class="math inline">\(X \sim
-\text{Poisson}(\lambda),\)</span> then <span
-class="math inline">\(\mathbb P(X = k) =
-e^{-\lambda}\lambda^{k}/k!.\)</span></p>
-<p>Then, let <span class="math inline">\(X_1, X_2, \ldots, X_n\)</span>
-be i.i.d. RVs such that <span class="math inline">\(X_j \sim
-\text{Poisson}(\lambda).\)</span> Let <span class="math inline">\(S_n =
-X_1 + \ldots + X_n.\)</span> Then, by the CLT <span
-class="math display">\[\begin{align*}
-      \dfrac{S_n - n\lambda}{\sqrt{n\lambda}}
-\xrightarrow{\;d\;}\mathcal N(0, 1).
+<li><p>Remember that if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∼</mo><mtext mathvariant="normal">Poisson</mtext><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">X \sim \text{Poisson}(\lambda),</annotation></semantics></math>
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi></mrow></msup><msup><mi>λ</mi><mi>k</mi></msup><mi>/</mi><mi>k</mi><mi>!</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb P(X = k) = e^{-\lambda}\lambda^{k}/k!.</annotation></semantics></math></p>
+<p>Then, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>,</mo><msub><mi>X</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>X</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">X_1, X_2, \ldots, X_n</annotation></semantics></math>
+be i.i.d. RVs such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>j</mi></msub><mo>∼</mo><mtext mathvariant="normal">Poisson</mtext><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">X_j \sim \text{Poisson}(\lambda).</annotation></semantics></math>
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub><mo>=</mo><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>X</mi><mi>n</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">S_n = X_1 + \ldots + X_n.</annotation></semantics></math>
+Then, by the CLT
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mstyle displaystyle="true"><mfrac><mrow><msub><mi>S</mi><mi>n</mi></msub><mo>−</mo><mi>n</mi><mi>λ</mi></mrow><msqrt><mrow><mi>n</mi><mi>λ</mi></mrow></msqrt></mfrac></mstyle><mover><mo>→</mo><mrow><mspace width="0.278em"></mspace><mi>d</mi><mspace width="0.278em"></mspace></mrow></mover><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      \dfrac{S_n - n\lambda}{\sqrt{n\lambda}} \xrightarrow{\;d\;}\mathcal N(0, 1).
     
-\end{align*}\]</span></p>
-<p>Then, since we converge in distribution, we know <span
-class="math display">\[\begin{align*}
-      \lim_{n \to \infty} \mathbb P(S_n \leq n \lambda ) = \mathbb P(Z
-\leq 0) = \dfrac{1}{2}.
+\end{align*}</annotation></semantics></math></p>
+<p>Then, since we converge in distribution, we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>n</mi></msub><mo>≤</mo><mi>n</mi><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>≤</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      \lim_{n \to \infty} \mathbb P(S_n \leq n \lambda ) = \mathbb P(Z \leq 0) = \dfrac{1}{2}.
     
-\end{align*}\]</span></p>
-<p>Then, we seek to find <span class="math display">\[F_n= \mathbb P(S_n
-\leq n \lambda) = \mathbb P(X_1 + X_2 + \ldots + X_n \leq n
-\lambda).\]</span></p>
-<p>The PGF of <span class="math inline">\(X \sim
-\text{Poisson}(\lambda)\)</span> satisfies <span
-class="math display">\[\begin{align*}
-      F(s) =e^{-\lambda}\sum_{k = 0}^{\infty} s^k \lambda^k / k! = e^{(s
-- 1)\lambda},
+\end{align*}</annotation></semantics></math></p>
+<p>Then, we seek to find
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>n</mi></msub><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>n</mi></msub><mo>≤</mo><mi>n</mi><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><msub><mi>X</mi><mn>2</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>X</mi><mi>n</mi></msub><mo>≤</mo><mi>n</mi><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">F_n= \mathbb P(S_n \leq n \lambda) = \mathbb P(X_1 + X_2 + \ldots + X_n \leq n \lambda).</annotation></semantics></math></p>
+<p>The PGF of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∼</mo><mtext mathvariant="normal">Poisson</mtext><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X \sim \text{Poisson}(\lambda)</annotation></semantics></math>
+satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi></mrow></msup><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><msup><mi>s</mi><mi>k</mi></msup><msup><mi>λ</mi><mi>k</mi></msup><mi>/</mi><mi>k</mi><mi>!</mi><mo>=</mo><msup><mi>e</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>λ</mi></mrow></msup><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      F(s) =e^{-\lambda}\sum_{k = 0}^{\infty} s^k \lambda^k / k! = e^{(s - 1)\lambda},
     
-\end{align*}\]</span> meaning the PGF of <span
-class="math inline">\(S_n\)</span> satisfies <span
-class="math inline">\(F_{S_n}(s) = e^{(s-1)n\lambda},\)</span> i.e.,
-<span class="math display">\[S_n \sim \text{Poisson}(n\lambda).\]</span>
-since the PGF uniquely determines all distributions. Therefore, <span
-class="math display">\[\begin{align*}
-      \mathbb P(S_n \leq n\lambda) = \sum_{0 \leq k \leq n\lambda}
-e^{-n\lambda} \dfrac{(n\lambda)^k}{k!}.
+\end{align*}</annotation></semantics></math> meaning the PGF of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>n</mi></msub><annotation encoding="application/x-tex">S_n</annotation></semantics></math>
+satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><msub><mi>S</mi><mi>n</mi></msub></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>n</mi><mi>λ</mi></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">F_{S_n}(s) = e^{(s-1)n\lambda},</annotation></semantics></math>
+i.e.,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>n</mi></msub><mo>∼</mo><mtext mathvariant="normal">Poisson</mtext><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">S_n \sim \text{Poisson}(n\lambda).</annotation></semantics></math>
+since the PGF uniquely determines all distributions. Therefore,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>n</mi></msub><mo>≤</mo><mi>n</mi><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mn>0</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mi>n</mi><mi>λ</mi></mrow></munder><msup><mi>e</mi><mrow><mi>−</mi><mi>n</mi><mi>λ</mi></mrow></msup><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>λ</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup></mrow><mrow><mi>k</mi><mi>!</mi></mrow></mfrac></mstyle><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      \mathbb P(S_n \leq n\lambda) = \sum_{0 \leq k \leq n\lambda} e^{-n\lambda} \dfrac{(n\lambda)^k}{k!}.
     
-\end{align*}\]</span> Letting <span class="math inline">\(\lambda =
-1\)</span> finally yields <span class="math display">\[\mathbb P(S_n
-\leq n) = e^{-n} \left(1 + n + \dfrac{n^2}{2!} + \ldots +
-\dfrac{n^n}{n!}\right),\]</span> and taking limits and using the
-convergence in distribution allows us to conclude <span
-class="math display">\[\lim_{n \to \infty} e^{-n} \left(1 + n +
-\dfrac{n^2}{2!} + \ldots + \dfrac{n^n}{n!}\right) = \lim_{n \to \infty}
-\mathbb P(S_n \leq n) = \dfrac{1}{2}\]</span> as required. 0◻</p></li>
-<li><p>Assume that <span class="math inline">\(X_n \to X\)</span> in
-<span class="math inline">\(L^2\)</span> and <span
-class="math inline">\(Y_n \to Y\)</span> in <span
-class="math inline">\(L^2.\)</span> Then, let us look at <span
-class="math display">\[\mathbb E[|X_n + Y_n - (X + Y)|^2] = \mathbb
-E[|(X_n - X) + (Y_n - Y)|^2]\]</span> for an arbitrary <span
-class="math inline">\(n.\)</span></p>
-<p>Apply Cauchy–Schwarz to <span class="math inline">\(|(X_n  -X) + (Y_n
-- Y)|,\)</span> yielding <span class="math display">\[|(X_n - X) + (Y_n
-- Y)| \leq \sqrt{2} \cdot \sqrt{|X_n - X|^2 + |Y_n - Y|^2},\]</span> or
-equivalently, <span class="math display">\[|(X_n - X) + (Y_n - Y)|^2
-\leq 2(|X_n - X|^2 + |Y_n - Y|^2).\]</span> Therefore, <span
-class="math display">\[\begin{align*}
-      0 \leq \mathbb E[|X_n - X + Y_n - Y|^2] \leq 2 \mathbb E[|X_n -
-X|^2] + 2 \mathbb E[|Y_n - Y|^2],
+\end{align*}</annotation></semantics></math> Letting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda = 1</annotation></semantics></math>
+finally yields
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>n</mi></msub><mo>≤</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>n</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>n</mi><mo>+</mo><mstyle displaystyle="true"><mfrac><msup><mi>n</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>!</mi></mrow></mfrac></mstyle><mo>+</mo><mi>…</mi><mo>+</mo><mstyle displaystyle="true"><mfrac><msup><mi>n</mi><mi>n</mi></msup><mrow><mi>n</mi><mi>!</mi></mrow></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb P(S_n \leq n) = e^{-n} \left(1 + n + \dfrac{n^2}{2!} + \ldots + \dfrac{n^n}{n!}\right),</annotation></semantics></math>
+and taking limits and using the convergence in distribution allows us to
+conclude
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><msup><mi>e</mi><mrow><mi>−</mi><mi>n</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>n</mi><mo>+</mo><mstyle displaystyle="true"><mfrac><msup><mi>n</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>!</mi></mrow></mfrac></mstyle><mo>+</mo><mi>…</mi><mo>+</mo><mstyle displaystyle="true"><mfrac><msup><mi>n</mi><mi>n</mi></msup><mrow><mi>n</mi><mi>!</mi></mrow></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mi>n</mi></msub><mo>≤</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\lim_{n \to \infty} e^{-n} \left(1 + n + \dfrac{n^2}{2!} + \ldots + \dfrac{n^n}{n!}\right) = \lim_{n \to \infty} \mathbb P(S_n \leq n) = \dfrac{1}{2}</annotation></semantics></math>
+as required. 0◻</p></li>
+<li><p>Assume that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>n</mi></msub><mo>→</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">X_n \to X</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>2</mn></msup><annotation encoding="application/x-tex">L^2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>n</mi></msub><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y_n \to Y</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>L</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">L^2.</annotation></semantics></math>
+Then, let us look at
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>+</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>+</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\mathbb E[|X_n + Y_n - (X + Y)|^2] = \mathbb E[|(X_n - X) + (Y_n - Y)|^2]</annotation></semantics></math>
+for an arbitrary
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">n.</annotation></semantics></math></p>
+<p>Apply Cauchy–Schwarz to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">|(X_n  -X) + (Y_n - Y)|,</annotation></semantics></math>
+yielding
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><msqrt><mn>2</mn></msqrt><mo>⋅</mo><msqrt><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup></mrow></msqrt><mo>,</mo></mrow><annotation encoding="application/x-tex">|(X_n - X) + (Y_n - Y)| \leq \sqrt{2} \cdot \sqrt{|X_n - X|^2 + |Y_n - Y|^2},</annotation></semantics></math>
+or equivalently,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>≤</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">|(X_n - X) + (Y_n - Y)|^2 \leq 2(|X_n - X|^2 + |Y_n - Y|^2).</annotation></semantics></math>
+Therefore,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mn>0</mn><mo>≤</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo>+</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>≤</mo><mn>2</mn><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mn>2</mn><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      0 \leq \mathbb E[|X_n - X + Y_n - Y|^2] \leq 2 \mathbb E[|X_n - X|^2] + 2 \mathbb E[|Y_n - Y|^2],
     
-\end{align*}\]</span> meaning by the squeeze theorem, we get <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> meaning by the squeeze
+theorem, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>+</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>+</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>0</mn><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       \lim_{n \to \infty} \mathbb E[|X_n + Y_n - (X + Y)|^2] = 0,
     
-\end{align*}\]</span> and hence <span class="math inline">\(X_n + Y_n
-\to X + Y\)</span> in mean square, as required. 0◻</p></li>
-<li><p>Assume <span class="math inline">\(X_n \to X\)</span> and <span
-class="math inline">\(Y_n \to Y\)</span> in probability. Then, for an
-<span class="math inline">\(\epsilon &gt; 0,\)</span> let us look at
-<span class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>n</mi></msub><mo>+</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>→</mo><mi>X</mi><mo>+</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X_n + Y_n \to X + Y</annotation></semantics></math>
+in mean square, as required. 0◻</p></li>
+<li><p>Assume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>n</mi></msub><mo>→</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">X_n \to X</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>n</mi></msub><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y_n \to Y</annotation></semantics></math>
+in probability. Then, for an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\epsilon &gt; 0,</annotation></semantics></math>
+let us look at
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>+</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>+</mo><mi>Y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       p(\epsilon) = \mathbb P(|X_n + Y_n - (X + Y)| \geq \epsilon).
     
-\end{align*}\]</span></p>
-<p>We want to show this expression goes to <span
-class="math inline">\(0\)</span> in the limit. Rearranging, we get <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math></p>
+<p>We want to show this expression goes to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+in the limit. Rearranging, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo>+</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       p(\epsilon) = \mathbb P(|X_n - X + Y_n - Y| \geq \epsilon).
     
-\end{align*}\]</span> By the triangle inequality, we know <span
-class="math display">\[|X_n - X + Y_n - Y| \leq |X_n - X| + |Y_n -
-Y|,\]</span> allowing us to partition on <span
-class="math inline">\(|X_n -X + Y_n - Y|,\)</span> yielding <span
-class="math display">\[\begin{align*}
-      \mathbb P(|X_n - X| + |Y_n - Y| \geq \epsilon) &amp;=
-\underbrace{\mathbb P(\{|X_n - X| + |Y_n - Y| \geq \epsilon \} \cap
-\{|X_n - X + Y_n - Y| &lt; \epsilon\})}_{\geq 0} \\
+\end{align*}</annotation></semantics></math> By the triangle inequality,
+we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo>+</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo><mi>+</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><mo stretchy="false" form="prefix">|</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">|X_n - X + Y_n - Y| \leq |X_n - X| + |Y_n - Y|,</annotation></semantics></math>
+allowing us to partition on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo>+</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><mo stretchy="false" form="prefix">|</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">|X_n -X + Y_n - Y|,</annotation></semantics></math>
+yielding
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo><mi>+</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><munder><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo><mi>+</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">}</mo><mo>∩</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo>+</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">)</mo></mrow><mo accent="true">⏟</mo></munder><mrow><mo>≥</mo><mn>0</mn></mrow></munder></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mi>+</mi><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo>+</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      \mathbb P(|X_n - X| + |Y_n - Y| \geq \epsilon) &amp;= \underbrace{\mathbb P(\{|X_n - X| + |Y_n - Y| \geq \epsilon \} \cap \{|X_n - X + Y_n - Y| &lt; \epsilon\})}_{\geq 0} \\
       &amp;+ \mathbb P(|X_n - X + Y_n - Y| \geq \epsilon).
     
-\end{align*}\]</span></p>
-<p>Thus, clearly we can conclude that <span
-class="math display">\[\begin{align*}
-      \mathbb P(|X_n - X| + |Y_n - Y| \geq \epsilon) \geq \mathbb P(|X_n
-- X + Y_n - Y| \geq \epsilon) \geq 0.
+\end{align*}</annotation></semantics></math></p>
+<p>Thus, clearly we can conclude that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo><mi>+</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo>+</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      \mathbb P(|X_n - X| + |Y_n - Y| \geq \epsilon) \geq \mathbb P(|X_n - X + Y_n - Y| \geq \epsilon) \geq 0.
     
-\end{align*}\]</span></p>
-<p>If <span class="math inline">\(|X_n - X| + |Y_n - Y| \geq
-\epsilon,\)</span> then we need <span class="math inline">\(|X_n - X|
-\geq \epsilon /2 ,\)</span> or <span class="math inline">\(|Y_n - Y|
-\geq \epsilon / 2.\)</span> Therefore, <span
-class="math display">\[\{|X_n - X| + |Y_n - Y| \geq \epsilon \}
-\subseteq \{|X_n - X| \geq \epsilon /2\} \cup \{ |Y_n - Y| \geq \epsilon
-/2\},\]</span> and thus by the definition of a probability measure, we
-have <span class="math display">\[\begin{align*}
-      0 \leq \mathbb P(|X_n - X| + |Y_n - Y| \geq \epsilon) &amp;\leq
-\mathbb P(\{|X_n - X| \geq \epsilon / 2\} \cup \{|Y_n - Y| \geq \epsilon
-/ 2\}) \\
-      &amp;\leq \mathbb P(|X_n - X| \geq \epsilon / 2) + \mathbb P(|Y_n
-- Y| \geq \epsilon /2).
+\end{align*}</annotation></semantics></math></p>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo><mi>+</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">|X_n - X| + |Y_n - Y| \geq \epsilon,</annotation></semantics></math>
+then we need
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mi>/</mi><mn>2</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">|X_n - X| \geq \epsilon /2 ,</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mi>/</mi><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">|Y_n - Y| \geq \epsilon / 2.</annotation></semantics></math>
+Therefore,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo><mi>+</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">}</mo><mo>⊆</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">}</mo><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\{|X_n - X| + |Y_n - Y| \geq \epsilon \} \subseteq \{|X_n - X| \geq \epsilon /2\} \cup \{ |Y_n - Y| \geq \epsilon /2\},</annotation></semantics></math>
+and thus by the definition of a probability measure, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mn>0</mn><mo>≤</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo><mi>+</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≤</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">}</mo><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≤</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      0 \leq \mathbb P(|X_n - X| + |Y_n - Y| \geq \epsilon) &amp;\leq \mathbb P(\{|X_n - X| \geq \epsilon / 2\} \cup \{|Y_n - Y| \geq \epsilon / 2\}) \\
+      &amp;\leq \mathbb P(|X_n - X| \geq \epsilon / 2) + \mathbb P(|Y_n - Y| \geq \epsilon /2).
     
-\end{align*}\]</span></p>
-<p>Both terms on the right tend to <span
-class="math inline">\(0\)</span> since <span class="math inline">\(X_n
-\to X\)</span> and <span class="math inline">\(Y_n \to Y\)</span> in
-probability, so by the squeeze theorem, <span class="math display">\[0
-\leq \lim_{n \to \infty} p(\epsilon) \leq \lim_{n \to \infty} \mathbb
-P(|X_n - X| + |Y_n - Y| \geq \epsilon) = 0.\]</span> As <span
-class="math inline">\(\epsilon &gt; 0\)</span> was arbitrary, <span
-class="math inline">\(X_n + Y_n \to X + Y\)</span> in probability.
-0◻</p></li>
+\end{align*}</annotation></semantics></math></p>
+<p>Both terms on the right tend to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>n</mi></msub><mo>→</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">X_n \to X</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>n</mi></msub><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y_n \to Y</annotation></semantics></math>
+in probability, so by the squeeze theorem,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>X</mi><mo stretchy="false" form="prefix">|</mo><mi>+</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>−</mo><mi>Y</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mi>ϵ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">0 \leq \lim_{n \to \infty} p(\epsilon) \leq \lim_{n \to \infty} \mathbb P(|X_n - X| + |Y_n - Y| \geq \epsilon) = 0.</annotation></semantics></math>
+As
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\epsilon &gt; 0</annotation></semantics></math>
+was arbitrary,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>n</mi></msub><mo>+</mo><msub><mi>Y</mi><mi>n</mi></msub><mo>→</mo><mi>X</mi><mo>+</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X_n + Y_n \to X + Y</annotation></semantics></math>
+in probability. 0◻</p></li>
 </ol>
 		</main>
 	</body>

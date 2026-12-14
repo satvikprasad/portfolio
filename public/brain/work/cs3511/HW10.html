@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>CS 3511: Homework 10</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -144,85 +147,85 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;"><span class="math inline">\(s \to
-b\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>→</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">s \to b</annotation></semantics></math></td>
 <td style="text-align: center;">4</td>
 <td style="text-align: center;">5</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
-<td style="text-align: center;"><span class="math inline">\(s \to
-c\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>→</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">s \to c</annotation></semantics></math></td>
 <td style="text-align: center;">4</td>
 <td style="text-align: center;">8</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
-<td style="text-align: center;"><span class="math inline">\(b \to
-e\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>→</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">b \to e</annotation></semantics></math></td>
 <td style="text-align: center;">2</td>
 <td style="text-align: center;">2</td>
 <td style="text-align: center;">yes</td>
 </tr>
 <tr>
-<td style="text-align: center;"><span class="math inline">\(b \to
-d\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>→</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">b \to d</annotation></semantics></math></td>
 <td style="text-align: center;">2</td>
 <td style="text-align: center;">2</td>
 <td style="text-align: center;">yes</td>
 </tr>
 <tr>
-<td style="text-align: center;"><span class="math inline">\(c \to
-d\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>→</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">c \to d</annotation></semantics></math></td>
 <td style="text-align: center;">2</td>
 <td style="text-align: center;">2</td>
 <td style="text-align: center;">yes</td>
 </tr>
 <tr>
-<td style="text-align: center;"><span class="math inline">\(c \to
-f\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>→</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">c \to f</annotation></semantics></math></td>
 <td style="text-align: center;">2</td>
 <td style="text-align: center;">3</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
-<td style="text-align: center;"><span class="math inline">\(d \to
-e\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>→</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">d \to e</annotation></semantics></math></td>
 <td style="text-align: center;">6</td>
 <td style="text-align: center;">8</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
-<td style="text-align: center;"><span class="math inline">\(d \to
-f\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>→</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">d \to f</annotation></semantics></math></td>
 <td style="text-align: center;">0</td>
 <td style="text-align: center;">2</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
-<td style="text-align: center;"><span class="math inline">\(f \to
-h\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>→</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">f \to h</annotation></semantics></math></td>
 <td style="text-align: center;">2</td>
 <td style="text-align: center;">2</td>
 <td style="text-align: center;">yes</td>
 </tr>
 <tr>
-<td style="text-align: center;"><span class="math inline">\(h \to
-d\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>→</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">h \to d</annotation></semantics></math></td>
 <td style="text-align: center;">2</td>
 <td style="text-align: center;">3</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
-<td style="text-align: center;"><span class="math inline">\(e \to
-g\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>→</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">e \to g</annotation></semantics></math></td>
 <td style="text-align: center;">8</td>
 <td style="text-align: center;">10</td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
-<td style="text-align: center;"><span class="math inline">\(g \to
-t\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>→</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">g \to t</annotation></semantics></math></td>
 <td style="text-align: center;">8</td>
 <td style="text-align: center;">10</td>
 <td style="text-align: center;"></td>
@@ -230,124 +233,184 @@ t\)</span></td>
 </tbody>
 </table>
 </div></li>
-<li><p>The edges at full capacity are <span class="math inline">\(b \to
-e\)</span>, <span class="math inline">\(b \to d\)</span>, <span
-class="math inline">\(c \to d\)</span>, and <span
-class="math inline">\(f \to h\)</span>.</p></li>
-<li><p>The total amount of flow from <span
-class="math inline">\(s\)</span> to <span
-class="math inline">\(t\)</span> is <span
-class="math inline">\(8\)</span>.</p></li>
+<li><p>The edges at full capacity are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>→</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">b \to e</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>→</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">b \to d</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>→</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">c \to d</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>→</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">f \to h</annotation></semantics></math>.</p></li>
+<li><p>The total amount of flow from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>.</p></li>
 </ol></li>
 <li><p><strong>Min cut.</strong></p>
 <ol>
-<li><p><span class="math inline">\(W = \{s, b, c, f\}\)</span>.</p></li>
-<li><p>The cut edges are <span class="math inline">\(b \to e\)</span>,
-<span class="math inline">\(b \to d\)</span>, <span
-class="math inline">\(c \to d\)</span>, and <span
-class="math inline">\(f \to h\)</span>.</p></li>
-<li><p>The total weight of the cut is <span class="math inline">\(2 + 2
-+ 2 + 2 = 8\)</span>.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>s</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>f</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">W = \{s, b, c, f\}</annotation></semantics></math>.</p></li>
+<li><p>The cut edges are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>→</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">b \to e</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>→</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">b \to d</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>→</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">c \to d</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>→</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">f \to h</annotation></semantics></math>.</p></li>
+<li><p>The total weight of the cut is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">2 + 2 + 2 + 2 = 8</annotation></semantics></math>.</p></li>
 </ol></li>
 </ol></li>
-<li><p>We are given a directed graph <span class="math inline">\(G = (V,
-E)\)</span> where every edge has capacity 1, and two vertices <span
-class="math inline">\(s, t.\)</span> We’ve already solved <span
-class="math inline">\(st\)</span>-max flow <span class="math inline">\(f
-\in \mathbb R^{|E|}.\)</span> We assume that <span
-class="math inline">\(f\)</span> is integral (algorithm from lecture
-returns an integral flow). Now, we insert a new edge <span
-class="math inline">\(e = (u, v)\)</span> with capacity <span
-class="math inline">\(1.\)</span> We want to find an <span
-class="math inline">\(\mathcal O(|E|)\)</span> time algorithm to find
-the new max-flow on this graph.</p>
+<li><p>We are given a directed graph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo>,</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G = (V, E)</annotation></semantics></math>
+where every edge has capacity 1, and two vertices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>,</mo><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">s, t.</annotation></semantics></math>
+We’ve already solved
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">st</annotation></semantics></math>-max
+flow
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">f \in \mathbb R^{|E|}.</annotation></semantics></math>
+We assume that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+is integral (algorithm from lecture returns an integral flow). Now, we
+insert a new edge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">e = (u, v)</annotation></semantics></math>
+with capacity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">1.</annotation></semantics></math>
+We want to find an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal O(|E|)</annotation></semantics></math>
+time algorithm to find the new max-flow on this graph.</p>
 <ol>
-<li><p><img class="work-figure" src="fig/34843874084d23de.svg" alt="image" /></p></li>
-<li><p><strong>Correctness</strong> We assume that <span
-class="math inline">\(f\)</span> is an integral flow. Assign <span
-class="math inline">\(f(e) = 0.\)</span> Then, every <span
-class="math inline">\(st\)</span>-path in the augmented graph <span
-class="math inline">\(G_f\)</span> with edge <span
-class="math inline">\(e\)</span> added must go through <span
-class="math inline">\(e,\)</span> since otherwise the augmented graph of
-<span class="math inline">\(G \setminus
-        \{e\}\)</span> has an st-path, and is thus not a max-flow.</p>
-<p>Let <span class="math inline">\(W\)</span> be the set of reachable
-vertices from <span class="math inline">\(s\)</span> on the augmentation
-graph <span class="math inline">\((G \setminus \{e\})_f.\)</span></p>
+<li><p><img loading="lazy" decoding="async" class="work-figure" src="fig/34843874084d23de.svg" alt="image" /></p></li>
+<li><p><strong>Correctness</strong> We assume that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+is an integral flow. Assign
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">f(e) = 0.</annotation></semantics></math>
+Then, every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">st</annotation></semantics></math>-path
+in the augmented graph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>f</mi></msub><annotation encoding="application/x-tex">G_f</annotation></semantics></math>
+with edge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+added must go through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">e,</annotation></semantics></math>
+since otherwise the augmented graph of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mi>e</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">G \setminus
+        \{e\}</annotation></semantics></math> has an st-path, and is
+thus not a max-flow.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+be the set of reachable vertices from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+on the augmentation graph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mi>e</mi><mo stretchy="false" form="postfix">}</mo><msub><mo stretchy="false" form="postfix">)</mo><mi>f</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">(G \setminus \{e\})_f.</annotation></semantics></math></p>
 <ol>
-<li><p>If there is an <span class="math inline">\(st\)</span>-path <span
-class="math inline">\(p\)</span> on <span
-class="math inline">\(G_f,\)</span> define flow <span
-class="math inline">\(f^\star\)</span> such that <span
-class="math display">\[f^\star(e) =
+<li><p>If there is an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">st</annotation></semantics></math>-path
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>f</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">G_f,</annotation></semantics></math>
+define flow
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>f</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">f^\star</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mo>⋆</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn></mtd><mtd columnalign="left" style="text-align: left"><mi>e</mi><mo>∈</mo><mi>p</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>e</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> forward</mtext></mrow></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>1</mn></mtd><mtd columnalign="left" style="text-align: left"><mi>e</mi><mo>∈</mo><mi>p</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>e</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> backward</mtext></mrow></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">otherwise</mtext></mtd></mtr></mtable></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">f^\star(e) =
             \begin{cases}
               f(e) + 1&amp; e \in p, \ e \text{ forward}  \\
               f(e) - 1&amp; e \in p, \ e \text{ backward}  \\
               f(e) &amp; \text{otherwise}
-            \end{cases}.\]</span></p>
-<p>Then, consider the augmented graph <span
-class="math inline">\(G_{f^\star}.\)</span> The only edges that change
-from <span class="math inline">\(G_f \to G_{f^\star}\)</span> are those
-along <span class="math inline">\(p,\)</span> and these edges are
-reversed in direction. On <span class="math inline">\(G_f,\)</span>
-there is no outgoing edge from <span class="math inline">\(W
-            \to W^c.\)</span> Since edges are only reversed, on <span
-class="math inline">\(G_{f^\star}\)</span> for there to be an outgoing
-edge from <span class="math inline">\(W \to W^c,\)</span> and incoming
-edge must have been reversed.</p>
-<p>Only edges in <span class="math inline">\(p\)</span> were reversed,
-for <span class="math inline">\(p\)</span> to take an edge from <span
-class="math inline">\(W^c \to W,\)</span> it must be able to take two
-unique edges from <span class="math inline">\(W \to W^c,\)</span> since
-<span class="math inline">\(s \in W\)</span> and <span
-class="math inline">\(t \not \in
-            W,\)</span> and <span class="math inline">\(p\)</span> is
-simple (cannot repeat edges). There can only ever be a single edge <span
-class="math inline">\(e\)</span> from <span class="math inline">\(W \to
-W^c,\)</span> since <span class="math inline">\(f\)</span> was maximal
-on <span class="math inline">\((G \setminus \{e\})_f,\)</span> and
-therefore this is a contradiction.</p>
-<p>Thus, on <span class="math inline">\(G_{f^\star}\)</span> there is no
-outgoing edge from <span class="math inline">\(W
-            \to W^c,\)</span> meaning <span
-class="math inline">\(W\)</span> is a min cut, and <span
-class="math inline">\(f^\star\)</span> is a max flow.</p></li>
-<li><p>Otherwise, there is no <span
-class="math inline">\(st\)</span>-path on <span
-class="math inline">\(G_f.\)</span> Then, the set of vertices reachable
-from <span class="math inline">\(s\)</span> is still a min-cut, meaning
-<span class="math inline">\(f\)</span> is a max flow.</p></li>
+            \end{cases}.</annotation></semantics></math></p>
+<p>Then, consider the augmented graph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><msup><mi>f</mi><mo>⋆</mo></msup></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">G_{f^\star}.</annotation></semantics></math>
+The only edges that change from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>f</mi></msub><mo>→</mo><msub><mi>G</mi><msup><mi>f</mi><mo>⋆</mo></msup></msub></mrow><annotation encoding="application/x-tex">G_f \to G_{f^\star}</annotation></semantics></math>
+are those along
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">p,</annotation></semantics></math>
+and these edges are reversed in direction. On
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>f</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">G_f,</annotation></semantics></math>
+there is no outgoing edge from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>→</mo><msup><mi>W</mi><mi>c</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">W
+            \to W^c.</annotation></semantics></math> Since edges are
+only reversed, on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><msup><mi>f</mi><mo>⋆</mo></msup></msub><annotation encoding="application/x-tex">G_{f^\star}</annotation></semantics></math>
+for there to be an outgoing edge from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>→</mo><msup><mi>W</mi><mi>c</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">W \to W^c,</annotation></semantics></math>
+and incoming edge must have been reversed.</p>
+<p>Only edges in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+were reversed, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+to take an edge from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mi>c</mi></msup><mo>→</mo><mi>W</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">W^c \to W,</annotation></semantics></math>
+it must be able to take two unique edges from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>→</mo><msup><mi>W</mi><mi>c</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">W \to W^c,</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>∈</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">s \in W</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∉</mo><mi>W</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">t \not \in
+            W,</annotation></semantics></math> and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is simple (cannot repeat edges). There can only ever be a single edge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>→</mo><msup><mi>W</mi><mi>c</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">W \to W^c,</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+was maximal on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mi>e</mi><mo stretchy="false" form="postfix">}</mo><msub><mo stretchy="false" form="postfix">)</mo><mi>f</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">(G \setminus \{e\})_f,</annotation></semantics></math>
+and therefore this is a contradiction.</p>
+<p>Thus, on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><msup><mi>f</mi><mo>⋆</mo></msup></msub><annotation encoding="application/x-tex">G_{f^\star}</annotation></semantics></math>
+there is no outgoing edge from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>→</mo><msup><mi>W</mi><mi>c</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">W
+            \to W^c,</annotation></semantics></math> meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+is a min cut, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>f</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">f^\star</annotation></semantics></math>
+is a max flow.</p></li>
+<li><p>Otherwise, there is no
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">st</annotation></semantics></math>-path
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>f</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">G_f.</annotation></semantics></math>
+Then, the set of vertices reachable from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+is still a min-cut, meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+is a max flow.</p></li>
 </ol>
 <p>In either case, our algorithm correctly returns some max-flow,
 meaning our algorithm is correct.</p></li>
 <li><p>Modifying the graph, generating the augmentation, and updating
-the flow are all computable in <span class="math inline">\(\mathcal
-O(|E|)\)</span> time, meaning our algorithm runs in <span
-class="math inline">\(\mathcal O(|E|).\)</span></p></li>
+the flow are all computable in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal O(|E|)</annotation></semantics></math>
+time, meaning our algorithm runs in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathcal O(|E|).</annotation></semantics></math></p></li>
 </ol></li>
-<li><p>Want to optimize revenue generated. Letting <span
-class="math inline">\(x_j\)</span> be the volume of material <span
-class="math inline">\(j,\)</span> we get optimization <span
-class="math display">\[\max c^Tx,\]</span> where <span
-class="math display">\[c =
+<li><p>Want to optimize revenue generated. Letting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>j</mi></msub><annotation encoding="application/x-tex">x_j</annotation></semantics></math>
+be the volume of material
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">j,</annotation></semantics></math>
+we get optimization
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><msup><mi>c</mi><mi>T</mi></msup><mi>x</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\max c^Tx,</annotation></semantics></math>
+where
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1000</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1200</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>12000</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">c =
     \begin{pmatrix}
       1000 \\
       1200 \\
       12000
-    \end{pmatrix}.\]</span></p>
-<p>Our constraints satisfy <span class="math display">\[Ax \leq
+    \end{pmatrix}.</annotation></semantics></math></p>
+<p>Our constraints satisfy
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>≤</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>100</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>60</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">Ax \leq
     \begin{pmatrix}
       100 \\
       60
-    \end{pmatrix},\]</span> where <span class="math display">\[A =
+    \end{pmatrix},</annotation></semantics></math> where
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">A =
     \begin{pmatrix}
       2 &amp; 1 &amp; 3 \\
       1 &amp; 1 &amp; 1
-    \end{pmatrix}.\]</span></p></li>
+    \end{pmatrix}.</annotation></semantics></math></p></li>
 <li><ol>
-<li><p>Our LP is <span class="math display">\[\min c^T x, \ Ax \geq
-b,\]</span> where <span class="math display">\[\begin{align*}
+<li><p>Our LP is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><msup><mi>c</mi><mi>T</mi></msup><mi>x</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>A</mi><mi>x</mi><mo>≥</mo><mi>b</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\min c^T x, \ Ax \geq b,</annotation></semantics></math>
+where
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>c</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="0.222em"></mspace><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="0.222em"></mspace><mi>b</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>20</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           c =
           \begin{pmatrix}
             3 \\
@@ -366,33 +429,46 @@ b,\]</span> where <span class="math display">\[\begin{align*}
             0
           \end{pmatrix},
         
-\end{align*}\]</span> where <span class="math inline">\(x = (x_A,
-x_B)^T,\)</span> since we encode the optimization constraint, (in terms
-of total cost), and the constraints for the no. of oranges, bananas, and
-minimum number of each bundle.</p></li>
-<li><p>Take <span class="math inline">\(x_A = 10,\)</span> <span
-class="math inline">\(x_B = 0.\)</span></p></li>
+\end{align*}</annotation></semantics></math> where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>A</mi></msub><mo>,</mo><msub><mi>x</mi><mi>B</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mi>T</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">x = (x_A, x_B)^T,</annotation></semantics></math>
+since we encode the optimization constraint, (in terms of total cost),
+and the constraints for the no. of oranges, bananas, and minimum number
+of each bundle.</p></li>
+<li><p>Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>A</mi></msub><mo>=</mo><mn>10</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">x_A = 10,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>B</mi></msub><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">x_B = 0.</annotation></semantics></math></p></li>
 <li><p>Take a linear combination of the second and fourth constraint,
-with coefficients <span class="math inline">\(3/2\)</span> and <span
-class="math inline">\(1/2,\)</span> yielding <span
-class="math inline">\((3,
-        2) x \geq 30,\)</span> meaning the objective has lower-bound
-<span class="math inline">\(30.\)</span></p></li>
+with coefficients
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">3/2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">1/2,</annotation></semantics></math>
+yielding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>x</mi><mo>≥</mo><mn>30</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">(3,
+        2) x \geq 30,</annotation></semantics></math> meaning the
+objective has lower-bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">30.</annotation></semantics></math></p></li>
 </ol></li>
 <li><ol>
-<li><p>Given <span class="math inline">\(f_{uv}\)</span> for each <span
-class="math inline">\((u, v) \in E,\)</span> our cost is given by <span
-class="math display">\[w^T f,\]</span> where <span
-class="math inline">\(f_{(u, v)}= f_{uv},\)</span> and this cost is
-minimized.</p></li>
-<li><p>For vertex <span class="math inline">\(v,\)</span> we need <span
-class="math display">\[\sum_{(u, v) \in E} f_{(u, v)} - \sum_{(v, u) \in
-E} f_{(v, u)} = d_{v},\]</span> which is a linear constraint.</p></li>
-<li><p>We need <span class="math inline">\(f \leq c \in \mathbb
-R^{|E|},\)</span> where <span class="math inline">\(f_{(u, v)} =
-f_{uv}.\)</span></p></li>
-<li><p>Similarly, we need <span class="math inline">\(f \geq
-0.\)</span></p></li>
+<li><p>Given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub><annotation encoding="application/x-tex">f_{uv}</annotation></semantics></math>
+for each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mi>E</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">(u, v) \in E,</annotation></semantics></math>
+our cost is given by
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mi>T</mi></msup><mi>f</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">w^T f,</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>=</mo><msub><mi>f</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">f_{(u, v)}= f_{uv},</annotation></semantics></math>
+and this cost is minimized.</p></li>
+<li><p>For vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v,</annotation></semantics></math>
+we need
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mi>E</mi></mrow></munder><msub><mi>f</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>−</mo><munder><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mi>E</mi></mrow></munder><msub><mi>f</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>=</mo><msub><mi>d</mi><mi>v</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">\sum_{(u, v) \in E} f_{(u, v)} - \sum_{(v, u) \in E} f_{(v, u)} = d_{v},</annotation></semantics></math>
+which is a linear constraint.</p></li>
+<li><p>We need
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>≤</mo><mi>c</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">f \leq c \in \mathbb R^{|E|},</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>=</mo><msub><mi>f</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">f_{(u, v)} = f_{uv}.</annotation></semantics></math></p></li>
+<li><p>Similarly, we need
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">f \geq 0.</annotation></semantics></math></p></li>
 </ol></li>
 </ol>
 		</main>

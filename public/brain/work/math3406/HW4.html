@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>MATH 3406: Homework 4</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -128,14 +131,20 @@
 			<h1>MATH 3406: Homework 4</h1>
 			<p class="work-meta">Converted from math3406/HW4.tex @ 9372607</p>
 <ol>
-<li><p>Let <span class="math inline">\(x_2 = \mu \in \mathbb R\)</span>
-and <span class="math inline">\(x_4 = \lambda \in \mathbb
-    R,\)</span> meaning for all <span class="math inline">\(u \in
-U,\)</span> there exist <span class="math inline">\(\mu, \lambda \in
-    \mathbb R\)</span> such that <span class="math display">\[u = (3\mu,
-\mu, 7\lambda, \lambda).\]</span> Since <span
-class="math inline">\(U\)</span> is a vector space, we get <span
-class="math display">\[u = \mu
+<li><p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mi>μ</mi><mo>∈</mo><mi>ℝ</mi></mrow><annotation encoding="application/x-tex">x_2 = \mu \in \mathbb R</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>4</mn></msub><mo>=</mo><mi>λ</mi><mo>∈</mo><mi>ℝ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">x_4 = \lambda \in \mathbb
+    R,</annotation></semantics></math> meaning for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>U</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">u \in U,</annotation></semantics></math>
+there exist
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>,</mo><mi>λ</mi><mo>∈</mo><mi>ℝ</mi></mrow><annotation encoding="application/x-tex">\mu, \lambda \in
+    \mathbb R</annotation></semantics></math> such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>μ</mi><mo>,</mo><mi>μ</mi><mo>,</mo><mn>7</mn><mi>λ</mi><mo>,</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">u = (3\mu, \mu, 7\lambda, \lambda).</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+is a vector space, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>λ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">u = \mu
     \begin{pmatrix}
       3 \\
       1 \\
@@ -147,188 +156,269 @@ class="math display">\[u = \mu
       0 \\
       7 \\
       1
-    \end{pmatrix}.\]</span> Since <span class="math inline">\(\langle 3,
-1, 0, 0 \rangle\)</span> and <span class="math inline">\(\langle 0, 0,
-7,
-    1\rangle\)</span> are linearly independent, and for all <span
-class="math inline">\(u\)</span> there exist coefficients such that
-<span class="math inline">\(u\)</span> is a linear combination of these
-vectors, the set <span class="math display">\[\{\langle 3, 1, 0, 0
-\rangle, \langle 0, 0, 7, 1\rangle\}\]</span> is a basis for <span
-class="math inline">\(U.\)</span></p></li>
-<li><p>Assume we have some <span class="math inline">\(U \subseteq
-\mathbb R^3\)</span> as a subspace. Then, since <span
-class="math inline">\(\dim U \leq \dim \mathbb R^3,\)</span> we have 4
-cases:</p>
+    \end{pmatrix}.</annotation></semantics></math> Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle 3, 1, 0, 0 \rangle</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\langle 0, 0, 7,
+    1\rangle</annotation></semantics></math> are linearly independent,
+and for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+there exist coefficients such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+is a linear combination of these vectors, the set
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mo stretchy="false" form="prefix">⟨</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{\langle 3, 1, 0, 0 \rangle, \langle 0, 0, 7, 1\rangle\}</annotation></semantics></math>
+is a basis for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">U.</annotation></semantics></math></p></li>
+<li><p>Assume we have some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>⊆</mo><msup><mi>ℝ</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">U \subseteq \mathbb R^3</annotation></semantics></math>
+as a subspace. Then, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mi>U</mi><mo>≤</mo><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><msup><mi>ℝ</mi><mn>3</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\dim U \leq \dim \mathbb R^3,</annotation></semantics></math>
+we have 4 cases:</p>
 <ul>
-<li><p>If <span class="math inline">\(\dim U = 0,\)</span> then the only
-possibility for <span class="math inline">\(U\)</span> is <span
-class="math inline">\(\{0\},\)</span></p></li>
-<li><p>If <span class="math inline">\(\dim U = 1,\)</span> then every
-basis can be written in the form <span
-class="math inline">\(\{\mathbf{b}\}\)</span> for some vector <span
-class="math inline">\(\mathbf{b} \neq 0,\)</span> meaning every element
-in <span class="math inline">\(U\)</span> can be written as <span
-class="math inline">\(\lambda \mathbf{b}\)</span> for some <span
-class="math inline">\(\lambda \in \mathbb R.\)</span> Hence, <span
-class="math inline">\(U\)</span> is the line through the origin in the
-direction of <span class="math inline">\(\mathbf{b}.\)</span></p></li>
-<li><p>If <span class="math inline">\(\dim U = 2,\)</span> then there is
-some basis <span class="math inline">\(\{\mathbf{b}_1,
-        \mathbf{b}_2\}\)</span> such that there are <span
-class="math inline">\(\lambda, \mu \in \mathbb R,\)</span> for all <span
-class="math inline">\(u \in U\)</span> such that <span
-class="math inline">\(u = \lambda \mathbf{b}_1 + \mu
-\mathbf{b}_2.\)</span> Hence, this is a plane through the origin with
-normal vector <span class="math inline">\(\mathbf{b}_1 \times
-\mathbf{b}_2\)</span> (non-zero since <span
-class="math inline">\(\mathbf{b}_1,
-        \mathbf{b}_2\)</span> linearly independent).</p></li>
-<li><p>If <span class="math inline">\(\dim = 3,\)</span> then there is a
-basis <span class="math inline">\(\{\mathbf{b}_1, \mathbf{b}_2,
-\mathbf{b}_3\}\)</span> such that for all <span class="math inline">\(u
-\in U,\)</span> there are <span class="math inline">\(\mu,
-        \lambda, \nu\)</span> such that <span class="math display">\[u =
-\lambda \mathbf{b}_1 + \mu \mathbf{b}_2 + \nu \mathbf{b}_3.\]</span>
-Since <span class="math inline">\(\mathbf{b}_1, \mathbf{b}_2,
-\mathbf{b}_3\)</span> are three linearly independent vectors in <span
-class="math inline">\(\mathbb R^3,\)</span> the matrix <span
-class="math display">\[\begin{pmatrix}
+<li><p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mi>U</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\dim U = 0,</annotation></semantics></math>
+then the only possibility for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\{0\},</annotation></semantics></math></p></li>
+<li><p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mi>U</mi><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\dim U = 1,</annotation></semantics></math>
+then every basis can be written in the form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>𝐛</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{\mathbf{b}\}</annotation></semantics></math>
+for some vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐛</mi><mo>≠</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbf{b} \neq 0,</annotation></semantics></math>
+meaning every element in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+can be written as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>𝐛</mi></mrow><annotation encoding="application/x-tex">\lambda \mathbf{b}</annotation></semantics></math>
+for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>∈</mo><mi>ℝ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\lambda \in \mathbb R.</annotation></semantics></math>
+Hence,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+is the line through the origin in the direction of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐛</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbf{b}.</annotation></semantics></math></p></li>
+<li><p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mi>U</mi><mo>=</mo><mn>2</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\dim U = 2,</annotation></semantics></math>
+then there is some basis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>𝐛</mi><mn>1</mn></msub><mo>,</mo><msub><mi>𝐛</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{\mathbf{b}_1,
+        \mathbf{b}_2\}</annotation></semantics></math> such that there
+are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>,</mo><mi>μ</mi><mo>∈</mo><mi>ℝ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\lambda, \mu \in \mathbb R,</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">u \in U</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>λ</mi><msub><mi>𝐛</mi><mn>1</mn></msub><mo>+</mo><mi>μ</mi><msub><mi>𝐛</mi><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">u = \lambda \mathbf{b}_1 + \mu \mathbf{b}_2.</annotation></semantics></math>
+Hence, this is a plane through the origin with normal vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐛</mi><mn>1</mn></msub><mo>×</mo><msub><mi>𝐛</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\mathbf{b}_1 \times \mathbf{b}_2</annotation></semantics></math>
+(non-zero since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐛</mi><mn>1</mn></msub><mo>,</mo><msub><mi>𝐛</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\mathbf{b}_1,
+        \mathbf{b}_2</annotation></semantics></math> linearly
+independent).</p></li>
+<li><p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mo>=</mo><mn>3</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\dim = 3,</annotation></semantics></math>
+then there is a basis
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>𝐛</mi><mn>1</mn></msub><mo>,</mo><msub><mi>𝐛</mi><mn>2</mn></msub><mo>,</mo><msub><mi>𝐛</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{\mathbf{b}_1, \mathbf{b}_2, \mathbf{b}_3\}</annotation></semantics></math>
+such that for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>U</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">u \in U,</annotation></semantics></math>
+there are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>,</mo><mi>λ</mi><mo>,</mo><mi>ν</mi></mrow><annotation encoding="application/x-tex">\mu,
+        \lambda, \nu</annotation></semantics></math> such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>λ</mi><msub><mi>𝐛</mi><mn>1</mn></msub><mo>+</mo><mi>μ</mi><msub><mi>𝐛</mi><mn>2</mn></msub><mo>+</mo><mi>ν</mi><msub><mi>𝐛</mi><mn>3</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">u = \lambda \mathbf{b}_1 + \mu \mathbf{b}_2 + \nu \mathbf{b}_3.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐛</mi><mn>1</mn></msub><mo>,</mo><msub><mi>𝐛</mi><mn>2</mn></msub><mo>,</mo><msub><mi>𝐛</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">\mathbf{b}_1, \mathbf{b}_2, \mathbf{b}_3</annotation></semantics></math>
+are three linearly independent vectors in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ℝ</mi><mn>3</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb R^3,</annotation></semantics></math>
+the matrix
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>𝐛</mi><mn>1</mn></msub></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>𝐛</mi><mn>2</mn></msub></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>𝐛</mi><mn>3</mn></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\begin{pmatrix}
           \mathbf{b}_1 &amp; \mathbf{b}_2  &amp; \mathbf{b}_3
-        \end{pmatrix}\]</span> has rank <span
-class="math inline">\(3,\)</span> meaning it is invertible, and there
-exist coefficients <span class="math inline">\(\lambda, \mu,
-\nu\)</span> for all <span class="math inline">\(v \in \mathbb
-R^3\)</span> such that <span class="math inline">\(\lambda \mathbf{b}_1
-+ \mu \mathbf{b}_2 + \nu \mathbf{b}_3 =v
-        .\)</span> In other words, this basis spans <span
-class="math inline">\(\mathbb R^3,\)</span> and hence <span
-class="math inline">\(U = \mathbb R^3.\)</span></p></li>
+        \end{pmatrix}</annotation></semantics></math> has rank
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">3,</annotation></semantics></math>
+meaning it is invertible, and there exist coefficients
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>,</mo><mi>μ</mi><mo>,</mo><mi>ν</mi></mrow><annotation encoding="application/x-tex">\lambda, \mu, \nu</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><msup><mi>ℝ</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">v \in \mathbb R^3</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><msub><mi>𝐛</mi><mn>1</mn></msub><mo>+</mo><mi>μ</mi><msub><mi>𝐛</mi><mn>2</mn></msub><mo>+</mo><mi>ν</mi><msub><mi>𝐛</mi><mn>3</mn></msub><mo>=</mo><mi>v</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\lambda \mathbf{b}_1 + \mu \mathbf{b}_2 + \nu \mathbf{b}_3 =v
+        .</annotation></semantics></math> In other words, this basis
+spans
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ℝ</mi><mn>3</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb R^3,</annotation></semantics></math>
+and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><msup><mi>ℝ</mi><mn>3</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">U = \mathbb R^3.</annotation></semantics></math></p></li>
 </ul></li>
-<li><p>Let <span class="math inline">\(U = \{\mathcal P_4(\mathbb R)
-\mid \int_{-1}^{1} p(x) \,
-    dx = 0\}.\)</span> Since <span class="math inline">\(1, x, x^2, x^3,
-x^4\)</span> are a basis for <span class="math inline">\(\mathcal
-    P_4(\mathbb  R),\)</span> we can conclude for all <span
-class="math inline">\(p \in \mathcal P_4(\mathbb R),\)</span> <span
-class="math display">\[p(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^3 + a_4
-x^4\]</span> for coefficients <span class="math inline">\(a_0, a_1,
-\ldots, a_4 \in \mathbb R.\)</span> Then, for <span
-class="math display">\[\begin{align*}
-      0 = \int_{-1}^{1} p(x) \, dx &amp;= \int_{-1}^{1} a_0 + a_1 x +
-a_2
+<li><p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>𝒫</mi><mn>4</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>ℝ</mi><mo stretchy="false" form="postfix">)</mo><mo>∣</mo><msubsup><mo>∫</mo><mrow><mi>−</mi><mn>1</mn></mrow><mn>1</mn></msubsup><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">U = \{\mathcal P_4(\mathbb R) \mid \int_{-1}^{1} p(x) \,
+    dx = 0\}.</annotation></semantics></math> Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>x</mi><mo>,</mo><msup><mi>x</mi><mn>2</mn></msup><mo>,</mo><msup><mi>x</mi><mn>3</mn></msup><mo>,</mo><msup><mi>x</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">1, x, x^2, x^3, x^4</annotation></semantics></math>
+are a basis for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝒫</mi><mn>4</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>ℝ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathcal
+    P_4(\mathbb  R),</annotation></semantics></math> we can conclude for
+all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∈</mo><msub><mi>𝒫</mi><mn>4</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>ℝ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">p \in \mathcal P_4(\mathbb R),</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>a</mi><mn>0</mn></msub><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msub><mi>a</mi><mn>3</mn></msub><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><msub><mi>a</mi><mn>4</mn></msub><msup><mi>x</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">p(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^3 + a_4 x^4</annotation></semantics></math>
+for coefficients
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>,</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>a</mi><mn>4</mn></msub><mo>∈</mo><mi>ℝ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">a_0, a_1, \ldots, a_4 \in \mathbb R.</annotation></semantics></math>
+Then, for
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mn>0</mn><mo>=</mo><msubsup><mo>∫</mo><mrow><mi>−</mi><mn>1</mn></mrow><mn>1</mn></msubsup><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msubsup><mo>∫</mo><mrow><mi>−</mi><mn>1</mn></mrow><mn>1</mn></msubsup><msub><mi>a</mi><mn>0</mn></msub><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msub><mi>a</mi><mn>3</mn></msub><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><msub><mi>a</mi><mn>4</mn></msub><msup><mi>x</mi><mn>4</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>2</mn><msub><mi>a</mi><mn>0</mn></msub><mo>+</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><msub><mi>a</mi><mn>2</mn></msub><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>2</mn><mn>5</mn></mfrac></mstyle><msub><mi>a</mi><mn>4</mn></msub><msup><mi>x</mi><mn>4</mn></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      0 = \int_{-1}^{1} p(x) \, dx &amp;= \int_{-1}^{1} a_0 + a_1 x + a_2
       x^2 + a_3 x^3 + a_4 x^4 \, dx \\
       &amp;=  2a_0 + \frac{2}{3}a_2 + \dfrac{2}{5} a_4 x^4.
     
-\end{align*}\]</span> Thus, we need <span class="math display">\[a_0 = -
-\frac{1}{3}a_2 - \frac{1}{5} a_4\]</span> for all <span
-class="math inline">\(p \in U.\)</span> Hence, for all <span
-class="math inline">\(p \in U,\)</span> there exist coefficients <span
-class="math inline">\(a_1, a_2, a_3, a_4 \in \mathbb R\)</span> such
-that <span class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> Thus, we need
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>=</mo><mi>−</mi><mfrac><mn>1</mn><mn>3</mn></mfrac><msub><mi>a</mi><mn>2</mn></msub><mo>−</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><msub><mi>a</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">a_0 = - \frac{1}{3}a_2 - \frac{1}{5} a_4</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∈</mo><mi>U</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">p \in U.</annotation></semantics></math>
+Hence, for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∈</mo><mi>U</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">p \in U,</annotation></semantics></math>
+there exist coefficients
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><msub><mi>a</mi><mn>2</mn></msub><mo>,</mo><msub><mi>a</mi><mn>3</mn></msub><mo>,</mo><msub><mi>a</mi><mn>4</mn></msub><mo>∈</mo><mi>ℝ</mi></mrow><annotation encoding="application/x-tex">a_1, a_2, a_3, a_4 \in \mathbb R</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>−</mi><mfrac><mn>1</mn><mn>3</mn></mfrac><msub><mi>a</mi><mn>2</mn></msub><mo>−</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><msub><mi>a</mi><mn>4</mn></msub><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msub><mi>a</mi><mn>3</mn></msub><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><msub><mi>a</mi><mn>4</mn></msub><msup><mi>x</mi><mn>4</mn></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>a</mi><mn>3</mn></msub><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><msub><mi>a</mi><mn>4</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       p(x) &amp;= -\frac{1}{3} a_2 - \frac{1}{5} a_4 + a_1 x + a_2 x^2 +
       a_3 x^3 + a_4 x^4 \\
       &amp;= a_1 x + a_2 \left(x^2 - \frac{1}{3}\right) +
       a_3 x^3 +
       a_4\left(x^4 - \frac{1}{5}\right)
     
-\end{align*}\]</span> This means <span class="math inline">\(x, x^2 -
-1/3, x^3, x^4 - 1/5\)</span> span <span
-class="math inline">\(U.\)</span> Since they are linearly independent,
-we can conclude <span class="math display">\[\left\{
+\end{align*}</annotation></semantics></math> This means
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mi>/</mi><mn>3</mn><mo>,</mo><msup><mi>x</mi><mn>3</mn></msup><mo>,</mo><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mn>1</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">x, x^2 - 1/3, x^3, x^4 - 1/5</annotation></semantics></math>
+span
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">U.</annotation></semantics></math>
+Since they are linearly independent, we can conclude
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">{</mo><mi>x</mi><mo>,</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mrow></mrow><mo>,</mo><msup><mi>x</mi><mn>3</mn></msup><mo>,</mo><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mo stretchy="true" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\left\{
       x, x^2 - \frac{1}3{}, x^3, x^4 - \frac{1}{5}
-    \right\}\]</span> are a basis for <span
-class="math inline">\(U.\)</span></p></li>
-<li><p>For the sake of contradiction, assume that <span
-class="math inline">\(U + W\)</span> is not a direct sum. Then, there
-exists a non-zero <span class="math inline">\(u \in U, w \in W\)</span>
-such that <span class="math inline">\(u + w = 0\)</span> such that <span
-class="math inline">\(u + w = 0.\)</span> Then, consider the basis sets
-of <span class="math inline">\(U, W\)</span> respectively: <span
-class="math display">\[\{u_1, u_2, u_3\}, \{w_1, \ldots, w_5\}.\]</span>
-Thus, <span class="math inline">\(u = a_1 u_1 + a_2 u_2 + a_3
-u_3\)</span> for coefficients <span class="math inline">\((a_1,
-    \ldots, a_3) \in \mathbb R^3 \setminus \{0\},\)</span> and <span
-class="math display">\[w = b_1 w_1 + \ldots + b_5 w_5.\]</span> for
-<span class="math inline">\((b_1, \ldots, b_5) \in \mathbb R^{5}
-\setminus \{0\}.\)</span> Hence, since <span class="math inline">\(u +
-w  = 0,\)</span> we have <span class="math display">\[a_1 u_1 + a_2 u_2
-+ a_3 u_3 + b_1 w_1 + \ldots + b_5 w_5 = 0\]</span> for some <span
-class="math inline">\((a_1, a_2, a_3, b_1, \ldots, b_5) \in \mathbb
-R^{8}
-    \setminus \{0\},\)</span> meaning <span class="math inline">\(A =
-\{u_1, u_2, u_3, w_1, \ldots,
-    w_5\}\)</span> are not linearly independent. However, since for any
-<span class="math inline">\(v
-    \in U + W,\)</span> we can write <span class="math display">\[v =
-\lambda_1 u_1 + \lambda_2 u_2 + \lambda_3 u_3 + \lambda_4 w_1
-    + \ldots + \lambda_8 w_5,\]</span> and thus <span
-class="math inline">\(A\)</span> spans <span class="math inline">\(U +
-W.\)</span> Since <span class="math inline">\(A\)</span> is not linearly
-independent, remove some <span class="math inline">\(a \in A\)</span>
+    \right\}</annotation></semantics></math> are a basis for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">U.</annotation></semantics></math></p></li>
+<li><p>For the sake of contradiction, assume that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>+</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">U + W</annotation></semantics></math>
+is not a direct sum. Then, there exists a non-zero
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>U</mi><mo>,</mo><mi>w</mi><mo>∈</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">u \in U, w \in W</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>+</mo><mi>w</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u + w = 0</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>+</mo><mi>w</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">u + w = 0.</annotation></semantics></math>
+Then, consider the basis sets of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>,</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">U, W</annotation></semantics></math>
+respectively:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo>,</mo><msub><mi>u</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>w</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>w</mi><mn>5</mn></msub><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\{u_1, u_2, u_3\}, \{w_1, \ldots, w_5\}.</annotation></semantics></math>
+Thus,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><msub><mi>u</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><msub><mi>u</mi><mn>2</mn></msub><mo>+</mo><msub><mi>a</mi><mn>3</mn></msub><msub><mi>u</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">u = a_1 u_1 + a_2 u_2 + a_3 u_3</annotation></semantics></math>
+for coefficients
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>a</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><msup><mi>ℝ</mi><mn>3</mn></msup><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">(a_1,
+    \ldots, a_3) \in \mathbb R^3 \setminus \{0\},</annotation></semantics></math>
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><msub><mi>b</mi><mn>1</mn></msub><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>b</mi><mn>5</mn></msub><msub><mi>w</mi><mn>5</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">w = b_1 w_1 + \ldots + b_5 w_5.</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>b</mi><mn>5</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><msup><mi>ℝ</mi><mn>5</mn></msup><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(b_1, \ldots, b_5) \in \mathbb R^{5} \setminus \{0\}.</annotation></semantics></math>
+Hence, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>+</mo><mi>w</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">u + w  = 0,</annotation></semantics></math>
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub><msub><mi>u</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><msub><mi>u</mi><mn>2</mn></msub><mo>+</mo><msub><mi>a</mi><mn>3</mn></msub><msub><mi>u</mi><mn>3</mn></msub><mo>+</mo><msub><mi>b</mi><mn>1</mn></msub><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>b</mi><mn>5</mn></msub><msub><mi>w</mi><mn>5</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a_1 u_1 + a_2 u_2 + a_3 u_3 + b_1 w_1 + \ldots + b_5 w_5 = 0</annotation></semantics></math>
+for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><msub><mi>a</mi><mn>2</mn></msub><mo>,</mo><msub><mi>a</mi><mn>3</mn></msub><mo>,</mo><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>b</mi><mn>5</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><msup><mi>ℝ</mi><mn>8</mn></msup><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">(a_1, a_2, a_3, b_1, \ldots, b_5) \in \mathbb R^{8}
+    \setminus \{0\},</annotation></semantics></math> meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo>,</mo><msub><mi>u</mi><mn>3</mn></msub><mo>,</mo><msub><mi>w</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>w</mi><mn>5</mn></msub><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">A = \{u_1, u_2, u_3, w_1, \ldots,
+    w_5\}</annotation></semantics></math> are not linearly independent.
+However, since for any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>U</mi><mo>+</mo><mi>W</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v
+    \in U + W,</annotation></semantics></math> we can write
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msub><mi>λ</mi><mn>1</mn></msub><msub><mi>u</mi><mn>1</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>2</mn></msub><msub><mi>u</mi><mn>2</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>3</mn></msub><msub><mi>u</mi><mn>3</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>4</mn></msub><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>λ</mi><mn>8</mn></msub><msub><mi>w</mi><mn>5</mn></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">v = \lambda_1 u_1 + \lambda_2 u_2 + \lambda_3 u_3 + \lambda_4 w_1
+    + \ldots + \lambda_8 w_5,</annotation></semantics></math> and thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+spans
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>+</mo><mi>W</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">U + W.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+is not linearly independent, remove some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">a \in A</annotation></semantics></math>
 that is a linear combination of the remaining elements, yielding set
-<span class="math inline">\(A&#39;\)</span> with <span
-class="math inline">\(|A&#39;| = 7.\)</span> Since the removed vector
-<span class="math inline">\(a&#39;\)</span> is in the span of the
-remaining elements, removing it maintains <span
-class="math inline">\(A&#39;\)</span> spanning <span
-class="math inline">\(U + W.\)</span> If <span
-class="math inline">\(A&#39;\)</span> is still linearly dependent,
-repeat this process until we get a linearly independent basis set <span
-class="math inline">\(A^\star\)</span> that spans <span
-class="math inline">\(U + W.\)</span> Since this process occurred at
-least once, <span class="math inline">\(|A^\star| &lt; 8,\)</span>
-meaning <span class="math inline">\(8 = \dim \mathbb R^8 = \dim (U + W)
-&lt; 8,\)</span> which is a contradiction.</p>
-<p>Therefore, <span class="math inline">\(U + W\)</span> must be a
-direct sum <span class="math inline">\(U \oplus W.\)</span></p></li>
-<li><p>Assume we have some finite dimensional <span
-class="math inline">\(V\)</span> with <span class="math inline">\(\dim V
-= n
-    \geq 1.\)</span> Construct an arbitrary basis for <span
-class="math inline">\(V,\)</span> <span class="math display">\[\{v_1,
-\ldots, v_n\}.\]</span> Then, construct subspaces <span
-class="math inline">\(V_k\)</span> such that <span
-class="math display">\[V_k = \{\lambda v_k : \lambda \in \mathbb
-F\}\]</span> for all <span class="math inline">\(1 \leq k \leq
-n.\)</span> We prove that <span class="math display">\[V = V_1 \oplus
-V_2 \oplus \ldots \oplus  V_n.\]</span></p>
-<p>To do this, consider the sum of some arbitrary <span
-class="math display">\[\underbrace{(V_1 \oplus \ldots \oplus V_{j -
-1})}_{V_{&lt;j}} + V_{j},\]</span> for <span class="math inline">\(1
-&lt; j \leq n.\)</span> By the definition of a sum, for all <span
-class="math inline">\(v \in
-    V_{&lt; j},\)</span> we can write <span
-class="math inline">\(v\)</span> as <span
-class="math display">\[\lambda_1 v_1  + \lambda_2 v_2 + \ldots +
-\lambda_{j -1 } v_{j -1}\]</span> for coefficients in <span
-class="math inline">\(\mathbb F.\)</span> Additionally, for <span
-class="math inline">\(u \in V_j\)</span> we can write <span
-class="math inline">\(u = \lambda_j v_j.\)</span> Assume this is not a
-direct sum, i.e there are non-zero <span class="math inline">\(v \in
-V_{&lt;j}, u \in V_j\)</span> such that <span class="math inline">\(u +
-v = 0.\)</span></p>
-<p>Then, there are coefficients such that <span
-class="math display">\[\sum_{k = 1}^{j}\lambda_k v_k = 0\]</span> for
-<span class="math inline">\((\lambda_1, \ldots, \lambda_{j-1}) \in
-\mathbb R^{j-1}
-    \setminus \{0\}\)</span> and <span class="math inline">\(\lambda_j
-\neq 0.\)</span> However, this contradicts the linear independence of
-the basis for <span class="math inline">\(V,\)</span> meaning <span
-class="math inline">\(V_{&lt;j} + V_j\)</span> must be a direct sum for
-all <span class="math inline">\(2 \leq j \leq n.\)</span> Therefore, all
-sums are direct sums (reading left to right), meaningn there exist <span
-class="math inline">\(V_1, \ldots, V_n\)</span> such that <span
-class="math display">\[V = V_1 \oplus V_2 \oplus \ldots \oplus
-V_n.\]</span></p></li>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mo>′</mo></msup><annotation encoding="application/x-tex">A&#39;</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msup><mi>A</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mn>7</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">|A&#39;| = 7.</annotation></semantics></math>
+Since the removed vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>a</mi><mo>′</mo></msup><annotation encoding="application/x-tex">a&#39;</annotation></semantics></math>
+is in the span of the remaining elements, removing it maintains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mo>′</mo></msup><annotation encoding="application/x-tex">A&#39;</annotation></semantics></math>
+spanning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>+</mo><mi>W</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">U + W.</annotation></semantics></math>
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mo>′</mo></msup><annotation encoding="application/x-tex">A&#39;</annotation></semantics></math>
+is still linearly dependent, repeat this process until we get a linearly
+independent basis set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">A^\star</annotation></semantics></math>
+that spans
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>+</mo><mi>W</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">U + W.</annotation></semantics></math>
+Since this process occurred at least once,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msup><mi>A</mi><mo>⋆</mo></msup><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mn>8</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">|A^\star| &lt; 8,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>=</mo><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><msup><mi>ℝ</mi><mn>8</mn></msup><mo>=</mo><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo>+</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mn>8</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">8 = \dim \mathbb R^8 = \dim (U + W) &lt; 8,</annotation></semantics></math>
+which is a contradiction.</p>
+<p>Therefore,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>+</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">U + W</annotation></semantics></math>
+must be a direct sum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>⊕</mo><mi>W</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">U \oplus W.</annotation></semantics></math></p></li>
+<li><p>Assume we have some finite dimensional
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mi>V</mi><mo>=</mo><mi>n</mi><mo>≥</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\dim V = n
+    \geq 1.</annotation></semantics></math> Construct an arbitrary basis
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">V,</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\{v_1, \ldots, v_n\}.</annotation></semantics></math>
+Then, construct subspaces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>k</mi></msub><annotation encoding="application/x-tex">V_k</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>k</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>λ</mi><msub><mi>v</mi><mi>k</mi></msub><mo>:</mo><mi>λ</mi><mo>∈</mo><mi>𝔽</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">V_k = \{\lambda v_k : \lambda \in \mathbb F\}</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mi>n</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">1 \leq k \leq n.</annotation></semantics></math>
+We prove that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><msub><mi>V</mi><mn>1</mn></msub><mo>⊕</mo><msub><mi>V</mi><mn>2</mn></msub><mo>⊕</mo><mi>…</mi><mo>⊕</mo><msub><mi>V</mi><mi>n</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">V = V_1 \oplus V_2 \oplus \ldots \oplus  V_n.</annotation></semantics></math></p>
+<p>To do this, consider the sum of some arbitrary
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><munder><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>V</mi><mn>1</mn></msub><mo>⊕</mo><mi>…</mi><mo>⊕</mo><msub><mi>V</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><mo accent="true">⏟</mo></munder><msub><mi>V</mi><mrow><mo>&lt;</mo><mi>j</mi></mrow></msub></munder><mo>+</mo><msub><mi>V</mi><mi>j</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">\underbrace{(V_1 \oplus \ldots \oplus V_{j - 1})}_{V_{&lt;j}} + V_{j},</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><mi>j</mi><mo>≤</mo><mi>n</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">1 &lt; j \leq n.</annotation></semantics></math>
+By the definition of a sum, for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><msub><mi>V</mi><mrow><mo>&lt;</mo><mi>j</mi></mrow></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">v \in
+    V_{&lt; j},</annotation></semantics></math> we can write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+as
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>1</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>2</mn></msub><msub><mi>v</mi><mn>2</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>λ</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><msub><mi>v</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\lambda_1 v_1  + \lambda_2 v_2 + \ldots + \lambda_{j -1 } v_{j -1}</annotation></semantics></math>
+for coefficients in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔽</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb F.</annotation></semantics></math>
+Additionally, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><msub><mi>V</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">u \in V_j</annotation></semantics></math>
+we can write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msub><mi>λ</mi><mi>j</mi></msub><msub><mi>v</mi><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">u = \lambda_j v_j.</annotation></semantics></math>
+Assume this is not a direct sum, i.e there are non-zero
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><msub><mi>V</mi><mrow><mo>&lt;</mo><mi>j</mi></mrow></msub><mo>,</mo><mi>u</mi><mo>∈</mo><msub><mi>V</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">v \in V_{&lt;j}, u \in V_j</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>+</mo><mi>v</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">u + v = 0.</annotation></semantics></math></p>
+<p>Then, there are coefficients such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>j</mi></munderover><msub><mi>λ</mi><mi>k</mi></msub><msub><mi>v</mi><mi>k</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum_{k = 1}^{j}\lambda_k v_k = 0</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>λ</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">(\lambda_1, \ldots, \lambda_{j-1}) \in \mathbb R^{j-1}
+    \setminus \{0\}</annotation></semantics></math> and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>j</mi></msub><mo>≠</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\lambda_j \neq 0.</annotation></semantics></math>
+However, this contradicts the linear independence of the basis for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">V,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mo>&lt;</mo><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>V</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">V_{&lt;j} + V_j</annotation></semantics></math>
+must be a direct sum for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>≤</mo><mi>j</mi><mo>≤</mo><mi>n</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">2 \leq j \leq n.</annotation></semantics></math>
+Therefore, all sums are direct sums (reading left to right), meaningn
+there exist
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>V</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">V_1, \ldots, V_n</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><msub><mi>V</mi><mn>1</mn></msub><mo>⊕</mo><msub><mi>V</mi><mn>2</mn></msub><mo>⊕</mo><mi>…</mi><mo>⊕</mo><msub><mi>V</mi><mi>n</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">V = V_1 \oplus V_2 \oplus \ldots \oplus V_n.</annotation></semantics></math></p></li>
 </ol>
 <h2 id="evaluating-proofs">Evaluating Proofs</h2>
-<p>This proof is incorrect. The correct formula is <span
-class="math display">\[\dim (U + W) = \dim U + \dim W - \dim (U \cap
-W),\]</span> but <span class="math inline">\(U + W\)</span> is not
-necessarily equal to <span class="math inline">\(V.\)</span></p>
+<p>This proof is incorrect. The correct formula is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo>+</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mi>U</mi><mo>+</mo><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mi>W</mi><mo>−</mo><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo>∩</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\dim (U + W) = \dim U + \dim W - \dim (U \cap W),</annotation></semantics></math>
+but
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>+</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">U + W</annotation></semantics></math>
+is not necessarily equal to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V.</annotation></semantics></math></p>
 <h2 id="using-computers">Using Computers</h2>
-<p><img src="img/Screenshot_2026-09-18_at_5.02.51_pm.png"
+<p><img loading="lazy" decoding="async" src="img/Screenshot_2026-09-18_at_5.02.51_pm.webp"
 alt="image" /></p>
 <p>Claim is false, with counterexample of 3 lines in the same plane who
 only share the origin.</p>

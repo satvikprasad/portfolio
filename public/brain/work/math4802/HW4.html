@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>MATH 4802: Homework 4</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -129,205 +132,299 @@
 			<p class="work-meta">Converted from math4802/HW4.tex @ 9372607</p>
 <h2 id="green-circle">Green Circle</h2>
 <ol>
-<li><p>We want to count the number of ordered pairs <span
-class="math inline">\((A, B)\)</span> of disjoint subsets of <span
-class="math inline">\([n].\)</span> Since <span class="math inline">\(A,
-B.\)</span> Consider any such ordered pair <span
-class="math inline">\((A, B).\)</span> Define the mapping <span
-class="math inline">\(f: D \to (0, 1,
-    2)^{n},\)</span> such that <span class="math display">\[f(A, B)_{i}
-=
+<li><p>We want to count the number of ordered pairs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(A, B)</annotation></semantics></math>
+of disjoint subsets of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>n</mi><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">[n].</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">A, B.</annotation></semantics></math>
+Consider any such ordered pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(A, B).</annotation></semantics></math>
+Define the mapping
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>D</mi><mo>→</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">f: D \to (0, 1,
+    2)^{n},</annotation></semantics></math> such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><msub><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn></mtd><mtd columnalign="left" style="text-align: left"><mi>i</mi><mo>∈</mo><mi>A</mi></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn></mtd><mtd columnalign="left" style="text-align: left"><mi>i</mi><mo>∈</mo><mi>B</mi></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>2</mn></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">otherwise</mtext></mtd></mtr></mtable></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">f(A, B)_{i} =
     \begin{cases}
       0 &amp; i \in A  \\
       1 &amp; i \in B \\
       2 &amp; \text{otherwise}
-    \end{cases}.\]</span> This mapping is a bijection, and hence we can
-count <span class="math inline">\(|(0, 1, 2)^n| = 3^n.\)</span></p></li>
-<li><p>We want to determine the number of ways to partition <span
-class="math inline">\(2n\)</span> distinct elements into <span
-class="math inline">\(n\)</span> unordered pairs.</p>
+    \end{cases}.</annotation></semantics></math> This mapping is a
+bijection, and hence we can count
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo stretchy="false" form="prefix">|</mo><mo>=</mo><msup><mn>3</mn><mi>n</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">|(0, 1, 2)^n| = 3^n.</annotation></semantics></math></p></li>
+<li><p>We want to determine the number of ways to partition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">2n</annotation></semantics></math>
+distinct elements into
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+unordered pairs.</p>
 <p>First, consider counting such a quantity where each pair is distinct.
-I.e., define buckets <span class="math inline">\(1, 2, \ldots,
-n\)</span> that can contain maximum <span
-class="math inline">\(2\)</span> elements. There are <span
-class="math display">\[\dfrac{(2n)!}{(2!)^{n}} =
-\dfrac{(2n)!}{2^n}\]</span> ways to perform this permutation, since each
-permutation of <span class="math inline">\(1,
-    \ldots, 2n\)</span> corresponds with <span
-class="math inline">\(2^n\)</span> selections of unordered pairs where
-pairs are distinct.</p>
-<p>Then, since pairs are indistinct, there are <span
-class="math inline">\(n!\)</span> cases with distinct pairs that
-correspond to a single case with indistinct pairs (partition). Thus, the
-total number of ways is <span class="math display">\[\dfrac{(2n)!}{n!
-2^n}.\]</span></p></li>
-<li><p>We want a combinatorial proof for <span class="math display">\[K
-:=\sum_{k =1 }^{n} k {n \choose k}^2 = n {2n - 1 \choose n -
-1}.\]</span> when <span class="math inline">\(n \geq 1.\)</span></p>
-<p>Consider <span class="math inline">\(n\)</span> elements from group
-A, and <span class="math inline">\(n - 1\)</span> elements from group B,
-with a leader from group B. Naively, we can do this by selecting the
-leader in <span class="math inline">\(n\)</span> ways, selecting the
-remaining <span class="math inline">\(n -1\)</span> elements in <span
-class="math inline">\({2n -1 \choose n - 1}\)</span> ways, yielding
-<span class="math display">\[K = n {2 n -1 \choose n- 1}.\]</span></p>
-<p>Alternatively, we can choose an arbitrary <span
-class="math inline">\(1 \leq k \leq n\)</span> elements from <span
-class="math inline">\(B,\)</span> and then choose <span
-class="math inline">\(n - k\)</span> elements to not be chosen from
-<span class="math inline">\(A,\)</span> and then choose which element is
-the leader from <span class="math inline">\(B\)</span> in <span
-class="math display">\[k {n \choose k}^2\]</span> ways. Summing over all
-possible <span class="math inline">\(k\)</span>, we therefore get <span
-class="math display">\[\sum_{k =1 }^{n} k {n \choose k}^2 = n {2n -1
-\choose n - 1}.\]</span></p></li>
+I.e., define buckets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">1, 2, \ldots, n</annotation></semantics></math>
+that can contain maximum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+elements. There are
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>!</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow><msup><mn>2</mn><mi>n</mi></msup></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\dfrac{(2n)!}{(2!)^{n}} = \dfrac{(2n)!}{2^n}</annotation></semantics></math>
+ways to perform this permutation, since each permutation of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">1,
+    \ldots, 2n</annotation></semantics></math> corresponds with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>n</mi></msup><annotation encoding="application/x-tex">2^n</annotation></semantics></math>
+selections of unordered pairs where pairs are distinct.</p>
+<p>Then, since pairs are indistinct, there are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">n!</annotation></semantics></math>
+cases with distinct pairs that correspond to a single case with
+indistinct pairs (partition). Thus, the total number of ways is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow><mrow><mi>n</mi><mi>!</mi><msup><mn>2</mn><mi>n</mi></msup></mrow></mfrac></mstyle><mi>.</mi></mrow><annotation encoding="application/x-tex">\dfrac{(2n)!}{n! 2^n}.</annotation></semantics></math></p></li>
+<li><p>We want a combinatorial proof for
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>:=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>k</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">K :=\sum_{k =1 }^{n} k {n \choose k}^2 = n {2n - 1 \choose n - 1}.</annotation></semantics></math>
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">n \geq 1.</annotation></semantics></math></p>
+<p>Consider
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+elements from group A, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n - 1</annotation></semantics></math>
+elements from group B, with a leader from group B. Naively, we can do
+this by selecting the leader in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+ways, selecting the remaining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n -1</annotation></semantics></math>
+elements in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">{2n -1 \choose n - 1}</annotation></semantics></math>
+ways, yielding
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">K = n {2 n -1 \choose n- 1}.</annotation></semantics></math></p>
+<p>Alternatively, we can choose an arbitrary
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">1 \leq k \leq n</annotation></semantics></math>
+elements from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">B,</annotation></semantics></math>
+and then choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">n - k</annotation></semantics></math>
+elements to not be chosen from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">A,</annotation></semantics></math>
+and then choose which element is the leader from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+in
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">k {n \choose k}^2</annotation></semantics></math>
+ways. Summing over all possible
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>,
+we therefore get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>k</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{k =1 }^{n} k {n \choose k}^2 = n {2n -1 \choose n - 1}.</annotation></semantics></math></p></li>
 </ol>
 <h2 id="blue-square">Blue Square</h2>
 <ol>
-<li><p>We want to find the probability that a permutation of <span
-class="math inline">\([n]\)</span> has exactly 2 cycles.</p>
-<p>Consider writing an arbitrary cyclic permutation of <span
-class="math inline">\([n]\)</span> with two cycles in cyclic notation,
-where the length of the first cycle is <span
-class="math inline">\(\leq\)</span> the length of the second cycle.</p>
-<p>For the following, assume <span class="math inline">\(n\)</span> is
-odd. Let <span class="math inline">\(r = (n - 1)/2.\)</span></p>
-<p>Then, if <span class="math inline">\(n\)</span> is odd every cycle
-can be written in <span class="math display">\[\sum_{k = 1}^{r}{n
-\choose k} (k-1)! (n- k -1)! = \sum_{k =1
-    }^{r} \dfrac{n!}{k (n - k)}\]</span> ways.</p>
-<p>There are <span class="math inline">\(n!\)</span> total permutations,
-meaning we have a probability <span class="math display">\[\sum_{k =
-1}^{r} \dfrac{1}{k(n-k)}\]</span> for a permutation to have exactly
-<span class="math inline">\(2\)</span> cycles.</p>
-<p>Since <span class="math display">\[\dfrac{1}{k(n-k)} =
-\dfrac{1}{n}\left(\dfrac{1}{k} + \dfrac{1}{n -k}\right),\]</span> we can
-write the above as <span class="math display">\[\begin{align*}
+<li><p>We want to find the probability that a permutation of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>n</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[n]</annotation></semantics></math>
+has exactly 2 cycles.</p>
+<p>Consider writing an arbitrary cyclic permutation of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>n</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[n]</annotation></semantics></math>
+with two cycles in cyclic notation, where the length of the first cycle
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≤</mo><annotation encoding="application/x-tex">\leq</annotation></semantics></math>
+the length of the second cycle.</p>
+<p>For the following, assume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+is odd. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">r = (n - 1)/2.</annotation></semantics></math></p>
+<p>Then, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+is odd every cycle can be written in
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>r</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>r</mi></munderover><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mi>!</mi></mrow><mrow><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\sum_{k = 1}^{r}{n \choose k} (k-1)! (n- k -1)! = \sum_{k =1
+    }^{r} \dfrac{n!}{k (n - k)}</annotation></semantics></math>
+ways.</p>
+<p>There are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">n!</annotation></semantics></math>
+total permutations, meaning we have a probability
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>r</mi></munderover><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\sum_{k = 1}^{r} \dfrac{1}{k(n-k)}</annotation></semantics></math>
+for a permutation to have exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+cycles.</p>
+<p>Since
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>n</mi></mfrac></mstyle><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>k</mi></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\dfrac{1}{k(n-k)} = \dfrac{1}{n}\left(\dfrac{1}{k} + \dfrac{1}{n -k}\right),</annotation></semantics></math>
+we can write the above as
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>n</mi></mfrac></mstyle><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>r</mi></munderover><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>k</mi></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>n</mi></mfrac></mstyle><mrow><mo stretchy="true" form="prefix">(</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>r</mi></munderover><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>k</mi></mfrac></mstyle><mo>+</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><munder><munder><mrow><mi>n</mi><mo>−</mo><mi>r</mi></mrow><mo accent="true">⏟</mo></munder><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow></munder></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>k</mi></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>n</mi></mfrac></mstyle><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>+</mo><mi>…</mi><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       \dfrac{1}{n}\sum_{k =1 }^{r}  \dfrac{1}{k} + \dfrac{1}{n - k} +
       \dfrac{1}{n} \left( \sum_{k = 1}^{r} \dfrac{1}{k}
         + \sum_{k = \underbrace{n -r }_{r + 1}}^{n -1} \dfrac{1}{ k}
       \right)
-      =  \dfrac{1}{n}\left(1 + \dfrac{1}{2} + \ldots +
-\dfrac{1}{n-1}\right)
+      =  \dfrac{1}{n}\left(1 + \dfrac{1}{2} + \ldots + \dfrac{1}{n-1}\right)
     
-\end{align*}\]</span></p>
-<p>In the case where <span class="math inline">\(n\)</span> is even, the
-<span class="math inline">\(k = n/2\)</span> case should not have a
-double count, meaning our sum is <span
-class="math display">\[\underbrace{\dfrac{1}{2}{n \choose n/2}(n/2 -
-1)!^2}_{=
+\end{align*}</annotation></semantics></math></p>
+<p>In the case where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+is even, the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>n</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">k = n/2</annotation></semantics></math>
+case should not have a double count, meaning our sum is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><munder><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mrow><mi>n</mi><mi>/</mi><mn>2</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msup><mi>!</mi><mn>2</mn></msup></mrow><mo accent="true">⏟</mo></munder><mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false" form="prefix">(</mo><mfrac><mrow><mi>n</mi><mi>!</mi></mrow><msup><mi>n</mi><mn>2</mn></msup></mfrac><mo stretchy="false" form="postfix">)</mo></mrow></munder><mo>+</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mi>/</mi><mn>2</mn><mo>−</mo><mn>1</mn></mrow></munderover><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mi>!</mi></mrow><mrow><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>n</mi></mfrac></mstyle><mo>⋅</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mi>!</mi></mrow><mrow><mn>2</mn><mi>n</mi></mrow></mfrac></mstyle><mo>+</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mi>/</mi><mn>2</mn><mo>−</mo><mn>1</mn></mrow></munderover><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mi>!</mi></mrow><mrow><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle><mi>.</mi></mrow><annotation encoding="application/x-tex">\underbrace{\dfrac{1}{2}{n \choose n/2}(n/2 - 1)!^2}_{=
     \frac{1}{2}(\frac{n!}{n^2})}   + \sum_{k = 1}^{n /2 - 1}
     \dfrac{n!}{k(n-k)} = \dfrac{1}{n} \cdot \dfrac{n!}{2n} + \sum_{k
-    =1 }^{n/2 - 1} \dfrac{n!}{k(n-k)}.\]</span> Hence, our probability
-(dividing by <span class="math inline">\(n!\)</span>) is <span
-class="math display">\[\dfrac{1}{n}\left(\dfrac{1}{2n}\right)
-+\dfrac{1}n{} \sum_{k =
+    =1 }^{n/2 - 1} \dfrac{n!}{k(n-k)}.</annotation></semantics></math>
+Hence, our probability (dividing by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">n!</annotation></semantics></math>)
+is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>n</mi></mfrac></mstyle><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mn>2</mn><mi>n</mi></mrow></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>n</mi></mfrac></mstyle><mrow></mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mi>/</mi><mn>2</mn><mo>−</mo><mn>1</mn></mrow></munderover><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>k</mi></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>n</mi></mfrac></mstyle><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo>+</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>k</mi></mfrac></mstyle><mo>,</mo></mrow><annotation encoding="application/x-tex">\dfrac{1}{n}\left(\dfrac{1}{2n}\right) +\dfrac{1}n{} \sum_{k =
     1}^{n/2 - 1} \dfrac{1}{k} + \dfrac{1}{n}\sum_{k = n /2  +
-    1}^{n-1} \dfrac{1}{k},\]</span> which is also <span
-class="math display">\[\dfrac{1}{n}\left(
+    1}^{n-1} \dfrac{1}{k},</annotation></semantics></math> which is also
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>n</mi></mfrac></mstyle><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>+</mo><mi>…</mi><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>n</mi></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\dfrac{1}{n}\left(
       1 + \dfrac{1}{2} + \ldots + \dfrac{1}{n}
-    \right)\]</span> as required.</p></li>
-<li><p>We prove that every permutation <span
-class="math inline">\(\sigma\)</span> of <span
-class="math inline">\([n]\)</span> can be written <span
-class="math inline">\(\sigma = \sigma_1 \sigma_2\)</span> where <span
-class="math inline">\(\sigma_1, \sigma_2\)</span> are involutions, and
-compositions are performed right to left.</p>
-<p>Consider the cycle notation of an arbitrary permutation <span
-class="math inline">\(\tau.\)</span> For <span
-class="math inline">\(\tau^2 = \mathds{1},\)</span> the element
-following <span class="math inline">\(a\)</span> in some cycle must be
-also followed by <span class="math inline">\(a\)</span> (up to some
-permutation), or <span class="math inline">\((a)\)</span> msut be in
-it’s own cycle. In other words, a permutation satisfies <span
-class="math inline">\(\tau^2 = \mathds 1\)</span> if and only if it has
-cycles of at most length <span class="math inline">\(2,\)</span> i.e
-composed of only disjoint swaps.</p>
+    \right)</annotation></semantics></math> as required.</p></li>
+<li><p>We prove that every permutation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>n</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[n]</annotation></semantics></math>
+can be written
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><msub><mi>σ</mi><mn>1</mn></msub><msub><mi>σ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\sigma = \sigma_1 \sigma_2</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>σ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\sigma_1, \sigma_2</annotation></semantics></math>
+are involutions, and compositions are performed right to left.</p>
+<p>Consider the cycle notation of an arbitrary permutation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\tau.</annotation></semantics></math>
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>τ</mi><mn>2</mn></msup><mo>=</mo><mn>𝟙</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\tau^2 = \mathbb{1},</annotation></semantics></math>
+the element following
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+in some cycle must be also followed by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+(up to some permutation), or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a)</annotation></semantics></math>
+msut be in it’s own cycle. In other words, a permutation satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>τ</mi><mn>2</mn></msup><mo>=</mo><mn>𝟙</mn></mrow><annotation encoding="application/x-tex">\tau^2 = \mathbb{1}</annotation></semantics></math>
+if and only if it has cycles of at most length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">2,</annotation></semantics></math>
+i.e composed of only disjoint swaps.</p>
 <p>First, we want to show that we can always write some arbitrary cycle
-as a product of two involutions. Consider an arbitrary cycle <span
-class="math display">\[\sigma = (a_1 \ a_2 \ \ldots \ a_k),\]</span> for
-some integer <span class="math inline">\(k.\)</span> Assume we have
-<span class="math inline">\(k \equiv 0 \pmod 2.\)</span> Then, a cycle
-<span class="math display">\[(a_1 \ a_2 \ \ldots \ a_k)\]</span> can be
-written as <span class="math inline">\(\alpha \beta,\)</span> where
-<span class="math display">\[\beta = (a_1 \ a_k) (a_2 \ a_{k -1 })
-\ldots (a_{k/2} a_{k/2 + 1})\]</span> and <span
-class="math display">\[\alpha = (a_k \ a_2) (a_{k - 1} a_3) \ldots
-(a_{k/2 + 2} \ a_{k/2}).\]</span> Similarly, if we have <span
-class="math inline">\(k \equiv 1 \pmod 2,\)</span> and <span
-class="math inline">\(k&#39; = (k -1)/2\)</span> then a cycle can be
-decomposed as <span class="math display">\[\beta = (a_1 \ a_k) (a_2 \
-a_{k-1}) \ldots (a_r \ a_{k + 1 - r}),,,,\]</span> and <span
-class="math display">\[\alpha = (a_k \ a_2) (a_{k-1} \ a_3) \ldots (a_{k
-+ 1- r} \ a_{r + 1}).\]</span></p>
-<p>In either case, both <span class="math inline">\(\alpha^2 = \mathds
-1\)</span> and <span class="math inline">\(\beta^2 =
-    \mathds 1,\)</span> meaning we can write an arbitrary cycle <span
-class="math inline">\(c = c_1 c_2\)</span> where <span
-class="math inline">\(c_1, c_2\)</span> involutions.</p>
-<p>Then, decompose <span class="math inline">\(\sigma\)</span> into a
-product of arbitrary (disjoint) cycles <span
-class="math inline">\(\sigma_j\)</span> (if cycles aren’t disjoint,
-combine them until they are). By the above, we can write <span
-class="math display">\[\sigma = \prod_{j} \alpha_j \beta_j.\]</span>
-Since <span class="math inline">\(\alpha_j, \beta_i\)</span> for <span
-class="math inline">\(j \neq i\)</span> are disjoint, they commute.
-Thus, by iteratively commuting <span
-class="math inline">\(\beta_i\)</span> all the way to the right for
-decreasing <span class="math inline">\(i,\)</span> we can write <span
-class="math display">\[\sigma = \underbrace{\prod_{j}
-\alpha_j}_{\sigma_1} \times
-    \underbrace{\prod_{j} \beta_j.}_{\sigma_2}\]</span> Since <span
-class="math inline">\(\beta_i, \beta_j\)</span> are disjoint for <span
-class="math inline">\(i \neq j,\)</span> and so are <span
-class="math inline">\(\alpha_i, \alpha_j,\)</span> <span
-class="math inline">\(\sigma\)</span> can be written as <span
-class="math inline">\(\sigma =
-    \sigma_1 \sigma_2\)</span> for involutions <span
-class="math inline">\(\sigma_1, \sigma_2.\)</span></p></li>
+as a product of two involutions. Consider an arbitrary cycle
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.222em"></mspace><msub><mi>a</mi><mn>2</mn></msub><mspace width="0.222em"></mspace><mi>…</mi><mspace width="0.222em"></mspace><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\sigma = (a_1 \ a_2 \ \ldots \ a_k),</annotation></semantics></math>
+for some integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">k.</annotation></semantics></math>
+Assume we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≡</mo><mn>0</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">k \equiv 0 \pmod 2.</annotation></semantics></math>
+Then, a cycle
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.222em"></mspace><msub><mi>a</mi><mn>2</mn></msub><mspace width="0.222em"></mspace><mi>…</mi><mspace width="0.222em"></mspace><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a_1 \ a_2 \ \ldots \ a_k)</annotation></semantics></math>
+can be written as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mi>β</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\alpha \beta,</annotation></semantics></math>
+where
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.222em"></mspace><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>2</mn></msub><mspace width="0.222em"></mspace><msub><mi>a</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>…</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mrow><mi>k</mi><mi>/</mi><mn>2</mn></mrow></msub><msub><mi>a</mi><mrow><mi>k</mi><mi>/</mi><mn>2</mn><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\beta = (a_1 \ a_k) (a_2 \ a_{k -1 }) \ldots (a_{k/2} a_{k/2 + 1})</annotation></semantics></math>
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>k</mi></msub><mspace width="0.222em"></mspace><msub><mi>a</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><msub><mi>a</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>…</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mrow><mi>k</mi><mi>/</mi><mn>2</mn><mo>+</mo><mn>2</mn></mrow></msub><mspace width="0.222em"></mspace><msub><mi>a</mi><mrow><mi>k</mi><mi>/</mi><mn>2</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha = (a_k \ a_2) (a_{k - 1} a_3) \ldots (a_{k/2 + 2} \ a_{k/2}).</annotation></semantics></math>
+Similarly, if we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≡</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">k \equiv 1 \pmod 2,</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>k</mi><mo>′</mo></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">k&#39; = (k -1)/2</annotation></semantics></math>
+then a cycle can be decomposed as
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><mspace width="0.222em"></mspace><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>2</mn></msub><mspace width="0.222em"></mspace><msub><mi>a</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>…</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>r</mi></msub><mspace width="0.222em"></mspace><msub><mi>a</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>r</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo>,</mo><mo>,</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\beta = (a_1 \ a_k) (a_2 \ a_{k-1}) \ldots (a_r \ a_{k + 1 - r}),,,,</annotation></semantics></math>
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>k</mi></msub><mspace width="0.222em"></mspace><msub><mi>a</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mspace width="0.222em"></mspace><msub><mi>a</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>…</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>r</mi></mrow></msub><mspace width="0.222em"></mspace><msub><mi>a</mi><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha = (a_k \ a_2) (a_{k-1} \ a_3) \ldots (a_{k + 1- r} \ a_{r + 1}).</annotation></semantics></math></p>
+<p>In either case, both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>α</mi><mn>2</mn></msup><mo>=</mo><mn>𝟙</mn></mrow><annotation encoding="application/x-tex">\alpha^2 = \mathbb{1}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>β</mi><mn>2</mn></msup><mo>=</mo><mn>𝟙</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\beta^2 =
+    \mathbb{1},</annotation></semantics></math> meaning we can write an
+arbitrary cycle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><msub><mi>c</mi><mn>1</mn></msub><msub><mi>c</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">c = c_1 c_2</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>,</mo><msub><mi>c</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">c_1, c_2</annotation></semantics></math>
+involutions.</p>
+<p>Then, decompose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>
+into a product of arbitrary (disjoint) cycles
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\sigma_j</annotation></semantics></math>
+(if cycles aren’t disjoint, combine them until they are). By the above,
+we can write
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><munder><mo>∏</mo><mi>j</mi></munder><msub><mi>α</mi><mi>j</mi></msub><msub><mi>β</mi><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\sigma = \prod_{j} \alpha_j \beta_j.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>j</mi></msub><mo>,</mo><msub><mi>β</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\alpha_j, \beta_i</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">j \neq i</annotation></semantics></math>
+are disjoint, they commute. Thus, by iteratively commuting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\beta_i</annotation></semantics></math>
+all the way to the right for decreasing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">i,</annotation></semantics></math>
+we can write
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><munder><munder><mrow><munder><mo>∏</mo><mi>j</mi></munder><msub><mi>α</mi><mi>j</mi></msub></mrow><mo accent="true">⏟</mo></munder><msub><mi>σ</mi><mn>1</mn></msub></munder><mo>×</mo><munder><munder><mrow><munder><mo>∏</mo><mi>j</mi></munder><msub><mi>β</mi><mi>j</mi></msub><mi>.</mi></mrow><mo accent="true">⏟</mo></munder><msub><mi>σ</mi><mn>2</mn></msub></munder></mrow><annotation encoding="application/x-tex">\sigma = \underbrace{\prod_{j} \alpha_j}_{\sigma_1} \times
+    \underbrace{\prod_{j} \beta_j.}_{\sigma_2}</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mi>i</mi></msub><mo>,</mo><msub><mi>β</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\beta_i, \beta_j</annotation></semantics></math>
+are disjoint for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>≠</mo><mi>j</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">i \neq j,</annotation></semantics></math>
+and so are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>i</mi></msub><mo>,</mo><msub><mi>α</mi><mi>j</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">\alpha_i, \alpha_j,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>
+can be written as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><msub><mi>σ</mi><mn>1</mn></msub><msub><mi>σ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\sigma =
+    \sigma_1 \sigma_2</annotation></semantics></math> for involutions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>σ</mi><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\sigma_1, \sigma_2.</annotation></semantics></math></p></li>
 </ol>
 <h2 id="black-diamond">Black Diamond</h2>
 <ol>
-<li><p>We want to count the number of minimal selfish subsets of <span
-class="math inline">\([n].\)</span></p>
-<p>Consider any minimal selfish subset <span class="math inline">\(A
-\subseteq [n]\)</span> with <span class="math inline">\(|A| =
-    k.\)</span> Then, <span class="math inline">\(k \in A\)</span> since
-<span class="math inline">\(A\)</span> is selfish. Now, for the sake of
-contradiction assume <span class="math inline">\(r \in A\)</span> for
-<span class="math inline">\(1 \leq r &lt; k.\)</span> Then, we can
-construct a subset <span class="math inline">\(A&#39; \subseteq
-A\)</span> with <span class="math inline">\(r \in A,\)</span> and <span
-class="math inline">\(r - 1 &lt;
-    k - 1\)</span> other arbitrary elements from <span
-class="math inline">\(A\)</span> in <span
-class="math inline">\(A&#39;,\)</span> meaning <span
-class="math inline">\(A&#39;\)</span> is also selfish, and hence <span
-class="math inline">\(A\)</span> cannot be minimal selfish. Thus, for
-minimal selfish <span class="math inline">\(A \subseteq [n],\)</span> we
-must have <span class="math inline">\(a \geq |A|\)</span> for all <span
-class="math inline">\(a \in A.\)</span></p>
-<p>Alternatively, consider any subset <span class="math inline">\(A
-\subseteq [n]\)</span> with <span class="math inline">\(|A| =
-    k,\)</span> <span class="math inline">\(k \in A,\)</span> and <span
-class="math inline">\(r \geq k\)</span> for all <span
-class="math inline">\(r \in A.\)</span> Then, any proper subset <span
-class="math inline">\(A&#39; \subset A\)</span> has cardinality <span
-class="math inline">\(|A&#39;| &lt; k,\)</span> meaning no element <span
-class="math inline">\(r \in A&#39;\)</span> can have <span
-class="math inline">\(r = |A&#39;|,\)</span> since <span
-class="math inline">\(r \geq k &gt; |A&#39;|,\)</span> and thus <span
-class="math inline">\(A\)</span> is minimal selfish.</p>
-<p>Hence, a set <span class="math inline">\(A \subseteq [n]\)</span> is
-minimal and selfish if and only if for all <span class="math inline">\(r
-\in A,\)</span> <span class="math inline">\(r \geq |A|,\)</span> and
-<span class="math inline">\(|A| \in A.\)</span> Then, we can count this
-quantity by enumerating over <span class="math inline">\(|A|\)</span>:
-<span class="math display">\[\begin{align*}
+<li><p>We want to count the number of minimal selfish subsets of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>n</mi><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">[n].</annotation></semantics></math></p>
+<p>Consider any minimal selfish subset
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>⊆</mo><mo stretchy="false" form="prefix">[</mo><mi>n</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">A \subseteq [n]</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>A</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>k</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">|A| =
+    k.</annotation></semantics></math> Then,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>∈</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">k \in A</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+is selfish. Now, for the sake of contradiction assume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>∈</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">r \in A</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>r</mi><mo>&lt;</mo><mi>k</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">1 \leq r &lt; k.</annotation></semantics></math>
+Then, we can construct a subset
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mo>′</mo></msup><mo>⊆</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">A&#39; \subseteq A</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>∈</mo><mi>A</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">r \in A,</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>−</mo><mn>1</mn><mo>&lt;</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r - 1 &lt;
+    k - 1</annotation></semantics></math> other arbitrary elements from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mo>′</mo></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">A&#39;,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mo>′</mo></msup><annotation encoding="application/x-tex">A&#39;</annotation></semantics></math>
+is also selfish, and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+cannot be minimal selfish. Thus, for minimal selfish
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>⊆</mo><mo stretchy="false" form="prefix">[</mo><mi>n</mi><mo stretchy="false" form="postfix">]</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">A \subseteq [n],</annotation></semantics></math>
+we must have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≥</mo><mo stretchy="false" form="prefix">|</mo><mi>A</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">a \geq |A|</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><mi>A</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">a \in A.</annotation></semantics></math></p>
+<p>Alternatively, consider any subset
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>⊆</mo><mo stretchy="false" form="prefix">[</mo><mi>n</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">A \subseteq [n]</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>A</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>k</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">|A| =
+    k,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>∈</mo><mi>A</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">k \in A,</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">r \geq k</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>∈</mo><mi>A</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">r \in A.</annotation></semantics></math>
+Then, any proper subset
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mo>′</mo></msup><mo>⊂</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">A&#39; \subset A</annotation></semantics></math>
+has cardinality
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msup><mi>A</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mi>k</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">|A&#39;| &lt; k,</annotation></semantics></math>
+meaning no element
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>∈</mo><msup><mi>A</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">r \in A&#39;</annotation></semantics></math>
+can have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msup><mi>A</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">|</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">r = |A&#39;|,</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mi>k</mi><mo>&gt;</mo><mo stretchy="false" form="prefix">|</mo><msup><mi>A</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">|</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">r \geq k &gt; |A&#39;|,</annotation></semantics></math>
+and thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+is minimal selfish.</p>
+<p>Hence, a set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>⊆</mo><mo stretchy="false" form="prefix">[</mo><mi>n</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">A \subseteq [n]</annotation></semantics></math>
+is minimal and selfish if and only if for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>∈</mo><mi>A</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">r \in A,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mo stretchy="false" form="prefix">|</mo><mi>A</mi><mo stretchy="false" form="prefix">|</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">r \geq |A|,</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>A</mi><mo stretchy="false" form="prefix">|</mo><mo>∈</mo><mi>A</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">|A| \in A.</annotation></semantics></math>
+Then, we can count this quantity by enumerating over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>A</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|A|</annotation></semantics></math>:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><munder><munder><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo accent="true">⏟</mo></munder><mrow><mrow><mtext mathvariant="normal">ways
+ to choose </mtext><mspace width="0.333em"></mspace></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> other elements </mtext><mspace width="0.333em"></mspace></mrow><mrow><mo>&gt;</mo><mi>k</mi></mrow></mrow></munder><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       \sum_{k = 1}^{n} \underbrace{{n - k \choose k - 1}}_\text{ways
       to choose $k - 1$ other elements $&gt; k$},
     
-\end{align*}\]</span> as required.</p></li>
+\end{align*}</annotation></semantics></math> as required.</p></li>
 </ol>
 <h2 id="reflection">Reflection</h2>
 <p>Initially, for Blue Square (7), didn’t consider the double-counting

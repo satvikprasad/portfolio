@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>MATH 4802: Homework 10</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -129,238 +132,362 @@
 			<p class="work-meta">Converted from math4802/HW10.tex @ 9372607</p>
 <h2 id="green-circle">Green Circle</h2>
 <ol>
-<li><p>We want to find a formula for <span
-class="math display">\[\sum_{S \subseteq \{1, \ldots, n\}, S \neq
-\emptyset} \prod_{s
-    \in S} \dfrac{1}{s}.\]</span></p>
-<p>In the expansion of <span class="math display">\[\prod_{s =
-1}^{n}\left(1 + \dfrac{1}{s}\right),\]</span> every term chooses a
-subset <span class="math inline">\(S \subseteq \{1, \ldots, n\}\)</span>
+<li><p>We want to find a formula for
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>S</mi><mo>⊆</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mi>S</mi><mo>≠</mo><mi>∅</mi></mrow></munder><munder><mo>∏</mo><mrow><mi>s</mi><mo>∈</mo><mi>S</mi></mrow></munder><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>s</mi></mfrac></mstyle><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{S \subseteq \{1, \ldots, n\}, S \neq \emptyset} \prod_{s
+    \in S} \dfrac{1}{s}.</annotation></semantics></math></p>
+<p>In the expansion of
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∏</mo><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>s</mi></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\prod_{s = 1}^{n}\left(1 + \dfrac{1}{s}\right),</annotation></semantics></math>
+every term chooses a subset
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>⊆</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S \subseteq \{1, \ldots, n\}</annotation></semantics></math>
 to take the reciprocal terms, and then multiplies with the remaining 1s.
-If we take the empty subset, we get <span
-class="math inline">\(1.\)</span> Therefore, we know <span
-class="math display">\[\begin{align*}
+If we take the empty subset, we get
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">1.</annotation></semantics></math>
+Therefore, we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><munder><mo>∑</mo><mrow><mi>S</mi><mo>⊆</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mi>S</mi><mo>≠</mo><mi>∅</mi></mrow></munder><munder><mo>∏</mo><mrow><mi>s</mi><mo>∈</mo><mi>S</mi></mrow></munder><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>s</mi></mfrac></mstyle></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∏</mo><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>s</mi></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∏</mo><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mstyle displaystyle="true"><mfrac><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow><mi>s</mi></mfrac></mstyle><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mn>1</mn></mfrac></mstyle><mo>−</mo><mn>1</mn><mo>=</mo><mi>n</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       \sum_{S \subseteq \{1, \ldots, n\}, S \neq \emptyset} \prod_{s
       \in S} \dfrac{1}{s} &amp;=
       \prod_{s = 1}^{n}\left(1 + \dfrac{1}{s}\right) - 1 \\
       &amp;= \prod_{s = 1}^{n} \dfrac{s + 1}{s} - 1 \\
       &amp;= \dfrac{n + 1}{1} -1 = n
     
-\end{align*}\]</span> as required. 0◻</p></li>
-<li><p>By the division algorithm, we have <span
-class="math inline">\(x^{2026} + x^{2025} +
-    1 = q(x)(x^2 - 1) + r(x)\)</span> for some polynomial <span
-class="math inline">\(r \in \mathbb
-    C[x]\)</span> with degree <span class="math inline">\(1.\)</span>
-Plugging in <span class="math inline">\(x = 1,\)</span> we get <span
-class="math display">\[3 = r(1).\]</span></p>
-<p>Similarly, plugging in <span class="math inline">\(x = -1,\)</span>
-we get <span class="math display">\[1 = r(-1).\]</span></p>
-<p>Since all degree one polynomials over <span
-class="math inline">\(\mathbb C\)</span> can be written in the form
-<span class="math inline">\(ax + b\)</span> for some <span
-class="math inline">\(a, b \in \mathbb C,\)</span> we conclude that
-<span class="math display">\[a = 1, \ b = 2,\]</span> meaning <span
-class="math inline">\(r(x) = x + 2\)</span> is the remainder.
-0◻</p></li>
-<li><p>Assume we have some non-constant polynomial <span
-class="math inline">\(p \in
-    \mathbb Z[x]\)</span> that takes a positive prime value at every
-positive integer, i.e for all <span class="math inline">\(x \in \mathbb
-Z\)</span> with <span class="math inline">\(x &gt; 0,\)</span> <span
-class="math inline">\(p(x)\)</span> is prime.</p>
-<p>Then, for some positive integer <span
-class="math inline">\(k\)</span> we have <span
-class="math inline">\(p(k) = q,\)</span> for a prime <span
-class="math inline">\(q &gt; 0.\)</span> Consider <span
-class="math inline">\(p(k + mq),\)</span> for some <span
-class="math inline">\(m \in \mathbb Z,\)</span> <span
-class="math inline">\(m \geq 0\)</span> <span class="math display">\[p(k
-+ mq ) = \sum_{r = 0 } ^{\deg p} p_r (k + mq)^{r}.\]</span></p>
-<p>Taking this modulo <span class="math inline">\(q,\)</span> we get
-<span class="math display">\[p(k + mq ) \equiv \sum_{r = 0}^{\deg p}
-p_rk^r \equiv p(k) \equiv
-    0  \pmod{q},\]</span> meaning <span class="math inline">\(q \mid p(k
-+ mq).\)</span> Since <span class="math inline">\(k + mq\)</span> is a
-positive integer, we need <span class="math inline">\(p(k + mq ) =
-q\)</span> for all <span class="math inline">\(k + mq,\)</span> since
-<span class="math inline">\(q\)</span> is the only prime number that is
-divided by <span class="math inline">\(q.\)</span></p>
-<p>Therefore, the polynomial <span class="math inline">\(p(x) -
-q\)</span> of degree <span class="math inline">\(\deg p\)</span> must
-have infinite roots, which is a contradiction. I.e., no such polynomial
-<span class="math inline">\(p\)</span> can exist, as required.
-0◻</p></li>
+\end{align*}</annotation></semantics></math> as required. 0◻</p></li>
+<li><p>By the division algorithm, we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2026</mn></msup><mo>+</mo><msup><mi>x</mi><mn>2025</mn></msup><mo>+</mo><mn>1</mn><mo>=</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x^{2026} + x^{2025} +
+    1 = q(x)(x^2 - 1) + r(x)</annotation></semantics></math> for some
+polynomial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>∈</mo><mi>ℂ</mi><mo stretchy="false" form="prefix">[</mo><mi>x</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">r \in \mathbb
+    C[x]</annotation></semantics></math> with degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">1.</annotation></semantics></math>
+Plugging in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">x = 1,</annotation></semantics></math>
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>=</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">3 = r(1).</annotation></semantics></math></p>
+<p>Similarly, plugging in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">x = -1,</annotation></semantics></math>
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>=</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">1 = r(-1).</annotation></semantics></math></p>
+<p>Since all degree one polynomials over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℂ</mi><annotation encoding="application/x-tex">\mathbb C</annotation></semantics></math>
+can be written in the form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">ax + b</annotation></semantics></math>
+for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>∈</mo><mi>ℂ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">a, b \in \mathbb C,</annotation></semantics></math>
+we conclude that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>b</mi><mo>=</mo><mn>2</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">a = 1, \ b = 2,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>x</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r(x) = x + 2</annotation></semantics></math>
+is the remainder. 0◻</p></li>
+<li><p>Assume we have some non-constant polynomial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∈</mo><mi>ℤ</mi><mo stretchy="false" form="prefix">[</mo><mi>x</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">p \in
+    \mathbb Z[x]</annotation></semantics></math> that takes a positive
+prime value at every positive integer, i.e for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>ℤ</mi></mrow><annotation encoding="application/x-tex">x \in \mathbb Z</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">x &gt; 0,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(x)</annotation></semantics></math>
+is prime.</p>
+<p>Then, for some positive integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>q</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">p(k) = q,</annotation></semantics></math>
+for a prime
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">q &gt; 0.</annotation></semantics></math>
+Consider
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mi>m</mi><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">p(k + mq),</annotation></semantics></math>
+for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>∈</mo><mi>ℤ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">m \in \mathbb Z,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m \geq 0</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mi>m</mi><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow><mrow><mrow><mi mathvariant="normal">deg</mi><mo>&#8289;</mo></mrow><mi>p</mi></mrow></munderover><msub><mi>p</mi><mi>r</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mi>m</mi><mi>q</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>r</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">p(k + mq ) = \sum_{r = 0 } ^{\deg p} p_r (k + mq)^{r}.</annotation></semantics></math></p>
+<p>Taking this modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">q,</annotation></semantics></math>
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mi>m</mi><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>≡</mo><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow><mrow><mrow><mi mathvariant="normal">deg</mi><mo>&#8289;</mo></mrow><mi>p</mi></mrow></munderover><msub><mi>p</mi><mi>r</mi></msub><msup><mi>k</mi><mi>r</mi></msup><mo>≡</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>≡</mo><mn>0</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">p(k + mq ) \equiv \sum_{r = 0}^{\deg p} p_rk^r \equiv p(k) \equiv
+    0  \pmod{q},</annotation></semantics></math> meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>∣</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mi>m</mi><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">q \mid p(k + mq).</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mi>m</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">k + mq</annotation></semantics></math>
+is a positive integer, we need
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mi>m</mi><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p(k + mq ) = q</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mi>m</mi><mi>q</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">k + mq,</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+is the only prime number that is divided by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">q.</annotation></semantics></math></p>
+<p>Therefore, the polynomial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p(x) - q</annotation></semantics></math>
+of degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">deg</mi><mo>&#8289;</mo></mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">\deg p</annotation></semantics></math>
+must have infinite roots, which is a contradiction. I.e., no such
+polynomial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+can exist, as required. 0◻</p></li>
 </ol>
 <h2 id="blue-square">Blue Square</h2>
 <ol>
-<li><p>We want to prove that for all <span class="math inline">\(f \in
-\mathbb R[x]\)</span> of degree <span class="math inline">\(n,\)</span>
-we can construct such a <span class="math inline">\(g.\)</span> Apply
-the divisibility algorithm to each term of <span
-class="math inline">\(g\)</span> separately. For any integer <span
-class="math inline">\(k,\)</span> there exist polynomials <span
-class="math inline">\(q\)</span> and <span
-class="math inline">\(r\)</span> such that <span
-class="math display">\[a_kx^{2^k} = f(x) q_k(x) + r_k(x),\]</span> where
-<span class="math inline">\(\deg r_k &lt; n,\)</span> or <span
-class="math inline">\(r_k = 0.\)</span> Then, we have <span
-class="math display">\[g(x) = f(x) \sum_{k = 0}^{n} q_k(x) + \sum_{k =
-0}^{n}r_k(x).\]</span></p>
-<p>For <span class="math inline">\(f \mid g,\)</span> we need <span
-class="math display">\[\sum_{k = 0}^{n} r_k(x) = 0.\]</span></p>
-<p>Define the map <span class="math inline">\(T_k: \mathbb R  \to \{p :
-p \in \mathbb R[x],
-    \ \deg p &lt; n\}\)</span> such that <span
-class="math display">\[T(a) = r,\]</span> where <span
-class="math inline">\(r\)</span> is the unique polynomial with <span
-class="math inline">\(a x^{2^k} = f(x) q(x) +
-    r(x)\)</span> (by the divisibility algorithm). We prove that <span
-class="math inline">\(T\)</span> is linear.</p>
-<p>We know that <span class="math inline">\(ax^{2^k} = f(x) q_1(x) +
-T(a),\)</span> and <span class="math inline">\(bx^{2^k} =
-    f(x) q_2(x) + T(b),\)</span> meaning <span
-class="math display">\[(a+b)x^{2^k} = f(x)(q_1 + q_2)(x) + T(a) +
-T(b),\]</span> and hence by definition, <span class="math inline">\(T(a)
-+ T(b) = T(a + b).\)</span> Similarly, <span
-class="math display">\[\lambda ax^{2^k} = f(x) (\lambda q_1)(x) +
-\lambda T(a),\]</span> meaning <span class="math inline">\(T(\lambda a)
-= \lambda T(a).\)</span> Therefore, <span
-class="math inline">\(T\)</span> is a linear map from <span
-class="math inline">\(\mathbb R\)</span> to the set of degree <span
-class="math inline">\(n - 1\)</span> polynomials over <span
-class="math inline">\(\mathbb R.\)</span></p>
-<p>Additionally, we know <span class="math display">\[\sum_{k = 0}^{n}
-r_k(x) = \sum_{k = 0}^{n}T_k(a_k)(x).\]</span></p>
-<p>Define the map <span class="math inline">\(T \in \mathcal L(\mathbb
-R^{n + 1}, \mathbb
-    R[x])\)</span> such that <span class="math display">\[T(a_0,a_1,
-\ldots, a_{n}) = \sum_{k = 0}^{n} T_k(a_k).\]</span></p>
-<p>We know the dimension <span class="math inline">\(\dim
-\mathop{\mathrm{range}}T \leq n\)</span> since every single output is a
-degree <span class="math inline">\(n\)</span> polynomial in <span
-class="math inline">\(\mathbb R[x].\)</span> Thus, by rank-nullity <span
-class="math inline">\(\operatorname{null}T \geq 1,\)</span> meaning
-there is some non-zero <span class="math inline">\((a_0, \ldots,
-a_n)\)</span> that <span class="math inline">\(T\)</span> sends to
-zero.</p>
-<p>Therefore, there exist non-trivial <span class="math inline">\(a_0,
-\ldots,a_n\)</span> such that <span class="math display">\[\sum_{k =
-0}^{n}r_k(x) = T(a_0, \ldots, a_n)(x) = 0(x) = 0,\]</span> and hence we
-can pick such a <span class="math inline">\(g\)</span> with <span
-class="math inline">\(f \mid g\)</span> as required. 0◻</p></li>
-<li><p>We want to determine all polynomials <span
-class="math inline">\(P \in \mathbb C[x]\)</span> satisfying <span
-class="math inline">\(P(x^2) = P(x)^2.\)</span> Then, since <span
-class="math inline">\(P(x^2)\)</span> and <span
-class="math inline">\(P(x)^2\)</span> are identical, they have the same
-roots <span class="math inline">\(\{\alpha_k\}_{k =
-    1}^{2m}\)</span> where <span class="math inline">\(m = \deg
-P.\)</span></p>
-<p>Let the roots of <span class="math inline">\(P\)</span> be <span
-class="math inline">\(\{\beta_k\}_{k = 1}^{m},\)</span> meaning we can
-write <span class="math inline">\(P\)</span> as <span
-class="math display">\[P(x) = c \prod_{k = 1}^{m} (x - \beta_k), \ c \in
-\mathbb C.\]</span> Therefore, <span class="math display">\[P(x^2) = c
-\prod_{k = 1}^{m} (x^2 - \beta_k) = c^2 \prod_{k =
-    1}^{m}(x - \beta_k)^2.\]</span> Comparing coefficients of <span
-class="math inline">\(x^{2m}\)</span> implies either <span
-class="math inline">\(c = 0\)</span>, in which case <span
-class="math inline">\(P = 0,\)</span> or <span class="math inline">\(c =
-1,\)</span> in which case we have <span class="math display">\[\prod_{k
-= 1}^{m}\left(x - \sqrt{\beta_k})(x + \sqrt{\beta
-    _k}\right) = \prod_{k = 1}^{m} (x - \beta_k)^2\]</span> for all
-<span class="math inline">\(x \in \mathbb C.\)</span> Clearly, if <span
-class="math inline">\(\beta_k\)</span> is a root of the RHS, then <span
-class="math inline">\(\sqrt{\beta_k}\)</span> is a root of the LHS, and
-thus a root of the RHS. We can continue this process indefinitely, and
-thus to guarantee that this finite degree polynomial has finite roots we
-need the set <span class="math display">\[B = \{\beta^{1/2^k}\}_{k =
-0}^{\infty}\]</span> to have finite elements.</p>
-<p>Parameterize an arbitrary root of <span
-class="math inline">\(P\)</span> as <span class="math inline">\(\beta =
-r e^{i
-    \theta},\)</span> where <span class="math inline">\(r \geq
-0,\)</span> and <span class="math inline">\(\theta \in (-\pi,
-\pi].\)</span> Then, <span class="math inline">\(\sqrt \beta = \sqrt{r}
-e^{i \theta/2 }.\)</span> If <span class="math inline">\(0 &lt; r &lt;
-1,\)</span> then <span class="math inline">\(\sqrt{r} &gt; r,\)</span>
-meaning no two elements in <span class="math inline">\(B\)</span> will
-be the same (monovariant), and <span class="math inline">\(B\)</span>
-will be infinite. Similarly, if <span class="math inline">\(r &gt;
-1,\)</span> then <span class="math inline">\(\sqrt r &lt; r,\)</span>
+<li><p>We want to prove that for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>∈</mo><mi>ℝ</mi><mo stretchy="false" form="prefix">[</mo><mi>x</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">f \in \mathbb R[x]</annotation></semantics></math>
+of degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">n,</annotation></semantics></math>
+we can construct such a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">g.</annotation></semantics></math>
+Apply the divisibility algorithm to each term of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+separately. For any integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">k,</annotation></semantics></math>
+there exist polynomials
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>k</mi></msub><msup><mi>x</mi><msup><mn>2</mn><mi>k</mi></msup></msup><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>q</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>r</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">a_kx^{2^k} = f(x) q_k(x) + r_k(x),</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">deg</mi><mo>&#8289;</mo></mrow><msub><mi>r</mi><mi>k</mi></msub><mo>&lt;</mo><mi>n</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\deg r_k &lt; n,</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>k</mi></msub><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">r_k = 0.</annotation></semantics></math>
+Then, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><msub><mi>q</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><msub><mi>r</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">g(x) = f(x) \sum_{k = 0}^{n} q_k(x) + \sum_{k = 0}^{n}r_k(x).</annotation></semantics></math></p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>∣</mo><mi>g</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">f \mid g,</annotation></semantics></math>
+we need
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><msub><mi>r</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{k = 0}^{n} r_k(x) = 0.</annotation></semantics></math></p>
+<p>Define the map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>k</mi></msub><mo>:</mo><mi>ℝ</mi><mo>→</mo><mo stretchy="false" form="prefix">{</mo><mi>p</mi><mo>:</mo><mi>p</mi><mo>∈</mo><mi>ℝ</mi><mo stretchy="false" form="prefix">[</mo><mi>x</mi><mo stretchy="false" form="postfix">]</mo><mo>,</mo><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">deg</mi><mo>&#8289;</mo></mrow><mi>p</mi><mo>&lt;</mo><mi>n</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">T_k: \mathbb R  \to \{p : p \in \mathbb R[x],
+    \ \deg p &lt; n\}</annotation></semantics></math> such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>r</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">T(a) = r,</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+is the unique polynomial with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><msup><mi>x</mi><msup><mn>2</mn><mi>k</mi></msup></msup><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">a x^{2^k} = f(x) q(x) +
+    r(x)</annotation></semantics></math> (by the divisibility
+algorithm). We prove that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+is linear.</p>
+<p>We know that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><msup><mi>x</mi><msup><mn>2</mn><mi>k</mi></msup></msup><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>q</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">ax^{2^k} = f(x) q_1(x) + T(a),</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><msup><mi>x</mi><msup><mn>2</mn><mi>k</mi></msup></msup><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>q</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">bx^{2^k} =
+    f(x) q_2(x) + T(b),</annotation></semantics></math> meaning
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>x</mi><msup><mn>2</mn><mi>k</mi></msup></msup><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo><msub><mi>q</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">(a+b)x^{2^k} = f(x)(q_1 + q_2)(x) + T(a) + T(b),</annotation></semantics></math>
+and hence by definition,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">T(a) + T(b) = T(a + b).</annotation></semantics></math>
+Similarly,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>a</mi><msup><mi>x</mi><msup><mn>2</mn><mi>k</mi></msup></msup><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><msub><mi>q</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>λ</mi><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\lambda ax^{2^k} = f(x) (\lambda q_1)(x) + \lambda T(a),</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>λ</mi><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">T(\lambda a) = \lambda T(a).</annotation></semantics></math>
+Therefore,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+is a linear map from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℝ</mi><annotation encoding="application/x-tex">\mathbb R</annotation></semantics></math>
+to the set of degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n - 1</annotation></semantics></math>
+polynomials over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℝ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb R.</annotation></semantics></math></p>
+<p>Additionally, we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><msub><mi>r</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><msub><mi>T</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{k = 0}^{n} r_k(x) = \sum_{k = 0}^{n}T_k(a_k)(x).</annotation></semantics></math></p>
+<p>Define the map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∈</mo><mi>ℒ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>ℝ</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>,</mo><mi>ℝ</mi><mo stretchy="false" form="prefix">[</mo><mi>x</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T \in \mathcal L(\mathbb R^{n + 1}, \mathbb
+    R[x])</annotation></semantics></math> such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>0</mn></msub><mo>,</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><msub><mi>T</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">T(a_0,a_1, \ldots, a_{n}) = \sum_{k = 0}^{n} T_k(a_k).</annotation></semantics></math></p>
+<p>We know the dimension
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">range</mi><mo>&#8289;</mo></mrow><mi>T</mi><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">\dim \mathop{\mathrm{range}}T \leq n</annotation></semantics></math>
+since every single output is a degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+polynomial in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℝ</mi><mo stretchy="false" form="prefix">[</mo><mi>x</mi><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb R[x].</annotation></semantics></math>
+Thus, by rank-nullity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>T</mi><mo>≥</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\operatorname{null}T \geq 1,</annotation></semantics></math>
+meaning there is some non-zero
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a_0, \ldots, a_n)</annotation></semantics></math>
+that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+sends to zero.</p>
+<p>Therefore, there exist non-trivial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">a_0, \ldots,a_n</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><msub><mi>r</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\sum_{k = 0}^{n}r_k(x) = T(a_0, \ldots, a_n)(x) = 0(x) = 0,</annotation></semantics></math>
+and hence we can pick such a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>∣</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">f \mid g</annotation></semantics></math>
+as required. 0◻</p></li>
+<li><p>We want to determine all polynomials
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∈</mo><mi>ℂ</mi><mo stretchy="false" form="prefix">[</mo><mi>x</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">P \in \mathbb C[x]</annotation></semantics></math>
+satisfying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">P(x^2) = P(x)^2.</annotation></semantics></math>
+Then, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(x^2)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">P(x)^2</annotation></semantics></math>
+are identical, they have the same roots
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>α</mi><mi>k</mi></msub><msubsup><mo stretchy="false" form="postfix">}</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mn>2</mn><mi>m</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">\{\alpha_k\}_{k =
+    1}^{2m}</annotation></semantics></math> where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mrow><mi mathvariant="normal">deg</mi><mo>&#8289;</mo></mrow><mi>P</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">m = \deg P.</annotation></semantics></math></p>
+<p>Let the roots of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>β</mi><mi>k</mi></msub><msubsup><mo stretchy="false" form="postfix">}</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></msubsup><mo>,</mo></mrow><annotation encoding="application/x-tex">\{\beta_k\}_{k = 1}^{m},</annotation></semantics></math>
+meaning we can write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+as
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>c</mi><munderover><mo>∏</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>β</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="0.222em"></mspace><mi>c</mi><mo>∈</mo><mi>ℂ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">P(x) = c \prod_{k = 1}^{m} (x - \beta_k), \ c \in \mathbb C.</annotation></semantics></math>
+Therefore,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>c</mi><munderover><mo>∏</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msub><mi>β</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup><munderover><mo>∏</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>β</mi><mi>k</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">P(x^2) = c \prod_{k = 1}^{m} (x^2 - \beta_k) = c^2 \prod_{k =
+    1}^{m}(x - \beta_k)^2.</annotation></semantics></math> Comparing
+coefficients of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mrow><mn>2</mn><mi>m</mi></mrow></msup><annotation encoding="application/x-tex">x^{2m}</annotation></semantics></math>
+implies either
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c = 0</annotation></semantics></math>,
+in which case
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">P = 0,</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">c = 1,</annotation></semantics></math>
+in which case we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∏</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><msqrt><msub><mi>β</mi><mi>k</mi></msub></msqrt><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><msqrt><msub><mi>β</mi><mi>k</mi></msub></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∏</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>β</mi><mi>k</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\prod_{k = 1}^{m}\left(x - \sqrt{\beta_k})(x + \sqrt{\beta
+    _k}\right) = \prod_{k = 1}^{m} (x - \beta_k)^2</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>ℂ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">x \in \mathbb C.</annotation></semantics></math>
+Clearly, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\beta_k</annotation></semantics></math>
+is a root of the RHS, then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><msub><mi>β</mi><mi>k</mi></msub></msqrt><annotation encoding="application/x-tex">\sqrt{\beta_k}</annotation></semantics></math>
+is a root of the LHS, and thus a root of the RHS. We can continue this
+process indefinitely, and thus to guarantee that this finite degree
+polynomial has finite roots we need the set
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><msup><mi>β</mi><mrow><mn>1</mn><mi>/</mi><msup><mn>2</mn><mi>k</mi></msup></mrow></msup><msubsup><mo stretchy="false" form="postfix">}</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>∞</mi></msubsup></mrow><annotation encoding="application/x-tex">B = \{\beta^{1/2^k}\}_{k = 0}^{\infty}</annotation></semantics></math>
+to have finite elements.</p>
+<p>Parameterize an arbitrary root of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mi>r</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\beta = r e^{i
+    \theta},</annotation></semantics></math> where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">r \geq 0,</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>∈</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>π</mi><mo>,</mo><mi>π</mi><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\theta \in (-\pi, \pi].</annotation></semantics></math>
+Then,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>β</mi></msqrt><mo>=</mo><msqrt><mi>r</mi></msqrt><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi><mi>/</mi><mn>2</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\sqrt \beta = \sqrt{r} e^{i \theta/2 }.</annotation></semantics></math>
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>r</mi><mo>&lt;</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">0 &lt; r &lt; 1,</annotation></semantics></math>
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>r</mi></msqrt><mo>&gt;</mo><mi>r</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\sqrt{r} &gt; r,</annotation></semantics></math>
+meaning no two elements in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+will be the same (monovariant), and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+will be infinite. Similarly, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">r &gt; 1,</annotation></semantics></math>
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>r</mi></msqrt><mo>&lt;</mo><mi>r</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\sqrt r &lt; r,</annotation></semantics></math>
 and the same contradiction holds.</p>
-<p>Thus, we can parameterize any root <span
-class="math inline">\(\beta\)</span> as <span class="math inline">\(e^{i
-\theta}.\)</span> If <span class="math inline">\(\pi \geq \theta&gt;
-0,\)</span> then <span class="math inline">\(0 &lt; \theta/2 &lt;
-\theta   \leq \pi,\)</span> and by a similar argument <span
-class="math inline">\(B\)</span> is infinite. Conversely, if <span
-class="math inline">\(-\pi &lt;
-    \theta &lt; 0,\)</span> then <span class="math inline">\(0 &gt;
-\theta / 2 &gt; \theta &gt; -\pi,\)</span> and <span
-class="math inline">\(B\)</span> is infinite. Thus, we must have <span
-class="math inline">\(\theta = 0,\)</span> meaning the only possible
-values of <span class="math inline">\((r, \theta)\)</span> are <span
-class="math display">\[(r, \theta) \in \{0, 1\} \times \{0\},\]</span>
-i.e, every single root is either <span class="math inline">\(1\)</span>
-or <span class="math inline">\(0.\)</span></p>
-<p>However, if <span class="math inline">\(1\)</span> is a root then
-<span class="math inline">\(-1\)</span> is a root, meaning <span
-class="math inline">\(i\)</span> is a root, which is a contradiction.
-Therefore, the only possible root of <span
-class="math inline">\(P\)</span> is 0, or <span class="math inline">\(P
-= 0.\)</span></p>
-<p>Therefore, <span class="math inline">\(P\)</span> must be in the form
-<span class="math inline">\(P(x) = x^j\)</span> for some integer <span
-class="math inline">\(j \geq 0,\)</span> or <span
-class="math inline">\(P = 0.\)</span> This is also sufficient, since
-<span class="math inline">\(P(x^2) =
-    (x^2)^j = x^{2j} = (x^j)^2 = P(x)^2.\)</span> Hence, <span
-class="math inline">\(P(x^2) = P(x)^2\)</span> if and only if <span
-class="math inline">\(P(x) = x^j\)</span> for some integer <span
-class="math inline">\(j \geq 0,\)</span> as required. 0◻</p></li>
+<p>Thus, we can parameterize any root
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">e^{i \theta}.</annotation></semantics></math>
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo>≥</mo><mi>θ</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\pi \geq \theta&gt; 0,</annotation></semantics></math>
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>θ</mi><mi>/</mi><mn>2</mn><mo>&lt;</mo><mi>θ</mi><mo>≤</mo><mi>π</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">0 &lt; \theta/2 &lt; \theta   \leq \pi,</annotation></semantics></math>
+and by a similar argument
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+is infinite. Conversely, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>π</mi><mo>&lt;</mo><mi>θ</mi><mo>&lt;</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">-\pi &lt;
+    \theta &lt; 0,</annotation></semantics></math> then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&gt;</mo><mi>θ</mi><mi>/</mi><mn>2</mn><mo>&gt;</mo><mi>θ</mi><mo>&gt;</mo><mi>−</mi><mi>π</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">0 &gt; \theta / 2 &gt; \theta &gt; -\pi,</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+is infinite. Thus, we must have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\theta = 0,</annotation></semantics></math>
+meaning the only possible values of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(r, \theta)</annotation></semantics></math>
+are
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo>×</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">(r, \theta) \in \{0, 1\} \times \{0\},</annotation></semantics></math>
+i.e, every single root is either
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">0.</annotation></semantics></math></p>
+<p>However, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+is a root then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>
+is a root, meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+is a root, which is a contradiction. Therefore, the only possible root
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+is 0, or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">P = 0.</annotation></semantics></math></p>
+<p>Therefore,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+must be in the form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>x</mi><mi>j</mi></msup></mrow><annotation encoding="application/x-tex">P(x) = x^j</annotation></semantics></math>
+for some integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≥</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">j \geq 0,</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">P = 0.</annotation></semantics></math>
+This is also sufficient, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>j</mi></msup><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn><mi>j</mi></mrow></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mi>j</mi></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">P(x^2) =
+    (x^2)^j = x^{2j} = (x^j)^2 = P(x)^2.</annotation></semantics></math>
+Hence,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">P(x^2) = P(x)^2</annotation></semantics></math>
+if and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>x</mi><mi>j</mi></msup></mrow><annotation encoding="application/x-tex">P(x) = x^j</annotation></semantics></math>
+for some integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≥</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">j \geq 0,</annotation></semantics></math>
+as required. 0◻</p></li>
 </ol>
 <h2 id="black-diamond">Black Diamond</h2>
 <ol>
-<li><p>Let <span class="math inline">\(n = \deg P.\)</span> Consider
-some polynomial <span class="math inline">\(Q^\star \in
-    \mathbb C[x]\)</span> with the reciprocal roots of <span
-class="math inline">\(Q,\)</span> defined by <span
-class="math display">\[Q^\star(x) = x^{n + 3}Q\left(\dfrac{1}{x}\right)=
-x^{n + 3} +
-    x^{n + 2}+ x^{n + 1} + x^n P\left(\dfrac{1}{x}\right).\]</span></p>
-<p>Let the roots of <span class="math inline">\(Q\)</span> be <span
-class="math inline">\(\{\alpha_i\}_{i = 1}^{n + 3}.\)</span> Then, by
-Vieta’s formulae on <span class="math inline">\(Q^\star,\)</span> we
-know <span class="math display">\[\begin{align*}
+<li><p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mrow><mi mathvariant="normal">deg</mi><mo>&#8289;</mo></mrow><mi>P</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">n = \deg P.</annotation></semantics></math>
+Consider some polynomial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Q</mi><mo>⋆</mo></msup><mo>∈</mo><mi>ℂ</mi><mo stretchy="false" form="prefix">[</mo><mi>x</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">Q^\star \in
+    \mathbb C[x]</annotation></semantics></math> with the reciprocal
+roots of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">Q,</annotation></semantics></math>
+defined by
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Q</mi><mo>⋆</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>3</mn></mrow></msup><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>x</mi></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>3</mn></mrow></msup><mo>+</mo><msup><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>+</mo><msup><mi>x</mi><mi>n</mi></msup><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>x</mi></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">Q^\star(x) = x^{n + 3}Q\left(\dfrac{1}{x}\right)= x^{n + 3} +
+    x^{n + 2}+ x^{n + 1} + x^n P\left(\dfrac{1}{x}\right).</annotation></semantics></math></p>
+<p>Let the roots of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>α</mi><mi>i</mi></msub><msubsup><mo stretchy="false" form="postfix">}</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>+</mo><mn>3</mn></mrow></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">\{\alpha_i\}_{i = 1}^{n + 3}.</annotation></semantics></math>
+Then, by Vieta’s formulae on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Q</mi><mo>⋆</mo></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">Q^\star,</annotation></semantics></math>
+we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mstyle displaystyle="true"><mfrac><mn>1</mn><msub><mi>α</mi><mn>1</mn></msub></mfrac></mstyle><mo>+</mo><mi>…</mi><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><msub><mi>α</mi><mrow><mi>n</mi><mo>+</mo><mn>3</mn></mrow></msub></mfrac></mstyle><mo>=</mo><mi>−</mi><mn>1</mn><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       \dfrac{1}{\alpha_1} + \ldots + \dfrac{1}{\alpha_{n + 3}} = -1,
     
-\end{align*}\]</span> and <span class="math display">\[\sum_{i = 1}^{n +
-3} \sum_{j = i + 1}^{n + 3} \dfrac{1}{\alpha_i
-    \alpha_j} = 1.\]</span> Therefore, we have <span
-class="math display">\[\left(\sum_{i = 1}^{n + 3}\alpha_i^{-1}\right)^2
-= \sum_{i =
+\end{align*}</annotation></semantics></math> and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>+</mo><mn>3</mn></mrow></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mi>i</mi><mo>+</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>+</mo><mn>3</mn></mrow></munderover><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><msub><mi>α</mi><mi>i</mi></msub><msub><mi>α</mi><mi>j</mi></msub></mrow></mfrac></mstyle><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{i = 1}^{n + 3} \sum_{j = i + 1}^{n + 3} \dfrac{1}{\alpha_i
+    \alpha_j} = 1.</annotation></semantics></math> Therefore, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>+</mo><mn>3</mn></mrow></munderover><msubsup><mi>α</mi><mi>i</mi><mrow><mi>−</mi><mn>1</mn></mrow></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>+</mo><mn>3</mn></mrow></munderover><msubsup><mi>α</mi><mi>i</mi><mrow><mi>−</mi><mn>2</mn></mrow></msubsup><mo>+</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>+</mo><mn>3</mn></mrow></munderover><munder><mo>∑</mo><mrow><mi>j</mi><mo>≥</mo><mi>i</mi></mrow></munder><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><msub><mi>α</mi><mi>i</mi></msub><msub><mi>α</mi><mi>j</mi></msub></mrow></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\left(\sum_{i = 1}^{n + 3}\alpha_i^{-1}\right)^2 = \sum_{i =
     1}^{n + 3} \alpha_i^{-2} + 2\left(
       \sum_{i = 1}^{n + 3} \sum_{j \geq i} \dfrac{1}{\alpha_i \alpha_j}
-    \right),\]</span> meaning <span class="math display">\[1 = \sum_{i =
-1}^{n + 3} \alpha_i^{-2} + 2 \Rightarrow \sum_{i =
-    1}^{n + 3} \dfrac{1}{\alpha_i^2} = -1.\]</span></p>
-<p>If all of <span class="math inline">\(\alpha_i\)</span> were real,
-then the sum of the reciprocals of their squares would be <span
-class="math inline">\(\geq 0,\)</span> which contradicts the above.
-Therefore, at least one root must be complex.</p></li>
+    \right),</annotation></semantics></math> meaning
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>+</mo><mn>3</mn></mrow></munderover><msubsup><mi>α</mi><mi>i</mi><mrow><mi>−</mi><mn>2</mn></mrow></msubsup><mo>+</mo><mn>2</mn><mo>⇒</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>+</mo><mn>3</mn></mrow></munderover><mstyle displaystyle="true"><mfrac><mn>1</mn><msubsup><mi>α</mi><mi>i</mi><mn>2</mn></msubsup></mfrac></mstyle><mo>=</mo><mi>−</mi><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">1 = \sum_{i = 1}^{n + 3} \alpha_i^{-2} + 2 \Rightarrow \sum_{i =
+    1}^{n + 3} \dfrac{1}{\alpha_i^2} = -1.</annotation></semantics></math></p>
+<p>If all of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\alpha_i</annotation></semantics></math>
+were real, then the sum of the reciprocals of their squares would be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\geq 0,</annotation></semantics></math>
+which contradicts the above. Therefore, at least one root must be
+complex.</p></li>
 </ol>
 <h2 id="reflection">Reflection</h2>
 <p>For 9), tried to initially just brute force with coefficients of the
 polynomial but that was very gruelling and not very elegant. Realised
-that we could look at the roots of <span
-class="math inline">\(P,\)</span> and see that if <span
-class="math inline">\(\alpha\)</span> is a root of <span
-class="math inline">\(P\)</span> then <span
-class="math inline">\(\sqrt{\alpha}\)</span> must be a root of <span
-class="math inline">\(P,\)</span> and use finite-ness of roots to
-eliminate large possible cases for the roots.</p>
+that we could look at the roots of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">P,</annotation></semantics></math>
+and see that if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+is a root of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>α</mi></msqrt><annotation encoding="application/x-tex">\sqrt{\alpha}</annotation></semantics></math>
+must be a root of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">P,</annotation></semantics></math>
+and use finite-ness of roots to eliminate large possible cases for the
+roots.</p>
 		</main>
 	</body>
 </html>

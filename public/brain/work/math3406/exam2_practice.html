@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>MATH 3406: exam2 practice</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -133,143 +136,221 @@
 <span>Twelve exercises from Axler, <em>Linear Algebra Done Right</em>
 (4th ed.), in decreasing order of difficulty</span></p>
 </div>
-<p>Throughout, <span class="math inline">\(V\)</span> and <span
-class="math inline">\(W\)</span> are vector spaces over <span
-class="math inline">\(\mathbf{F}\)</span>. Nothing is assumed
-finite-dimensional unless stated.</p>
+<p>Throughout,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+are vector spaces over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐅</mi><annotation encoding="application/x-tex">\mathbf{F}</annotation></semantics></math>.
+Nothing is assumed finite-dimensional unless stated.</p>
 <p><strong>1.</strong> <span class="nodecor">(5B #4)</span>  Suppose
-<span class="math inline">\(\mathbf{F}=\mathbf{C}\)</span>, <span
-class="math inline">\(T\in\mathcal{L}(V)\)</span>, <span
-class="math inline">\(p\in\mathcal{P}(\mathbf{C})\)</span> is a
-nonconstant polynomial, and <span
-class="math inline">\(\alpha\in\mathbf{C}\)</span>. Prove that <span
-class="math inline">\(\alpha\)</span> is an eigenvalue of <span
-class="math inline">\(p(T)\)</span> if and only if <span
-class="math inline">\(\alpha=p(\lambda)\)</span> for some eigenvalue
-<span class="math inline">\(\lambda\)</span> of <span
-class="math inline">\(T\)</span>.</p>
-<p><strong>Forward</strong>: Suppose that <span
-class="math inline">\(\alpha\)</span> is an eigenvalue of <span
-class="math inline">\(p(T).\)</span> Then, we know <span
-class="math display">\[\dim \ker (p(T) - \alpha I) &gt; 0,\]</span>
-i.e., <span class="math inline">\(p(T) - \alpha I\)</span> is not
-injective. Factor <span class="math inline">\(p(z) - \alpha\)</span> as
-<span class="math display">\[c(z - \mu_1)(z - \mu_2) \ldots (z -
-\mu_m),\]</span> yielding <span class="math display">\[c(T- \mu_1 I )
-\ldots (T - \mu_m I ) v = 0.\]</span> for some <span
-class="math inline">\(v \neq 0.\)</span> Since this map is not
-injective, there must be some <span class="math display">\[T - \mu_k
-I\]</span> that is not injective, meaning such a <span
-class="math inline">\(\mu_k = \lambda\)</span> for some eigenvalue <span
-class="math inline">\(\lambda.\)</span> Then, <span
-class="math inline">\(p(\lambda) - \alpha\)</span></p>
-<p><strong>Backward</strong>: Conversely, know that <span
-class="math inline">\(T\)</span> is invariant under <span
-class="math inline">\(\ker
-T - \lambda I,\)</span> for any eigenvalue <span
-class="math inline">\(\lambda\)</span> of <span
-class="math inline">\(T.\)</span> Hence, for any <span
-class="math inline">\(v \in \ker T - \lambda I,\)</span> we get <span
-class="math display">\[p(T) v = p(\lambda) v,\]</span> meaning <span
-class="math inline">\(p(\lambda)\)</span> is an eigenvalue of <span
-class="math inline">\(p(T).\)</span> Since <span
-class="math inline">\(\alpha =
-p(\lambda),\)</span> we know <span class="math inline">\(\alpha\)</span>
-is an eigenvalue of <span class="math inline">\(p(T).\)</span></p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐅</mi><mo>=</mo><mi>𝐂</mi></mrow><annotation encoding="application/x-tex">\mathbf{F}=\mathbf{C}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∈</mo><mi>ℒ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T\in\mathcal{L}(V)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∈</mo><mi>𝒫</mi><mo stretchy="false" form="prefix">(</mo><mi>𝐂</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p\in\mathcal{P}(\mathbf{C})</annotation></semantics></math>
+is a nonconstant polynomial, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><mi>𝐂</mi></mrow><annotation encoding="application/x-tex">\alpha\in\mathbf{C}</annotation></semantics></math>.
+Prove that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+is an eigenvalue of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(T)</annotation></semantics></math>
+if and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\alpha=p(\lambda)</annotation></semantics></math>
+for some eigenvalue
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>.</p>
+<p><strong>Forward</strong>: Suppose that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+is an eigenvalue of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">p(T).</annotation></semantics></math>
+Then, we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>α</mi><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\dim \ker (p(T) - \alpha I) &gt; 0,</annotation></semantics></math>
+i.e.,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>α</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">p(T) - \alpha I</annotation></semantics></math>
+is not injective. Factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">p(z) - \alpha</annotation></semantics></math>
+as
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>−</mo><msub><mi>μ</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>−</mo><msub><mi>μ</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>…</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>−</mo><msub><mi>μ</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">c(z - \mu_1)(z - \mu_2) \ldots (z - \mu_m),</annotation></semantics></math>
+yielding
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>−</mo><msub><mi>μ</mi><mn>1</mn></msub><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mi>…</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>−</mo><msub><mi>μ</mi><mi>m</mi></msub><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mi>v</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">c(T- \mu_1 I ) \ldots (T - \mu_m I ) v = 0.</annotation></semantics></math>
+for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≠</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">v \neq 0.</annotation></semantics></math>
+Since this map is not injective, there must be some
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>−</mo><msub><mi>μ</mi><mi>k</mi></msub><mi>I</mi></mrow><annotation encoding="application/x-tex">T - \mu_k I</annotation></semantics></math>
+that is not injective, meaning such a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>k</mi></msub><mo>=</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">\mu_k = \lambda</annotation></semantics></math>
+for some eigenvalue
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\lambda.</annotation></semantics></math>
+Then,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">p(\lambda) - \alpha</annotation></semantics></math></p>
+<p><strong>Backward</strong>: Conversely, know that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+is invariant under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><mi>T</mi><mo>−</mo><mi>λ</mi><mi>I</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\ker
+T - \lambda I,</annotation></semantics></math> for any eigenvalue
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">T.</annotation></semantics></math>
+Hence, for any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mrow><mi mathvariant="normal">ker</mi><mo>&#8289;</mo></mrow><mi>T</mi><mo>−</mo><mi>λ</mi><mi>I</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v \in \ker T - \lambda I,</annotation></semantics></math>
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mi>v</mi><mo>=</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mi>v</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">p(T) v = p(\lambda) v,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(\lambda)</annotation></semantics></math>
+is an eigenvalue of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">p(T).</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\alpha =
+p(\lambda),</annotation></semantics></math> we know
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+is an eigenvalue of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">p(T).</annotation></semantics></math></p>
 <p><strong>2.</strong> <span class="nodecor">(3F #33)</span>  Suppose
-<span class="math inline">\(U\)</span> is a subspace of <span
-class="math inline">\(V\)</span>, and let <span
-class="math inline">\(\pi\colon V\to V/U\)</span> be the quotient map,
-so <span
-class="math inline">\(\pi&#39;\in\mathcal{L}\bigl((V/U)&#39;,V&#39;\bigr)\)</span>.</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+is a subspace of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>,
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo>:</mo><mi>V</mi><mo>→</mo><mi>V</mi><mi>/</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">\pi\colon V\to V/U</annotation></semantics></math>
+be the quotient map, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>π</mi><mo>′</mo></msup><mo>∈</mo><mi>ℒ</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mi>/</mi><mi>U</mi><msup><mo stretchy="false" form="postfix">)</mo><mo>′</mo></msup><mo>,</mo><msup><mi>V</mi><mo>′</mo></msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\pi&#39;\in\mathcal{L}\bigl((V/U)&#39;,V&#39;\bigr)</annotation></semantics></math>.</p>
 <ol>
-<li><p>Show that <span class="math inline">\(\pi&#39;\)</span> is
-injective.</p></li>
-<li><p>Show that <span
-class="math inline">\(\mathop{\mathrm{range}}\pi&#39;=U^0\)</span>.</p></li>
-<li><p>Conclude that <span class="math inline">\(\pi&#39;\)</span> is an
-isomorphism from <span class="math inline">\((V/U)&#39;\)</span> onto
-<span class="math inline">\(U^0\)</span>.</p></li>
+<li><p>Show that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>π</mi><mo>′</mo></msup><annotation encoding="application/x-tex">\pi&#39;</annotation></semantics></math>
+is injective.</p></li>
+<li><p>Show that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">range</mi><mo>&#8289;</mo></mrow><msup><mi>π</mi><mo>′</mo></msup><mo>=</mo><msup><mi>U</mi><mn>0</mn></msup></mrow><annotation encoding="application/x-tex">\mathop{\mathrm{range}}\pi&#39;=U^0</annotation></semantics></math>.</p></li>
+<li><p>Conclude that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>π</mi><mo>′</mo></msup><annotation encoding="application/x-tex">\pi&#39;</annotation></semantics></math>
+is an isomorphism from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mi>/</mi><mi>U</mi><msup><mo stretchy="false" form="postfix">)</mo><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">(V/U)&#39;</annotation></semantics></math>
+onto
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>U</mi><mn>0</mn></msup><annotation encoding="application/x-tex">U^0</annotation></semantics></math>.</p></li>
 </ol>
 <p><strong>3.</strong> <span class="nodecor">(3D #6)</span>  Suppose
-<span class="math inline">\(W\)</span> is finite-dimensional and <span
-class="math inline">\(S,T\in\mathcal{L}(V,W)\)</span>. Prove that <span
-class="math inline">\(\mathop{\mathrm{null}}S=\mathop{\mathrm{null}}T\)</span>
-if and only if there exists an invertible <span
-class="math inline">\(E\in\mathcal{L}(W)\)</span> such that <span
-class="math inline">\(S=ET\)</span>.</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+is finite-dimensional and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>,</mo><mi>T</mi><mo>∈</mo><mi>ℒ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo>,</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S,T\in\mathcal{L}(V,W)</annotation></semantics></math>.
+Prove that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>S</mi><mo>=</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">\mathop{\mathrm{null}}S=\mathop{\mathrm{null}}T</annotation></semantics></math>
+if and only if there exists an invertible
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>∈</mo><mi>ℒ</mi><mo stretchy="false" form="prefix">(</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">E\in\mathcal{L}(W)</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>E</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">S=ET</annotation></semantics></math>.</p>
 <p><strong>4.</strong> <span class="nodecor">(3F #22)</span>  Suppose
-<span class="math inline">\(V\)</span> is finite-dimensional and <span
-class="math inline">\(U\)</span>, <span class="math inline">\(W\)</span>
-are subspaces of <span class="math inline">\(V\)</span>.</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+is finite-dimensional and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+are subspaces of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>.</p>
 <ol>
-<li><p>Show that <span class="math inline">\((U+W)^0=U^0\cap
-W^0\)</span>.</p></li>
-<li><p>Show that <span class="math inline">\((U\cap
-W)^0=U^0+W^0\)</span>.</p></li>
+<li><p>Show that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo>+</mo><mi>W</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>0</mn></msup><mo>=</mo><msup><mi>U</mi><mn>0</mn></msup><mo>∩</mo><msup><mi>W</mi><mn>0</mn></msup></mrow><annotation encoding="application/x-tex">(U+W)^0=U^0\cap W^0</annotation></semantics></math>.</p></li>
+<li><p>Show that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo>∩</mo><mi>W</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>0</mn></msup><mo>=</mo><msup><mi>U</mi><mn>0</mn></msup><mo>+</mo><msup><mi>W</mi><mn>0</mn></msup></mrow><annotation encoding="application/x-tex">(U\cap W)^0=U^0+W^0</annotation></semantics></math>.</p></li>
 </ol>
 <p><strong>5.</strong> <span class="nodecor">(5C #12a)</span>  Suppose
-<span class="math inline">\(V\)</span> is finite-dimensional, <span
-class="math inline">\(T\in\mathcal{L}(V)\)</span> has an
-upper-triangular matrix with respect to some basis of <span
-class="math inline">\(V\)</span>, and <span
-class="math inline">\(U\)</span> is a subspace of <span
-class="math inline">\(V\)</span> invariant under <span
-class="math inline">\(T\)</span>. Prove that <span
-class="math inline">\(T|_U\)</span> has an upper-triangular matrix with
-respect to some basis of <span class="math inline">\(U\)</span>.</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+is finite-dimensional,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∈</mo><mi>ℒ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T\in\mathcal{L}(V)</annotation></semantics></math>
+has an upper-triangular matrix with respect to some basis of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+is a subspace of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+invariant under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>.
+Prove that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mo stretchy="false" form="prefix">|</mo><mi>U</mi></msub></mrow><annotation encoding="application/x-tex">T|_U</annotation></semantics></math>
+has an upper-triangular matrix with respect to some basis of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>.</p>
 <p><strong>6.</strong> <span class="nodecor">(5B #28)</span>  Suppose
-<span class="math inline">\(V\)</span> is finite-dimensional and <span
-class="math inline">\(T\in\mathcal{L}(V)\)</span>. Prove that the
-minimal polynomial of <span
-class="math inline">\(T&#39;\in\mathcal{L}(V&#39;)\)</span> equals the
-minimal polynomial of <span class="math inline">\(T\)</span>.</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+is finite-dimensional and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∈</mo><mi>ℒ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T\in\mathcal{L}(V)</annotation></semantics></math>.
+Prove that the minimal polynomial of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mo>′</mo></msup><mo>∈</mo><mi>ℒ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>V</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T&#39;\in\mathcal{L}(V&#39;)</annotation></semantics></math>
+equals the minimal polynomial of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>.</p>
 <p><strong>7.</strong> <span class="nodecor">(5D #8)</span>  Suppose
-<span class="math inline">\(V\)</span> is finite-dimensional and <span
-class="math inline">\(T\in\mathcal{L}(V)\)</span>. Let <span
-class="math inline">\(\lambda_1,\dots,\lambda_m\)</span> be the distinct
-nonzero eigenvalues of <span class="math inline">\(T\)</span>. Prove
-that <span class="math display">\[\dim E(\lambda_1,T)+\cdots+\dim
-E(\lambda_m,T)\le\dim\mathop{\mathrm{range}}T.\]</span></p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+is finite-dimensional and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∈</mo><mi>ℒ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T\in\mathcal{L}(V)</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>λ</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">\lambda_1,\dots,\lambda_m</annotation></semantics></math>
+be the distinct nonzero eigenvalues of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>.
+Prove that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>⋯</mi><mo>+</mo><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>λ</mi><mi>m</mi></msub><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">range</mi><mo>&#8289;</mo></mrow><mi>T</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\dim E(\lambda_1,T)+\cdots+\dim E(\lambda_m,T)\le\dim\mathop{\mathrm{range}}T.</annotation></semantics></math></p>
 <p><strong>8.</strong> <span class="nodecor">(3F #21)</span>  Suppose
-<span class="math inline">\(V\)</span> is finite-dimensional and <span
-class="math inline">\(U\)</span>, <span class="math inline">\(W\)</span>
-are subspaces of <span class="math inline">\(V\)</span>.</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+is finite-dimensional and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+are subspaces of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>.</p>
 <ol>
-<li><p>Prove that <span class="math inline">\(W^0\subseteq U^0\)</span>
-if and only if <span class="math inline">\(U\subseteq
-W\)</span>.</p></li>
-<li><p>Prove that <span class="math inline">\(W^0=U^0\)</span> if and
-only if <span class="math inline">\(U=W\)</span>.</p></li>
+<li><p>Prove that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mn>0</mn></msup><mo>⊆</mo><msup><mi>U</mi><mn>0</mn></msup></mrow><annotation encoding="application/x-tex">W^0\subseteq U^0</annotation></semantics></math>
+if and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>⊆</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">U\subseteq W</annotation></semantics></math>.</p></li>
+<li><p>Prove that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>W</mi><mn>0</mn></msup><mo>=</mo><msup><mi>U</mi><mn>0</mn></msup></mrow><annotation encoding="application/x-tex">W^0=U^0</annotation></semantics></math>
+if and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">U=W</annotation></semantics></math>.</p></li>
 </ol>
 <p><strong>9.</strong> <span class="nodecor">(5A #25)</span>  Suppose
-<span class="math inline">\(T\in\mathcal{L}(V)\)</span> and <span
-class="math inline">\(u\)</span>, <span class="math inline">\(w\)</span>
-are eigenvectors of <span class="math inline">\(T\)</span> such that
-<span class="math inline">\(u+w\)</span> is also an eigenvector of <span
-class="math inline">\(T\)</span>. Prove that <span
-class="math inline">\(u\)</span> and <span
-class="math inline">\(w\)</span> correspond to the same eigenvalue.</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∈</mo><mi>ℒ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T\in\mathcal{L}(V)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+are eigenvectors of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>+</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">u+w</annotation></semantics></math>
+is also an eigenvector of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>.
+Prove that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+correspond to the same eigenvalue.</p>
 <p><strong>10.</strong> <span class="nodecor">(3E #6)</span>  Suppose
-<span class="math inline">\(v,x\in V\)</span> and <span
-class="math inline">\(U\)</span>, <span class="math inline">\(W\)</span>
-are subspaces of <span class="math inline">\(V\)</span> such that <span
-class="math inline">\(v+U=x+W\)</span>. Prove that <span
-class="math inline">\(U=W\)</span>.</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo><mi>x</mi><mo>∈</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">v,x\in V</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+are subspaces of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>+</mo><mi>U</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">v+U=x+W</annotation></semantics></math>.
+Prove that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">U=W</annotation></semantics></math>.</p>
 <p><strong>11.</strong> <span class="nodecor">(3F #3)</span>  Suppose
-<span class="math inline">\(V\)</span> is finite-dimensional and <span
-class="math inline">\(v\in V\)</span> with <span
-class="math inline">\(v\ne0\)</span>. Prove that there exists <span
-class="math inline">\(\varphi\in V&#39;\)</span> such that <span
-class="math inline">\(\varphi(v)=1\)</span>.</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+is finite-dimensional and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">v\in V</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v\ne0</annotation></semantics></math>.
+Prove that there exists
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo>∈</mo><msup><mi>V</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">\varphi\in V&#39;</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\varphi(v)=1</annotation></semantics></math>.</p>
 <p><strong>12.</strong> <span class="nodecor">(5A #30)</span>  Suppose
-<span class="math inline">\(T\in\mathcal{L}(V)\)</span> and <span
-class="math display">\[(T-2I)(T-3I)(T-4I)=0.\]</span> Suppose <span
-class="math inline">\(\lambda\)</span> is an eigenvalue of <span
-class="math inline">\(T\)</span>. Prove that <span
-class="math inline">\(\lambda=2\)</span> or <span
-class="math inline">\(\lambda=3\)</span> or <span
-class="math inline">\(\lambda=4\)</span>.</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∈</mo><mi>ℒ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T\in\mathcal{L}(V)</annotation></semantics></math>
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>−</mo><mn>2</mn><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>−</mo><mn>3</mn><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>−</mo><mn>4</mn><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">(T-2I)(T-3I)(T-4I)=0.</annotation></semantics></math>
+Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+is an eigenvalue of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>.
+Prove that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\lambda=2</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\lambda=3</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\lambda=4</annotation></semantics></math>.</p>
 		</main>
 	</body>
 </html>

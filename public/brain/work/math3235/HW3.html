@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>MATH 3235: Homework 3</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -128,197 +131,264 @@
 			<h1>MATH 3235: Homework 3</h1>
 			<p class="work-meta">Converted from math3235/HW3.tex @ 9372607</p>
 <ol>
-<li><p>Let us have the probability space <span
-class="math inline">\((\Omega, \mathcal F,
-    \mathbb P).\)</span> Assume we have discrete random variables <span
-class="math inline">\(X(\omega)\)</span> and <span
-class="math inline">\(Y(\omega).\)</span> Consider the map <span
-class="math inline">\(U : \Omega \to \mathbb R\)</span> defined by <span
-class="math display">\[U(\omega) = X(\omega) + Y(\omega).\]</span></p>
-<p>Then, consider the image <span
-class="math inline">\(U(\Omega),\)</span> <span
-class="math display">\[U(\Omega) = \{X(\omega) + Y(\omega) : \omega \in
-\Omega\}.\]</span> Since <span class="math inline">\(X(\Omega)\)</span>
-and <span class="math inline">\(Y(\Omega)\)</span> are countable, <span
-class="math inline">\(X(\Omega)
-    \times Y(\Omega)\)</span> is countable. Define the mapping <span
-class="math inline">\(f: X(\Omega)
-    \times Y(\Omega) \to X(\Omega) + Y(\Omega),\)</span> such that <span
-class="math display">\[f(a, b) = a + b,\]</span> where <span
-class="math inline">\(X(\Omega) + Y(\Omega) = \{x + y: x\in X(\Omega), y
-\in
-    Y(\Omega)\}.\)</span> For any <span class="math inline">\(u \in
-X(\Omega) + Y(\Omega),\)</span> by definition there exists <span
-class="math inline">\(x \in X(\Omega), y \in Y(\Omega)\)</span> such
-that <span class="math inline">\(x + y = u,\)</span> meaning <span
-class="math inline">\(f(x, y) = u,\)</span> and hence <span
-class="math inline">\(f\)</span> is surjective. Therefore, <span
-class="math inline">\(X(\Omega) + Y(\Omega)\)</span> is countable.
-Finally, <span class="math inline">\(U(\Omega) \subseteq X(\Omega) +
-Y(\Omega),\)</span> since <span class="math inline">\(X(\omega) +
-Y(\omega) \in X(\Omega) + Y(\Omega)\)</span> for all <span
-class="math inline">\(w \in
-    \Omega.\)</span> Thus, <span
-class="math inline">\(U(\Omega)\)</span> is countable. Finally, consider
-the pre-image <span class="math inline">\(U^{-1}(u)\)</span> for any
-<span class="math inline">\(u \in
-    \mathbb R.\)</span> This is the set such that <span
-class="math display">\[U^{-1}(u) = \{\omega : X(\omega) + Y(\omega) = u
-\}.\]</span> Enumerating over values of <span
-class="math inline">\(Y(\omega),\)</span> we have <span
-class="math display">\[\begin{align*}
-      U^{-1}(u) &amp;= \bigcup_{y \in Y(\Omega)} \{\omega : X(\omega) =
-u - y\} \\
+<li><p>Let us have the probability space
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo>,</mo><mi>ℱ</mi><mo>,</mo><mi>ℙ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(\Omega, \mathcal F,
+    \mathbb P).</annotation></semantics></math> Assume we have discrete
+random variables
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X(\omega)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">Y(\omega).</annotation></semantics></math>
+Consider the map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>:</mo><mi mathvariant="normal">Ω</mi><mo>→</mo><mi>ℝ</mi></mrow><annotation encoding="application/x-tex">U : \Omega \to \mathbb R</annotation></semantics></math>
+defined by
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">U(\omega) = X(\omega) + Y(\omega).</annotation></semantics></math></p>
+<p>Then, consider the image
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">U(\Omega),</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mo>:</mo><mi>ω</mi><mo>∈</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">U(\Omega) = \{X(\omega) + Y(\omega) : \omega \in \Omega\}.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X(\Omega)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Y(\Omega)</annotation></semantics></math>
+are countable,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo><mo>×</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X(\Omega)
+    \times Y(\Omega)</annotation></semantics></math> is countable.
+Define the mapping
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo><mo>×</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">f: X(\Omega)
+    \times Y(\Omega) \to X(\Omega) + Y(\Omega),</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">f(a, b) = a + b,</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>:</mo><mi>x</mi><mo>∈</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>y</mi><mo>∈</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">X(\Omega) + Y(\Omega) = \{x + y: x\in X(\Omega), y \in
+    Y(\Omega)\}.</annotation></semantics></math> For any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">u \in X(\Omega) + Y(\Omega),</annotation></semantics></math>
+by definition there exists
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>y</mi><mo>∈</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x \in X(\Omega), y \in Y(\Omega)</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>=</mo><mi>u</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">x + y = u,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>u</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">f(x, y) = u,</annotation></semantics></math>
+and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+is surjective. Therefore,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X(\Omega) + Y(\Omega)</annotation></semantics></math>
+is countable. Finally,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo><mo>⊆</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">U(\Omega) \subseteq X(\Omega) + Y(\Omega),</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X(\omega) + Y(\omega) \in X(\Omega) + Y(\Omega)</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>∈</mo><mi mathvariant="normal">Ω</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">w \in
+    \Omega.</annotation></semantics></math> Thus,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">U(\Omega)</annotation></semantics></math>
+is countable. Finally, consider the pre-image
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">U^{-1}(u)</annotation></semantics></math>
+for any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>ℝ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">u \in
+    \mathbb R.</annotation></semantics></math> This is the set such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>ω</mi><mo>:</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>u</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">U^{-1}(u) = \{\omega : X(\omega) + Y(\omega) = u \}.</annotation></semantics></math>
+Enumerating over values of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">Y(\omega),</annotation></semantics></math>
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msup><mi>U</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mo>⋃</mo><mrow><mi>y</mi><mo>∈</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><mo stretchy="false" form="prefix">{</mo><mi>ω</mi><mo>:</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>u</mi><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">}</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mo>⋃</mo><mrow><mi>y</mi><mo>∈</mo><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><msup><mi>X</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      U^{-1}(u) &amp;= \bigcup_{y \in Y(\Omega)} \{\omega : X(\omega) = u - y\} \\
       &amp;= \bigcup_{y \in Y(\Omega)} X^{-1}(u - y).
     
-\end{align*}\]</span> Since <span class="math inline">\(\mathcal
-F\)</span> is closed under countable union, and <span
-class="math inline">\(X^{-1}(u
-    - y) \in \mathcal F,\)</span> then <span
-class="math inline">\(U^{-1}(u) \in \mathcal F.\)</span> Therefore,
-since <span class="math inline">\(U(\Omega)\)</span> is countable and
-the preimage <span class="math inline">\(U^{-1}(u)\)</span> is
-measurable for all <span class="math inline">\(u \in \mathbb R,\)</span>
-<span class="math inline">\(U\)</span> is a discrete random
-variable.</p></li>
+\end{align*}</annotation></semantics></math> Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℱ</mi><annotation encoding="application/x-tex">\mathcal F</annotation></semantics></math>
+is closed under countable union, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mi>ℱ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">X^{-1}(u
+    - y) \in \mathcal F,</annotation></semantics></math> then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mi>ℱ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">U^{-1}(u) \in \mathcal F.</annotation></semantics></math>
+Therefore, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">U(\Omega)</annotation></semantics></math>
+is countable and the preimage
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">U^{-1}(u)</annotation></semantics></math>
+is measurable for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>ℝ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">u \in \mathbb R,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+is a discrete random variable.</p></li>
 <li><ol>
-<li><p>Assume we have some discrete random variable <span
-class="math inline">\(X \sim
-        \text{Geometric}(p)\)</span> for <span class="math inline">\(p
-&lt; 1.\)</span> Then, <span class="math inline">\(P(X = x) =
-        p(1-p)^{x-1}\)</span> for <span class="math inline">\(x =
-\left\{1, 2, \ldots \right\}.\)</span> Then, <span
-class="math display">\[\mathbb P(X &gt; a + b \mid X &gt; b) =
-\dfrac{\mathbb P(X &gt; a +
-        b)}{\mathbb P(X &gt; b)}.\]</span> Finding a general formula for
-<span class="math inline">\(P(X &gt; x),\)</span> we have <span
-class="math display">\[\begin{align*}
+<li><p>Assume we have some discrete random variable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∼</mo><mtext mathvariant="normal">Geometric</mtext><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X \sim
+        \text{Geometric}(p)</annotation></semantics></math> for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">p &lt; 1.</annotation></semantics></math>
+Then,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>=</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">P(X = x) =
+        p(1-p)^{x-1}</annotation></semantics></math> for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo stretchy="true" form="postfix">}</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">x = \left\{1, 2, \ldots \right\}.</annotation></semantics></math>
+Then,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>∣</mo><mi>X</mi><mo>&gt;</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb P(X &gt; a + b \mid X &gt; b) = \dfrac{\mathbb P(X &gt; a +
+        b)}{\mathbb P(X &gt; b)}.</annotation></semantics></math>
+Finding a general formula for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">P(X &gt; x),</annotation></semantics></math>
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mo accent="false">∞</mo></munderover><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>p</mi><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mo accent="false">∞</mo></munderover><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>p</mi><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mo>+</mo><mi>x</mi></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>x</mi></msup><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>x</mi></msup><mo>⋅</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>p</mi></mfrac></mstyle><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>x</mi></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           P(X &gt; x) &amp;= \sum_{i = x+ 1}^{\infty} p(1-p)^{i - 1} \\
           &amp;= p\sum_{i = x + 1}^{\infty} (1-p)^{i - 1} \\
           &amp;= p \sum_{i = 0}^{\infty} (1-p)^{i + x} \\
           &amp;= p (1 - p)^{x} \sum_{i = 0}^{\infty} (1-p)^{i} \\
           &amp;= p(1 - p)^{x} \cdot \dfrac{1}{p} = (1-p)^x.
         
-\end{align*}\]</span> Substituting this into our conditional
-probability, we get <span class="math display">\[\mathbb P(X &gt; a + b
-\mid X &gt; b) = \dfrac{(1-p)^{a +
-        b}}{(1-p)^b} = (1- p)^a = \mathbb P(X &gt; a).\]</span>
-Therefore, we can conclude that if <span class="math inline">\(X \sim
-        \text{Geometric}(p),\)</span> <span
-class="math inline">\(X\)</span> is memoryless.</p></li>
-<li><p>Assume we have discrete memoryless <span
-class="math inline">\(X\)</span> supported on <span
-class="math inline">\(\{1,
-        2, \ldots\}.\)</span> Then, we have <span
-class="math display">\[\mathbb P(X &gt; a + b \mid X &gt; b) = \mathbb
-P(X &gt; a),\]</span> which occurs if and only if <span
-class="math display">\[\mathbb P(X &gt; a + b) = \mathbb P(X &gt; a)
-\cdot \mathbb P(X &gt; b).\]</span> Letting <span
-class="math inline">\(G(x) = \mathbb P(X &gt; x),\)</span> we get the
-requirement <span class="math display">\[G(a + b) = G(a) \cdot
-G(b).\]</span> Letting <span class="math inline">\(b = 0\)</span>, we
-know <span class="math inline">\(G(0) = 1.\)</span> Letting <span
-class="math inline">\(b = 1,\)</span> we get <span
-class="math display">\[G(a + 1) = G(a) \cdot G(1),\]</span> which
-expanding the recursion, yields <span class="math display">\[G(x) =
-G(1)^{x} = \mathbb P(X &gt; x).\]</span> Let <span
-class="math inline">\(G(1) = 1 -p\)</span> for some <span
-class="math inline">\(p \in \mathbb R.\)</span> Then, <span
-class="math display">\[\mathbb P(X &gt; x) = (1-p)^x.\]</span> By the
-definition of a probability measure, we need <span
-class="math inline">\(0 \leq
-        \mathbb P(X &gt; x) \leq 1,\)</span> meaning <span
-class="math inline">\(0 \leq p \leq 1.\)</span> Since <span
-class="math display">\[\mathbb P(X&gt;x - 1) = \sum_{i = x}^{\infty}
-\mathbb P(X = i) =
-        \mathbb P(X = x) + \mathbb P(X &gt; x),\]</span> we can conclude
-<span class="math display">\[\mathbb P(X = x) = (1-p)^{x-1} - (1-p)^x =
-(1-p)^{x-1} \cdot p,\]</span> for some <span class="math inline">\(0
-\leq p \leq 1.\)</span> Finally, for <span class="math inline">\(\mathbb
-P(\Omega) = 1,\)</span> we need <span class="math inline">\(\mathbb P(X
-&gt;
-        0) = 1,\)</span> meaning <span class="math inline">\((1 - p)^{0}
-= 1,\)</span> which is only the case when <span class="math inline">\(p
-&lt; 1.\)</span> Thus, this forces <span class="math inline">\(X \sim
-\text{Geometric}(p)\)</span> for some <span class="math inline">\(p &lt;
-        1\)</span> as required.</p></li>
+\end{align*}</annotation></semantics></math> Substituting this into our
+conditional probability, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>∣</mo><mi>X</mi><mo>&gt;</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>b</mi></msup></mrow></mfrac></mstyle><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>a</mi></msup><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb P(X &gt; a + b \mid X &gt; b) = \dfrac{(1-p)^{a +
+        b}}{(1-p)^b} = (1- p)^a = \mathbb P(X &gt; a).</annotation></semantics></math>
+Therefore, we can conclude that if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∼</mo><mtext mathvariant="normal">Geometric</mtext><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">X \sim
+        \text{Geometric}(p),</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+is memoryless.</p></li>
+<li><p>Assume we have discrete memoryless
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+supported on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\{1,
+        2, \ldots\}.</annotation></semantics></math> Then, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>∣</mo><mi>X</mi><mo>&gt;</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb P(X &gt; a + b \mid X &gt; b) = \mathbb P(X &gt; a),</annotation></semantics></math>
+which occurs if and only if
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb P(X &gt; a + b) = \mathbb P(X &gt; a) \cdot \mathbb P(X &gt; b).</annotation></semantics></math>
+Letting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">G(x) = \mathbb P(X &gt; x),</annotation></semantics></math>
+we get the requirement
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">G(a + b) = G(a) \cdot G(b).</annotation></semantics></math>
+Letting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b = 0</annotation></semantics></math>,
+we know
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">G(0) = 1.</annotation></semantics></math>
+Letting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">b = 1,</annotation></semantics></math>
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">G(a + 1) = G(a) \cdot G(1),</annotation></semantics></math>
+which expanding the recursion, yields
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>x</mi></msup><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">G(x) = G(1)^{x} = \mathbb P(X &gt; x).</annotation></semantics></math>
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">G(1) = 1 -p</annotation></semantics></math>
+for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∈</mo><mi>ℝ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">p \in \mathbb R.</annotation></semantics></math>
+Then,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>x</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb P(X &gt; x) = (1-p)^x.</annotation></semantics></math>
+By the definition of a probability measure, we need
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">0 \leq
+        \mathbb P(X &gt; x) \leq 1,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>p</mi><mo>≤</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">0 \leq p \leq 1.</annotation></semantics></math>
+Since
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mi>x</mi></mrow><mo accent="false">∞</mo></munderover><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>=</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>=</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb P(X&gt;x - 1) = \sum_{i = x}^{\infty} \mathbb P(X = i) =
+        \mathbb P(X = x) + \mathbb P(X &gt; x),</annotation></semantics></math>
+we can conclude
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>=</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>x</mi></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>⋅</mo><mi>p</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb P(X = x) = (1-p)^{x-1} - (1-p)^x = (1-p)^{x-1} \cdot p,</annotation></semantics></math>
+for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>p</mi><mo>≤</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">0 \leq p \leq 1.</annotation></semantics></math>
+Finally, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb P(\Omega) = 1,</annotation></semantics></math>
+we need
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb P(X &gt;
+        0) = 1,</annotation></semantics></math> meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>0</mn></msup><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">(1 - p)^{0} = 1,</annotation></semantics></math>
+which is only the case when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">p &lt; 1.</annotation></semantics></math>
+Thus, this forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∼</mo><mtext mathvariant="normal">Geometric</mtext><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X \sim \text{Geometric}(p)</annotation></semantics></math>
+for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p &lt;
+        1</annotation></semantics></math> as required.</p></li>
 </ol></li>
-<li><p>We look to find the pmf <span
-class="math inline">\(p_X(x)\)</span> that maximises <span
-class="math display">\[H(X) = -\sum_{s \in S} p_X(s)
-\log(p_X(s)).\]</span> Using the properties of the logarithm, we get
-<span class="math display">\[H(X) = \sum_{s \in S} p_X(s)
-\log\left(\dfrac{1}{p_X(s)}\right).\]</span> First, notice that the
-random variable <span class="math inline">\(X\)</span> described by the
-uniform pmf <span class="math inline">\(p_X(s) = 1/k\)</span> yields
-<span class="math display">\[H(X) = \sum_{s \in S} \dfrac{1}{k} \log k =
-\log k.\]</span> We prove that this is optimal. This is equivalent to
-showing <span class="math display">\[f(X) = H(X) - \log k \leq
-0.\]</span> Manipulating further, we get <span
-class="math display">\[\begin{align*}
+<li><p>We look to find the pmf
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_X(x)</annotation></semantics></math>
+that maximises
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><munder><mo>∑</mo><mrow><mi>s</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">H(X) = -\sum_{s \in S} p_X(s) \log(p_X(s)).</annotation></semantics></math>
+Using the properties of the logarithm, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>s</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">H(X) = \sum_{s \in S} p_X(s) \log\left(\dfrac{1}{p_X(s)}\right).</annotation></semantics></math>
+First, notice that the random variable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+described by the uniform pmf
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">p_X(s) = 1/k</annotation></semantics></math>
+yields
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>s</mi><mo>∈</mo><mi>S</mi></mrow></munder><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>k</mi></mfrac></mstyle><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>k</mi><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>k</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">H(X) = \sum_{s \in S} \dfrac{1}{k} \log k = \log k.</annotation></semantics></math>
+We prove that this is optimal. This is equivalent to showing
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>k</mi><mo>≤</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">f(X) = H(X) - \log k \leq 0.</annotation></semantics></math>
+Manipulating further, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><munder><mo>∑</mo><mrow><mi>s</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>k</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mo>∑</mo><mrow><mi>s</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi mathvariant="normal">log</mi><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi mathvariant="normal">log</mi><mi>k</mi><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mo>∑</mo><mrow><mi>s</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>k</mi><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       f(X) &amp;= H(X) - \sum_{s \in S} p_X(s) \log k \\
       &amp;= \sum_{s \in S} p_X(s) \left[
         \log \left(\dfrac{1}{p_X(s)}\right) - \log k
       \right] \\
       &amp;= \sum_{s \in S} p_X(s) \log \left(\dfrac{1}{kp_X(s)}\right).
     
-\end{align*}\]</span> Since <span class="math inline">\(\log x \leq x -
-1\)</span> for all <span class="math inline">\(x \in (0,
-\infty),\)</span> we can conclude <span class="math display">\[f(X) \leq
-\sum_{s \in S} p_X(s) \left(\dfrac{1}{kp_X(s)} -
-    1\right) = 1 - \sum_{s \in S} p_X(s) = 0.\]</span> Thus, <span
-class="math display">\[H(x) \leq \log k,\]</span> and the uniform
-distribution <span class="math inline">\(p_X(s) = 1/k\)</span> achieves
-this equality, meaning <span class="math inline">\(p_X(s) = 1/k\)</span>
+\end{align*}</annotation></semantics></math> Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>x</mi><mo>≤</mo><mi>x</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\log x \leq x - 1</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">x \in (0, \infty),</annotation></semantics></math>
+we can conclude
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><munder><mo>∑</mo><mrow><mi>s</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>k</mi><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><munder><mo>∑</mo><mrow><mi>s</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">f(X) \leq \sum_{s \in S} p_X(s) \left(\dfrac{1}{kp_X(s)} -
+    1\right) = 1 - \sum_{s \in S} p_X(s) = 0.</annotation></semantics></math>
+Thus,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>k</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">H(x) \leq \log k,</annotation></semantics></math>
+and the uniform distribution
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">p_X(s) = 1/k</annotation></semantics></math>
+achieves this equality, meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">p_X(s) = 1/k</annotation></semantics></math>
 maximises the entropy.</p></li>
 <li><ol>
-<li><p>Let the <span class="math inline">\(N\)</span> balls be
-represented by <span class="math inline">\(b_1, \ldots,
-b_N.\)</span>Define our sample space <span
-class="math inline">\(\Omega\)</span> as <span
-class="math display">\[\Omega = \{
+<li><p>Let the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+balls be represented by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>b</mi><mi>N</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">b_1, \ldots, b_N.</annotation></semantics></math>Define
+our sample space
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Ω</mi><annotation encoding="application/x-tex">\Omega</annotation></semantics></math>
+as
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><msub><mi>i</mi><mn>1</mn></msub></msub><mo>,</mo><msub><mi>b</mi><msub><mi>i</mi><mn>2</mn></msub></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>b</mi><msub><mi>i</mi><mi>n</mi></msub></msub><mo stretchy="false" form="postfix">)</mo><mo>:</mo><mn>1</mn><mo>≤</mo><msub><mi>i</mi><mn>1</mn></msub><mo>&lt;</mo><msub><mi>i</mi><mn>2</mn></msub><mo>&lt;</mo><mi>…</mi><mo>&lt;</mo><msub><mi>i</mi><mi>n</mi></msub><mo>≤</mo><mi>N</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\Omega = \{
           (b_{i_1}, b_{i_2}, \ldots, b_{i_n}) : 1 \leq i_1 &lt;i _2 &lt;
           \ldots &lt; i_n \leq N
-        \},\]</span> and let <span class="math inline">\(b(b_i) =
-1\)</span> if <span class="math inline">\(b_i\)</span> is black, and
-<span class="math inline">\(0\)</span> otherwise. Then, we can define
-discrete random variable <span class="math inline">\(B: \Omega \to
-        \mathbb R\)</span> such that <span
-class="math display">\[B(\omega) = \sum_{b_i \in \omega}
-b(b_i).\]</span> Therefore, the preimage <span
-class="math inline">\(B^{-1}(t)\)</span> consists of all <span
-class="math inline">\(\omega\)</span> such that <span
-class="math display">\[\sum_{b_i \in \omega} b(b_i) = t.\]</span> Thus,
-let us count <span class="math display">\[\left|\left\{\omega :
-\sum_{b_i \in \omega} b(b_i) = t\right\}\right|,\]</span> where we need
-to choose <span class="math inline">\(t\)</span> out of the <span
-class="math inline">\(b\)</span> black balls and then the remaining
-<span class="math inline">\(n - t\)</span> out of the <span
-class="math inline">\(w\)</span> white balls. Thus, <span
-class="math display">\[\left|\left\{\omega : \sum_{b_i \in \omega}
-b(b_i) =
-        t\right\}\right| ={b \choose t} \cdot {w \choose n -
-t}.\]</span> Since these outcomes are disjoint, and each outcome has
-probability <span class="math inline">\({N \choose n}^{-1}\)</span>
-<span class="math display">\[\mathbb P(B = t) = \dfrac{{b \choose t} {w
-\choose n - t}}{{N
-        \choose n}}.\]</span></p></li>
-<li><p>Let <span class="math inline">\(b = pN\)</span> and <span
-class="math inline">\(w = (1 - p)N.\)</span> Then, in the limit as <span
-class="math inline">\(N
-        \to \infty,\)</span> we have <span
-class="math display">\[\lim_{N \to \infty} \mathbb P(B = t) = \lim_{N
-\to \infty}
-        \dfrac{{Np \choose t} {N - Np \choose n - t}}{{N \choose
-n}}.\]</span> Rearranging the inside of the limit yields <span
-class="math display">\[{Np \choose t} \cdot t! \cdot \dfrac{1}{(Np)^t}
-\cdot {N - Np
+        \},</annotation></semantics></math> and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b(b_i) = 1</annotation></semantics></math>
+if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_i</annotation></semantics></math>
+is black, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+otherwise. Then, we can define discrete random variable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>:</mo><mi mathvariant="normal">Ω</mi><mo>→</mo><mi>ℝ</mi></mrow><annotation encoding="application/x-tex">B: \Omega \to
+        \mathbb R</annotation></semantics></math> such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>∈</mo><mi>ω</mi></mrow></munder><mi>b</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">B(\omega) = \sum_{b_i \in \omega} b(b_i).</annotation></semantics></math>
+Therefore, the preimage
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>B</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B^{-1}(t)</annotation></semantics></math>
+consists of all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>∈</mo><mi>ω</mi></mrow></munder><mi>b</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{b_i \in \omega} b(b_i) = t.</annotation></semantics></math>
+Thus, let us count
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mrow><mo stretchy="true" form="prefix">{</mo><mi>ω</mi><mo>:</mo><munder><mo>∑</mo><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>∈</mo><mi>ω</mi></mrow></munder><mi>b</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>t</mi><mo stretchy="true" form="postfix">}</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\left|\left\{\omega : \sum_{b_i \in \omega} b(b_i) = t\right\}\right|,</annotation></semantics></math>
+where we need to choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+out of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+black balls and then the remaining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">n - t</annotation></semantics></math>
+out of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+white balls. Thus,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mrow><mo stretchy="true" form="prefix">{</mo><mi>ω</mi><mo>:</mo><munder><mo>∑</mo><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>∈</mo><mi>ω</mi></mrow></munder><mi>b</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>t</mi><mo stretchy="true" form="postfix">}</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>b</mi><mi>t</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>w</mi><mrow><mi>n</mi><mo>−</mo><mi>t</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\left|\left\{\omega : \sum_{b_i \in \omega} b(b_i) =
+        t\right\}\right| ={b \choose t} \cdot {w \choose n - t}.</annotation></semantics></math>
+Since these outcomes are disjoint, and each outcome has probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>N</mi><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">{N \choose n}^{-1}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>=</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>b</mi><mi>t</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>w</mi><mrow><mi>n</mi><mo>−</mo><mi>t</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>N</mi><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mfrac></mstyle><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb P(B = t) = \dfrac{{b \choose t} {w \choose n - t}}{{N
+        \choose n}}.</annotation></semantics></math></p></li>
+<li><p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>p</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">b = pN</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mi>N</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">w = (1 - p)N.</annotation></semantics></math>
+Then, in the limit as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>→</mo><mi>∞</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">N
+        \to \infty,</annotation></semantics></math> we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>N</mi><mo>→</mo><mi>∞</mi></mrow></munder><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>=</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mi mathvariant="normal">lim</mi><mrow><mi>N</mi><mo>→</mo><mi>∞</mi></mrow></munder><mstyle displaystyle="true"><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>N</mi><mi>p</mi></mrow><mi>t</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>N</mi><mo>−</mo><mi>N</mi><mi>p</mi></mrow><mrow><mi>n</mi><mo>−</mo><mi>t</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>N</mi><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mfrac></mstyle><mi>.</mi></mrow><annotation encoding="application/x-tex">\lim_{N \to \infty} \mathbb P(B = t) = \lim_{N \to \infty}
+        \dfrac{{Np \choose t} {N - Np \choose n - t}}{{N \choose n}}.</annotation></semantics></math>
+Rearranging the inside of the limit yields
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>N</mi><mi>p</mi></mrow><mi>t</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mi>t</mi><mi>!</mi><mo>⋅</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>t</mi></msup></mrow></mfrac></mstyle><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>N</mi><mo>−</mo><mi>N</mi><mi>p</mi></mrow><mrow><mi>n</mi><mo>−</mo><mi>t</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi><mo>⋅</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>−</mo><mi>N</mi><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>n</mi><mo>−</mo><mi>t</mi></mrow></msup></mrow></mfrac></mstyle><mo>⋅</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>t</mi></msup><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>−</mo><mi>N</mi><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>n</mi><mo>−</mo><mi>t</mi></mrow></msup></mrow><mrow><mi>t</mi><mi>!</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><mo>⋅</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>N</mi><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mfrac></mstyle><mi>.</mi></mrow><annotation encoding="application/x-tex">{Np \choose t} \cdot t! \cdot \dfrac{1}{(Np)^t} \cdot {N - Np
         \choose n - t} \cdot (n - t)! \cdot \dfrac{1}{(N - Np)^{n -
         t}} \cdot \dfrac{(Np)^t \cdot (N - Np)^{n - t}}{t! (n-t)!}
-        \cdot \dfrac{1}{{N \choose n}}.\]</span> Via the given identity,
-the limit of this term as <span class="math inline">\(N \to
-        \infty\)</span> is equivalent to <span
-class="math display">\[\begin{align*}
+        \cdot \dfrac{1}{{N \choose n}}.</annotation></semantics></math>
+Via the given identity, the limit of this term as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">N \to
+        \infty</annotation></semantics></math> is equivalent to
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><munder><mi mathvariant="normal">lim</mi><mrow><mi>N</mi><mo>→</mo><mi>∞</mi></mrow></munder><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>t</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>−</mo><mi>N</mi><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>n</mi><mo>−</mo><mi>t</mi></mrow></msup></mrow><mrow><mi>t</mi><mi>!</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>N</mi><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mstyle></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>t</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>N</mi><mo>→</mo><mi>∞</mi></mrow></munder><mstyle displaystyle="true"><mfrac><mrow><msup><mi>N</mi><mi>n</mi></msup><msup><mi>p</mi><mi>t</mi></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>n</mi><mo>−</mo><mi>t</mi></mrow></msup></mrow><mrow><mi>n</mi><mi>!</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>N</mi><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mstyle></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>t</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>N</mi><mo>→</mo><mi>∞</mi></mrow></munder><msup><mi>p</mi><mi>t</mi></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>n</mi><mo>−</mo><mi>t</mi></mrow></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>N</mi><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mfrac><mn>1</mn><mrow><mi>n</mi><mi>!</mi></mrow></mfrac><msup><mi>N</mi><mi>n</mi></msup></mrow></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>t</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>p</mi><mi>t</mi></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>n</mi><mo>−</mo><mi>t</mi></mrow></msup><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">Binomial</mtext><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           \lim_{N \to \infty} \dfrac{(Np)^t (N - Np)^{n-t}}{t! (n -
           t)! {N \choose n}} &amp;= {n \choose t} \lim_{N \to \infty}
           \dfrac{N^{n}p^t(1-p)^{n-t}}{n !{N \choose n}} \\
@@ -328,30 +398,30 @@ class="math display">\[\begin{align*}
           &amp;= {n \choose t } p^{t}(1 - p)^{n -t} = \mathbb
           P(\text{Binomial}(n, p) = t),
         
-\end{align*}\]</span> and hence <span class="math display">\[\lim_{N \to
-\infty} \mathbb P(B = t) = \mathbb
-        P(\text{Binomial}(n, p) = t)\]</span> as required.</p></li>
+\end{align*}</annotation></semantics></math> and hence
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>N</mi><mo>→</mo><mi>∞</mi></mrow></munder><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>=</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">Binomial</mtext><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lim_{N \to \infty} \mathbb P(B = t) = \mathbb
+        P(\text{Binomial}(n, p) = t)</annotation></semantics></math> as
+required.</p></li>
 </ol></li>
 <li><ol>
-<li><p>Label the four vertices <span class="math inline">\(a, b, c,
-d\)</span> in clockwise order, starting from the top left corner. Then,
-we have <span class="math display">\[\begin{align*}
+<li><p>Label the four vertices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">a, b, c, d</annotation></semantics></math>
+in clockwise order, starting from the top left corner. Then, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>=</mo><mi>b</mi><mo>=</mo><mi>c</mi><mo>=</mo><mi>d</mi><mo>=</mo><mi>−</mi><mn>1</mn><mo>∣</mo><mi>c</mi><mo>=</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><msup><mi>e</mi><mrow><mn>4</mn><mi>β</mi></mrow></msup><mrow><munder><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">}</mo><mn>3</mn></msup></mrow></munder><msup><mi>e</mi><mrow><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mi>b</mi><mo>−</mo><mi>b</mi><mo>−</mo><mi>d</mi><mo>+</mo><mi>a</mi><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup></mrow></mfrac></mstyle></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><msup><mi>e</mi><mrow><mn>4</mn><mi>β</mi></mrow></msup><mrow><munder><mo>∑</mo><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">}</mo><mn>3</mn></msup></mrow></munder><msup><mi>e</mi><mrow><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow></msup></mrow></mfrac></mstyle><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           \mathbb P(a = b = c = d = -1 \mid c = -1)
           &amp;= \dfrac{e^{4\beta}}{\sum_{(a,b,d) \in \{-1,1\}^3}
           e^{\beta(ab-b-d+ad)}} \\
           &amp;= \dfrac{e^{4\beta}}{\sum_{(a,b,d) \in \{-1,1\}^3}
           e^{\beta(b(a-1)+d(a-1))}}.
         
-\end{align*}\]</span> Looking at the denominator, <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> Looking at the denominator,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><munder><mo>∑</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>d</mi><mo>=</mo><mi>±</mi><mn>1</mn></mrow></munder><msup><mi>e</mi><mrow><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow></msup></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mo>∑</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>d</mi><mo>=</mo><mi>±</mi><mn>1</mn></mrow></munder><msup><mi>e</mi><mrow><mi>β</mi><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><msup><mi>e</mi><mrow><mi>β</mi><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mo>∑</mo><mrow><mi>a</mi><mo>=</mo><mi>±</mi><mn>1</mn></mrow></munder><munder><mo>∑</mo><mrow><mi>b</mi><mo>=</mo><mi>±</mi><mn>1</mn></mrow></munder><munder><mo>∑</mo><mrow><mi>d</mi><mo>=</mo><mi>±</mi><mn>1</mn></mrow></munder><msup><mi>e</mi><mrow><mi>β</mi><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><msup><mi>e</mi><mrow><mi>β</mi><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mo>∑</mo><mrow><mi>a</mi><mo>=</mo><mi>±</mi><mn>1</mn></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mrow><mi>b</mi><mo>=</mo><mi>±</mi><mn>1</mn></mrow></munder><msup><mi>e</mi><mrow><mi>β</mi><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mrow><mi>d</mi><mo>=</mo><mi>±</mi><mn>1</mn></mrow></munder><msup><mi>e</mi><mrow><mi>β</mi><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mo>∑</mo><mrow><mi>a</mi><mo>=</mo><mi>±</mi><mn>1</mn></mrow></munder><mn>2</mn><mrow><mi mathvariant="normal">cosh</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mn>2</mn><mrow><mi mathvariant="normal">cosh</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mo>∑</mo><mrow><mi>a</mi><mo>=</mo><mi>±</mi><mn>1</mn></mrow></munder><mn>4</mn><mrow><mi mathvariant="normal">cosh</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>4</mn><mrow><mi mathvariant="normal">cosh</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mn>4</mn><mrow><mi mathvariant="normal">cosh</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mi>β</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>4</mn><mo>+</mo><mn>4</mn><mrow><mi mathvariant="normal">cosh</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>β</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>4</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mrow><mi mathvariant="normal">cosh</mi><mo>&#8289;</mo></mrow><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           \sum_{a,b,d = \pm 1}e^{\beta(b(a-1)+d(a-1))}
-          &amp;= \sum_{a,b,d = \pm 1} e^{\beta b(a-1)} e^{\beta d(a-1)}
-\\
+          &amp;= \sum_{a,b,d = \pm 1} e^{\beta b(a-1)} e^{\beta d(a-1)} \\
           &amp;= \sum_{a = \pm 1} \sum_{b = \pm 1} \sum_{d = \pm 1}
           e^{\beta b(a-1)} e^{\beta d(a-1)} \\
           &amp;= \sum_{a = \pm 1} \left( \sum_{b = \pm 1} e^{\beta
-          b(a-1)} \right) \left(\sum_{d = \pm 1} e^{\beta d(a-1)}\right)
-\\
+          b(a-1)} \right) \left(\sum_{d = \pm 1} e^{\beta d(a-1)}\right) \\
           &amp;= \sum_{a = \pm 1} 2\cosh (\beta (a - 1)) \cdot 2 \cosh
           (\beta(a - 1)) \\
           &amp;= \sum_{a = \pm 1} 4 \cosh (\beta(a-1))^2 \\
@@ -359,32 +429,38 @@ class="math display">\[\begin{align*}
           &amp;= 4 + 4 \cosh (2 \beta)^2 \\
           &amp;= 4(1 + \cosh^2(2 \beta)),
         
-\end{align*}\]</span> yielding <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> yielding
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>=</mo><mi>b</mi><mo>=</mo><mi>c</mi><mo>=</mo><mi>d</mi><mo>=</mo><mi>−</mi><mn>1</mn><mo>∣</mo><mi>c</mi><mo>=</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><msup><mi>e</mi><mrow><mn>4</mn><mi>β</mi></mrow></msup><mrow><mn>4</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mrow><mi mathvariant="normal">cosh</mi><mo>&#8289;</mo></mrow><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><msup><mi>e</mi><mrow><mn>4</mn><mi>β</mi></mrow></msup><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>+</mo><mrow><mi mathvariant="normal">cosh</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           \mathbb P(a = b = c = d = - 1 \mid c= -1) &amp;=
           \dfrac{e^{4\beta}}{4(1 + \cosh^2(2\beta))} \\
           &amp;= \dfrac{e^{4\beta}}{2(3 + \cosh(4\beta))}.
         
-\end{align*}\]</span></p></li>
-<li><p>Similarly, we have <span class="math display">\[\mathbb P(a = b =
-c = d = -1 \mid c = -1) =
-        \dfrac{(1/2)^4}{(1/2)} = 1/8.\]</span></p></li>
-<li><p>From part (a), we have <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math></p></li>
+<li><p>Similarly, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>=</mo><mi>b</mi><mo>=</mo><mi>c</mi><mo>=</mo><mi>d</mi><mo>=</mo><mi>−</mi><mn>1</mn><mo>∣</mo><mi>c</mi><mo>=</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>4</mn></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle><mo>=</mo><mn>1</mn><mi>/</mi><mn>8</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb P(a = b = c = d = -1 \mid c = -1) =
+        \dfrac{(1/2)^4}{(1/2)} = 1/8.</annotation></semantics></math></p></li>
+<li><p>From part (a), we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>=</mo><mi>b</mi><mo>=</mo><mi>c</mi><mo>=</mo><mi>d</mi><mo>=</mo><mi>−</mi><mn>1</mn><mo>∣</mo><mi>c</mi><mo>=</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><msup><mi>e</mi><mrow><mn>4</mn><mi>β</mi></mrow></msup><mrow><mn>6</mn><mo>+</mo><msup><mi>e</mi><mrow><mn>4</mn><mi>β</mi></mrow></msup><mo>+</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>4</mn><mi>β</mi></mrow></msup></mrow></mfrac></mstyle><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           \mathbb P(a = b = c= d = -1 \mid c = -1) &amp;=
           \dfrac{e^{4\beta}}{6 + e^{4\beta} + e^{-4\beta}}.
         
-\end{align*}\]</span> As <span class="math inline">\(\beta \to
-0,\)</span> this fraction approaches <span
-class="math inline">\(1/8,\)</span> whereas when <span
-class="math inline">\(\beta \to \infty,\)</span> we can write <span
-class="math display">\[p = \dfrac{1}{6e^{-4\beta} + 1 + e^{-8\beta}} \to
-1\]</span> as <span class="math inline">\(\beta \to \infty.\)</span> At
-high temperatures the distribution of colors are independently
+\end{align*}</annotation></semantics></math> As
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>→</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\beta \to 0,</annotation></semantics></math>
+this fraction approaches
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>8</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">1/8,</annotation></semantics></math>
+whereas when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>→</mo><mi>∞</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\beta \to \infty,</annotation></semantics></math>
+we can write
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mn>6</mn><msup><mi>e</mi><mrow><mi>−</mi><mn>4</mn><mi>β</mi></mrow></msup><mo>+</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>8</mn><mi>β</mi></mrow></msup></mrow></mfrac></mstyle><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p = \dfrac{1}{6e^{-4\beta} + 1 + e^{-8\beta}} \to 1</annotation></semantics></math>
+as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>→</mo><mi>∞</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\beta \to \infty.</annotation></semantics></math>
+At high temperatures the distribution of colors are independently
 distributed and less likely to all be one uniform color, whereas at low
 temperature given that a single vertex is blue, the probability that the
-rest is blue approaches <span class="math inline">\(1,\)</span> meaning
-its more likely to be one uniform color (i.e., magnetized).</p></li>
+rest is blue approaches
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">1,</annotation></semantics></math>
+meaning its more likely to be one uniform color (i.e.,
+magnetized).</p></li>
 </ol></li>
 </ol>
 		</main>

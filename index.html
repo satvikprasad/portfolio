@@ -6,17 +6,18 @@
         <title>Satvik Prasad</title>
         <link href="/src/style.css" rel="stylesheet"/>
         <link rel="icon" href="/favicon.ico" type="image/x-icon">
+        <link rel="preload" as="image" href="/img/me.webp" type="image/webp" fetchpriority="high">
+        <script type="speculationrules">
+            {"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
+        </script>
     </head>
     <body>
-        <div id="top" class="font-display mx-auto max-w-3xl px-5 sm:px-6 py-6 md:py-10 text-base sm:text-lg">
+        <div id="top" class="font-display antialiased mx-auto max-w-3xl px-5 sm:px-6 py-6 md:py-10 text-base sm:text-lg">
 
             <!-- Intro -->
             <header class="flex flex-col items-center text-center">
                 <div class="relative">
-                    <!-- Crop to a square around the face: the photo is portrait with the face up and to the right. -->
-                    <div class="h-32 w-32 sm:h-40 sm:w-40 overflow-hidden rounded-full">
-                        <img src="/me-small.jpeg" alt="Satvik Prasad" class="w-[157%] max-w-none -ml-[42%]"/>
-                    </div>
+                    <img src="/img/me.webp" alt="Satvik Prasad" width="320" height="320" fetchpriority="high" decoding="async" class="h-32 w-32 sm:h-40 sm:w-40 rounded-full"/>
                     <p class="absolute left-full top-1/2 -translate-y-1/2 ml-3 sm:ml-4 whitespace-nowrap text-sm sm:text-base">&lt;--- Me!</p>
                 </div>
                 <h1 class="mt-4 text-4xl sm:text-5xl font-bold">Satvik Prasad</h1>
@@ -105,7 +106,10 @@
                 <div class="mt-6 space-y-8">
                     <!-- tinf -->
                     <div class="space-y-2">
-                        <h3 class="font-bold text-2xl">tinf</h3>
+                        <div class="flex flex-row items-baseline justify-between gap-x-6">
+                            <h3 class="font-bold text-2xl">tinf</h3>
+                            <a class="text-base text-blue-600 underline" href="https://github.com/satvikprasad/tinf">Github</a>
+                        </div>
 
                         <p>Tiny ONNX inference runtime in Rust.</p>
 
@@ -139,7 +143,10 @@
 
                     <!-- Peggiator -->
                     <div class="space-y-2">
-                        <h3 class="font-bold text-2xl">Peggiator</h3>
+                        <div class="flex flex-row items-baseline justify-between gap-x-6">
+                            <h3 class="font-bold text-2xl">Peggiator</h3>
+                            <a class="text-base text-blue-600 underline" href="https://github.com/satvikprasad/peggiator">Github</a>
+                        </div>
 
                         <p>A music visualiser for the web designed for 3D workspaces and extensibility (currently WIP).</p>
 
@@ -156,7 +163,10 @@
 
                     <!-- Promptly -->
                     <div class="space-y-2">
-                        <h3 class="font-bold text-2xl">Promptly</h3>
+                        <div class="flex flex-row items-baseline justify-between gap-x-6">
+                            <h3 class="font-bold text-2xl">Promptly</h3>
+                            <a class="text-base text-blue-600 underline" href="https://github.com/satvikprasad/promptly">Github</a>
+                        </div>
 
                         <p>A prompt-based human-computer interface that completely changes the way you interact with your machine.</p>
 
@@ -183,22 +193,22 @@
 
                 <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div>
-                        <img class="aspect-square w-full rounded-xl object-cover" alt="Radiohead" src="https://upload.wikimedia.org/wikipedia/en/5/55/Radioheadthebends.png"/>
+                        <img class="aspect-square w-full rounded-xl object-cover" alt="Radiohead" src="/img/radiohead.webp" width="400" height="400" loading="lazy" decoding="async"/>
                         <p class="mt-1 text-center text-base">Radiohead</p>
                     </div>
 
                     <div>
-                        <img class="aspect-square w-full rounded-xl object-cover" alt="Deftones" src="https://www.revolvermag.com/wp-content/uploads/2017/08/18/aroundthefur.jpg"/>
+                        <img class="aspect-square w-full rounded-xl object-cover" alt="Deftones" src="/img/deftones.webp" width="400" height="400" loading="lazy" decoding="async"/>
                         <p class="mt-1 text-center text-base">Deftones</p>
                     </div>
 
                     <div>
-                        <img class="aspect-square w-full rounded-xl object-cover" alt="Nirvana" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQU555BkvcZMuDqE-JiVfRqo8g8fhe4haFbTw&s"/>
+                        <img class="aspect-square w-full rounded-xl object-cover" alt="Nirvana" src="/img/nirvana.webp" width="400" height="400" loading="lazy" decoding="async"/>
                         <p class="mt-1 text-center text-base">Nirvana</p>
                     </div>
 
                     <div>
-                        <img class="aspect-square w-full rounded-xl object-cover" alt="JPEGMafia" src="https://i1.sndcdn.com/artworks-brzBonZuRhUzGxYz-pIs0vQ-t500x500.jpg"/>
+                        <img class="aspect-square w-full rounded-xl object-cover" alt="JPEGMafia" src="/img/jpegmafia.webp" width="400" height="400" loading="lazy" decoding="async"/>
                         <p class="mt-1 text-center text-base">JPEGMafia</p>
                     </div>
                 </div>

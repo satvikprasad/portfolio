@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>MATH 4802: Homework 11</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -129,165 +132,253 @@
 			<p class="work-meta">Converted from math4802/HW11.tex @ 9372607</p>
 <h2 id="green-circle">Green Circle</h2>
 <ol>
-<li><p>Assume that <span class="math inline">\(A^3 = 0\)</span> for some
-real square matrix. Then, <span class="math inline">\(I -
-    A^3 = I.\)</span> Equivalently, factorizing yields <span
-class="math display">\[(I - A)(A^2 + A + I) = I,\]</span> meaning <span
-class="math inline">\(A^2 + A + I\)</span> is a right inverse of <span
-class="math inline">\(I - A.\)</span></p>
-<p>Therefore, since <span class="math inline">\(A\)</span> is square we
-know <span class="math inline">\(A^2 + A + I\)</span> must also be a
-left inverse of <span class="math inline">\(I - A,\)</span> meaning
-<span class="math inline">\(I - A\)</span> is invertible.</p></li>
-<li><p>Assume we have <span class="math inline">\(A, B \in \mathbb R^{n
-\times n}\)</span> satisfying <span
-class="math display">\[\mathop{\mathrm{tr}}{A A^T + B B^T} =
-\mathop{\mathrm{tr}}{AB + A^T B^T}.\]</span></p>
-<p>Then, we know <span class="math display">\[\begin{align*}
+<li><p>Assume that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A^3 = 0</annotation></semantics></math>
+for some real square matrix. Then,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>−</mo><msup><mi>A</mi><mn>3</mn></msup><mo>=</mo><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">I -
+    A^3 = I.</annotation></semantics></math> Equivalently, factorizing
+yields
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>A</mi><mn>2</mn></msup><mo>+</mo><mi>A</mi><mo>+</mo><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>I</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">(I - A)(A^2 + A + I) = I,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>+</mo><mi>A</mi><mo>+</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">A^2 + A + I</annotation></semantics></math>
+is a right inverse of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>−</mo><mi>A</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">I - A.</annotation></semantics></math></p>
+<p>Therefore, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+is square we know
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>+</mo><mi>A</mi><mo>+</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">A^2 + A + I</annotation></semantics></math>
+must also be a left inverse of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>−</mo><mi>A</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">I - A,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>−</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">I - A</annotation></semantics></math>
+is invertible.</p></li>
+<li><p>Assume we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow></msup></mrow><annotation encoding="application/x-tex">A, B \in \mathbb R^{n \times n}</annotation></semantics></math>
+satisfying
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mrow><mi>A</mi><msup><mi>A</mi><mi>T</mi></msup><mo>+</mo><mi>B</mi><msup><mi>B</mi><mi>T</mi></msup></mrow><mo>=</mo><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mrow><mi>A</mi><mi>B</mi><mo>+</mo><msup><mi>A</mi><mi>T</mi></msup><msup><mi>B</mi><mi>T</mi></msup></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathop{\mathrm{tr}}{A A^T + B B^T} = \mathop{\mathrm{tr}}{AB + A^T B^T}.</annotation></semantics></math></p>
+<p>Then, we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi>A</mi><msup><mi>A</mi><mi>T</mi></msup><mo>+</mo><mi>B</mi><msup><mi>B</mi><mi>T</mi></msup><mo>−</mo><mi>A</mi><mi>B</mi><mo>−</mo><msup><mi>A</mi><mi>T</mi></msup><msup><mi>B</mi><mi>T</mi></msup></mrow><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       \mathop{\mathrm{tr}}({A A^T + B B^T - AB - A^T B^T})  = 0.
     
-\end{align*}\]</span></p>
-<p>Equivalently, we get <span
-class="math display">\[\mathop{\mathrm{tr}}({A(A^T - B) + (B - A^T)B^T})
-= 0.\]</span> Since <span class="math inline">\(\mathop{\mathrm{tr}}AB =
-\mathop{\mathrm{tr}}BA,\)</span> we can commute inside the trace
-operator, meaning we have <span
-class="math display">\[\mathop{\mathrm{tr}}((A - B^T)(A^T - B)) =
-0.\]</span> Let <span class="math inline">\(C = A- B^T.\)</span> We want
-to prove that <span class="math inline">\(C = 0,\)</span> given <span
-class="math inline">\(\mathop{\mathrm{tr}}C C^T = 0.\)</span></p>
-<p>Letting <span class="math inline">\(C =
+\end{align*}</annotation></semantics></math></p>
+<p>Equivalently, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>A</mi><mi>T</mi></msup><mo>−</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>−</mo><msup><mi>A</mi><mi>T</mi></msup><mo stretchy="false" form="postfix">)</mo><msup><mi>B</mi><mi>T</mi></msup></mrow><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathop{\mathrm{tr}}({A(A^T - B) + (B - A^T)B^T}) = 0.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mi>A</mi><mi>B</mi><mo>=</mo><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mi>B</mi><mi>A</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathop{\mathrm{tr}}AB = \mathop{\mathrm{tr}}BA,</annotation></semantics></math>
+we can commute inside the trace operator, meaning we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>−</mo><msup><mi>B</mi><mi>T</mi></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>A</mi><mi>T</mi></msup><mo>−</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathop{\mathrm{tr}}((A - B^T)(A^T - B)) = 0.</annotation></semantics></math>
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>A</mi><mo>−</mo><msup><mi>B</mi><mi>T</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">C = A- B^T.</annotation></semantics></math>
+We want to prove that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">C = 0,</annotation></semantics></math>
+given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mi>C</mi><msup><mi>C</mi><mi>T</mi></msup><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathop{\mathrm{tr}}C C^T = 0.</annotation></semantics></math></p>
+<p>Letting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>v</mi><mn>1</mn></msub></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>v</mi><mn>2</mn></msub></mtd><mtd columnalign="center" style="text-align: center"><mi>…</mi></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>v</mi><mi>n</mi></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C =
     \begin{pmatrix}
       v_1 &amp; v_2 &amp; \ldots &amp; v_n
-    \end{pmatrix}\)</span> for <span class="math inline">\(v_i \in
-\mathbb R^{n},\)</span> we know the diagonal entries of <span
-class="math inline">\(C
-    C^T\)</span> are <span class="math inline">\(||v_i||^2.\)</span>
-Hence, <span class="math display">\[\mathop{\mathrm{tr}}C C^T = \sum_{i
-= 0}^{n} ||v_i||^2 = 0.\]</span> Since each term is <span
-class="math inline">\(\geq 0,\)</span> this forces <span
-class="math inline">\(||v_i|| = 0,\)</span> which requires <span
-class="math inline">\(v_i = 0\)</span> for all <span
-class="math inline">\(1 \leq i \leq n,\)</span> meaning <span
-class="math inline">\(C = 0.\)</span> Thus, we have <span
-class="math inline">\(A - B^T = 0,\)</span> meaning <span
-class="math inline">\(A = B^T.\)</span></p></li>
-<li><p>Since very single column of <span
-class="math inline">\(A\)</span> has column-sum <span
-class="math inline">\(m,\)</span> we can know the following: <span
-class="math display">\[A_{nj} = m - \sum_{i = 1}^{n -1 } A_{ij}\]</span>
-for all <span class="math inline">\(1 \leq j \leq n.\)</span> Consider
-the map <span class="math inline">\(T : \mathbb R^{n
-    \times n} \to \mathbb R^{n \times n}\)</span> given by <span
-class="math display">\[T =
+    \end{pmatrix}</annotation></semantics></math> for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><mo>∈</mo><msup><mi>ℝ</mi><mi>n</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">v_i \in \mathbb R^{n},</annotation></semantics></math>
+we know the diagonal entries of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msup><mi>C</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">C
+    C^T</annotation></semantics></math> are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">||v_i||^2.</annotation></semantics></math>
+Hence,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tr</mi><mo>&#8289;</mo></mrow><mi>C</mi><msup><mi>C</mi><mi>T</mi></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathop{\mathrm{tr}}C C^T = \sum_{i = 0}^{n} ||v_i||^2 = 0.</annotation></semantics></math>
+Since each term is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\geq 0,</annotation></semantics></math>
+this forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">||v_i|| = 0,</annotation></semantics></math>
+which requires
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v_i = 0</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mi>n</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">1 \leq i \leq n,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">C = 0.</annotation></semantics></math>
+Thus, we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>−</mo><msup><mi>B</mi><mi>T</mi></msup><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">A - B^T = 0,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msup><mi>B</mi><mi>T</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">A = B^T.</annotation></semantics></math></p></li>
+<li><p>Since very single column of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+has column-sum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">m,</annotation></semantics></math>
+we can know the following:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>m</mi><mo>−</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{nj} = m - \sum_{i = 1}^{n -1 } A_{ij}</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>j</mi><mo>≤</mo><mi>n</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">1 \leq j \leq n.</annotation></semantics></math>
+Consider the map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>:</mo><msup><mi>ℝ</mi><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow></msup><mo>→</mo><msup><mi>ℝ</mi><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow></msup></mrow><annotation encoding="application/x-tex">T : \mathbb R^{n
+    \times n} \to \mathbb R^{n \times n}</annotation></semantics></math>
+given by
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>…</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>⋱</mo></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>…</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>…</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T =
     \begin{pmatrix}
       1 &amp; 0 &amp; \ldots &amp; 0 &amp; 0 \\
       0 &amp; 1 &amp; \ddots &amp; 0 &amp; 0 \\
       0 &amp; 0 &amp; \ldots &amp; 1 &amp; 0 \\
       1 &amp; 1 &amp; \ldots &amp; 1 &amp; 1
-    \end{pmatrix}\]</span> since <span class="math inline">\(\det T =
-1\)</span> (lower triangular), we know <span class="math display">\[\det
-A = \det TA = \det A^\star,\]</span> where <span
-class="math inline">\(A^\star_{i \cdot} = A_{i \cdot}\)</span> for all
-<span class="math inline">\(1 \leq i &lt; n,\)</span> and <span
-class="math inline">\(A^\star_{nj} = m\)</span> for all <span
-class="math inline">\(1 \leq j \leq n.\)</span> Then, we have <span
-class="math display">\[\det A^\star = \sum_{\sigma \in S_n}
-\text{sign}(\sigma) \prod_{i
+    \end{pmatrix}</annotation></semantics></math> since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>T</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\det T = 1</annotation></semantics></math>
+(lower triangular), we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>=</mo><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>T</mi><mi>A</mi><mo>=</mo><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><msup><mi>A</mi><mo>⋆</mo></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\det A = \det TA = \det A^\star,</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>A</mi><mrow><mi>i</mi><mo>⋅</mo></mrow><mo>⋆</mo></msubsup><mo>=</mo><msub><mi>A</mi><mrow><mi>i</mi><mo>⋅</mo></mrow></msub></mrow><annotation encoding="application/x-tex">A^\star_{i \cdot} = A_{i \cdot}</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><mi>n</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">1 \leq i &lt; n,</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>A</mi><mrow><mi>n</mi><mi>j</mi></mrow><mo>⋆</mo></msubsup><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">A^\star_{nj} = m</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>j</mi><mo>≤</mo><mi>n</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">1 \leq j \leq n.</annotation></semantics></math>
+Then, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><msup><mi>A</mi><mo>⋆</mo></msup><mo>=</mo><munder><mo>∑</mo><mrow><mi>σ</mi><mo>∈</mo><msub><mi>S</mi><mi>n</mi></msub></mrow></munder><mtext mathvariant="normal">sign</mtext><mo stretchy="false" form="prefix">(</mo><mi>σ</mi><mo stretchy="false" form="postfix">)</mo><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msubsup><mi>A</mi><mrow><mi>i</mi><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo>⋆</mo></msubsup><mo>=</mo><mi>m</mi><munder><mo>∑</mo><mrow><mi>σ</mi><mo>∈</mo><msub><mi>S</mi><mi>n</mi></msub></mrow></munder><mtext mathvariant="normal">sign</mtext><mo stretchy="false" form="prefix">(</mo><mi>σ</mi><mo stretchy="false" form="postfix">)</mo><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>A</mi><mrow><mi>i</mi><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\det A^\star = \sum_{\sigma \in S_n} \text{sign}(\sigma) \prod_{i
     = 1}^{n} A^\star_{i \sigma(i)} = m \sum_{\sigma \in S_n}
-    \text{sign}(\sigma) \prod_{i = 1 }^{n - 1} A_{i \sigma(i)}.\]</span>
-Since <span class="math inline">\(A\)</span> has integer entries, we can
-conclude that <span class="math display">\[\det A =\det A^\star \equiv 0
-\pmod {m},\]</span> meaning the determinant of <span
-class="math inline">\(A\)</span> is divisible by <span
-class="math inline">\(m.\)</span></p></li>
+    \text{sign}(\sigma) \prod_{i = 1 }^{n - 1} A_{i \sigma(i)}.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+has integer entries, we can conclude that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>=</mo><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><msup><mi>A</mi><mo>⋆</mo></msup><mo>≡</mo><mn>0</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mi>m</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\det A =\det A^\star \equiv 0 \pmod {m},</annotation></semantics></math>
+meaning the determinant of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+is divisible by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">m.</annotation></semantics></math></p></li>
 </ol>
 <h2 id="blue-square">Blue Square</h2>
 <ol>
-<li><p>Equivalently, we have <span class="math inline">\(I + A^2 =
-0,\)</span> where <span class="math inline">\(I\)</span> is the <span
-class="math inline">\(n
-    \times n\)</span> identity matrix. Let us analyze the eigenvalues of
-<span class="math inline">\(A.\)</span> For some arbitrary vector <span
-class="math inline">\(v \neq 0,\)</span> <span class="math display">\[Av
-=  \lambda v \Rightarrow A^2v = \lambda ^2 Iv =  -Iv,\]</span> meaning
-<span class="math inline">\((\lambda^2 + 1)I v = 0,\)</span> or
-equivalently, <span class="math inline">\(\lambda = \pm
-    i.\)</span> Therefore, <span class="math inline">\(A\)</span> has
-two eigenvalues, <span class="math inline">\(i\)</span> and <span
-class="math inline">\(-i.\)</span></p>
-<p>Hence, the characteristic polynomial <span class="math inline">\(p
-\in \mathbb R[\lambda]\)</span> produced by <span
-class="math inline">\(\det (A - \lambda I) = 0\)</span> only has roots
-<span class="math inline">\(i\)</span> and <span
-class="math inline">\(-i,\)</span> and satisfies <span
-class="math display">\[p(0) = 0.\]</span> By Vieta’s, <span
-class="math inline">\(\alpha i - \beta i
-    = (\alpha - \beta)i\)</span> must be in <span
-class="math inline">\(\mathbb R,\)</span> meaning <span
-class="math inline">\(\alpha =
-    \beta.\)</span> Hence, we can write the characteristic polynomial in
-the form <span class="math display">\[p(\lambda) = c(\lambda -
-i)^{\alpha}(\lambda + i)^{\alpha}=
-    c(\lambda^2 + 1)^{\alpha},\]</span> and thus <span
-class="math inline">\(p(0) = c.\)</span> Since the characteristic
-polynomial is always monic, we know <span class="math inline">\(c =
-1,\)</span> and thus <span class="math inline">\(\det A = p(0) =
-1.\)</span></p></li>
-<li><p>We have square matrices <span class="math inline">\(A,
-B.\)</span> We proceed by showing that <span class="math display">\[\dim
-\operatorname{null}(I - AB) &gt; 0 \Leftrightarrow \dim
-\operatorname{null}(I - BA) &gt; 0.\]</span></p>
-<p>If <span class="math inline">\(\dim \operatorname{null}(I - AB) &gt;
-0,\)</span> there is some non-zero <span
-class="math inline">\(v\)</span> such that <span
-class="math display">\[v - ABv = 0 \Rightarrow ABv = v.\]</span></p>
-<p>Multiplying both sides by <span class="math inline">\(B\)</span>, we
-get <span class="math inline">\(BABv = Bv,\)</span> meaning <span
-class="math inline">\(BAu =
-    u,\)</span> where <span class="math inline">\(u = Bv.\)</span>
-Therefore, <span class="math display">\[(I - BA) u = 0.\]</span> If
-<span class="math inline">\(v \in \operatorname{null}B,\)</span> then
-<span class="math inline">\(v - ABv = v = 0,\)</span> implying <span
-class="math inline">\(v = 0.\)</span> Therefore, <span
-class="math inline">\(\operatorname{null}B = \{0\}.\)</span> Since <span
-class="math inline">\(v \neq 0,\)</span> <span class="math inline">\(u =
-Bv \neq 0,\)</span> meaning <span class="math inline">\(\dim
-\operatorname{null}(I - BA) &gt; 0.\)</span></p>
-<p>Conversely, if <span class="math inline">\(\dim \operatorname{null}(I
-- BA) &gt; 0,\)</span> then there is some <span class="math inline">\(v
-    \neq 0\)</span> such that <span class="math display">\[v - BAv = 0
-\Rightarrow BAv = v.\]</span> Then, multiplying both sides by <span
-class="math inline">\(A,\)</span> we get <span
-class="math display">\[AB(Av) =Av \Rightarrow AB u = u,\]</span> where
-<span class="math inline">\(u = Bv.\)</span> By a similar argument,
-<span class="math inline">\(\operatorname{null}A = \{0\},\)</span>
-meaning <span class="math inline">\(u \neq 0,\)</span> and hence <span
-class="math inline">\(\dim \operatorname{null}(I - AB) &gt;
-0.\)</span></p>
-<p>By contraposition, <span class="math display">\[\dim
-\operatorname{null}(I - AB) = 0 \Leftrightarrow \dim
-\operatorname{null}(I - BA) = 0,\]</span> meaning <span
-class="math inline">\(I - AB\)</span> is invertible iff <span
-class="math inline">\(I - BA\)</span> is invertible.</p></li>
-<li><p>We have real numbers <span class="math inline">\(a, b\)</span>
-such that <span class="math inline">\(D_n(a, b)\)</span> be the matrix
-with diagonal entries <span class="math inline">\(a\)</span> and all
-other entries <span class="math inline">\(b.\)</span> When <span
-class="math inline">\(b = 0,\)</span> we know <span
-class="math inline">\(D_{n}(a, b) = a^{n}.\)</span></p>
-<p>Define the matrix <span class="math inline">\(T \in \mathbb R^{n
-\times n}\)</span> such that <span class="math display">\[T =
+<li><p>Equivalently, we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>+</mo><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">I + A^2 = 0,</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+is the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n
+    \times n</annotation></semantics></math> identity matrix. Let us
+analyze the eigenvalues of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">A.</annotation></semantics></math>
+For some arbitrary vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≠</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">v \neq 0,</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>v</mi><mo>=</mo><mi>λ</mi><mi>v</mi><mo>⇒</mo><msup><mi>A</mi><mn>2</mn></msup><mi>v</mi><mo>=</mo><msup><mi>λ</mi><mn>2</mn></msup><mi>I</mi><mi>v</mi><mo>=</mo><mi>−</mi><mi>I</mi><mi>v</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">Av =  \lambda v \Rightarrow A^2v = \lambda ^2 Iv =  -Iv,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>λ</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>I</mi><mi>v</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">(\lambda^2 + 1)I v = 0,</annotation></semantics></math>
+or equivalently,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mi>±</mi><mi>i</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\lambda = \pm
+    i.</annotation></semantics></math> Therefore,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+has two eigenvalues,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>i</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">-i.</annotation></semantics></math></p>
+<p>Hence, the characteristic polynomial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∈</mo><mi>ℝ</mi><mo stretchy="false" form="prefix">[</mo><mi>λ</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">p \in \mathbb R[\lambda]</annotation></semantics></math>
+produced by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>−</mo><mi>λ</mi><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\det (A - \lambda I) = 0</annotation></semantics></math>
+only has roots
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>i</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">-i,</annotation></semantics></math>
+and satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">p(0) = 0.</annotation></semantics></math>
+By Vieta’s,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mi>i</mi><mo>−</mo><mi>β</mi><mi>i</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo>−</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">\alpha i - \beta i
+    = (\alpha - \beta)i</annotation></semantics></math> must be in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℝ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb R,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>β</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha =
+    \beta.</annotation></semantics></math> Hence, we can write the
+characteristic polynomial in the form
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mi>i</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>α</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>+</mo><mi>i</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>α</mi></msup><mo>=</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>λ</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>α</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">p(\lambda) = c(\lambda - i)^{\alpha}(\lambda + i)^{\alpha}=
+    c(\lambda^2 + 1)^{\alpha},</annotation></semantics></math> and thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>c</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">p(0) = c.</annotation></semantics></math>
+Since the characteristic polynomial is always monic, we know
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">c = 1,</annotation></semantics></math>
+and thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>=</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\det A = p(0) = 1.</annotation></semantics></math></p></li>
+<li><p>We have square matrices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">A, B.</annotation></semantics></math>
+We proceed by showing that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>A</mi><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn><mo>⇔</mo><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>B</mi><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\dim \operatorname{null}(I - AB) &gt; 0 \Leftrightarrow \dim \operatorname{null}(I - BA) &gt; 0.</annotation></semantics></math></p>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>A</mi><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\dim \operatorname{null}(I - AB) &gt; 0,</annotation></semantics></math>
+there is some non-zero
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>−</mo><mi>A</mi><mi>B</mi><mi>v</mi><mo>=</mo><mn>0</mn><mo>⇒</mo><mi>A</mi><mi>B</mi><mi>v</mi><mo>=</mo><mi>v</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v - ABv = 0 \Rightarrow ABv = v.</annotation></semantics></math></p>
+<p>Multiplying both sides by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>,
+we get
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>A</mi><mi>B</mi><mi>v</mi><mo>=</mo><mi>B</mi><mi>v</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">BABv = Bv,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>A</mi><mi>u</mi><mo>=</mo><mi>u</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">BAu =
+    u,</annotation></semantics></math> where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>B</mi><mi>v</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">u = Bv.</annotation></semantics></math>
+Therefore,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>B</mi><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mi>u</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">(I - BA) u = 0.</annotation></semantics></math>
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>B</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v \in \operatorname{null}B,</annotation></semantics></math>
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>−</mo><mi>A</mi><mi>B</mi><mi>v</mi><mo>=</mo><mi>v</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">v - ABv = v = 0,</annotation></semantics></math>
+implying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">v = 0.</annotation></semantics></math>
+Therefore,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>B</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{null}B = \{0\}.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≠</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">v \neq 0,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>B</mi><mi>v</mi><mo>≠</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">u = Bv \neq 0,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>B</mi><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\dim \operatorname{null}(I - BA) &gt; 0.</annotation></semantics></math></p>
+<p>Conversely, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>B</mi><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\dim \operatorname{null}(I - BA) &gt; 0,</annotation></semantics></math>
+then there is some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v
+    \neq 0</annotation></semantics></math> such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>−</mo><mi>B</mi><mi>A</mi><mi>v</mi><mo>=</mo><mn>0</mn><mo>⇒</mo><mi>B</mi><mi>A</mi><mi>v</mi><mo>=</mo><mi>v</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v - BAv = 0 \Rightarrow BAv = v.</annotation></semantics></math>
+Then, multiplying both sides by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">A,</annotation></semantics></math>
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>A</mi><mi>v</mi><mo>⇒</mo><mi>A</mi><mi>B</mi><mi>u</mi><mo>=</mo><mi>u</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">AB(Av) =Av \Rightarrow AB u = u,</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>B</mi><mi>v</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">u = Bv.</annotation></semantics></math>
+By a similar argument,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\operatorname{null}A = \{0\},</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>≠</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">u \neq 0,</annotation></semantics></math>
+and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>A</mi><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\dim \operatorname{null}(I - AB) &gt; 0.</annotation></semantics></math></p>
+<p>By contraposition,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>A</mi><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>⇔</mo><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>−</mo><mi>B</mi><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\dim \operatorname{null}(I - AB) = 0 \Leftrightarrow \dim \operatorname{null}(I - BA) = 0,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>−</mo><mi>A</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">I - AB</annotation></semantics></math>
+is invertible iff
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>−</mo><mi>B</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">I - BA</annotation></semantics></math>
+is invertible.</p></li>
+<li><p>We have real numbers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a, b</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D_n(a, b)</annotation></semantics></math>
+be the matrix with diagonal entries
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+and all other entries
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">b.</annotation></semantics></math>
+When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">b = 0,</annotation></semantics></math>
+we know
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>a</mi><mi>n</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">D_{n}(a, b) = a^{n}.</annotation></semantics></math></p>
+<p>Define the matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow></msup></mrow><annotation encoding="application/x-tex">T \in \mathbb R^{n \times n}</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mfrac><mrow><mi>a</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>b</mi></mrow><mi>b</mi></mfrac></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>…</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>…</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>⋮</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>⋮</mi></mtd><mtd columnalign="center" style="text-align: center"><mo>⋱</mo></mtd><mtd columnalign="center" style="text-align: center"><mi>⋮</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>⋮</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>…</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>…</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">T =
     \begin{pmatrix}
       \frac{a + (n-2)b} {b} &amp; -1 &amp; \ldots &amp; -1  &amp; -1 \\
       0 &amp; 1 &amp;  \ldots &amp; 0 &amp; 0 \\
       \vdots &amp; \vdots &amp; \ddots &amp;\vdots  &amp; \vdots \\
       0 &amp; 0 &amp; \ldots &amp; 1 &amp; 1 \\
       0 &amp; 0 &amp; \ldots &amp; 0 &amp; 1 \\
-    \end{pmatrix},\]</span> where <span class="math inline">\(\det T =
-(a + (n-2)b) / b\)</span> since <span class="math inline">\(T\)</span>
-is upper-triangular. Then <span class="math inline">\(T D_n(a,
-b)\)</span> satisfies <span class="math display">\[\begin{align*}
+    \end{pmatrix},</annotation></semantics></math> where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>T</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">\det T = (a + (n-2)b) / b</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+is upper-triangular. Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mi>D</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T D_n(a, b)</annotation></semantics></math>
+satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>T</mi><msub><mi>D</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><msub><mo stretchy="false" form="postfix">)</mo><mrow><mn>1</mn><mo>⋅</mo></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mi>a</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>b</mi></mrow><mi>b</mi></mfrac></mstyle><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>⋮</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>⋮</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>…</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>⋮</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mstyle displaystyle="true"><mfrac><msup><mi>a</mi><mn>2</mn></msup><mi>b</mi></mfrac></mstyle><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>a</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>⋮</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       TD_{n}(a, b)_{1 \cdot }&amp;= \dfrac{a + (n-2)b}{b}
       \begin{pmatrix}
         a \\
@@ -315,24 +406,30 @@ b)\)</span> satisfies <span class="math display">\[\begin{align*}
         0
       \end{pmatrix}
     
-\end{align*}\]</span></p>
-<p>Therefore, applying cofactor expansion yields <span
-class="math display">\[\det T D_{n}(a, b) = \left[\dfrac{a^2}{b} +
-(n-2)a -
-    (n-1)b\right]  \det  D_{n-1}(a, b),\]</span> where <span
-class="math inline">\(D_1(a, b) = a.\)</span> By the properties of the
-determinant, we get <span class="math display">\[\det D_{n}(a, b) =
-\dfrac{1}{a + (n-2)b} \left[a^2 + (n-2)ab -
-    (n-1)b^2\right] \det D_{n-1}(a, b).\]</span></p>
-<p>Now, let us prove by induction that <span class="math display">\[\det
-D_n(a, b) = (a-b)^{n-1}(a + (n-1)b) := K(n).\]</span></p>
-<p>For <span class="math inline">\(n = 1,\)</span> <span
-class="math inline">\(D_n(a, b) = a,\)</span> and <span
-class="math inline">\(K(1) = a\)</span> as required. Assume for <span
-class="math inline">\(n = k \geq 1,\)</span> we know <span
-class="math display">\[\det D_k(a, b) = K(k) = (a-b)^{k-1}(a +
-(k-1)b).\]</span> Then, <span class="math inline">\(D_{k + 1}(a,
-b)\)</span> satisfies <span class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math></p>
+<p>Therefore, applying cofactor expansion yields
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mi>T</mi><msub><mi>D</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mstyle displaystyle="true"><mfrac><msup><mi>a</mi><mn>2</mn></msup><mi>b</mi></mfrac></mstyle><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>a</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><msub><mi>D</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\det T D_{n}(a, b) = \left[\dfrac{a^2}{b} + (n-2)a -
+    (n-1)b\right]  \det  D_{n-1}(a, b),</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">D_1(a, b) = a.</annotation></semantics></math>
+By the properties of the determinant, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><msub><mi>D</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>a</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>b</mi></mrow></mfrac></mstyle><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>a</mi><mi>b</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msup><mi>b</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><msub><mi>D</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\det D_{n}(a, b) = \dfrac{1}{a + (n-2)b} \left[a^2 + (n-2)ab -
+    (n-1)b^2\right] \det D_{n-1}(a, b).</annotation></semantics></math></p>
+<p>Now, let us prove by induction that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><msub><mi>D</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>:=</mo><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\det D_n(a, b) = (a-b)^{n-1}(a + (n-1)b) := K(n).</annotation></semantics></math></p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">n = 1,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">D_n(a, b) = a,</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">K(1) = a</annotation></semantics></math>
+as required. Assume for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>k</mi><mo>≥</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">n = k \geq 1,</annotation></semantics></math>
+we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><msub><mi>D</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\det D_k(a, b) = K(k) = (a-b)^{k-1}(a + (k-1)b).</annotation></semantics></math>
+Then,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D_{k + 1}(a, b)</annotation></semantics></math>
+satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><msub><mi>D</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>−</mo><mstyle displaystyle="true"><mfrac><mrow><mi>k</mi><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mi>a</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>b</mi></mrow></mfrac></mstyle><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>k</mi><msup><mi>b</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><mi>k</mi><msup><mi>b</mi><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>a</mi><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><mi>a</mi><mi>b</mi><mo>+</mo><mi>k</mi><mi>a</mi><mi>b</mi><mo>−</mo><mi>k</mi><msup><mi>b</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>k</mi><mi>b</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       \det D_{k+1}(a, b) &amp;= \left[a - \dfrac{kb^2}{a + (k-1)b}
       \right] (a-b)^{k-1} (a + (k-1)b) \\
       &amp;=\left[a(a + (k -1)b) - kb^2\right] (a-b)^{k-1} \\
@@ -341,113 +438,163 @@ b)\)</span> satisfies <span class="math display">\[\begin{align*}
       &amp;= (a(a- b) + kb(a - b)) (a-b)^{k-1} \\
       &amp;= (a-b)^k (a + (k + 1 -1)b) = K(k + 1)
     
-\end{align*}\]</span> as required.</p>
-<p>Therefore, by induction we know <span class="math display">\[\det
-D_n(a, b) = (a-b)^{n-1} (a + (n - 1)b)\]</span> for all integers <span
-class="math inline">\(n \geq 1\)</span> as required.</p></li>
+\end{align*}</annotation></semantics></math> as required.</p>
+<p>Therefore, by induction we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><msub><mi>D</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\det D_n(a, b) = (a-b)^{n-1} (a + (n - 1)b)</annotation></semantics></math>
+for all integers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n \geq 1</annotation></semantics></math>
+as required.</p></li>
 </ol>
 <h2 id="black-diamond">Black Diamond</h2>
 <ol>
-<li><p>Define <span class="math inline">\(\sin A\)</span> such that
-<span class="math display">\[\sin A = \sum_{k = 0}^{\infty}
-\dfrac{(-1)^{k}}{(2k+1)!} A^{2k + 1}.\]</span> We want to prove that
-there is no such matrix for which <span class="math display">\[\sin A =
+<li><p>Define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">\sin A</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><msup><mi>A</mi><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\sin A = \sum_{k = 0}^{\infty} \dfrac{(-1)^{k}}{(2k+1)!} A^{2k + 1}.</annotation></semantics></math>
+We want to prove that there is no such matrix for which
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2027</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\sin A =
     \begin{pmatrix}
       1 &amp; 2027 \\
       0 &amp; 1
-    \end{pmatrix}.\]</span></p>
+    \end{pmatrix}.</annotation></semantics></math></p>
 <p>For the sake of contradiction, assume the contrary, i.e., there is
-some <span class="math inline">\(A\)</span> such that <span
-class="math inline">\(\sin A = \square\)</span>.</p>
-<p>If <span class="math inline">\(A\)</span> has an eigenvalue <span
-class="math inline">\(\lambda,\)</span> <span class="math inline">\(Av =
-\lambda v\)</span> for some non-zero <span
-class="math inline">\(v.\)</span> Then, <span
-class="math display">\[(\sin A ) v = \sin(\lambda)v,\]</span> meaning
-<span class="math inline">\(\sin \lambda\)</span> is an eigenvalue of
-<span class="math inline">\(\sin A.\)</span></p>
-<p>Assume <span class="math inline">\(\sin A\)</span> has some
-eigenvalue <span class="math inline">\(\mu \in \mathbb R.\)</span> Then,
-for some <span class="math inline">\(v \neq 0,\)</span> <span
-class="math display">\[\sum_{k = 0}^{\infty} \dfrac{(-1)^k}{(2k+1)!}
-A^{2k+1} v = \mu.\]</span></p>
-<p>Then, we have <span class="math display">\[\dim
-\operatorname{null}\left(\sin A- \mu I\right) &gt; 0.\]</span></p>
-<p>For some <span class="math inline">\(v \in \operatorname{null}(\sin A
-- I),\)</span> we know <span class="math display">\[(\sin A)  \cdot A v
-    = A \cdot  (\sin A) v = A (0) = 0,\]</span> meaning <span
-class="math inline">\(Av  \in \operatorname{null}(\sin A - \mu
-I),\)</span> and hence <span
-class="math inline">\(\operatorname{null}(\sin A -
-    \mu I)\)</span> is invariant under <span
-class="math inline">\(A.\)</span> Then, consider some <span
-class="math inline">\(u \in \operatorname{null}
-    (\sin A - \mu I)\)</span> that is non-zero. This means <span
-class="math display">\[(\sin A ) \cdot u = \mu  u.\]</span></p>
-<p>Since <span class="math inline">\(\dim \operatorname{null}(\sin A -
-\mu I) &gt;0,\)</span> this subspace is either <span
-class="math inline">\(1\)</span>-dimensional, or <span
-class="math inline">\(2\)</span>-dimensional.</p>
+some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>=</mo><mi>▫</mi></mrow><annotation encoding="application/x-tex">\sin A = \square</annotation></semantics></math>.</p>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+has an eigenvalue
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\lambda,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>v</mi><mo>=</mo><mi>λ</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">Av = \lambda v</annotation></semantics></math>
+for some non-zero
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v.</annotation></semantics></math>
+Then,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mi>v</mi><mo>=</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mi>v</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">(\sin A ) v = \sin(\lambda)v,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\sin \lambda</annotation></semantics></math>
+is an eigenvalue of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>A</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\sin A.</annotation></semantics></math></p>
+<p>Assume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">\sin A</annotation></semantics></math>
+has some eigenvalue
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>∈</mo><mi>ℝ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\mu \in \mathbb R.</annotation></semantics></math>
+Then, for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≠</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">v \neq 0,</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><msup><mi>A</mi><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msup><mi>v</mi><mo>=</mo><mi>μ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{k = 0}^{\infty} \dfrac{(-1)^k}{(2k+1)!} A^{2k+1} v = \mu.</annotation></semantics></math></p>
+<p>Then, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi mathvariant="normal">sin</mi><mi>A</mi><mo>−</mo><mi>μ</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\dim \operatorname{null}\left(\sin A- \mu I\right) &gt; 0.</annotation></semantics></math></p>
+<p>For some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>−</mo><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">v \in \operatorname{null}(\sin A - I),</annotation></semantics></math>
+we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mi>A</mi><mi>v</mi><mo>=</mo><mi>A</mi><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mi>v</mi><mo>=</mo><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">(\sin A)  \cdot A v
+    = A \cdot  (\sin A) v = A (0) = 0,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>v</mi><mo>∈</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>−</mo><mi>μ</mi><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">Av  \in \operatorname{null}(\sin A - \mu I),</annotation></semantics></math>
+and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>−</mo><mi>μ</mi><mi>I</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{null}(\sin A -
+    \mu I)</annotation></semantics></math> is invariant under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">A.</annotation></semantics></math>
+Then, consider some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>−</mo><mi>μ</mi><mi>I</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">u \in \operatorname{null}
+    (\sin A - \mu I)</annotation></semantics></math> that is non-zero.
+This means
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mi>u</mi><mo>=</mo><mi>μ</mi><mi>u</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">(\sin A ) \cdot u = \mu  u.</annotation></semantics></math></p>
+<p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>−</mo><mi>μ</mi><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\dim \operatorname{null}(\sin A - \mu I) &gt;0,</annotation></semantics></math>
+this subspace is either
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>-dimensional,
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>-dimensional.</p>
 <ol>
-<li><p>If <span class="math inline">\(1\)</span>-dimensional, then <span
-class="math inline">\(Au = \lambda u\)</span> for some scalar <span
-class="math inline">\(\lambda.\)</span> Substituting, this yields <span
-class="math inline">\(\sin \lambda \cdot u =
-        \mu u,\)</span> meaning <span class="math inline">\(\mu = \sin
-\lambda.\)</span> Hence, there is some eigenvalue <span
-class="math inline">\(\lambda\)</span> of <span
-class="math inline">\(A\)</span> such that <span
-class="math inline">\(\sin \lambda = \mu.\)</span></p></li>
-<li><p>Otherwise, <span
-class="math inline">\(\mathop{\mathrm{range}}(\sin A - \mu I) =
-\{0\}\)</span> by rank-nullity, meaning <span class="math inline">\(\sin
-A = \mu I.\)</span> However, our specific <span
-class="math inline">\(\sin A\)</span> is not a scalar multiple of the
-identity, meaning this is false.</p></li>
+<li><p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>-dimensional,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>u</mi><mo>=</mo><mi>λ</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">Au = \lambda u</annotation></semantics></math>
+for some scalar
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\lambda.</annotation></semantics></math>
+Substituting, this yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>λ</mi><mo>⋅</mo><mi>u</mi><mo>=</mo><mi>μ</mi><mi>u</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\sin \lambda \cdot u =
+        \mu u,</annotation></semantics></math> meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>λ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\mu = \sin \lambda.</annotation></semantics></math>
+Hence, there is some eigenvalue
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>λ</mi><mo>=</mo><mi>μ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\sin \lambda = \mu.</annotation></semantics></math></p></li>
+<li><p>Otherwise,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">range</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>−</mo><mi>μ</mi><mi>I</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathop{\mathrm{range}}(\sin A - \mu I) = \{0\}</annotation></semantics></math>
+by rank-nullity, meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>=</mo><mi>μ</mi><mi>I</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\sin A = \mu I.</annotation></semantics></math>
+However, our specific
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">\sin A</annotation></semantics></math>
+is not a scalar multiple of the identity, meaning this is
+false.</p></li>
 </ol>
-<p>Therefore, any eigenvalue <span
-class="math inline">\(\lambda\)</span> of <span
-class="math inline">\(A\)</span> must satisfy <span
-class="math inline">\(\sin \lambda = 1.\)</span></p>
-<p>Now, consider <span class="math display">\[\cos A : = \sum_{k =
-0}^{\infty} \dfrac{(-1)^k}{(2k)!} A^{2k}.\]</span> If <span
-class="math inline">\(A\)</span> has an eigenvalue <span
-class="math inline">\(\lambda,\)</span> then <span
-class="math inline">\(\cos A\)</span> has eigenvalues <span
-class="math inline">\(\cos \lambda\)</span> by a similar argument to the
-above. Hence, <span class="math inline">\(0\)</span> is an eigenvalue of
-<span class="math inline">\(\cos A.\)</span></p>
-<p>If <span class="math inline">\(\mu\)</span> is an eigenvalue of <span
-class="math inline">\(\cos A,\)</span> then there must be some
-eigenvalue <span class="math inline">\(\lambda\)</span> of <span
-class="math inline">\(A\)</span> such that <span
-class="math inline">\(\cos \lambda  = \mu\)</span> by an equivalent
-approach over <span class="math inline">\(\cos \cdot.\)</span> Since all
-eigenvalues of <span class="math inline">\(A\)</span> satisfy <span
-class="math inline">\(\sin \lambda = 1,\)</span> all eigenvalues of
-<span class="math inline">\(A\)</span> must satisfy <span
-class="math inline">\(\cos \lambda = 0,\)</span> meaning <span
-class="math inline">\(0\)</span> is the only eigenvalue of <span
-class="math inline">\(\cos A.\)</span></p>
-<p>Hence, the characteristic polynomial of <span
-class="math inline">\(\cos A\)</span> is <span
-class="math inline">\(p(\mu) =
-    \mu^2,\)</span> meaning by Cayley-Hamilton, <span
-class="math inline">\((\cos A)^2 = 0.\)</span></p>
-<p>Looking at <span class="math inline">\((\sin A^2 + \cos
-A)^2,\)</span> we have <span class="math display">\[\begin{align*}
+<p>Therefore, any eigenvalue
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+must satisfy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>λ</mi><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\sin \lambda = 1.</annotation></semantics></math></p>
+<p>Now, consider
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>:</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><msup><mi>A</mi><mrow><mn>2</mn><mi>k</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\cos A : = \sum_{k = 0}^{\infty} \dfrac{(-1)^k}{(2k)!} A^{2k}.</annotation></semantics></math>
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+has an eigenvalue
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\lambda,</annotation></semantics></math>
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">\cos A</annotation></semantics></math>
+has eigenvalues
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\cos \lambda</annotation></semantics></math>
+by a similar argument to the above. Hence,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+is an eigenvalue of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>A</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\cos A.</annotation></semantics></math></p>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+is an eigenvalue of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\cos A,</annotation></semantics></math>
+then there must be some eigenvalue
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>λ</mi><mo>=</mo><mi>μ</mi></mrow><annotation encoding="application/x-tex">\cos \lambda  = \mu</annotation></semantics></math>
+by an equivalent approach over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mo>⋅</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\cos \cdot.</annotation></semantics></math>
+Since all eigenvalues of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+satisfy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>λ</mi><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\sin \lambda = 1,</annotation></semantics></math>
+all eigenvalues of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+must satisfy
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>λ</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\cos \lambda = 0,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+is the only eigenvalue of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>A</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\cos A.</annotation></semantics></math></p>
+<p>Hence, the characteristic polynomial of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">\cos A</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>μ</mi><mn>2</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">p(\mu) =
+    \mu^2,</annotation></semantics></math> meaning by Cayley-Hamilton,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>A</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">(\cos A)^2 = 0.</annotation></semantics></math></p>
+<p>Looking at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><msup><mi>A</mi><mn>2</mn></msup><mo>+</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>A</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">(\sin A^2 + \cos A)^2,</annotation></semantics></math>
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>A</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>A</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>k</mi><mo>+</mo><mi>j</mi></mrow></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><msup><mi>A</mi><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>k</mi><mo>+</mo><mi>j</mi></mrow></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>j</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><msup><mi>A</mi><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mi>j</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mi>i</mi></munderover><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>−</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>!</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><msup><mi>A</mi><mrow><mn>2</mn><mi>i</mi></mrow></msup><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mo accent="false">∞</mo></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></munderover><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo>−</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>j</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><msup><mi>A</mi><mrow><mn>2</mn><mi>i</mi></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>I</mi><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mo accent="false">∞</mo></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></munderover><mrow><mo stretchy="true" form="prefix">{</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>−</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>!</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo>−</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>j</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><mo stretchy="true" form="postfix">}</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>A</mi><mrow><mn>2</mn><mi>i</mi></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>I</mi><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mo accent="false">∞</mo></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></munderover><mrow><mo stretchy="true" form="prefix">{</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msup><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>j</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>−</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>−</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>!</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>j</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><mo stretchy="true" form="postfix">}</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>A</mi><mrow><mn>2</mn><mi>i</mi></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>I</mi><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mo accent="false">∞</mo></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></munderover><mrow><mo stretchy="true" form="prefix">{</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">[</mo><mn>2</mn><mi>i</mi><mo>−</mo><mn>4</mn><mi>j</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>−</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>!</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>j</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><mo stretchy="true" form="postfix">}</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>A</mi><mrow><mn>2</mn><mi>i</mi></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>I</mi><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mo accent="false">∞</mo></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></munderover><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msup><mstyle displaystyle="true"><mfrac><mrow><mn>2</mn><mi>i</mi><mo>−</mo><mn>4</mn><mi>j</mi><mo>−</mo><mn>1</mn></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>i</mi><mo>+</mo><mn>1</mn></mrow><mrow><mn>2</mn><mi>j</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>A</mi><mrow><mn>2</mn><mi>i</mi></mrow></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       (\sin A)^2 + (\cos A)^2 &amp;= \sum_{k = 0}^{\infty} \sum_{j =
       0}^{\infty} \left(\dfrac{(-1)^{k +j}}{(2k)! (2j)!} A^{2(k  +
-      j)} + \dfrac{(-1)^{k + j}}{(2k+1)! (2j + 1)!} A^{2(k + j + 1)}
-\right) \\
-      &amp;= \sum_{i = 0}^{\infty} \sum_{j = 0}^{i} \dfrac{(-1)^i}{(2(i
--
+      j)} + \dfrac{(-1)^{k + j}}{(2k+1)! (2j + 1)!} A^{2(k + j + 1)} \right) \\
+      &amp;= \sum_{i = 0}^{\infty} \sum_{j = 0}^{i} \dfrac{(-1)^i}{(2(i -
       j))!(2j)!} A^{2i} + \sum_{i = 1}^{\infty} \sum_{j = 0}^{i - 1}
       \dfrac{(-1)^{i - 1}}{((2(i - 1 - j) + 1)!)(2j+1)!} A^{2i} \\
       &amp;= I + \sum_{i = 1}^{\infty} \left(\dfrac{(-1)^i}{(2i)!} +
         \sum_{j = 0}^{i - 1} \left\{\dfrac{(-1)^i}{(2(i-j))! (2j)!} +
-      \dfrac{(-1)^{i - 1}}{(2(i - 1 - j) + 1)!(2j+1)!}\right\}
-\right)A^{2i} \\
+      \dfrac{(-1)^{i - 1}}{(2(i - 1 - j) + 1)!(2j+1)!}\right\} \right)A^{2i} \\
       &amp;= I + \sum_{i = 1}^{\infty} \left(\dfrac{(-1)^i}{(2i)!} +
         \sum_{j = 0}^{i - 1} \left\{\dfrac{(-1)^i(2j+1) +
       (-1)^{i-1}(2(i -j))}{(2(i -j))!(2j + 1)!}\right\} \right)A^{2i} \\
@@ -458,9 +605,9 @@ A)^2,\)</span> we have <span class="math display">\[\begin{align*}
         \sum_{j = 0}^{i - 1} (-1)^{i - 1} \dfrac{2i - 4j -
       1}{(2i+1)!}{2i + 1 \choose 2j + 1} \right)A^{2i}.
     
-\end{align*}\]</span></p>
-<p>Since the binomial coefficient is symmetric, <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math></p>
+<p>Since the binomial coefficient is symmetric,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>I</mi><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mo accent="false">∞</mo></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></munderover><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo>−</mo><mn>2</mn><mi>j</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>j</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>i</mi><mo>+</mo><mn>1</mn></mrow><mrow><mn>2</mn><mi>j</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>A</mi><mrow><mn>2</mn><mi>i</mi></mrow></msup><mi>.</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>I</mi><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mo accent="false">∞</mo></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><mrow><mo stretchy="true" form="prefix">{</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></munderover><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo>−</mo><mn>2</mn><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>i</mi><mo>+</mo><mn>1</mn></mrow><mrow><mn>2</mn><mi>j</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></munderover><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo>−</mo><mn>2</mn><mi>j</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>i</mi><mo>+</mo><mn>1</mn></mrow><mrow><mn>2</mn><mi>j</mi><mo>+</mo><mn>2</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">}</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>A</mi><mrow><mn>2</mn><mi>i</mi></mrow></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       &amp;\sin(A)^2 + \cos(A)^2 \\&amp;= I + \sum_{i = 1}^{\infty}
       \left(\dfrac{(-1)^i}{(2i)!} + \dfrac{1}{(2i + 1)!}\sum_{j =
         0}^{i - 1} (-1)^{i - 1} (2i - 2j - (2j + 1)){2i + 1 \choose 2j
@@ -470,9 +617,10 @@ class="math display">\[\begin{align*}
           2j){2i + 1 \choose 2j + 1}  - \sum_{j = 0}^{i - 1} (2i - 2j -
       1){2i + 1 \choose 2j + 2}\right\}\right)A^{2i}.
     
-\end{align*}\]</span> Since <span class="math inline">\((n-r){n \choose
-r} = n {n -1 \choose r},\)</span> we get <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>r</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mi>r</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">(n-r){n \choose r} = n {n -1 \choose r},</annotation></semantics></math>
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>I</mi><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mo accent="false">∞</mo></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><mrow><mo stretchy="true" form="prefix">{</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></munderover><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>i</mi></mrow><mrow><mn>2</mn><mi>j</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></munderover><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>i</mi></mrow><mrow><mn>2</mn><mi>j</mi><mo>+</mo><mn>2</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">}</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>A</mi><mrow><mn>2</mn><mi>i</mi></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>I</mi><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mo accent="false">∞</mo></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><mrow><mo stretchy="true" form="prefix">[</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>i</mi></mrow><mrow><mn>2</mn><mi>j</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>i</mi></mrow><mrow><mn>2</mn><mi>j</mi><mo>+</mo><mn>2</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>A</mi><mrow><mn>2</mn><mi>i</mi></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>I</mi><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mo accent="false">∞</mo></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><mrow><mo stretchy="true" form="prefix">[</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mn>2</mn><mi>i</mi></mrow></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>i</mi></mrow><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>A</mi><mrow><mn>2</mn><mi>i</mi></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>I</mi><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mo accent="false">∞</mo></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle><mrow><mo stretchy="true" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>2</mn><mi>i</mi></mrow></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>A</mi><mrow><mn>2</mn><mi>i</mi></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>I</mi><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       &amp;\sin (A)^2 + \cos (A)^2 \\
       &amp;= I + \sum_{i = 1}^{\infty} \left(\dfrac{(-1)^i}{(2i)!} +
         \dfrac{(-1)^{i - 1}}{(2i + 1)!}\left\{\sum_{j = 0}^{i - 1}(2i +
@@ -505,26 +653,37 @@ class="math display">\[\begin{align*}
       \right) A^{2i}  \\
       &amp;= I,
     
-\end{align*}\]</span> as required.</p>
-<p>Therefore, <span class="math inline">\(\sin(A)^2 = I - \cos(A)^2 =
-I,\)</span> which is not the case, yielding a contradiction. 0◻</p></li>
+\end{align*}</annotation></semantics></math> as required.</p>
+<p>Therefore,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mi>I</mi><mo>−</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mi>I</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\sin(A)^2 = I - \cos(A)^2 = I,</annotation></semantics></math>
+which is not the case, yielding a contradiction. 0◻</p></li>
 </ol>
 <h2 id="reflection">Reflection</h2>
 <p>Looked at eigenvalues for 12. The given matrix has only the
-eigenvalue <span class="math inline">\(1\)</span>, so every eigenvalue
-<span class="math inline">\(\lambda\)</span> of <span
-class="math inline">\(A\)</span> satisfies <span
-class="math inline">\(\sin\lambda=1\)</span>. This means both
-eigenvalues of <span class="math inline">\(\cos A\)</span> are zero. The
-<span class="math inline">\(2\times2\)</span> size mattered here because
-the characteristic polynomial of <span class="math inline">\(\cos
-A\)</span> is <span class="math inline">\(t^2\)</span>, so
-Cayley–Hamilton gives <span class="math inline">\((\cos
-A)^2=0\)</span>.</p>
-<p>The identity <span class="math inline">\((\sin A)^2+(\cos
-A)^2=I\)</span> seemed intuitive and proveable, so brute-forced proved
-it. Squaring the given matrix produces an upper-right entry of <span
-class="math inline">\(4054\)</span>, giving the contradiction.</p>
+eigenvalue
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>,
+so every eigenvalue
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>λ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sin\lambda=1</annotation></semantics></math>.
+This means both eigenvalues of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">\cos A</annotation></semantics></math>
+are zero. The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math>
+size mattered here because the characteristic polynomial of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">\cos A</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mn>2</mn></msup><annotation encoding="application/x-tex">t^2</annotation></semantics></math>,
+so Cayley–Hamilton gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>A</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(\cos A)^2=0</annotation></semantics></math>.</p>
+<p>The identity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>A</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>A</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">(\sin A)^2+(\cos A)^2=I</annotation></semantics></math>
+seemed intuitive and proveable, so brute-forced proved it. Squaring the
+given matrix produces an upper-right entry of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4054</mn><annotation encoding="application/x-tex">4054</annotation></semantics></math>,
+giving the contradiction.</p>
 		</main>
 	</body>
 </html>

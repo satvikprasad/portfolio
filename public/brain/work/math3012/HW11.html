@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>MATH 3012: Homework 11</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -128,128 +131,164 @@
 			<h1>MATH 3012: Homework 11</h1>
 			<p class="work-meta">Converted from math3012/HW11.tex @ 9372607</p>
 <ol>
-<li><p>We are given a graph <span class="math inline">\(G,\)</span> and
-must first determine whether it is planar or not.</p>
+<li><p>We are given a graph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">G,</annotation></semantics></math>
+and must first determine whether it is planar or not.</p>
 <div class="center">
-<p><img class="work-figure" src="fig/65ed40b3bdcb3786.svg" alt="image" /></p>
+<p><img loading="lazy" decoding="async" class="work-figure" src="fig/65ed40b3bdcb3786.svg" alt="image" /></p>
 </div>
-<p>Notice that the subgraph of <span class="math inline">\(G\)</span>
-obtained by removing edges <span class="math inline">\([f,
-    e]\)</span> and <span class="math inline">\([f, b]\)</span> is
-homeomorphic to <span class="math inline">\(K_5.\)</span> If we start
-from the vertices <span class="math inline">\(a, b, c, d, e\)</span>
-labelled on <span class="math inline">\(K_5,\)</span> and then introduce
-an elementary subdivision described by <span class="math inline">\([c,
-d] \to \{[c, f], [f,
-    d]\},\)</span> we get the graph:</p>
+<p>Notice that the subgraph of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+obtained by removing edges
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>f</mi><mo>,</mo><mi>e</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[f,
+    e]</annotation></semantics></math> and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>f</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[f, b]</annotation></semantics></math>
+is homeomorphic to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mn>5</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">K_5.</annotation></semantics></math>
+If we start from the vertices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">a, b, c, d, e</annotation></semantics></math>
+labelled on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mn>5</mn></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">K_5,</annotation></semantics></math>
+and then introduce an elementary subdivision described by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">]</mo><mo>→</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">[</mo><mi>c</mi><mo>,</mo><mi>f</mi><mo stretchy="false" form="postfix">]</mo><mo>,</mo><mo stretchy="false" form="prefix">[</mo><mi>f</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">[c, d] \to \{[c, f], [f,
+    d]\},</annotation></semantics></math> we get the graph:</p>
 <div class="center">
-<p><img class="work-figure" src="fig/58122e0a68623f15.svg" alt="image" /></p>
+<p><img loading="lazy" decoding="async" class="work-figure" src="fig/58122e0a68623f15.svg" alt="image" /></p>
 </div>
-<p>which is homeomorphic to <span class="math inline">\(K_5\)</span> and
-a subgraph of <span class="math inline">\(G.\)</span> By Kuratowski’s
-theorem, <span class="math inline">\(G\)</span> cannot be
-planar.</p></li>
+<p>which is homeomorphic to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mn>5</mn></msub><annotation encoding="application/x-tex">K_5</annotation></semantics></math>
+and a subgraph of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">G.</annotation></semantics></math>
+By Kuratowski’s theorem,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+cannot be planar.</p></li>
 <li><p>We proceed via induction.</p>
 <h4 id="base-case.">Base Case.</h4>
-<p>When <span class="math inline">\(n = 3,\)</span> the chromatic
-polynomial of cycle <span class="math inline">\(C_3\)</span> is <span
-class="math display">\[\lambda(\lambda - 1)(\lambda - 2) = \lambda^3 -
-    3\lambda^2 + 2\lambda = (\lambda - 1)^3 + (-1)^3(\lambda
--1),\]</span> meaning <span class="math inline">\(P(C_n, \lambda) =
-(\lambda - 1)^n + (-1)^n (\lambda -
-    1)\)</span> when <span class="math inline">\(n = 3.\)</span></p>
+<p>When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>3</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">n = 3,</annotation></semantics></math>
+the chromatic polynomial of cycle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>3</mn></msub><annotation encoding="application/x-tex">C_3</annotation></semantics></math>
+is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>λ</mi><mn>3</mn></msup><mo>−</mo><mn>3</mn><msup><mi>λ</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>λ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>3</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>3</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\lambda(\lambda - 1)(\lambda - 2) = \lambda^3 -
+    3\lambda^2 + 2\lambda = (\lambda - 1)^3 + (-1)^3(\lambda -1),</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>n</mi></msub><mo>,</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(C_n, \lambda) = (\lambda - 1)^n + (-1)^n (\lambda -
+    1)</annotation></semantics></math> when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>3</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">n = 3.</annotation></semantics></math></p>
 <h4 id="inductive-step.">Inductive Step.</h4>
-<p>Assume that the chromatic polynomial of a cycle <span
-class="math inline">\(C_k\)</span> is described by <span
-class="math display">\[\begin{align*}
+<p>Assume that the chromatic polynomial of a cycle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>k</mi></msub><annotation encoding="application/x-tex">C_k</annotation></semantics></math>
+is described by
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>k</mi></msub><mo>,</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       P(C_k, \lambda) = (\lambda-1)^k  +(-1)^k (\lambda - 1).
     
-\end{align*}\]</span> Consider a cycle of length <span
-class="math inline">\(k + 1,\)</span> <span
-class="math inline">\(C_{k+1}.\)</span> Using deletion contraction
-recursion, we know <span class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> Consider a cycle of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">k + 1,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">C_{k+1}.</annotation></semantics></math>
+Using deletion contraction recursion, we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>k</mi></msub><mo>,</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       P(C_{k+1}, \lambda) = P(P_{k+1}, \lambda) - P(C_{k}, \lambda).
     
-\end{align*}\]</span> For a path <span
-class="math inline">\(P_{k+1},\)</span> the leading vertex has <span
-class="math inline">\(\lambda\)</span> possibilities, and the remaining
-<span class="math inline">\(k\)</span> vertices have <span
-class="math inline">\(\lambda - 1\)</span> options, meaning <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> For a path
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">P_{k+1},</annotation></semantics></math>
+the leading vertex has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+possibilities, and the remaining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+vertices have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda - 1</annotation></semantics></math>
+options, meaning
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       P(P_{k+1}, \lambda)  = \lambda(\lambda - 1)^k.
     
-\end{align*}\]</span> Thus, by our inductive hypothesis we have <span
-class="math display">\[\begin{align*}
-      P(C_{k+1}, \lambda) &amp;= \lambda(\lambda - 1)^k
--  [(\lambda-1)^k
+\end{align*}</annotation></semantics></math> Thus, by our inductive
+hypothesis we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mo>−</mo><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      P(C_{k+1}, \lambda) &amp;= \lambda(\lambda - 1)^k -  [(\lambda-1)^k
       + (-1)^k(\lambda - 1)] \\
       &amp;= (\lambda - 1)^{k+1} + (-1)^{k+1}(\lambda - 1),
     
-\end{align*}\]</span> as required.</p>
-<p>Therefore, by mathematical induction <span
-class="math inline">\(P(C_n, \lambda) =
-    (\lambda-1)^n + (-1)^n(\lambda - 1)\)</span> for all integers <span
-class="math inline">\(n \geq 3.\)</span></p></li>
+\end{align*}</annotation></semantics></math> as required.</p>
+<p>Therefore, by mathematical induction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>n</mi></msub><mo>,</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(C_n, \lambda) =
+    (\lambda-1)^n + (-1)^n(\lambda - 1)</annotation></semantics></math>
+for all integers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>3</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">n \geq 3.</annotation></semantics></math></p></li>
 <li><ol>
-<li><p>We use deletion-contraction on the edge <span
-class="math inline">\([1, 3]\)</span>:</p>
+<li><p>We use deletion-contraction on the edge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1, 3]</annotation></semantics></math>:</p>
 <ul>
-<li><p><strong>Deletion yielding graph <span
-class="math inline">\(G_d\)</span>.</strong> Yields a cycle <span
-class="math inline">\(C_4\)</span> labeled <span
-class="math inline">\(2, \ldots, 4\)</span> alongside a vertex <span
-class="math inline">\(1\)</span> connected to vertex <span
-class="math inline">\(2.\)</span> The <span
-class="math inline">\(\lambda\)</span>-coloring of the cycle can be
-achieved in <span class="math inline">\((\lambda -1)^4 + (\lambda -
-1)\)</span> ways by Q2, and then the vertex <span
-class="math inline">\(1\)</span> has <span class="math inline">\(\lambda
-- 1\)</span> possible ways to be colored. Thus, <span
-class="math display">\[P(G_d, \lambda ) =
-            (\lambda-1)^5 + (\lambda - 1)^2.\]</span></p></li>
-<li><p><strong>Contraction yielding graph <span
-class="math inline">\(G_c.\)</span></strong> After contraction, <span
-class="math inline">\(G_c \cong C_4,\)</span> meaning the chromatic
-polynomial is <span class="math display">\[\begin{align*}
+<li><p><strong>Deletion yielding graph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mi>d</mi></msub><annotation encoding="application/x-tex">G_d</annotation></semantics></math>.</strong>
+Yields a cycle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>4</mn></msub><annotation encoding="application/x-tex">C_4</annotation></semantics></math>
+labeled
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2, \ldots, 4</annotation></semantics></math>
+alongside a vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+connected to vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">2.</annotation></semantics></math>
+The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>-coloring
+of the cycle can be achieved in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>4</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\lambda -1)^4 + (\lambda - 1)</annotation></semantics></math>
+ways by Q2, and then the vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda - 1</annotation></semantics></math>
+possible ways to be colored. Thus,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>G</mi><mi>d</mi></msub><mo>,</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>5</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">P(G_d, \lambda ) =
+            (\lambda-1)^5 + (\lambda - 1)^2.</annotation></semantics></math></p></li>
+<li><p><strong>Contraction yielding graph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>c</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">G_c.</annotation></semantics></math></strong>
+After contraction,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>c</mi></msub><mo>≅</mo><msub><mi>C</mi><mn>4</mn></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">G_c \cong C_4,</annotation></semantics></math>
+meaning the chromatic polynomial is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>G</mi><mi>c</mi></msub><mo>,</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>4</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
               P(G_c, \lambda) = (\lambda-1)^4 + (\lambda - 1).
             
-\end{align*}\]</span></p></li>
+\end{align*}</annotation></semantics></math></p></li>
 </ul>
-<p>By deletion-contraction, our chromatic polynomial is therefore <span
-class="math display">\[\begin{align*}
+<p>By deletion-contraction, our chromatic polynomial is therefore
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>5</mn></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>4</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           P(G, \lambda) = (\lambda - 1)^5 - (\lambda - 1)^4 +
           (\lambda - 1)^2 - (\lambda - 1).
         
-\end{align*}\]</span></p></li>
-<li><p>We split the graph <span class="math inline">\(G\)</span> into
-two subgraphs, one isomorphic to <span
-class="math inline">\(C_3\)</span> and another isomorphic to <span
-class="math inline">\(C_4,\)</span> with their intersection being
-isomorphic to <span class="math inline">\(K_2\)</span> (the edge <span
-class="math inline">\([2, 3]\)</span>). Therefore, we know <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math></p></li>
+<li><p>We split the graph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+into two subgraphs, one isomorphic to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>3</mn></msub><annotation encoding="application/x-tex">C_3</annotation></semantics></math>
+and another isomorphic to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>4</mn></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">C_4,</annotation></semantics></math>
+with their intersection being isomorphic to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mn>2</mn></msub><annotation encoding="application/x-tex">K_2</annotation></semantics></math>
+(the edge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[2, 3]</annotation></semantics></math>).
+Therefore, we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mn>3</mn></msub><mo>,</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mn>4</mn></msub><mo>,</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>K</mi><mn>2</mn></msub><mo>,</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>3</mn></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>4</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><mrow><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>4</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><mi>λ</mi></mfrac></mstyle></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>4</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>5</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>4</mn></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           P(G, \lambda) = \dfrac{P(C_3, \lambda) \cdot P(C_4,
           \lambda)}{P(K_2, \lambda)} &amp;= \dfrac{[(\lambda -1)^3 -
             (\lambda - 1)][(\lambda - 1)^4 + (\lambda -
           1)]}{\lambda(\lambda - 1)} \\
-          &amp;= \dfrac{[(\lambda - 1)^2 -1 ][(\lambda -1)^4 + (\lambda
--
+          &amp;= \dfrac{[(\lambda - 1)^2 -1 ][(\lambda -1)^4 + (\lambda -
         1))]}{\lambda} \\
         &amp;= (\lambda - 2)[(\lambda -1)^4 + (\lambda - 1)] \\
-        &amp;= (\lambda -1)^5 + (\lambda - 1)^2 - (\lambda -1)^4 -
-(\lambda - 1)
+        &amp;= (\lambda -1)^5 + (\lambda - 1)^2 - (\lambda -1)^4 - (\lambda - 1)
       
-\end{align*}\]</span></p></li>
-<li><p>Expanding the chromatic polymomial, we get <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math></p></li>
+<li><p>Expanding the chromatic polymomial, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>λ</mi><mn>5</mn></msup><mo>−</mo><mn>6</mn><msup><mi>λ</mi><mn>4</mn></msup><mo>+</mo><mn>14</mn><msup><mi>λ</mi><mn>3</mn></msup><mo>−</mo><mn>15</mn><msup><mi>λ</mi><mn>2</mn></msup><mo>+</mo><mn>6</mn><mi>λ</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
         P(G, \lambda) = \lambda^5 - 6\lambda^4 + 14\lambda^3 - 15
         \lambda^2 + 6\lambda
       
-\end{align*}\]</span></p>
-<p>Since <span class="math inline">\(P(G, 2) = 32 - 96 + 112 - 60 + 12 =
-0,\)</span> and <span class="math inline">\(P(G, 3) =
-      243 - 486 + 378 - 135 + 18 = 18 &gt; 0,\)</span> <span
-class="math inline">\(\chi(G) = 3.\)</span></p></li>
+\end{align*}</annotation></semantics></math></p>
+<p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>32</mn><mo>−</mo><mn>96</mn><mo>+</mo><mn>112</mn><mo>−</mo><mn>60</mn><mo>+</mo><mn>12</mn><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">P(G, 2) = 32 - 96 + 112 - 60 + 12 = 0,</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>243</mn><mo>−</mo><mn>486</mn><mo>+</mo><mn>378</mn><mo>−</mo><mn>135</mn><mo>+</mo><mn>18</mn><mo>=</mo><mn>18</mn><mo>&gt;</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">P(G, 3) =
+      243 - 486 + 378 - 135 + 18 = 18 &gt; 0,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>χ</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\chi(G) = 3.</annotation></semantics></math></p></li>
 </ol></li>
 </ol>
 		</main>

@@ -7,7 +7,7 @@ branch, so uncommitted or unpushed work never reaches the site.
 
 Each course folder becomes public/brain/work/<course>/, one page per .tex document, with
 an index at public/brain/work/index.html. Text and math go through pandoc (math is
-rendered in the browser by MathJax). pandoc cannot render TikZ pictures or
+converted to MathML at build time, so the pages need no JavaScript). pandoc cannot render TikZ pictures or
 algorithm/algorithmic blocks, so each of those is compiled on its own with latex,
 converted to SVG, and included as an image. Rendered figures are cached in .cache/work.
 
@@ -30,6 +30,9 @@ REPO = Path(os.environ.get("GATECH_REPO", HERE.parent / "gatech"))
 OUT = HERE / "public" / "brain" / "work"
 CACHE = HERE / ".cache" / "work"
 TEMPLATE = HERE / "scripts" / "work_template.html"
+
+# Photos and screenshots are shown at most ~700 CSS px wide; this covers 2x screens.
+IMAGE_MAX_WIDTH = 1400
 
 # Top-level folders of the gatech repo that are not coursework.
 SKIP_DIRS = {"scripts", "build"}
@@ -143,6 +146,24 @@ def expand_putnam(body):
     return re.sub(r"\\extra" + ARG * 3, extra, body)
 
 
+# Blackboard-bold variants pandoc's MathML writer does not know.
+MATH_SHIMS = "\\newcommand{\\mathbbm}[1]{\\mathbb{#1}}\\newcommand{\\mathds}[1]{\\mathbb{#1}}\n"
+
+
+def publish_image(src, dest, safe):
+    """Copy an image into dest, as a width-capped WebP when cwebp is installed. Returns its name."""
+    if shutil.which("cwebp") and src.suffix.lower() in (".png", ".jpg", ".jpeg"):
+        webp = Path(safe).with_suffix(".webp").name
+        cmd = ["cwebp", "-quiet", "-q", "80"]
+        size = run(["sips", "-g", "pixelWidth", str(src)]).stdout.split()
+        if size and size[-1].isdigit() and int(size[-1]) > IMAGE_MAX_WIDTH:
+            cmd += ["-resize", str(IMAGE_MAX_WIDTH), "0"]
+        if run(cmd + [str(src), "-o", str(dest / webp)]).returncode == 0:
+            return webp
+    shutil.copy(src, dest / safe)
+    return safe
+
+
 def render_figure(preamble, body, srcdir, root):
     """Compile one LaTeX fragment to SVG. Returns the cached file, or None on failure."""
     # DVI + dvisvgm needs no Ghostscript; TikZ has to be told about the driver up front.
@@ -231,7 +252,7 @@ def convert(tex_path, root, outdir, title, commit):
                 if src:
                     safe = re.sub(r"[^A-Za-z0-9._-]+", "_", src.name)
                     (outdir / "img").mkdir(parents=True, exist_ok=True)
-                    shutil.copy(src, outdir / "img" / safe)
+                    safe = publish_image(src, outdir / "img", safe)
                     return f"\\includegraphics{m.group(1) or ''}{{img/{safe}}}"
         warn(f"{tex_path.relative_to(root)}: image not found: {name}")
         return m.group(0)
@@ -249,14 +270,13 @@ def convert(tex_path, root, outdir, title, commit):
     out = outdir / (tex_path.stem + ".html")
     r = run(
         [
-            "pandoc", "-f", "latex", "-t", "html5", "--mathjax",
+            "pandoc", "-f", "latex", "-t", "html5", "--mathml",
             "--template", str(TEMPLATE),
             "--metadata", f"pagetitle={title}",
-            "--metadata", "hasmath=true",
             "--metadata", f"source=Converted from {rel} @ {commit[:7]}",
             "-o", str(out),
         ],
-        input=head + "\\begin{document}" + body,
+        input=head + "\\begin{document}" + MATH_SHIMS + body,
         cwd=srcdir,
         env=dict(os.environ, TEXINPUTS=f"{srcdir}:{root}:"),
     )
@@ -268,6 +288,7 @@ def convert(tex_path, root, outdir, title, commit):
 
     page = out.read_text()
     page = re.sub(r'<img src="fig/', '<img class="work-figure" src="fig/', page)
+    page = page.replace("<img ", '<img loading="lazy" decoding="async" ')
     out.write_text(page)
     return True
 

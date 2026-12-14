@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>MATH 3406: Homework 2</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -129,170 +132,228 @@
 			<p class="work-meta">Converted from math3406/HW2.tex @ 9372607</p>
 <h2 id="writing-proofs">Writing Proofs</h2>
 <ol>
-<li><p>Let <span class="math inline">\(U^{\infty}\)</span> denote <span
-class="math display">\[\bigcap_{\alpha \in S}
-    U_{\alpha}.\]</span> We now need to prove it is closed under scalar
-addition, scalar multiplication, and contains the additive identity.</p>
+<li><p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>U</mi><mi>∞</mi></msup><annotation encoding="application/x-tex">U^{\infty}</annotation></semantics></math>
+denote
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>⋂</mo><mrow><mi>α</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>U</mi><mi>α</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\bigcap_{\alpha \in S}
+    U_{\alpha}.</annotation></semantics></math> We now need to prove it
+is closed under scalar addition, scalar multiplication, and contains the
+additive identity.</p>
 <ul>
-<li><p>Consider <span class="math inline">\(f \in U^{\infty}\)</span>
-and <span class="math inline">\(g \in U^{\infty}.\)</span> By
-definition, this means <span class="math inline">\(f, g \in
-U_{\alpha}\)</span> for all <span class="math inline">\(\alpha
-        \in S.\)</span> Since <span
-class="math inline">\(U_{\alpha}\)</span> is a subspace, <span
-class="math inline">\(f + g\)</span> is also in <span
-class="math inline">\(U_{\alpha},\)</span> meaning <span
-class="math inline">\(f + g \in U_{\alpha}\)</span> for all <span
-class="math inline">\(\alpha
-        \in S.\)</span> Thus, by the definition of <span
-class="math inline">\(U^{\infty},\)</span> <span class="math inline">\(f
-+ g \in
-        U^{\infty},\)</span> meaning <span
-class="math inline">\(U^{\infty}\)</span> is closed under
-addition.</p></li>
-<li><p>Consider an arbitrary <span class="math inline">\(f \in
-U^{\infty}.\)</span> Then, <span class="math inline">\(f \in
-        U_{\alpha}\)</span> for all <span class="math inline">\(\alpha
-\in S.\)</span> Since <span class="math inline">\(U_\alpha\)</span> is
-closed under scalar multiplication, <span class="math display">\[\lambda
-f \in
-        U_\alpha\]</span> for all <span class="math inline">\(\alpha \in
-S,\)</span> meaning by definition <span class="math inline">\(\lambda f
-\in U^{\infty},\)</span> and hence <span
-class="math inline">\(U^{\infty}\)</span> is closed under scalar
-multiplication.</p></li>
-<li><p><span class="math inline">\(0,\)</span> the additive identity of
-<span class="math inline">\(V,\)</span> must be contained in <span
-class="math inline">\(U_\alpha\)</span> for all <span
-class="math inline">\(\alpha \in S\)</span> since <span
-class="math inline">\(U_\alpha\)</span> is a subspace, meaning by
-definition <span class="math inline">\(0 \in
-U^{\infty}.\)</span></p></li>
-<li><p>Finally, since <span class="math inline">\(U_{\alpha}\)</span> is
-a subset of <span class="math inline">\(V,\)</span> by the definition of
-the intersection, <span class="math inline">\(U^{\infty}\)</span> is a
-subset of <span class="math inline">\(V.\)</span></p></li>
+<li><p>Consider
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>∈</mo><msup><mi>U</mi><mi>∞</mi></msup></mrow><annotation encoding="application/x-tex">f \in U^{\infty}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>∈</mo><msup><mi>U</mi><mi>∞</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">g \in U^{\infty}.</annotation></semantics></math>
+By definition, this means
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>,</mo><mi>g</mi><mo>∈</mo><msub><mi>U</mi><mi>α</mi></msub></mrow><annotation encoding="application/x-tex">f, g \in U_{\alpha}</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><mi>S</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha
+        \in S.</annotation></semantics></math> Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>α</mi></msub><annotation encoding="application/x-tex">U_{\alpha}</annotation></semantics></math>
+is a subspace,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>+</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">f + g</annotation></semantics></math>
+is also in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>α</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">U_{\alpha},</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>+</mo><mi>g</mi><mo>∈</mo><msub><mi>U</mi><mi>α</mi></msub></mrow><annotation encoding="application/x-tex">f + g \in U_{\alpha}</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><mi>S</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha
+        \in S.</annotation></semantics></math> Thus, by the definition
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mi>∞</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">U^{\infty},</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>+</mo><mi>g</mi><mo>∈</mo><msup><mi>U</mi><mi>∞</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">f + g \in
+        U^{\infty},</annotation></semantics></math> meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>U</mi><mi>∞</mi></msup><annotation encoding="application/x-tex">U^{\infty}</annotation></semantics></math>
+is closed under addition.</p></li>
+<li><p>Consider an arbitrary
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>∈</mo><msup><mi>U</mi><mi>∞</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">f \in U^{\infty}.</annotation></semantics></math>
+Then,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>∈</mo><msub><mi>U</mi><mi>α</mi></msub></mrow><annotation encoding="application/x-tex">f \in
+        U_{\alpha}</annotation></semantics></math> for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><mi>S</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha \in S.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>α</mi></msub><annotation encoding="application/x-tex">U_\alpha</annotation></semantics></math>
+is closed under scalar multiplication,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>f</mi><mo>∈</mo><msub><mi>U</mi><mi>α</mi></msub></mrow><annotation encoding="application/x-tex">\lambda f \in
+        U_\alpha</annotation></semantics></math> for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><mi>S</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\alpha \in S,</annotation></semantics></math>
+meaning by definition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>f</mi><mo>∈</mo><msup><mi>U</mi><mi>∞</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\lambda f \in U^{\infty},</annotation></semantics></math>
+and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>U</mi><mi>∞</mi></msup><annotation encoding="application/x-tex">U^{\infty}</annotation></semantics></math>
+is closed under scalar multiplication.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">0,</annotation></semantics></math>
+the additive identity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">V,</annotation></semantics></math>
+must be contained in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>α</mi></msub><annotation encoding="application/x-tex">U_\alpha</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">\alpha \in S</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>α</mi></msub><annotation encoding="application/x-tex">U_\alpha</annotation></semantics></math>
+is a subspace, meaning by definition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>∈</mo><msup><mi>U</mi><mi>∞</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">0 \in U^{\infty}.</annotation></semantics></math></p></li>
+<li><p>Finally, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>α</mi></msub><annotation encoding="application/x-tex">U_{\alpha}</annotation></semantics></math>
+is a subset of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">V,</annotation></semantics></math>
+by the definition of the intersection,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>U</mi><mi>∞</mi></msup><annotation encoding="application/x-tex">U^{\infty}</annotation></semantics></math>
+is a subset of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V.</annotation></semantics></math></p></li>
 </ul>
-<p>Thus, because <span class="math inline">\(U^{\infty}\)</span>
-satisfies the above criteria, it is a subspace of <span
-class="math inline">\(V.\)</span></p></li>
-<li><p>Counterexample: <span class="math inline">\(V = \mathbb
-R^{2},\)</span> <span class="math inline">\(U = \{(x, 0) : x \in
-    \mathbb R \},\)</span> <span class="math inline">\(V_1 = \{(x, y) :
-y = -x\},\)</span> and <span class="math inline">\(V_2 = \{(x, y) :
-    y=x\}.\)</span> This is because <span
-class="math inline">\(U\)</span> and <span
-class="math inline">\(V_1\)</span> have a direct sum of <span
-class="math inline">\(V\)</span>, <span class="math inline">\(U\)</span>
-and <span class="math inline">\(V_2\)</span> have a direct sum <span
-class="math inline">\(V,\)</span> but <span class="math inline">\(V_1
-\neq V_2.\)</span></p></li>
-<li><p>Since <span class="math inline">\(v_1, v_2, v_3, v_4\)</span>
-span <span class="math inline">\(V,\)</span> we know that for all <span
-class="math inline">\(v
-    \in V,\)</span> there exists <span class="math inline">\(\lambda_i
-\in \mathbb F\)</span> such that <span
-class="math display">\[\begin{align*}
+<p>Thus, because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>U</mi><mi>∞</mi></msup><annotation encoding="application/x-tex">U^{\infty}</annotation></semantics></math>
+satisfies the above criteria, it is a subspace of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V.</annotation></semantics></math></p></li>
+<li><p>Counterexample:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><msup><mi>ℝ</mi><mn>2</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">V = \mathbb R^{2},</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>:</mo><mi>x</mi><mo>∈</mo><mi>ℝ</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">U = \{(x, 0) : x \in
+    \mathbb R \},</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>:</mo><mi>y</mi><mo>=</mo><mi>−</mi><mi>x</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">V_1 = \{(x, y) : y = -x\},</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>2</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>:</mo><mi>y</mi><mo>=</mo><mi>x</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">V_2 = \{(x, y) :
+    y=x\}.</annotation></semantics></math> This is because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>1</mn></msub><annotation encoding="application/x-tex">V_1</annotation></semantics></math>
+have a direct sum of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>2</mn></msub><annotation encoding="application/x-tex">V_2</annotation></semantics></math>
+have a direct sum
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">V,</annotation></semantics></math>
+but
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><mo>≠</mo><msub><mi>V</mi><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">V_1 \neq V_2.</annotation></semantics></math></p></li>
+<li><p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><msub><mi>v</mi><mn>2</mn></msub><mo>,</mo><msub><mi>v</mi><mn>3</mn></msub><mo>,</mo><msub><mi>v</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">v_1, v_2, v_3, v_4</annotation></semantics></math>
+span
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">V,</annotation></semantics></math>
+we know that for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v
+    \in V,</annotation></semantics></math> there exists
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>i</mi></msub><mo>∈</mo><mi>𝔽</mi></mrow><annotation encoding="application/x-tex">\lambda_i \in \mathbb F</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>λ</mi><mn>1</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>2</mn></msub><msub><mi>v</mi><mn>2</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>3</mn></msub><msub><mi>v</mi><mn>3</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>4</mn></msub><msub><mi>v</mi><mn>4</mn></msub><mo>=</mo><mi>v</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       \lambda_1 v_1 + \lambda_2 v_2 + \lambda_3 v_3 + \lambda_4 v_4 = v.
     
-\end{align*}\]</span> Then, consider <span class="math inline">\(\mu_1,
-\ldots, \mu_4 \in \mathbb F\)</span> such that <span
-class="math display">\[\begin{align*}
-      v_0 = \mu_1 (v_1 - v_2) + \mu_2(v_2 -v _3) + \mu_3(v_3 - v_4) +
-\mu_4 v_4.
+\end{align*}</annotation></semantics></math> Then, consider
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>μ</mi><mn>4</mn></msub><mo>∈</mo><mi>𝔽</mi></mrow><annotation encoding="application/x-tex">\mu_1, \ldots, \mu_4 \in \mathbb F</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><msub><mi>μ</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mn>1</mn></msub><mo>−</mo><msub><mi>v</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>μ</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mn>2</mn></msub><mo>−</mo><msub><mi>v</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>μ</mi><mn>3</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mn>3</mn></msub><mo>−</mo><msub><mi>v</mi><mn>4</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>μ</mi><mn>4</mn></msub><msub><mi>v</mi><mn>4</mn></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      v_0 = \mu_1 (v_1 - v_2) + \mu_2(v_2 -v _3) + \mu_3(v_3 - v_4) + \mu_4 v_4.
     
-\end{align*}\]</span> Distributing, we get <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> Distributing, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><msub><mi>μ</mi><mn>1</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mn>2</mn></msub><mo>−</mo><msub><mi>μ</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>v</mi><mn>2</mn></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mn>3</mn></msub><mo>−</mo><msub><mi>μ</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>v</mi><mn>3</mn></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mn>4</mn></msub><mo>−</mo><msub><mi>μ</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>v</mi><mn>4</mn></msub></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       v_0 = \mu_1 v_1 + (\mu_2 - \mu_1)v_2 + (\mu_3 - \mu_2) v_3 +
       (\mu_4 - \mu_3) v_4
     
-\end{align*}\]</span></p>
-<p>Consider an arbitrary <span class="math inline">\(v \in V\)</span>
-defined by a linear combination of <span class="math inline">\(v_1, v_2,
-\ldots, v_4\)</span> with coefficients <span
-class="math inline">\(\lambda_1,
-    \lambda_2, \ldots, \lambda_4.\)</span> Then, for <span
-class="math inline">\(v = v_0,\)</span> there exist coefficients <span
-class="math inline">\(\mu\)</span> <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math></p>
+<p>Consider an arbitrary
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">v \in V</annotation></semantics></math>
+defined by a linear combination of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><msub><mi>v</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">v_1, v_2, \ldots, v_4</annotation></semantics></math>
+with coefficients
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>λ</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>λ</mi><mn>4</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\lambda_1,
+    \lambda_2, \ldots, \lambda_4.</annotation></semantics></math> Then,
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">v = v_0,</annotation></semantics></math>
+there exist coefficients
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>μ</mi><mn>1</mn></msub><mo>=</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>μ</mi><mn>2</mn></msub><mo>=</mo><msub><mi>λ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>μ</mi><mn>3</mn></msub><mo>=</mo><msub><mi>λ</mi><mn>3</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>μ</mi><mn>4</mn></msub><mo>=</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>3</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>4</mn></msub></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       \mu_1 = \lambda_1, \qquad   \mu_2 = \lambda_2 + \lambda_1,
       \qquad \mu_3 = \lambda_3 + \lambda_2 + \lambda_1, \qquad \mu_4
       = \lambda_1 + \lambda_2 + \lambda_3 + \lambda_4
     
-\end{align*}\]</span> are coefficients such that <span
-class="math display">\[\begin{align*}
-      \mu_1(v_1 - v_2)  + \mu_2(v_2 - v_3) + \mu_3 (v_3 - v_4) + \mu_4
-v_4 = v.
+\end{align*}</annotation></semantics></math> are coefficients such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>μ</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mn>1</mn></msub><mo>−</mo><msub><mi>v</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>μ</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mn>2</mn></msub><mo>−</mo><msub><mi>v</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>μ</mi><mn>3</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mn>3</mn></msub><mo>−</mo><msub><mi>v</mi><mn>4</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>μ</mi><mn>4</mn></msub><msub><mi>v</mi><mn>4</mn></msub><mo>=</mo><mi>v</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      \mu_1(v_1 - v_2)  + \mu_2(v_2 - v_3) + \mu_3 (v_3 - v_4) + \mu_4 v_4 = v.
     
-\end{align*}\]</span> Therefore, by definition <span
-class="math inline">\(\text{span}\{v_1 - v_2, v_2 -v_3, v_3 -
-    v_4, v_4\} = V\)</span> as required.</p></li>
-<li><p>No, since <span class="math inline">\(1 - i = -i(1 + i),\)</span>
-meaning <span class="math inline">\(\{1 - i, 1 + i\}\)</span> are not
-linearly independent over <span class="math inline">\(\mathbb
-C.\)</span></p>
-<p>To prove that they’re linearly independent over <span
-class="math inline">\(\mathbb R,\)</span> assume they are not linearly
-independent, i.e there is a <span class="math inline">\(\lambda
-    \in \mathbb R\)</span> such that <span class="math inline">\((1 - i)
-= \lambda (1 + i).\)</span> Then, <span
-class="math display">\[\begin{align*}
-      \lambda = \dfrac{1 -i}{1 + i} = (1 - i)^2 / 2 = -i \not \in
-\mathbb R,
+\end{align*}</annotation></semantics></math> Therefore, by definition
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">span</mtext><mo stretchy="false" form="prefix">{</mo><msub><mi>v</mi><mn>1</mn></msub><mo>−</mo><msub><mi>v</mi><mn>2</mn></msub><mo>,</mo><msub><mi>v</mi><mn>2</mn></msub><mo>−</mo><msub><mi>v</mi><mn>3</mn></msub><mo>,</mo><msub><mi>v</mi><mn>3</mn></msub><mo>−</mo><msub><mi>v</mi><mn>4</mn></msub><mo>,</mo><msub><mi>v</mi><mn>4</mn></msub><mo stretchy="false" form="postfix">}</mo><mo>=</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">\text{span}\{v_1 - v_2, v_2 -v_3, v_3 -
+    v_4, v_4\} = V</annotation></semantics></math> as required.</p></li>
+<li><p>No, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>i</mi><mo>=</mo><mi>−</mi><mi>i</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">1 - i = -i(1 + i),</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>−</mo><mi>i</mi><mo>,</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{1 - i, 1 + i\}</annotation></semantics></math>
+are not linearly independent over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℂ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb C.</annotation></semantics></math></p>
+<p>To prove that they’re linearly independent over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℝ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb R,</annotation></semantics></math>
+assume they are not linearly independent, i.e there is a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>∈</mo><mi>ℝ</mi></mrow><annotation encoding="application/x-tex">\lambda
+    \in \mathbb R</annotation></semantics></math> such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(1 - i) = \lambda (1 + i).</annotation></semantics></math>
+Then,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>λ</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mn>1</mn><mo>−</mo><mi>i</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>i</mi></mrow></mfrac></mstyle><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>i</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo>=</mo><mi>−</mi><mi>i</mi><mo>∉</mo><mi>ℝ</mi><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      \lambda = \dfrac{1 -i}{1 + i} = (1 - i)^2 / 2 = -i \not \in \mathbb R,
     
-\end{align*}\]</span> which is a contradiction. Thus, <span
-class="math inline">\(\{1 + i, 1 - i\}\)</span> are linearly independent
-on <span class="math inline">\(\mathbb R.\)</span></p></li>
-<li><p>False, consider the list <span class="math inline">\(\{v_1, v_2\}
-= \{\langle 1,
-    0\rangle, \langle 0, 1\rangle\}\)</span> and <span
-class="math inline">\(\{w_1, w_2\} = \{\langle 0,
-    1\rangle, \langle 1, 0 \rangle\}\)</span> on <span
-class="math inline">\(\mathbb R^2.\)</span> The lists themselves are
-linearly independent, but <span class="math inline">\(\{v_1 + w_1, v_2 +
-    w_2\} = \{\langle 1, 1 \rangle, \langle 1, 1 \rangle\}\)</span> is
-not linearly independent, since <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> which is a contradiction.
+Thus,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>,</mo><mn>1</mn><mo>−</mo><mi>i</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{1 + i, 1 - i\}</annotation></semantics></math>
+are linearly independent on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℝ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb R.</annotation></semantics></math></p></li>
+<li><p>False, consider the list
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><msub><mi>v</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">}</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mo stretchy="false" form="prefix">⟨</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{v_1, v_2\} = \{\langle 1,
+    0\rangle, \langle 0, 1\rangle\}</annotation></semantics></math> and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>w</mi><mn>1</mn></msub><mo>,</mo><msub><mi>w</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">}</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mo stretchy="false" form="prefix">⟨</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{w_1, w_2\} = \{\langle 0,
+    1\rangle, \langle 1, 0 \rangle\}</annotation></semantics></math> on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ℝ</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb R^2.</annotation></semantics></math>
+The lists themselves are linearly independent, but
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>1</mn></msub><mo>,</mo><msub><mi>v</mi><mn>2</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">}</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">⟨</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">⟩</mo><mo>,</mo><mo stretchy="false" form="prefix">⟨</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{v_1 + w_1, v_2 +
+    w_2\} = \{\langle 1, 1 \rangle, \langle 1, 1 \rangle\}</annotation></semantics></math>
+is not linearly independent, since
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo stretchy="false" form="prefix">⟨</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">⟩</mo><mo>−</mo><mo stretchy="false" form="prefix">⟨</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mn>𝟎</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       \langle 1, 1\rangle - \langle 1, 1\rangle = \mathbf{0}.
     
-\end{align*}\]</span></p></li>
+\end{align*}</annotation></semantics></math></p></li>
 </ol>
 <h2 id="evaluating-proofs">Evaluating Proofs</h2>
-<p>When we have <span class="math inline">\(\lambda(a_1 v_1 + a_2 v_2 +
-\ldots + a_m v_m) = 0,\)</span> either <span
-class="math inline">\(\lambda = 0\)</span> or <span
-class="math inline">\(a_1 v_1 + \ldots + a_m v_m,\)</span> so we can’t
-immediately conclude that <span class="math inline">\(a_1 v_1 + \ldots +
-a_m v_m = 0.\)</span></p>
+<p>When we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mn>1</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><msub><mi>v</mi><mn>2</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>a</mi><mi>m</mi></msub><msub><mi>v</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\lambda(a_1 v_1 + a_2 v_2 + \ldots + a_m v_m) = 0,</annotation></semantics></math>
+either
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda = 0</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>a</mi><mi>m</mi></msub><msub><mi>v</mi><mi>m</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">a_1 v_1 + \ldots + a_m v_m,</annotation></semantics></math>
+so we can’t immediately conclude that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>a</mi><mi>m</mi></msub><msub><mi>v</mi><mi>m</mi></msub><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">a_1 v_1 + \ldots + a_m v_m = 0.</annotation></semantics></math></p>
 <h2 id="using-computers">Using Computers</h2>
 <div class="center">
-<p><img src="img/Screenshot_2026-09-02_at_4.26.06_pm.png"
+<p><img loading="lazy" decoding="async" src="img/Screenshot_2026-09-02_at_4.26.06_pm.webp"
 style="width:90.0%" alt="image" /></p>
 </div>
-<p>The claim is true. Assume we have linearly independent <span
-class="math inline">\(v_1, v_2,
-\ldots, v_n \in V,\)</span> and <span class="math inline">\(w \in
-V\)</span> such that <span class="math inline">\(v_1 + w, \ldots, v_n +
-w\)</span> are not linearly independent. Then, there are some <span
-class="math inline">\(\lambda_i\)</span> not all <span
-class="math inline">\(0\)</span> such that <span
-class="math display">\[\begin{align*}
+<p>The claim is true. Assume we have linearly independent
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><msub><mi>v</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mi>n</mi></msub><mo>∈</mo><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v_1, v_2,
+\ldots, v_n \in V,</annotation></semantics></math> and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>∈</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">w \in V</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><mi>w</mi><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mi>n</mi></msub><mo>+</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">v_1 + w, \ldots, v_n +
+w</annotation></semantics></math> are not linearly independent. Then,
+there are some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\lambda_i</annotation></semantics></math>
+not all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>λ</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>λ</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mn>2</mn></msub><mo>+</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>λ</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mi>n</mi></msub><mo>+</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>0</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo>⇒</mo><msub><mi>λ</mi><mn>1</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>2</mn></msub><msub><mi>v</mi><mn>2</mn></msub><mo>+</mo><mi>…</mi><msub><mi>λ</mi><mi>n</mi></msub><msub><mi>v</mi><mi>n</mi></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>λ</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>w</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>0</mn><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
   \lambda_1 (v_1 + w) + \lambda_2(v_2 + w) + \ldots + \lambda_n (v_n
   + w) &amp;= 0 \\ \Rightarrow \lambda_1 v_1 + \lambda_2 v_2 + \ldots
   \lambda_n v_n + (\lambda_1 + \ldots + \lambda _n) w &amp;= 0,
-\end{align*}\]</span> meaning <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> meaning
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>w</mi><mo>=</mo><mi>−</mi><mstyle displaystyle="true"><mfrac><mrow><msub><mi>λ</mi><mn>1</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>2</mn></msub><msub><mi>v</mi><mn>2</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>λ</mi><mi>n</mi></msub><msub><mi>v</mi><mi>n</mi></msub></mrow><munder><munder><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>2</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>λ</mi><mi>n</mi></msub></mrow><mo accent="true">⏟</mo></munder><mrow><mo>≠</mo><mn>0</mn></mrow></munder></mfrac></mstyle><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
   w = -\dfrac{\lambda_1 v_1 + \lambda_2 v_2 + \ldots + \lambda_n
-  v_n}{\underbrace{\lambda_1 + \lambda_2 + \ldots + \lambda_n}_{\neq 0}}
-.
-\end{align*}\]</span> Letting <span class="math inline">\(\mu_i =
--\dfrac{\lambda_i}{\lambda_1 + \ldots +\lambda_n},\)</span> where there
-is at least one <span class="math inline">\(\mu_i\)</span> that is
-non-zero, we see that <span class="math display">\[\begin{align*}
+  v_n}{\underbrace{\lambda_1 + \lambda_2 + \ldots + \lambda_n}_{\neq 0}} .
+\end{align*}</annotation></semantics></math> Letting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>i</mi></msub><mo>=</mo><mi>−</mi><mstyle displaystyle="true"><mfrac><msub><mi>λ</mi><mi>i</mi></msub><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>λ</mi><mi>n</mi></msub></mrow></mfrac></mstyle><mo>,</mo></mrow><annotation encoding="application/x-tex">\mu_i = -\dfrac{\lambda_i}{\lambda_1 + \ldots +\lambda_n},</annotation></semantics></math>
+where there is at least one
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\mu_i</annotation></semantics></math>
+that is non-zero, we see that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>w</mi><mo>=</mo><msub><mi>μ</mi><mn>1</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>μ</mi><mi>n</mi></msub><msub><mi>v</mi><mi>n</mi></msub><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
   w = \mu_1 v_1 + \ldots + \mu_n v_n,
-\end{align*}\]</span> meaning <span class="math inline">\(w\)</span> is
-in the span of <span class="math inline">\(v_1, \ldots,
-v_n.\)</span></p>
+\end{align*}</annotation></semantics></math> meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+is in the span of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mi>n</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">v_1, \ldots, v_n.</annotation></semantics></math></p>
 		</main>
 	</body>
 </html>

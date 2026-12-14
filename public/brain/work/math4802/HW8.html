@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>MATH 4802: Homework 8</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -129,315 +132,464 @@
 			<p class="work-meta">Converted from math4802/HW8.tex @ 9372607</p>
 <h2 id="green-circle">Green Circle</h2>
 <ol>
-<li><p>Let <span class="math inline">\(n = 3k + r\)</span> for some
-integer <span class="math inline">\(k \geq 0,\)</span> and integer <span
-class="math inline">\(r \in \{0, 1, 2\}.\)</span> Then, we know <span
-class="math display">\[2^{n} - 1 \equiv 2^{3k + r} -1  \pmod 7.\]</span>
-Factoring, we get <span class="math display">\[2^{n} -1 \equiv 8^{k}
-\cdot 2^{r} -1 \pmod 7 \equiv 2^{r} - 1 \pmod 7.\]</span> Hence, this is
-only <span class="math inline">\(\equiv 0 \pmod 7\)</span> if and only
-if <span class="math inline">\(r = 0,\)</span> meaning <span
-class="math inline">\(7 \mid 2^{n} - 1\)</span> if and only if <span
-class="math inline">\(n \equiv 0 \pmod 3.\)</span> Thus, <span
-class="math inline">\(n \in \{3, 6, 9, \ldots\}\)</span> are the
-positive integers for which <span class="math inline">\(7 \mid 2^{n} -
-1.\)</span></p>
-<p>Similarly, for <span class="math inline">\(2^n + 1\)</span> we get
-<span class="math display">\[2^{n} + 1  \equiv 2^{r} + 1 \pmod
-7,\]</span> which is never <span class="math inline">\(\equiv 0 \pmod
-7\)</span> for any <span class="math inline">\(r \in \{0, 1,
-2\}.\)</span> Hence, <span class="math inline">\(7\)</span> never
-divides <span class="math inline">\(2^{n} + 1\)</span> for all positive
-integers <span class="math inline">\(n.\)</span></p></li>
-<li><p>Define <span class="math inline">\(n_0\)</span> as the following:
-<span class="math display">\[n_0 = \prod_{k = 1}^{10^{6} - 1}
-k.\]</span> Then, the <span class="math inline">\(10^6\)</span>
-consecutive integers <span class="math display">\[\{n_0, n_0 + 1,
-\ldots, n_0 + 10^{6} - 1\}\]</span> are all composite, since the <span
-class="math inline">\(k\)</span>-th entry (for <span
-class="math inline">\(k &gt; 1\)</span>) can be written as <span
-class="math display">\[n_0 + k - 1 = \underbrace{(k-1)}_{&gt; 0}
-\underbrace{\prod_{i \in
-    \{1, 2, \ldots, 10^6\} \setminus\{k - 1\}} i}_{\in \mathbb
-N},\]</span> and <span class="math inline">\(n_0\)</span> is trivially
-composite.</p>
+<li><p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>3</mn><mi>k</mi><mo>+</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">n = 3k + r</annotation></semantics></math>
+for some integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">k \geq 0,</annotation></semantics></math>
+and integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">r \in \{0, 1, 2\}.</annotation></semantics></math>
+Then, we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>≡</mo><msup><mn>2</mn><mrow><mn>3</mn><mi>k</mi><mo>+</mo><mi>r</mi></mrow></msup><mo>−</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>7</mn><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">2^{n} - 1 \equiv 2^{3k + r} -1  \pmod 7.</annotation></semantics></math>
+Factoring, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>≡</mo><msup><mn>8</mn><mi>k</mi></msup><mo>⋅</mo><msup><mn>2</mn><mi>r</mi></msup><mo>−</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>7</mn><mo stretchy="false" form="postfix">)</mo></mrow><mo>≡</mo><msup><mn>2</mn><mi>r</mi></msup><mo>−</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>7</mn><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">2^{n} -1 \equiv 8^{k} \cdot 2^{r} -1 \pmod 7 \equiv 2^{r} - 1 \pmod 7.</annotation></semantics></math>
+Hence, this is only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≡</mo><mn>0</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>7</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\equiv 0 \pmod 7</annotation></semantics></math>
+if and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">r = 0,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>∣</mo><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">7 \mid 2^{n} - 1</annotation></semantics></math>
+if and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≡</mo><mn>0</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">n \equiv 0 \pmod 3.</annotation></semantics></math>
+Thus,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>3</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>9</mn><mo>,</mo><mi>…</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">n \in \{3, 6, 9, \ldots\}</annotation></semantics></math>
+are the positive integers for which
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>∣</mo><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">7 \mid 2^{n} - 1.</annotation></semantics></math></p>
+<p>Similarly, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2^n + 1</annotation></semantics></math>
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>+</mo><mn>1</mn><mo>≡</mo><msup><mn>2</mn><mi>r</mi></msup><mo>+</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>7</mn><mo stretchy="false" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">2^{n} + 1  \equiv 2^{r} + 1 \pmod 7,</annotation></semantics></math>
+which is never
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≡</mo><mn>0</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>7</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\equiv 0 \pmod 7</annotation></semantics></math>
+for any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">r \in \{0, 1, 2\}.</annotation></semantics></math>
+Hence,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>7</mn><annotation encoding="application/x-tex">7</annotation></semantics></math>
+never divides
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2^{n} + 1</annotation></semantics></math>
+for all positive integers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">n.</annotation></semantics></math></p></li>
+<li><p>Define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mn>0</mn></msub><annotation encoding="application/x-tex">n_0</annotation></semantics></math>
+as the following:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>0</mn></msub><mo>=</mo><munderover><mo>∏</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><msup><mn>10</mn><mn>6</mn></msup><mo>−</mo><mn>1</mn></mrow></munderover><mi>k</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">n_0 = \prod_{k = 1}^{10^{6} - 1} k.</annotation></semantics></math>
+Then, the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>6</mn></msup><annotation encoding="application/x-tex">10^6</annotation></semantics></math>
+consecutive integers
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>n</mi><mn>0</mn></msub><mo>,</mo><msub><mi>n</mi><mn>0</mn></msub><mo>+</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>n</mi><mn>0</mn></msub><mo>+</mo><msup><mn>10</mn><mn>6</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{n_0, n_0 + 1, \ldots, n_0 + 10^{6} - 1\}</annotation></semantics></math>
+are all composite, since the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-th
+entry (for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k &gt; 1</annotation></semantics></math>)
+can be written as
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>0</mn></msub><mo>+</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo>=</mo><munder><munder><mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><mo accent="true">⏟</mo></munder><mrow><mo>&gt;</mo><mn>0</mn></mrow></munder><munder><munder><mrow><munder><mo>∏</mo><mrow><mi>i</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><msup><mn>10</mn><mn>6</mn></msup><mo stretchy="false" form="postfix">}</mo><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow></munder><mi>i</mi></mrow><mo accent="true">⏟</mo></munder><mrow><mo>∈</mo><mi>ℕ</mi></mrow></munder><mo>,</mo></mrow><annotation encoding="application/x-tex">n_0 + k - 1 = \underbrace{(k-1)}_{&gt; 0} \underbrace{\prod_{i \in
+    \{1, 2, \ldots, 10^6\} \setminus\{k - 1\}} i}_{\in \mathbb N},</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mn>0</mn></msub><annotation encoding="application/x-tex">n_0</annotation></semantics></math>
+is trivially composite.</p>
 <p>Thus, there are a million consecutive composite integers.</p></li>
-<li><p>Take <span class="math inline">\(\gcd(3n + 1, 2n + 1).\)</span>
-By the Euclidean algorithm, this is equivalent to <span
-class="math display">\[G = \gcd(2n + 1, 3n + 1 \bmod 2n+ 1).\]</span>
-Writing <span class="math inline">\(3n + 1 = (2n + 1) + n,\)</span> we
-can see <span class="math inline">\(0 \leq n &lt; 2n + 1,\)</span>
-meaning <span class="math inline">\(n\)</span> is in residual range, and
-hence <span class="math inline">\(3n + 1 \bmod 2n + 1
-    = n.\)</span> Thus, we get <span class="math display">\[G = \gcd(2n
-+ 1, n) = 1\]</span> as required. Therefore, <span
-class="math inline">\(\gcd(2n + 1, 3n + 1) = 1,\)</span> meaning <span
-class="math inline">\(2n +
-    1, 3n + 1\)</span> are coprime.</p></li>
+<li><p>Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">gcd</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>,</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\gcd(3n + 1, 2n + 1).</annotation></semantics></math>
+By the Euclidean algorithm, this is equivalent to
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mrow><mi mathvariant="normal">gcd</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>,</mo><mn>3</mn><mi>n</mi><mo>+</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>2</mn></mrow><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">G = \gcd(2n + 1, 3n + 1 \bmod 2n+ 1).</annotation></semantics></math>
+Writing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>n</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">3n + 1 = (2n + 1) + n,</annotation></semantics></math>
+we can see
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>n</mi><mo>&lt;</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">0 \leq n &lt; 2n + 1,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+is in residual range, and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>2</mn></mrow><mi>n</mi><mo>+</mo><mn>1</mn><mo>=</mo><mi>n</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">3n + 1 \bmod 2n + 1
+    = n.</annotation></semantics></math> Thus, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mrow><mi mathvariant="normal">gcd</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">G = \gcd(2n + 1, n) = 1</annotation></semantics></math>
+as required. Therefore,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">gcd</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>,</mo><mn>3</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\gcd(2n + 1, 3n + 1) = 1,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>,</mo><mn>3</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2n +
+    1, 3n + 1</annotation></semantics></math> are coprime.</p></li>
 </ol>
 <h2 id="blue-square">Blue Square</h2>
 <ol>
-<li><p>Any such number <span class="math inline">\(a\)</span> can be
-written in the form <span class="math display">\[a = 1 + 10^2 + \ldots +
-10^{2k}\]</span> for some integer <span class="math inline">\(k \geq
-0.\)</span></p>
-<p>Thus, we can write <span class="math display">\[a = \dfrac{(10^2)^{k}
-- 1}{10^{2} - 1} = \dfrac{(10^k - 1)(10^k +
-    1)}{99} = \dfrac{(1 + 10 + \ldots + 10^{k})(10^{k} +
-1)}{11}.\]</span> Since <span class="math inline">\(k \geq 1\)</span>
-(otherwise we have <span class="math inline">\(a = 1\)</span>), we can
-write <span class="math display">\[10^k + 1 = (11 - 1)^k + 1 = \sum_{r =
-1}^{k} 11^{r} {k \choose r}
-    = 11 \sum_{r = 0}^{k -1 } 11^{r}{k \choose r + 1},\]</span> and
-hence <span class="math display">\[a = \left (\sum_{r = 0}^{k} 10^r
-\right)\left(\sum_{r = 0}^{k-1}
-    11^r {k \choose r + 1}\right).\]</span> If <span
-class="math inline">\(k \geq 2,\)</span> then both terms are <span
-class="math inline">\(&gt; 1,\)</span> meaning <span
-class="math inline">\(a\)</span> is guaranteed to be composite. Hence,
-we must have <span class="math inline">\(k =1,\)</span> in which case
-<span class="math inline">\(a = 101,\)</span> which is a prime
-number.</p>
-<p>Thus, the only such prime is <span
-class="math inline">\(101.\)</span></p></li>
-<li><p>Take cases on the parity of <span
-class="math inline">\(n.\)</span> If <span class="math inline">\(n =
-2k\)</span> for some integer <span class="math inline">\(k,\)</span> we
-have <span class="math display">\[n^4 + 4^n = 2^4 k^4 + 4^{2k} = 2(8k^4
-+ 2 \cdot 4^{2k - 1}).\]</span> Since <span class="math inline">\(n &gt;
-1,\)</span> <span class="math inline">\(k \geq 1,\)</span> meaning the
-inner term is an integer, with <span class="math display">\[8k^4 + 2
-\cdot 4^{2k-1} \geq 8 + 2 \cdot 4^{2k-1} \geq 16,\]</span> meaning we
-can write <span class="math inline">\(n^4 + 4^n\)</span> as the product
-of <span class="math inline">\(2\)</span> and some other factor <span
-class="math inline">\(&gt; 1.\)</span> Hence, <span
-class="math inline">\(n^4 + 4^n\)</span> is composite.</p>
-<p>Alternatively, <span class="math inline">\(n = 2k + 1.\)</span> Then,
-we have <span class="math display">\[\begin{align*}
-      n^4 + 4^n = (2k+1)^4 + 4^{2k + 1} &amp;= (2k + 1)^4 + 2^{4k + 2}
-\\
+<li><p>Any such number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+can be written in the form
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mo>+</mo><msup><mn>10</mn><mn>2</mn></msup><mo>+</mo><mi>…</mi><mo>+</mo><msup><mn>10</mn><mrow><mn>2</mn><mi>k</mi></mrow></msup></mrow><annotation encoding="application/x-tex">a = 1 + 10^2 + \ldots + 10^{2k}</annotation></semantics></math>
+for some integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">k \geq 0.</annotation></semantics></math></p>
+<p>Thus, we can write
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><msup><mn>10</mn><mn>2</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mo>−</mo><mn>1</mn></mrow><mrow><msup><mn>10</mn><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><msup><mn>10</mn><mi>k</mi></msup><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msup><mn>10</mn><mi>k</mi></msup><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><mn>99</mn></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>10</mn><mo>+</mo><mi>…</mi><mo>+</mo><msup><mn>10</mn><mi>k</mi></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msup><mn>10</mn><mi>k</mi></msup><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><mn>11</mn></mfrac></mstyle><mi>.</mi></mrow><annotation encoding="application/x-tex">a = \dfrac{(10^2)^{k} - 1}{10^{2} - 1} = \dfrac{(10^k - 1)(10^k +
+    1)}{99} = \dfrac{(1 + 10 + \ldots + 10^{k})(10^{k} + 1)}{11}.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k \geq 1</annotation></semantics></math>
+(otherwise we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a = 1</annotation></semantics></math>),
+we can write
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mi>k</mi></msup><mo>+</mo><mn>1</mn><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>11</mn><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mo>+</mo><mn>1</mn><mo>=</mo><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msup><mn>11</mn><mi>r</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>k</mi><mi>r</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>11</mn><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mn>11</mn><mi>r</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>k</mi><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">10^k + 1 = (11 - 1)^k + 1 = \sum_{r = 1}^{k} 11^{r} {k \choose r}
+    = 11 \sum_{r = 0}^{k -1 } 11^{r}{k \choose r + 1},</annotation></semantics></math>
+and hence
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow><mi>k</mi></munderover><msup><mn>10</mn><mi>r</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mn>11</mn><mi>r</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>k</mi><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">a = \left (\sum_{r = 0}^{k} 10^r \right)\left(\sum_{r = 0}^{k-1}
+    11^r {k \choose r + 1}\right).</annotation></semantics></math> If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>2</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">k \geq 2,</annotation></semantics></math>
+then both terms are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&gt;</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">&gt; 1,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+is guaranteed to be composite. Hence, we must have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">k =1,</annotation></semantics></math>
+in which case
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>101</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">a = 101,</annotation></semantics></math>
+which is a prime number.</p>
+<p>Thus, the only such prime is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>101</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">101.</annotation></semantics></math></p></li>
+<li><p>Take cases on the parity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">n.</annotation></semantics></math>
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">n = 2k</annotation></semantics></math>
+for some integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">k,</annotation></semantics></math>
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>4</mn></msup><mo>+</mo><msup><mn>4</mn><mi>n</mi></msup><mo>=</mo><msup><mn>2</mn><mn>4</mn></msup><msup><mi>k</mi><mn>4</mn></msup><mo>+</mo><msup><mn>4</mn><mrow><mn>2</mn><mi>k</mi></mrow></msup><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>8</mn><msup><mi>k</mi><mn>4</mn></msup><mo>+</mo><mn>2</mn><mo>⋅</mo><msup><mn>4</mn><mrow><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">n^4 + 4^n = 2^4 k^4 + 4^{2k} = 2(8k^4 + 2 \cdot 4^{2k - 1}).</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">n &gt; 1,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">k \geq 1,</annotation></semantics></math>
+meaning the inner term is an integer, with
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><msup><mi>k</mi><mn>4</mn></msup><mo>+</mo><mn>2</mn><mo>⋅</mo><msup><mn>4</mn><mrow><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>≥</mo><mn>8</mn><mo>+</mo><mn>2</mn><mo>⋅</mo><msup><mn>4</mn><mrow><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>≥</mo><mn>16</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">8k^4 + 2 \cdot 4^{2k-1} \geq 8 + 2 \cdot 4^{2k-1} \geq 16,</annotation></semantics></math>
+meaning we can write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>4</mn></msup><mo>+</mo><msup><mn>4</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">n^4 + 4^n</annotation></semantics></math>
+as the product of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+and some other factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&gt;</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">&gt; 1.</annotation></semantics></math>
+Hence,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>4</mn></msup><mo>+</mo><msup><mn>4</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">n^4 + 4^n</annotation></semantics></math>
+is composite.</p>
+<p>Alternatively,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">n = 2k + 1.</annotation></semantics></math>
+Then, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msup><mi>n</mi><mn>4</mn></msup><mo>+</mo><msup><mn>4</mn><mi>n</mi></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>4</mn></msup><mo>+</mo><msup><mn>4</mn><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msup></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>4</mn></msup><mo>+</mo><msup><mn>2</mn><mrow><mn>4</mn><mi>k</mi><mo>+</mo><mn>2</mn></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>4</mn></msup><mo>+</mo><mn>4</mn><mo stretchy="false" form="prefix">(</mo><msup><mn>2</mn><mi>k</mi></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>4</mn></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      n^4 + 4^n = (2k+1)^4 + 4^{2k + 1} &amp;= (2k + 1)^4 + 2^{4k + 2} \\
       &amp;= (2k+1)^4 + 4 (2^k)^4.
     
-\end{align*}\]</span></p>
-<p>We know <span class="math display">\[a^4 + 4b^4 = (a^2  + 2b^2)^2
--  4a^2b^2 = (a^2 + 2b^2 - 2ab)(a^2
-    + 2b^2 + 2ab),\]</span> meaning we can write <span
-class="math display">\[n^4 + 4^n = (a^2 + 2b^2 - 2ab)(a^2 + 2b^2 +
-2ab)\]</span> where <span class="math inline">\(a, b\)</span> are
-integers, and <span class="math inline">\(a\geq 3,\)</span> <span
-class="math inline">\(b \geq 2.\)</span> Then, <span
-class="math display">\[a^2 + 2b^2 + 2ab \geq 9 +32 + 24 = 65,\]</span>
-and <span class="math display">\[a^2 + 2b^2 - 2ab = (a+b)^2 + b^2 \geq
-29.\]</span> Hence, <span class="math inline">\(n^4 + 4^n\)</span> can
-be decomposed into a product of two factors of which neither are <span
-class="math inline">\(1\)</span>, and hence <span
-class="math inline">\(n^4 + 4n\)</span> is composite in either
-case.</p></li>
-<li><p>The Euler totient of <span class="math inline">\(p^2\)</span> is
-<span class="math display">\[\phi(p^2) = p^2 \left(1 - 1/p\right) =
-p(1-p),\]</span> meaning for coprime <span class="math inline">\(a,
-p^2\)</span>, we get <span class="math display">\[a^{p^2 - p} \equiv 1
-\pmod {p^2}.\]</span> Equivalently, <span class="math display">\[a \cdot
-a^{p^2 - p - 1} \equiv 1\pmod {p^2},\]</span> meaning if <span
-class="math inline">\(\gcd(a, p) = 1,\)</span> <span
-class="math inline">\(a^{p^2 - p - 1}\)</span> is the modular inverse of
-<span class="math inline">\(a.\)</span> Also, note that for <span
-class="math inline">\(\gcd(a, p) = 1.\)</span></p>
-<p>By the definition of the binomial coefficient, <span
-class="math display">\[{2p \choose p} = \dfrac{2p(2p-1) \cdot \ldots
-\cdot  (p + 1)}{p
+\end{align*}</annotation></semantics></math></p>
+<p>We know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>4</mn></msup><mo>+</mo><mn>4</mn><msup><mi>b</mi><mn>4</mn></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><msup><mi>b</mi><mn>2</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><mn>4</mn><msup><mi>a</mi><mn>2</mn></msup><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><msup><mi>b</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">a^4 + 4b^4 = (a^2  + 2b^2)^2 -  4a^2b^2 = (a^2 + 2b^2 - 2ab)(a^2
+    + 2b^2 + 2ab),</annotation></semantics></math> meaning we can write
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>4</mn></msup><mo>+</mo><msup><mn>4</mn><mi>n</mi></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><msup><mi>b</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n^4 + 4^n = (a^2 + 2b^2 - 2ab)(a^2 + 2b^2 + 2ab)</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a, b</annotation></semantics></math>
+are integers, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≥</mo><mn>3</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">a\geq 3,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>≥</mo><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">b \geq 2.</annotation></semantics></math>
+Then,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><msup><mi>b</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>≥</mo><mn>9</mn><mo>+</mo><mn>32</mn><mo>+</mo><mn>24</mn><mo>=</mo><mn>65</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">a^2 + 2b^2 + 2ab \geq 9 +32 + 24 = 65,</annotation></semantics></math>
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>≥</mo><mn>29</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">a^2 + 2b^2 - 2ab = (a+b)^2 + b^2 \geq 29.</annotation></semantics></math>
+Hence,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>4</mn></msup><mo>+</mo><msup><mn>4</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">n^4 + 4^n</annotation></semantics></math>
+can be decomposed into a product of two factors of which neither are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>,
+and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>4</mn></msup><mo>+</mo><mn>4</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">n^4 + 4n</annotation></semantics></math>
+is composite in either case.</p></li>
+<li><p>The Euler totient of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mn>2</mn></msup><annotation encoding="application/x-tex">p^2</annotation></semantics></math>
+is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>p</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\phi(p^2) = p^2 \left(1 - 1/p\right) = p(1-p),</annotation></semantics></math>
+meaning for coprime
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><msup><mi>p</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">a, p^2</annotation></semantics></math>,
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mrow><msup><mi>p</mi><mn>2</mn></msup><mo>−</mo><mi>p</mi></mrow></msup><mo>≡</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">a^{p^2 - p} \equiv 1 \pmod {p^2}.</annotation></semantics></math>
+Equivalently,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>⋅</mo><msup><mi>a</mi><mrow><msup><mi>p</mi><mn>2</mn></msup><mo>−</mo><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>≡</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">a \cdot a^{p^2 - p - 1} \equiv 1\pmod {p^2},</annotation></semantics></math>
+meaning if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">gcd</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\gcd(a, p) = 1,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>a</mi><mrow><msup><mi>p</mi><mn>2</mn></msup><mo>−</mo><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">a^{p^2 - p - 1}</annotation></semantics></math>
+is the modular inverse of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">a.</annotation></semantics></math>
+Also, note that for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">gcd</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\gcd(a, p) = 1.</annotation></semantics></math></p>
+<p>By the definition of the binomial coefficient,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>p</mi></mrow><mi>p</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mn>2</mn><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mi>…</mi><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>p</mi><mo>⋅</mo><mi>…</mi><mo>⋅</mo><mn>1</mn></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mi>…</mi><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mi>…</mi><mo>⋅</mo><mn>1</mn></mrow></mfrac></mstyle><mi>.</mi></mrow><annotation encoding="application/x-tex">{2p \choose p} = \dfrac{2p(2p-1) \cdot \ldots \cdot  (p + 1)}{p
     \cdot \ldots \cdot 1} = \dfrac{2(2p - 1) \cdot \ldots \cdot (p +
-    1)}{(p- 1) \cdot \ldots \cdot 1}.\]</span> Taking both sides mod
-<span class="math inline">\(p^2,\)</span> we have <span
-class="math display">\[{2p \choose p} \equiv \dfrac{2(2p-1) \cdot \ldots
-\cdot (p +
-    1)}{(p-1) \cdot \ldots \cdot 1} \pmod {p^2}.\]</span></p>
-<p>Notice that if <span class="math inline">\(a / b = c\)</span> for
-integers <span class="math inline">\(a, b, c\)</span> then <span
-class="math inline">\(a = bc.\)</span> Under some modulo <span
-class="math inline">\(n,\)</span> we get <span class="math display">\[a
-\equiv bc \pmod n,\]</span> and if <span
-class="math inline">\(b^{-1}\)</span> is the modular inverse of <span
-class="math inline">\(b,\)</span> then <span
-class="math display">\[ab^{-1} \equiv c \equiv a /b \pmod n.\]</span>
-Hence, we know <span class="math display">\[\begin{align*}
+    1)}{(p- 1) \cdot \ldots \cdot 1}.</annotation></semantics></math>
+Taking both sides mod
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mn>2</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">p^2,</annotation></semantics></math>
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>p</mi></mrow><mi>p</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>≡</mo><mstyle displaystyle="true"><mfrac><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mi>…</mi><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mi>…</mi><mo>⋅</mo><mn>1</mn></mrow></mfrac></mstyle><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">{2p \choose p} \equiv \dfrac{2(2p-1) \cdot \ldots \cdot (p +
+    1)}{(p-1) \cdot \ldots \cdot 1} \pmod {p^2}.</annotation></semantics></math></p>
+<p>Notice that if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>/</mi><mi>b</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a / b = c</annotation></semantics></math>
+for integers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a, b, c</annotation></semantics></math>
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi><mi>c</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">a = bc.</annotation></semantics></math>
+Under some modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">n,</annotation></semantics></math>
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≡</mo><mi>b</mi><mi>c</mi><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">a \equiv bc \pmod n,</annotation></semantics></math>
+and if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>b</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">b^{-1}</annotation></semantics></math>
+is the modular inverse of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">b,</annotation></semantics></math>
+then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><msup><mi>b</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>≡</mo><mi>c</mi><mo>≡</mo><mi>a</mi><mi>/</mi><mi>b</mi><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">ab^{-1} \equiv c \equiv a /b \pmod n.</annotation></semantics></math>
+Hence, we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>p</mi></mrow><mi>p</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≡</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mi>…</mi><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><munderover><mo>∏</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mi>k</mi><mrow><msup><mi>p</mi><mn>2</mn></msup><mo>−</mo><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≡</mo><mn>2</mn><munderover><mo>∏</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></munderover><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>k</mi><mrow><msup><mi>p</mi><mn>2</mn></msup><mo>−</mo><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≡</mo><mn>2</mn><munderover><mo>∏</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mi>k</mi><mrow><msup><mi>p</mi><mn>2</mn></msup><mo>−</mo><mi>p</mi></mrow></msup><mo>+</mo><mi>p</mi><msup><mi>k</mi><mrow><msup><mi>p</mi><mn>2</mn></msup><mo>−</mo><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≡</mo><mn>2</mn><munderover><mo>∏</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></munderover><mn>1</mn><mo>+</mo><mi>p</mi><msup><mi>k</mi><mrow><msup><mi>p</mi><mn>2</mn></msup><mo>−</mo><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       {2p \choose p} &amp;\equiv 2(2p-1) \cdot  \ldots \cdot (p + 1)
       \cdot \prod_{k = 1}^{p-1} k^{p^2 - p - 1} \pmod {p^2} \\
-      &amp;\equiv 2 \prod_{k = 1}^{p-1} (k+p)k^{p^2 - p - 1} \pmod {p^2}
-\\
-      &amp;\equiv 2 \prod_{k = 1}^{p-1} k^{p^2 - p} + pk^{p^2 -p - 1}
-\pmod {p^2} \\
+      &amp;\equiv 2 \prod_{k = 1}^{p-1} (k+p)k^{p^2 - p - 1} \pmod {p^2} \\
+      &amp;\equiv 2 \prod_{k = 1}^{p-1} k^{p^2 - p} + pk^{p^2 -p - 1} \pmod {p^2} \\
       &amp;\equiv 2 \prod_{k = 1}^{p-1}1 + pk^{p^2 -p - 1} \pmod {p^2}.
     
-\end{align*}\]</span> Since under modulo <span
-class="math inline">\(p^2\)</span>, any terms that have a <span
-class="math inline">\(p^2\)</span> factor are congruent to <span
-class="math inline">\(0\)</span>, we know <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> Since under modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mn>2</mn></msup><annotation encoding="application/x-tex">p^2</annotation></semantics></math>,
+any terms that have a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mn>2</mn></msup><annotation encoding="application/x-tex">p^2</annotation></semantics></math>
+factor are congruent to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>,
+we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>κ</mi><mo>:=</mo><munderover><mo>∏</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></munderover><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>p</mi><msup><mi>k</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo><mo>≡</mo><munder><mo>∑</mo><mrow><mi>S</mi><mo>⊆</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow></munder><munder><mo>∏</mo><mrow><mi>k</mi><mo>∈</mo><mi>S</mi></mrow></munder><mi>p</mi><msup><mi>k</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≡</mo><munder><mo>∑</mo><mrow><mi>S</mi><mo>⊆</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>1</mn></mrow></munder><munder><mo>∏</mo><mrow><mi>k</mi><mo>∈</mo><mi>S</mi></mrow></munder><mi>p</mi><msup><mi>k</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≡</mo><mn>1</mn><mo>+</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></munderover><mi>p</mi><msup><mi>k</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>p</mi><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></munderover><mi>k</mi><mi>.</mi><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       \kappa :=\prod_{k = 1}^{p - 1}(1 + pk^{-1}) \equiv \sum_{S
       \subseteq \{1, \ldots, p-1\}} \prod_{k \in S} pk^{-1} &amp;\equiv
       \sum_{S \subseteq \{1, \ldots, p-1\}, |S| \leq  1} \prod_{k \in
       S} pk^{-1} \pmod{p^2} \\
-      &amp;\equiv 1 + \sum_{k = 1}^{p-1} pk^{-1} =  1 + p^{p-1} \sum_{k
-=
+      &amp;\equiv 1 + \sum_{k = 1}^{p-1} pk^{-1} =  1 + p^{p-1} \sum_{k =
       1}^{p -1} k. \pmod{p^2}
     
-\end{align*}\]</span> When <span class="math inline">\(p &gt;
-2,\)</span> <span class="math inline">\(p^2 \mid p^{p-1},\)</span> and
-we trivially have <span class="math inline">\(\kappa
-    \equiv 1 \pmod {p^2}.\)</span> Otherwise, when <span
-class="math inline">\(p = 2\)</span> we have <span
-class="math inline">\(\kappa
-    \equiv 3 \pmod {p^{2}}.\)</span></p>
-<p>Thus, when <span class="math inline">\(p &gt; 2\)</span> we know
-<span class="math display">\[{2p \choose p} \equiv 2 \kappa \equiv 2
-\pmod {p^2},\]</span> and otherwise <span class="math display">\[{2p
-\choose p } \equiv 2 \kappa \equiv 2 \cdot 3 \equiv 6
-    \equiv 2 \pmod{\underbrace{p^2}_{4}}.\]</span></p>
-<p>Therefore, in all cases we have <span class="math display">\[{2p
-\choose p} \equiv 2 \pmod{p^2}\]</span> for every prime <span
-class="math inline">\(p;\)</span></p></li>
+\end{align*}</annotation></semantics></math> When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mn>2</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">p &gt; 2,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mn>2</mn></msup><mo>∣</mo><msup><mi>p</mi><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">p^2 \mid p^{p-1},</annotation></semantics></math>
+and we trivially have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>≡</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\kappa
+    \equiv 1 \pmod {p^2}.</annotation></semantics></math> Otherwise,
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p = 2</annotation></semantics></math>
+we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>≡</mo><mn>3</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\kappa
+    \equiv 3 \pmod {p^{2}}.</annotation></semantics></math></p>
+<p>Thus, when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p &gt; 2</annotation></semantics></math>
+we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>p</mi></mrow><mi>p</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>≡</mo><mn>2</mn><mi>κ</mi><mo>≡</mo><mn>2</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">{2p \choose p} \equiv 2 \kappa \equiv 2 \pmod {p^2},</annotation></semantics></math>
+and otherwise
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>p</mi></mrow><mi>p</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>≡</mo><mn>2</mn><mi>κ</mi><mo>≡</mo><mn>2</mn><mo>⋅</mo><mn>3</mn><mo>≡</mo><mn>6</mn><mo>≡</mo><mn>2</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><munder><munder><msup><mi>p</mi><mn>2</mn></msup><mo accent="true">⏟</mo></munder><mn>4</mn></munder><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">{2p \choose p } \equiv 2 \kappa \equiv 2 \cdot 3 \equiv 6
+    \equiv 2 \pmod{\underbrace{p^2}_{4}}.</annotation></semantics></math></p>
+<p>Therefore, in all cases we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>p</mi></mrow><mi>p</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>≡</mo><mn>2</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">{2p \choose p} \equiv 2 \pmod{p^2}</annotation></semantics></math>
+for every prime
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>;</mo></mrow><annotation encoding="application/x-tex">p;</annotation></semantics></math></p></li>
 </ol>
 <h2 id="black-diamond">Black Diamond</h2>
 <ol>
-<li><p>We prove that for any <span class="math inline">\(n &gt;
-1,\)</span> <span class="math inline">\(n \nmid 2^{n} - 1.\)</span>
-Assume for the sake of contradiction that there is some <span
-class="math inline">\(n &gt; 1\)</span> with <span
-class="math inline">\(n \mid 2^{n} - 1.\)</span> Consider the smallest
-prime factor <span class="math inline">\(p\)</span> of <span
-class="math inline">\(n.\)</span> Then, we have <span
-class="math display">\[2^{n} - 1 = 2^{pM} - 1.\]</span> By Fermat’s
-little theorem, <span class="math display">\[2^n - 1 \equiv (2^{p})^M -
-1 \equiv 2^M - 1 \pmod p.\]</span> Additionally, since <span
-class="math inline">\(p \mid n,\)</span> and <span
-class="math inline">\(n \mid 2^{n} -1,\)</span> we know <span
-class="math inline">\(2^{n} -1 \equiv 0 \pmod p,\)</span> and thus <span
-class="math display">\[2^{M} - 1 \equiv 0 \pmod {p} \Rightarrow 2^{M}
-\equiv 1 \pmod p.\]</span></p>
-<p>By Fermat’s little theorem, we also know <span
-class="math display">\[2^{p-1} \equiv 1 \pmod p.\]</span> Therefore,
-<span class="math display">\[2^{\gcd(M, p - 1)} \equiv 1 \pmod
-p,\]</span> since we can write <span class="math inline">\(\gcd(M, p -
-1)\)</span> with Bezout coefficients. Since <span
-class="math inline">\(p\)</span> is the smallest prime factor of <span
-class="math inline">\(M,\)</span> no prime factor of <span
-class="math inline">\(p - 1\)</span> can be common with factors of <span
-class="math inline">\(M,\)</span> and hence <span
-class="math inline">\(\gcd(M, p - 1) = 1.\)</span> Hence, we get <span
-class="math inline">\(2 \equiv 1 \pmod p,\)</span> which is a
-contradiction for all prime <span class="math inline">\(p.\)</span></p>
-<p>Thus, <span class="math inline">\(n \nmid 2^{n} -1\)</span> by
-contradiction.</p></li>
-<li><p>Since <span class="math inline">\(a - b \in \mathbb Z,\)</span>
-we know <span class="math inline">\(a = b + M\)</span> for some integer
-<span class="math inline">\(M \in \mathbb Z.\)</span> Additionally, we
-have <span class="math display">\[a^2 - b^2 = (a-b)(a + b) = M(a + b)
-\in \mathbb Z,\]</span> or equivalently, <span
-class="math display">\[M(2b + M) = N\]</span> for some integer <span
-class="math inline">\(N,\)</span> yielding <span
-class="math display">\[b = \dfrac{N - M^2}{2M},\ a = \dfrac{N +
-M^2}{2M}\]</span> for arbitrary integers <span class="math inline">\(N,
-M \in \mathbb Z.\)</span> Hence, <span class="math inline">\(a,
-b\)</span> are rational, meaning there exists a common denominator <span
-class="math inline">\(d \in
-    \mathbb Z\)</span> such that <span class="math inline">\(a = x/d,\ b
-= y/d\)</span> for integers <span class="math inline">\(x, y,\)</span>
-with <span class="math inline">\(\gcd(x, y,d) = 1.\)</span></p>
-<p>Then, since <span class="math inline">\(a^k - b^k \in \mathbb
-Z\)</span> for all integers <span class="math inline">\(k,\)</span> we
-know <span class="math display">\[d^k \mid x^k - y^k\]</span> for all
-integers <span class="math inline">\(k.\)</span></p>
-<p>Consider some arbitrary prime factor <span class="math inline">\(p
-\mid d.\)</span> Then, we need the multiplicity of <span
-class="math inline">\(p\)</span> in <span class="math inline">\(x^k -
-y^k\)</span> to be <span class="math inline">\(k\)</span> for all
-integers <span class="math inline">\(k.\)</span> Factoring, we get <span
-class="math display">\[x^k -y^k = (x-y)(x^{k - 1} + x^{k-2}y + \ldots +
-y^{k-1}).\]</span></p>
-<p>Since <span class="math inline">\(x \equiv y,\)</span> assume <span
-class="math inline">\(x = y + p^s t\)</span> for some integer <span
-class="math inline">\(s\)</span> and <span class="math inline">\(p \nmid
-t.\)</span> Then, <span class="math display">\[x^k - y^k = (y + p^st)^k
-- y^k = \sum_{j
-    = 1}^{k}{k \choose j}p^{sj}t^j y^{k -j}.\]</span> When <span
-class="math inline">\(k = p,\)</span> we have <span
-class="math display">\[\begin{align*}
+<li><p>We prove that for any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">n &gt; 1,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>∤</mo><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">n \nmid 2^{n} - 1.</annotation></semantics></math>
+Assume for the sake of contradiction that there is some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n &gt; 1</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>∣</mo><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">n \mid 2^{n} - 1.</annotation></semantics></math>
+Consider the smallest prime factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">n.</annotation></semantics></math>
+Then, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>=</mo><msup><mn>2</mn><mrow><mi>p</mi><mi>M</mi></mrow></msup><mo>−</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">2^{n} - 1 = 2^{pM} - 1.</annotation></semantics></math>
+By Fermat’s little theorem,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>≡</mo><mo stretchy="false" form="prefix">(</mo><msup><mn>2</mn><mi>p</mi></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>M</mi></msup><mo>−</mo><mn>1</mn><mo>≡</mo><msup><mn>2</mn><mi>M</mi></msup><mo>−</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">2^n - 1 \equiv (2^{p})^M - 1 \equiv 2^M - 1 \pmod p.</annotation></semantics></math>
+Additionally, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∣</mo><mi>n</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">p \mid n,</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>∣</mo><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">n \mid 2^{n} -1,</annotation></semantics></math>
+we know
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>≡</mo><mn>0</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">2^{n} -1 \equiv 0 \pmod p,</annotation></semantics></math>
+and thus
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>M</mi></msup><mo>−</mo><mn>1</mn><mo>≡</mo><mn>0</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo>⇒</mo><msup><mn>2</mn><mi>M</mi></msup><mo>≡</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">2^{M} - 1 \equiv 0 \pmod {p} \Rightarrow 2^{M} \equiv 1 \pmod p.</annotation></semantics></math></p>
+<p>By Fermat’s little theorem, we also know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>≡</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">2^{p-1} \equiv 1 \pmod p.</annotation></semantics></math>
+Therefore,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mrow><mi mathvariant="normal">gcd</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo>,</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>≡</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">2^{\gcd(M, p - 1)} \equiv 1 \pmod p,</annotation></semantics></math>
+since we can write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">gcd</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo>,</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\gcd(M, p - 1)</annotation></semantics></math>
+with Bezout coefficients. Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is the smallest prime factor of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">M,</annotation></semantics></math>
+no prime factor of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p - 1</annotation></semantics></math>
+can be common with factors of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">M,</annotation></semantics></math>
+and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">gcd</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo>,</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\gcd(M, p - 1) = 1.</annotation></semantics></math>
+Hence, we get
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>≡</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">2 \equiv 1 \pmod p,</annotation></semantics></math>
+which is a contradiction for all prime
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">p.</annotation></semantics></math></p>
+<p>Thus,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>∤</mo><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n \nmid 2^{n} -1</annotation></semantics></math>
+by contradiction.</p></li>
+<li><p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>−</mo><mi>b</mi><mo>∈</mo><mi>ℤ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">a - b \in \mathbb Z,</annotation></semantics></math>
+we know
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi><mo>+</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">a = b + M</annotation></semantics></math>
+for some integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>∈</mo><mi>ℤ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">M \in \mathbb Z.</annotation></semantics></math>
+Additionally, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mi>ℤ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">a^2 - b^2 = (a-b)(a + b) = M(a + b) \in \mathbb Z,</annotation></semantics></math>
+or equivalently,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>b</mi><mo>+</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">M(2b + M) = N</annotation></semantics></math>
+for some integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">N,</annotation></semantics></math>
+yielding
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mi>N</mi><mo>−</mo><msup><mi>M</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>M</mi></mrow></mfrac></mstyle><mo>,</mo><mspace width="0.222em"></mspace><mi>a</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mi>N</mi><mo>+</mo><msup><mi>M</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>M</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">b = \dfrac{N - M^2}{2M},\ a = \dfrac{N + M^2}{2M}</annotation></semantics></math>
+for arbitrary integers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>,</mo><mi>M</mi><mo>∈</mo><mi>ℤ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">N, M \in \mathbb Z.</annotation></semantics></math>
+Hence,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a, b</annotation></semantics></math>
+are rational, meaning there exists a common denominator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>∈</mo><mi>ℤ</mi></mrow><annotation encoding="application/x-tex">d \in
+    \mathbb Z</annotation></semantics></math> such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>x</mi><mi>/</mi><mi>d</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>b</mi><mo>=</mo><mi>y</mi><mi>/</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">a = x/d,\ b = y/d</annotation></semantics></math>
+for integers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">x, y,</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">gcd</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\gcd(x, y,d) = 1.</annotation></semantics></math></p>
+<p>Then, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mi>k</mi></msup><mo>−</mo><msup><mi>b</mi><mi>k</mi></msup><mo>∈</mo><mi>ℤ</mi></mrow><annotation encoding="application/x-tex">a^k - b^k \in \mathbb Z</annotation></semantics></math>
+for all integers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">k,</annotation></semantics></math>
+we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mi>k</mi></msup><mo>∣</mo><msup><mi>x</mi><mi>k</mi></msup><mo>−</mo><msup><mi>y</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">d^k \mid x^k - y^k</annotation></semantics></math>
+for all integers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">k.</annotation></semantics></math></p>
+<p>Consider some arbitrary prime factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∣</mo><mi>d</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">p \mid d.</annotation></semantics></math>
+Then, we need the multiplicity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>k</mi></msup><mo>−</mo><msup><mi>y</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">x^k - y^k</annotation></semantics></math>
+to be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+for all integers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">k.</annotation></semantics></math>
+Factoring, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>k</mi></msup><mo>−</mo><msup><mi>y</mi><mi>k</mi></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><msup><mi>x</mi><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></msup><mi>y</mi><mo>+</mo><mi>…</mi><mo>+</mo><msup><mi>y</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">x^k -y^k = (x-y)(x^{k - 1} + x^{k-2}y + \ldots + y^{k-1}).</annotation></semantics></math></p>
+<p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≡</mo><mi>y</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">x \equiv y,</annotation></semantics></math>
+assume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>y</mi><mo>+</mo><msup><mi>p</mi><mi>s</mi></msup><mi>t</mi></mrow><annotation encoding="application/x-tex">x = y + p^s t</annotation></semantics></math>
+for some integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∤</mo><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">p \nmid t.</annotation></semantics></math>
+Then,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>k</mi></msup><mo>−</mo><msup><mi>y</mi><mi>k</mi></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>+</mo><msup><mi>p</mi><mi>s</mi></msup><mi>t</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>k</mi></msup><mo>−</mo><msup><mi>y</mi><mi>k</mi></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>k</mi><mi>j</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>p</mi><mrow><mi>s</mi><mi>j</mi></mrow></msup><msup><mi>t</mi><mi>j</mi></msup><msup><mi>y</mi><mrow><mi>k</mi><mo>−</mo><mi>j</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">x^k - y^k = (y + p^st)^k - y^k = \sum_{j
+    = 1}^{k}{k \choose j}p^{sj}t^j y^{k -j}.</annotation></semantics></math>
+When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>p</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">k = p,</annotation></semantics></math>
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msup><mi>x</mi><mi>p</mi></msup><mo>−</mo><msup><mi>y</mi><mi>p</mi></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mi>j</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>p</mi><mrow><mi>s</mi><mi>j</mi></mrow></msup><msup><mi>t</mi><mi>j</mi></msup><msup><mi>y</mi><mrow><mi>p</mi><mo>−</mo><mi>j</mi></mrow></msup></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msup><mi>p</mi><mi>s</mi></msup><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>p</mi><mrow><mi>s</mi><mi>j</mi></mrow></msup><msup><mi>t</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msup><msup><mi>y</mi><mrow><mi>p</mi><mo>−</mo><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msup><mi>p</mi><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></msup><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></munderover><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>p</mi></mfrac></mstyle><mrow></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>p</mi><mrow><mi>s</mi><mi>j</mi></mrow></msup><msup><mi>t</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msup><msup><mi>y</mi><mrow><mi>p</mi><mo>−</mo><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       x^p - y^p = \sum_{j = 1}^{p}{p \choose j} p^{sj} t^j y^{p -j}
-      &amp;= p^{s} \sum_{j = 0}^{p - 1}{p \choose j + 1} p^{sj} t^{j +
-1}
+      &amp;= p^{s} \sum_{j = 0}^{p - 1}{p \choose j + 1} p^{sj} t^{j + 1}
       y^{p-j - 1} \\
       &amp;= p^{s+1} \sum_{j = 0}^{p-1} \dfrac{1}p{}{p \choose j + 1}
       p^{sj} t^{j + 1} y^{p -j - 1}.
     
-\end{align*}\]</span> Since <span class="math inline">\({p \choose j +
-1} / p \in \mathbb Z\)</span> for all <span class="math inline">\(0 \leq
-j
-    \leq p - 1,\)</span> clearly <span class="math inline">\(p^{s + 1}
-\mid x^p - y^p.\)</span> Additionally, we know <span
-class="math display">\[x^p -y^p = p^{s + 1} \left (
+\end{align*}</annotation></semantics></math> Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>p</mi><mo>∈</mo><mi>ℤ</mi></mrow><annotation encoding="application/x-tex">{p \choose j + 1} / p \in \mathbb Z</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>j</mi><mo>≤</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">0 \leq j
+    \leq p - 1,</annotation></semantics></math> clearly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>∣</mo><msup><mi>x</mi><mi>p</mi></msup><mo>−</mo><msup><mi>y</mi><mi>p</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">p^{s + 1} \mid x^p - y^p.</annotation></semantics></math>
+Additionally, we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>p</mi></msup><mo>−</mo><msup><mi>y</mi><mi>p</mi></msup><mo>=</mo><msup><mi>p</mi><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><msup><mi>y</mi><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></munderover><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>p</mi></mfrac></mstyle><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>p</mi><mrow><mi>s</mi><mi>j</mi></mrow></msup><msup><mi>t</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msup><msup><mi>y</mi><mrow><mi>p</mi><mo>−</mo><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">x^p -y^p = p^{s + 1} \left (
       ty^{p-1} + \sum_{j = 1}^{p-1} \dfrac{1}{p}{p \choose j + 1}
       p^{sj} t^{j + 1} y^{p -j - 1}
-    \right).\]</span> Taking the second term modulo <span
-class="math inline">\(p,\)</span> we know <span
-class="math display">\[ty^{p-1} + \sum_{j = 1}^{p-1} \dfrac{1}{p} {p
-\choose j + 1}
-    p^{sj} t^{j + 1} y^{p -j - 1} \equiv ty^{p - 1}  \not \equiv 0
-\pmod{p}\]</span> since <span class="math inline">\(p \nmid t\)</span>
-and <span class="math inline">\(\gcd(y, d) = 1.\)</span> Thus, the
-multiplicity of <span class="math inline">\(p\)</span> in <span
-class="math inline">\(x^p - y^p,\)</span> <span
-class="math inline">\(\kappa(x^p - y^p),\)</span> is <span
-class="math inline">\(s + 1,\)</span> where <span
-class="math inline">\(s =
-    \kappa(x - y)\)</span> is the multiplicity of <span
-class="math inline">\(p\)</span> in <span class="math inline">\(x -
-y.\)</span></p>
-<p>Recursively applying this rule with <span class="math inline">\(x \to
-x^{p^{r - 1}}, y \to
-    y^{p^{r - 1}}\)</span>, we know <span class="math display">\[x^{p^r}
-- y^{p^r} = (x^{p ^{r-1}})^{p} -(y^{p^{r}})^{p},\]</span> meaning <span
-class="math display">\[\kappa(x^{p^r} - y^{p^r}) = \kappa(x^{p^{r-1}} -
-y^{p^{r-1}}) + 1,\]</span> and inductively, <span
-class="math display">\[\kappa(x^{p^r} - y^{p^r}) = \kappa(x - y) +
-r.\]</span></p>
-<p>Since for all <span class="math inline">\(k = p^r,\)</span> <span
-class="math inline">\(d^{p^r} \mid x^{p^r} - y^{p^r},\)</span> we know
-<span class="math display">\[p^r \cdot \kappa(d) \leq \kappa(x^{p^r} -
-y^{p^r}) = \kappa(x -
-    y) + r = s + r\]</span> for some integer <span
-class="math inline">\(s,\)</span> and all integers <span
-class="math inline">\(r.\)</span> Rearranging, we get <span
-class="math display">\[r \leq \log_{p}\dfrac{s + r}{\kappa(d)},\]</span>
-which cannot hold for all integers <span
-class="math inline">\(r\)</span>, deriving a contradiction.</p>
-<p>Thus, no such <span class="math inline">\(p \mid d\)</span> can
-exist, i.e., <span class="math inline">\(d = 1,\)</span> meaning <span
-class="math inline">\(a =
-    x, b = y\)</span> are integers.</p></li>
+    \right).</annotation></semantics></math> Taking the second term
+modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">p,</annotation></semantics></math>
+we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><msup><mi>y</mi><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></munderover><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>p</mi></mfrac></mstyle><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>p</mi><mrow><mi>s</mi><mi>j</mi></mrow></msup><msup><mi>t</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msup><msup><mi>y</mi><mrow><mi>p</mi><mo>−</mo><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>≡</mo><mi>t</mi><msup><mi>y</mi><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>≢</mo><mn>0</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">ty^{p-1} + \sum_{j = 1}^{p-1} \dfrac{1}{p} {p \choose j + 1}
+    p^{sj} t^{j + 1} y^{p -j - 1} \equiv ty^{p - 1}  \not \equiv 0 \pmod{p}</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∤</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">p \nmid t</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">gcd</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\gcd(y, d) = 1.</annotation></semantics></math>
+Thus, the multiplicity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>p</mi></msup><mo>−</mo><msup><mi>y</mi><mi>p</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">x^p - y^p,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mi>p</mi></msup><mo>−</mo><msup><mi>y</mi><mi>p</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\kappa(x^p - y^p),</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">s + 1,</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">s =
+    \kappa(x - y)</annotation></semantics></math> is the multiplicity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mi>y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">x - y.</annotation></semantics></math></p>
+<p>Recursively applying this rule with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>→</mo><msup><mi>x</mi><msup><mi>p</mi><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow></msup></msup><mo>,</mo><mi>y</mi><mo>→</mo><msup><mi>y</mi><msup><mi>p</mi><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow></msup></msup></mrow><annotation encoding="application/x-tex">x \to x^{p^{r - 1}}, y \to
+    y^{p^{r - 1}}</annotation></semantics></math>, we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><msup><mi>p</mi><mi>r</mi></msup></msup><mo>−</mo><msup><mi>y</mi><msup><mi>p</mi><mi>r</mi></msup></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><msup><mi>p</mi><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow></msup></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>p</mi></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>y</mi><msup><mi>p</mi><mi>r</mi></msup></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>p</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">x^{p^r} - y^{p^r} = (x^{p ^{r-1}})^{p} -(y^{p^{r}})^{p},</annotation></semantics></math>
+meaning
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><msup><mi>p</mi><mi>r</mi></msup></msup><mo>−</mo><msup><mi>y</mi><msup><mi>p</mi><mi>r</mi></msup></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><msup><mi>p</mi><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow></msup></msup><mo>−</mo><msup><mi>y</mi><msup><mi>p</mi><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow></msup></msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\kappa(x^{p^r} - y^{p^r}) = \kappa(x^{p^{r-1}} - y^{p^{r-1}}) + 1,</annotation></semantics></math>
+and inductively,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><msup><mi>p</mi><mi>r</mi></msup></msup><mo>−</mo><msup><mi>y</mi><msup><mi>p</mi><mi>r</mi></msup></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\kappa(x^{p^r} - y^{p^r}) = \kappa(x - y) + r.</annotation></semantics></math></p>
+<p>Since for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><msup><mi>p</mi><mi>r</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">k = p^r,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><msup><mi>p</mi><mi>r</mi></msup></msup><mo>∣</mo><msup><mi>x</mi><msup><mi>p</mi><mi>r</mi></msup></msup><mo>−</mo><msup><mi>y</mi><msup><mi>p</mi><mi>r</mi></msup></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">d^{p^r} \mid x^{p^r} - y^{p^r},</annotation></semantics></math>
+we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mi>r</mi></msup><mo>⋅</mo><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><msup><mi>p</mi><mi>r</mi></msup></msup><mo>−</mo><msup><mi>y</mi><msup><mi>p</mi><mi>r</mi></msup></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>r</mi><mo>=</mo><mi>s</mi><mo>+</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">p^r \cdot \kappa(d) \leq \kappa(x^{p^r} - y^{p^r}) = \kappa(x -
+    y) + r = s + r</annotation></semantics></math> for some integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">s,</annotation></semantics></math>
+and all integers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">r.</annotation></semantics></math>
+Rearranging, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≤</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>p</mi></msub><mstyle displaystyle="true"><mfrac><mrow><mi>s</mi><mo>+</mo><mi>r</mi></mrow><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle><mo>,</mo></mrow><annotation encoding="application/x-tex">r \leq \log_{p}\dfrac{s + r}{\kappa(d)},</annotation></semantics></math>
+which cannot hold for all integers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>,
+deriving a contradiction.</p>
+<p>Thus, no such
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∣</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">p \mid d</annotation></semantics></math>
+can exist, i.e.,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">d = 1,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>x</mi><mo>,</mo><mi>b</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">a =
+    x, b = y</annotation></semantics></math> are integers.</p></li>
 </ol>
 <h2 id="reflection">Reflection</h2>
 <p>For (12), it was incredibly tricky deriving some algebraic result for
-<span class="math inline">\(a\)</span>, <span
-class="math inline">\(b\)</span> in terms of <span
-class="math inline">\(N, M,\)</span> so decided to prove that <span
-class="math inline">\(a, b\)</span> are rational instead. Then, since
-they’re rational we can write them with a common denominator and <span
-class="math inline">\(\gcd(\cdot, \cdot, \cdot) = 1,\)</span> which
-seemed to suggest that the term <span class="math inline">\(x^k -
-y^k\)</span> (an integer) had to have factors of shared denominator
-<span class="math inline">\(d\)</span> scale exponentially, which could
-only occur if both <span class="math inline">\(x\)</span> and <span
-class="math inline">\(y\)</span> had that same denominator factor.</p>
-<p>Nice to work with primes, so considered some prime factor of <span
-class="math inline">\(d\)</span> (notice that we RTP that <span
-class="math inline">\(d = 1\)</span>, i.e, no such prime factor exists).
-Then, could prove that <span class="math inline">\(d^k\)</span> has
-prime factors scale exponentially, but <span class="math inline">\(x^k -
-y^k\)</span> only scales linearly under our assumption that neither
-<span class="math inline">\(y\)</span> nor <span
-class="math inline">\(x\)</span> contain prime factor <span
-class="math inline">\(p.\)</span></p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+in terms of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>,</mo><mi>M</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">N, M,</annotation></semantics></math>
+so decided to prove that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a, b</annotation></semantics></math>
+are rational instead. Then, since they’re rational we can write them
+with a common denominator and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">gcd</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>⋅</mi><mo>,</mo><mi>⋅</mi><mo>,</mo><mi>⋅</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\gcd(\cdot, \cdot, \cdot) = 1,</annotation></semantics></math>
+which seemed to suggest that the term
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>k</mi></msup><mo>−</mo><msup><mi>y</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">x^k - y^k</annotation></semantics></math>
+(an integer) had to have factors of shared denominator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+scale exponentially, which could only occur if both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+had that same denominator factor.</p>
+<p>Nice to work with primes, so considered some prime factor of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+(notice that we RTP that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d = 1</annotation></semantics></math>,
+i.e, no such prime factor exists). Then, could prove that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>d</mi><mi>k</mi></msup><annotation encoding="application/x-tex">d^k</annotation></semantics></math>
+has prime factors scale exponentially, but
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>k</mi></msup><mo>−</mo><msup><mi>y</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">x^k - y^k</annotation></semantics></math>
+only scales linearly under our assumption that neither
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+nor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+contain prime factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">p.</annotation></semantics></math></p>
 		</main>
 	</body>
 </html>

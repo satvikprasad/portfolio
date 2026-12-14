@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>CS 3511: Homework 9</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -129,236 +132,368 @@
 			<p class="work-meta">Converted from cs3511/HW9.tex @ 9372607</p>
 <ol>
 <li><p>To show that Special Clique is NP-hard, we reduce Clique to
-Special Clique. Given a graph <span class="math inline">\(G\)</span> on
-which we wish to determine whether there exists a <span
-class="math inline">\(k\)</span>-clique graph, modify the graph <span
-class="math inline">\(G \to
-    G^\star\)</span> by duplicating every vertex <span
-class="math inline">\(v \to v, v^\star\)</span> (without modifying edge
-set) and constructing edge <span class="math inline">\((v,
-v^\star).\)</span></p>
-<p>For now, consider the case where <span class="math inline">\(k &gt;
-2.\)</span></p>
-<p>Assume that the graph <span class="math inline">\(G^\star\)</span>
-has a special <span class="math inline">\(k\)</span>-clique, and let
-this clique be <span class="math inline">\(K_k.\)</span> Then, if <span
-class="math inline">\(k &gt; 2\)</span> any duplicated vertex <span
-class="math inline">\(v^\star\)</span> cannot be a part of this clique,
-since the degree of <span class="math inline">\(v^\star\)</span> is
-<span class="math inline">\(1,\)</span> and any vertex in the clique
-must have degree <span class="math inline">\(k - 1.\)</span> Hence,
-<span class="math inline">\(G\)</span> has a <span
-class="math inline">\(k\)</span>-clique if <span
-class="math inline">\(G^\star\)</span> has a special <span
-class="math inline">\(k\)</span>-clique.</p>
-<p>Conversely, if <span class="math inline">\(G\)</span> has a <span
-class="math inline">\(k\)</span>-clique, then <span
-class="math inline">\(G^\star\)</span> has a special <span
-class="math inline">\(k\)</span>-clique by assigning the vertices <span
-class="math inline">\(v&#39;\)</span> to be the duplicated vertices
-<span class="math inline">\(v^\star.\)</span> Therefore, for <span
-class="math inline">\(k &gt; 2\)</span> <span
-class="math inline">\(G\)</span> has a <span
-class="math inline">\(k\)</span>-clique if and only if <span
-class="math inline">\(G^\star\)</span> has a special <span
-class="math inline">\(k\)</span>-clique.</p>
-<p>This reduction creates <span class="math inline">\(\mathcal
-O(|V|)\)</span> new edges and vertices, and is thus a polynomial time
-reduction. Therefore, for <span class="math inline">\(k &gt; 2\)</span>,
+Special Clique. Given a graph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+on which we wish to determine whether there exists a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-clique
+graph, modify the graph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>→</mo><msup><mi>G</mi><mo>⋆</mo></msup></mrow><annotation encoding="application/x-tex">G \to
+    G^\star</annotation></semantics></math> by duplicating every vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>→</mo><mi>v</mi><mo>,</mo><msup><mi>v</mi><mo>⋆</mo></msup></mrow><annotation encoding="application/x-tex">v \to v, v^\star</annotation></semantics></math>
+(without modifying edge set) and constructing edge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>,</mo><msup><mi>v</mi><mo>⋆</mo></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(v, v^\star).</annotation></semantics></math></p>
+<p>For now, consider the case where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&gt;</mo><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">k &gt; 2.</annotation></semantics></math></p>
+<p>Assume that the graph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>G</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">G^\star</annotation></semantics></math>
+has a special
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-clique,
+and let this clique be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>k</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">K_k.</annotation></semantics></math>
+Then, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k &gt; 2</annotation></semantics></math>
+any duplicated vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>v</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">v^\star</annotation></semantics></math>
+cannot be a part of this clique, since the degree of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>v</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">v^\star</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">1,</annotation></semantics></math>
+and any vertex in the clique must have degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">k - 1.</annotation></semantics></math>
+Hence,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+has a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-clique
+if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>G</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">G^\star</annotation></semantics></math>
+has a special
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-clique.</p>
+<p>Conversely, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+has a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-clique,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>G</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">G^\star</annotation></semantics></math>
+has a special
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-clique
+by assigning the vertices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>v</mi><mo>′</mo></msup><annotation encoding="application/x-tex">v&#39;</annotation></semantics></math>
+to be the duplicated vertices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mo>⋆</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">v^\star.</annotation></semantics></math>
+Therefore, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k &gt; 2</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+has a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-clique
+if and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>G</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">G^\star</annotation></semantics></math>
+has a special
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-clique.</p>
+<p>This reduction creates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>V</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal O(|V|)</annotation></semantics></math>
+new edges and vertices, and is thus a polynomial time reduction.
+Therefore, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k &gt; 2</annotation></semantics></math>,
 if we can solve Special Clique in polynomial time, we can solve Clique
 in polynomial time.</p>
-<p>We can solve <span class="math inline">\(1\)</span>-clique by just
-determining whether <span class="math inline">\(|V| \geq 1,\)</span> and
-<span class="math inline">\(2\)</span>-clique iff <span
-class="math inline">\(|E| \geq 1.\)</span> Hence, given a
-polynomial-time oracle for Special Clique, we can construct a polynomial
-time algorithm for <span class="math inline">\(k\)</span>-clique, and
-hence Special Clique is NP-hard.</p>
+<p>We can solve
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>-clique
+by just determining whether
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>V</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">|V| \geq 1,</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>-clique
+iff
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">|E| \geq 1.</annotation></semantics></math>
+Hence, given a polynomial-time oracle for Special Clique, we can
+construct a polynomial time algorithm for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-clique,
+and hence Special Clique is NP-hard.</p>
 <p>To show Special Clique is NP-complete, we show that it is also in NP.
-We can easily verify whether an instance is a special <span
-class="math inline">\(k\)</span>-clique by iterating over all vertices,
-and verifying that there is an edge to all other vertices in the clique,
-and an edge to a unique vertex <span
-class="math inline">\(v&#39;.\)</span> This can be done in <span
-class="math inline">\(\mathcal O(|V||E|)\)</span> time.</p>
+We can easily verify whether an instance is a special
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-clique
+by iterating over all vertices, and verifying that there is an edge to
+all other vertices in the clique, and an edge to a unique vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mo>′</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">v&#39;.</annotation></semantics></math>
+This can be done in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>V</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal O(|V||E|)</annotation></semantics></math>
+time.</p>
 <p>Thus, since Special Clique is both NP-hard and in NP, we know Special
 Clique is NP-complete.</p></li>
 <li><p>To show that 3-SAT is NP-hard, we show that we can reduce SAT to
 3-SAT in polynomial time.</p>
 <p>Assume we have some SAT problem in CNF. Consider any arbitrary clause
-with length <span class="math inline">\(&gt; 3,\)</span> i.e, <span
-class="math display">\[c = \bigvee_{k = 1}^{n} x_k,\]</span> and
-consider the expression given by <span class="math display">\[c^\star =
-\left(z \lor \bigvee_{k = 1}^{\lfloor n/2 \rfloor} x_k
+with length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&gt;</mo><mn>3</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">&gt; 3,</annotation></semantics></math>
+i.e,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><munderover><mo>⋁</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>x</mi><mi>k</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">c = \bigvee_{k = 1}^{n} x_k,</annotation></semantics></math>
+and consider the expression given by
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mo>⋆</mo></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>∨</mo><munderover><mo>⋁</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow></munderover><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>∧</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>¬</mo><mi>z</mi><mo>∨</mo><munderover><mo>⋁</mo><mrow><mi>k</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo><mo>+</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">c^\star = \left(z \lor \bigvee_{k = 1}^{\lfloor n/2 \rfloor} x_k
     \right) \land \left(\neg z \lor \bigvee_{k = \lfloor n/2 \rfloor
-    + 1}^{n} x_k \right).\]</span> If there is an assignment that yields
-<span class="math inline">\(c\)</span> true, then one of <span
-class="math inline">\(x_1,
-    \ldots, x_k\)</span> is true. Assume WLOG that <span
-class="math inline">\(x_j\)</span> is true for some <span
-class="math inline">\(1
-    \leq j \leq \lfloor n / 2 \rfloor.\)</span> Then, the assignment
-<span class="math inline">\(z = F\)</span> produces <span
-class="math inline">\(c^\star = T.\)</span></p>
-<p>Conversely, if there is an assignment that yields <span
-class="math inline">\(c^\star\)</span> true, then we (trivially) either
-have <span class="math inline">\(z\)</span> or <span
-class="math inline">\(\neg z.\)</span> WLOG assume we have <span
-class="math inline">\(z.\)</span> Then, for <span
-class="math inline">\(c^\star = T,\)</span> we must have one of <span
-class="math inline">\(x_{\lfloor n/2 \rfloor + 1}, \ldots, x_n\)</span>
-true, meaning <span class="math inline">\(c\)</span> is true.</p>
-<p>Notice that <span class="math inline">\(c^\star\)</span> is in CNF
-with at most <span class="math inline">\(\lceil n / 2 \rceil
-    + 1\)</span> terms in each clause, where <span
-class="math inline">\(n\)</span> is the number of terms in the <span
-class="math inline">\(c\)</span>-clause. Notice that <span
-class="math display">\[n/ 2\leq \lceil n/ 2 \rceil \leq (n +
-1)/2.\]</span> Hence, for <span class="math inline">\(n \geq 4,\)</span>
-we get <span class="math display">\[n \geq n/2 + 2 = (n+1)/2 + 3/2
-    \geq \lceil n/2 \rceil + 3/2 &gt; \lceil n/2 \rceil + 1,\]</span>
+    + 1}^{n} x_k \right).</annotation></semantics></math> If there is an
+assignment that yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+true, then one of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">x_1,
+    \ldots, x_k</annotation></semantics></math> is true. Assume WLOG
+that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>j</mi></msub><annotation encoding="application/x-tex">x_j</annotation></semantics></math>
+is true for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>j</mi><mo>≤</mo><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">1
+    \leq j \leq \lfloor n / 2 \rfloor.</annotation></semantics></math>
+Then, the assignment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">z = F</annotation></semantics></math>
+produces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mo>⋆</mo></msup><mo>=</mo><mi>T</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">c^\star = T.</annotation></semantics></math></p>
+<p>Conversely, if there is an assignment that yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>c</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">c^\star</annotation></semantics></math>
+true, then we (trivially) either have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>z</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\neg z.</annotation></semantics></math>
+WLOG assume we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">z.</annotation></semantics></math>
+Then, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mo>⋆</mo></msup><mo>=</mo><mi>T</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">c^\star = T,</annotation></semantics></math>
+we must have one of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">x_{\lfloor n/2 \rfloor + 1}, \ldots, x_n</annotation></semantics></math>
+true, meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+is true.</p>
+<p>Notice that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>c</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">c^\star</annotation></semantics></math>
+is in CNF with at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌈</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌉</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lceil n / 2 \rceil
+    + 1</annotation></semantics></math> terms in each clause, where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+is the number of terms in the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>-clause.
+Notice that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mn>2</mn><mo>≤</mo><mo stretchy="false" form="prefix">⌈</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌉</mo><mo>≤</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">n/ 2\leq \lceil n/ 2 \rceil \leq (n + 1)/2.</annotation></semantics></math>
+Hence, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>4</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">n \geq 4,</annotation></semantics></math>
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo>+</mo><mn>2</mn><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>+</mo><mn>3</mn><mi>/</mi><mn>2</mn><mo>≥</mo><mo stretchy="false" form="prefix">⌈</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌉</mo><mo>+</mo><mn>3</mn><mi>/</mi><mn>2</mn><mo>&gt;</mo><mo stretchy="false" form="prefix">⌈</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌉</mo><mo>+</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">n \geq n/2 + 2 = (n+1)/2 + 3/2
+    \geq \lceil n/2 \rceil + 3/2 &gt; \lceil n/2 \rceil + 1,</annotation></semantics></math>
 meaning this transformation decreases the length of the largest clause
-as long as <span class="math inline">\(n \geq 4.\)</span> Thus, since
-this process is monotonically decreasing for all <span
-class="math inline">\(n \geq 4,\)</span> we can repeat it until <span
-class="math inline">\(n \leq 3.\)</span></p>
-<p>Therefore, there is a valid assignment that yields <span
-class="math inline">\(c\)</span> true if and only if there is a valid
-assignment that yields <span class="math inline">\(c^\star\)</span>
-true. Hence, given any expression <span class="math inline">\(c\)</span>
-in CNF, we can reduce <span class="math inline">\(c\)</span> into a
-3-CNF <span class="math inline">\(c^\star\)</span> such that <span
-class="math inline">\(c\)</span> has a valid assignment iff <span
-class="math inline">\(c^\star\)</span> has a valid assignment.</p>
+as long as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>4</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">n \geq 4.</annotation></semantics></math>
+Thus, since this process is monotonically decreasing for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>4</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">n \geq 4,</annotation></semantics></math>
+we can repeat it until
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≤</mo><mn>3</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">n \leq 3.</annotation></semantics></math></p>
+<p>Therefore, there is a valid assignment that yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+true if and only if there is a valid assignment that yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>c</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">c^\star</annotation></semantics></math>
+true. Hence, given any expression
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+in CNF, we can reduce
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+into a 3-CNF
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>c</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">c^\star</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+has a valid assignment iff
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>c</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">c^\star</annotation></semantics></math>
+has a valid assignment.</p>
 <p>It remains to prove that this reduction can be completed in
 polynomial time. Let us find the time required to transform a clause of
-length <span class="math inline">\(n\)</span> into CNF with clauses of
-length at most <span class="math inline">\(3.\)</span> We can model this
-as a recursion tree satisfying <span class="math display">\[T(n) =
-2T(\lceil n/ 2 \rceil  + 1) \leq 2T(n / 2 + 2), \qquad
-    T(r) = \mathcal O(1),\ r \leq 3\]</span></p>
-<p>If we write the recurrence in the following manner <span
-class="math display">\[T(n -4 + 4) \leq 2T\left(\dfrac{n - 4}{2} +
-4\right),\]</span> we can see that the map <span
-class="math inline">\(S(n) = T(n + 4)\)</span> satisfies <span
-class="math display">\[S(n - 4) \leq 2 S((n - 4)/2) \Rightarrow S(n)
-\leq 2S(n/2),\]</span> which by the Master theorem implies <span
-class="math inline">\(S(n) = \mathcal O(n),\)</span> i.e., <span
-class="math inline">\(T(n + 4) = \mathcal O(n),\)</span> meaning this is
-a polynomial time reduction in the length of the original clause.</p>
+length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+into CNF with clauses of length at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">3.</annotation></semantics></math>
+We can model this as a recursion tree satisfying
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">⌈</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌉</mo><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>2</mn><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo>+</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="0.222em"></mspace><mi>r</mi><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">T(n) = 2T(\lceil n/ 2 \rceil  + 1) \leq 2T(n / 2 + 2), \qquad
+    T(r) = \mathcal O(1),\ r \leq 3</annotation></semantics></math></p>
+<p>If we write the recurrence in the following manner
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>4</mn><mo>+</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>2</mn><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="true"><mfrac><mrow><mi>n</mi><mo>−</mo><mn>4</mn></mrow><mn>2</mn></mfrac></mstyle><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">T(n -4 + 4) \leq 2T\left(\dfrac{n - 4}{2} + 4\right),</annotation></semantics></math>
+we can see that the map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(n) = T(n + 4)</annotation></semantics></math>
+satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>2</mn><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>⇒</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mn>2</mn><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">S(n - 4) \leq 2 S((n - 4)/2) \Rightarrow S(n) \leq 2S(n/2),</annotation></semantics></math>
+which by the Master theorem implies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">S(n) = \mathcal O(n),</annotation></semantics></math>
+i.e.,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">T(n + 4) = \mathcal O(n),</annotation></semantics></math>
+meaning this is a polynomial time reduction in the length of the
+original clause.</p>
 <p>Thus, reducing an entire CNF to a 3-CNF by reducing all independent
 clauses to 3-CNFs is also a polynomial time reduction. Then, given a
 poly time oracle for 3-SAT, we can solve SAT in poly time. Since SAT is
 NP-hard, this means 3-SAT is NP-hard.</p></li>
 <li><p>We reduce 3-coloring to 5-coloring in polynomial time. Given a
-graph <span class="math inline">\(G,\)</span> we construct graph <span
-class="math inline">\(G^\star\)</span> with the following
-properties.</p>
-<p>For every vertex <span class="math inline">\(v,\)</span> construct
-vertex <span class="math inline">\(v_r\)</span> and <span
-class="math inline">\(v_b.\)</span> Additionally, create <span
-class="math inline">\(8\)</span> new vertices <span
-class="math inline">\(w_1, w_2, \ldots, w_4,
-    u_1, \ldots, u_4\)</span> with edges such that the subgraphs induced
-by <span class="math inline">\((u_1, u_2, \ldots, u_4)\)</span> and
-<span class="math inline">\((w_1, w_2, \ldots, w_4)\)</span> are
-isomorphic to <span class="math inline">\(K_4.\)</span> Then, add edges
-<span class="math inline">\((w_1, v_r), (w_2, v_r),
-    \ldots, (w_4, v_r)\)</span> for all <span class="math inline">\(v
-\in V(G),\)</span> and similarly for <span
-class="math inline">\(u_\cdot\)</span> and <span
-class="math inline">\(v_b.\)</span> Finally, add edges <span
-class="math inline">\((v_r, v_b), (v, v_r),
-    (v, v_b)\)</span> for all <span class="math inline">\(v \in
-V(G).\)</span></p>
+graph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">G,</annotation></semantics></math>
+we construct graph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>G</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">G^\star</annotation></semantics></math>
+with the following properties.</p>
+<p>For every vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v,</annotation></semantics></math>
+construct vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>r</mi></msub><annotation encoding="application/x-tex">v_r</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>b</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">v_b.</annotation></semantics></math>
+Additionally, create
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>
+new vertices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>1</mn></msub><mo>,</mo><msub><mi>w</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>w</mi><mn>4</mn></msub><mo>,</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>u</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">w_1, w_2, \ldots, w_4,
+    u_1, \ldots, u_4</annotation></semantics></math> with edges such
+that the subgraphs induced by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>u</mi><mn>4</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(u_1, u_2, \ldots, u_4)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>w</mi><mn>1</mn></msub><mo>,</mo><msub><mi>w</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>w</mi><mn>4</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(w_1, w_2, \ldots, w_4)</annotation></semantics></math>
+are isomorphic to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mn>4</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">K_4.</annotation></semantics></math>
+Then, add edges
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>w</mi><mn>1</mn></msub><mo>,</mo><msub><mi>v</mi><mi>r</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>w</mi><mn>2</mn></msub><mo>,</mo><msub><mi>v</mi><mi>r</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>…</mi><mo>,</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>w</mi><mn>4</mn></msub><mo>,</mo><msub><mi>v</mi><mi>r</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(w_1, v_r), (w_2, v_r),
+    \ldots, (w_4, v_r)</annotation></semantics></math> for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>V</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">v \in V(G),</annotation></semantics></math>
+and similarly for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mo>⋅</mo></msub><annotation encoding="application/x-tex">u_\cdot</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>b</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">v_b.</annotation></semantics></math>
+Finally, add edges
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mi>r</mi></msub><mo>,</mo><msub><mi>v</mi><mi>b</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>,</mo><msub><mi>v</mi><mi>r</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>,</mo><msub><mi>v</mi><mi>b</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(v_r, v_b), (v, v_r),
+    (v, v_b)</annotation></semantics></math> for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>V</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">v \in V(G).</annotation></semantics></math></p>
 <div class="center">
-<p><img class="work-figure" src="fig/6c93d1079aaf2e1b.svg" alt="image" /></p>
+<p><img loading="lazy" decoding="async" class="work-figure" src="fig/6c93d1079aaf2e1b.svg" alt="image" /></p>
 </div>
-<p>Assume that <span class="math inline">\(G\)</span> has a proper <span
-class="math inline">\(3\)</span>-colouring <span
-class="math inline">\(c_G\colon V(G)\to\{0,1,2\}\)</span>. Define <span
-class="math inline">\(c\colon V(G^\star)\to\{0,1,2,3,4\}\)</span> by
-<span class="math display">\[c(x) =
+<p>Assume that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+has a proper
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>-colouring
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>G</mi></msub><mo>:</mo><mi>V</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">c_G\colon V(G)\to\{0,1,2\}</annotation></semantics></math>.
+Define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>:</mo><mi>V</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>G</mi><mo>⋆</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">c\colon V(G^\star)\to\{0,1,2,3,4\}</annotation></semantics></math>
+by
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><msub><mi>c</mi><mi>G</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left"><mrow><mtext mathvariant="normal">if </mtext><mspace width="0.333em"></mspace></mrow><mi>x</mi><mo>=</mo><mi>v</mi><mo>∈</mo><mi>V</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>3</mn></mtd><mtd columnalign="left" style="text-align: left"><mrow><mtext mathvariant="normal">if </mtext><mspace width="0.333em"></mspace></mrow><mi>x</mi><mo>=</mo><msub><mi>v</mi><mi>b</mi></msub><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> for some </mtext><mspace width="0.333em"></mspace></mrow><mi>v</mi><mo>∈</mo><mi>V</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>4</mn></mtd><mtd columnalign="left" style="text-align: left"><mrow><mtext mathvariant="normal">if </mtext><mspace width="0.333em"></mspace></mrow><mi>x</mi><mo>=</mo><msub><mi>v</mi><mi>r</mi></msub><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> for some </mtext><mspace width="0.333em"></mspace></mrow><mi>v</mi><mo>∈</mo><mi>V</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>i</mi><mo>−</mo><mn>1</mn></mtd><mtd columnalign="left" style="text-align: left"><mrow><mtext mathvariant="normal">if </mtext><mspace width="0.333em"></mspace></mrow><mi>x</mi><mo>=</mo><msub><mi>w</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>i</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>i</mi><mo>−</mo><mn>1</mn></mtd><mtd columnalign="left" style="text-align: left"><mrow><mtext mathvariant="normal">if </mtext><mspace width="0.333em"></mspace></mrow><mi>x</mi><mo>=</mo><msub><mi>u</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>i</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>4</mn></mtd><mtd columnalign="left" style="text-align: left"><mrow><mtext mathvariant="normal">if </mtext><mspace width="0.333em"></mspace></mrow><mi>x</mi><mo>=</mo><msub><mi>u</mi><mn>4</mn></msub><mi>.</mi></mtd></mtr></mtable></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">c(x) =
       \begin{cases}
         c_G(v) &amp; \text{if } x = v \in V(G),\\[2pt]
-        3      &amp; \text{if } x = v_b \text{ for some } v \in
-V(G),\\[2pt]
-        4      &amp; \text{if } x = v_r \text{ for some } v \in
-V(G),\\[2pt]
+        3      &amp; \text{if } x = v_b \text{ for some } v \in V(G),\\[2pt]
+        4      &amp; \text{if } x = v_r \text{ for some } v \in V(G),\\[2pt]
         i-1    &amp; \text{if } x = w_i,\ i\in\{1,2,3,4\},\\[2pt]
         i-1    &amp; \text{if } x = u_i,\ i\in\{1,2,3\},\\[2pt]
         4      &amp; \text{if } x = u_4.
-      \end{cases},\]</span> which yields a proper <span
-class="math inline">\(5\)</span>-coloring on <span
-class="math inline">\(G^\star.\)</span></p>
-<p>Conversely, assume we have some proper <span
-class="math inline">\(5\)</span>-coloring on <span
-class="math inline">\(G^\star.\)</span> Since <span
-class="math inline">\(v_r\)</span> has edges to <span
-class="math inline">\(w_1, \ldots, w_4\)</span> and we have <span
-class="math inline">\(5\)</span> valid colors, <span
-class="math inline">\(c(t_r)= c(v_r)\)</span> for any <span
-class="math inline">\(t, v \in V(G).\)</span> We can make a similar
-argument for <span class="math inline">\(v_b,\)</span> and since we have
-edges <span class="math inline">\((v_r,v_b),\)</span> <span
-class="math inline">\(c(v_r) \neq c(v_b).\)</span> Hence, this
-eliminates the two colors <span class="math inline">\(c(v_r)\)</span>
-and <span class="math inline">\(c(v_b)\)</span> from the possible colors
-on the subgraph induced <span class="math inline">\(V(G),\)</span>
-meaning this subgraph has a valid <span
-class="math inline">\(3\)</span>-coloring. Since <span
-class="math inline">\(G\)</span> and the subgraph induced by <span
-class="math inline">\(V(G)\)</span> on <span
-class="math inline">\(G^\star\)</span> are isomorphic, this means <span
-class="math inline">\(G\)</span> has a proper <span
-class="math inline">\(3\)</span>-coloring.</p>
-<p>Thus, <span class="math inline">\(G\)</span> has a proper <span
-class="math inline">\(3\)</span>-coloring iff <span
-class="math inline">\(G^\star\)</span> has a proper <span
-class="math inline">\(5\)</span>-coloring.</p>
-<p>This reduction creates <span class="math inline">\(2|V| + 8 =
-\Theta(|V|)\)</span> new vertices, and <span
-class="math display">\[\mathcal O(V)\]</span> new edges, meaning we can
-construct such a reduction in polynomial time. Hence, given a polynomial
-time oracle for <span class="math inline">\(5\)</span>-coloring, we can
-solve <span class="math inline">\(3\)</span>-coloring in polynomial
-time, meaning <span class="math inline">\(5\)</span>-coloring is
-NP-hard.</p>
-<p>Additionally, <span class="math inline">\(5\)</span>-coloring is in
-NP since we can verify whether an instance is a valid coloring in <span
-class="math inline">\(\mathcal O(|E|)\)</span> time by checking all
-edges and verifying that any two adjacent vertices have different
-colors.</p>
-<p>Thus, <span class="math inline">\(5\)</span>-coloring is
-NP-complete.</p></li>
+      \end{cases},</annotation></semantics></math> which yields a proper
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>-coloring
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>G</mi><mo>⋆</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">G^\star.</annotation></semantics></math></p>
+<p>Conversely, assume we have some proper
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>-coloring
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>G</mi><mo>⋆</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">G^\star.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>r</mi></msub><annotation encoding="application/x-tex">v_r</annotation></semantics></math>
+has edges to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>w</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">w_1, \ldots, w_4</annotation></semantics></math>
+and we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>
+valid colors,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>r</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mi>r</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(t_r)= c(v_r)</annotation></semantics></math>
+for any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>,</mo><mi>v</mi><mo>∈</mo><mi>V</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">t, v \in V(G).</annotation></semantics></math>
+We can make a similar argument for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>b</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">v_b,</annotation></semantics></math>
+and since we have edges
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mi>r</mi></msub><mo>,</mo><msub><mi>v</mi><mi>b</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">(v_r,v_b),</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mi>r</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>≠</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mi>b</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">c(v_r) \neq c(v_b).</annotation></semantics></math>
+Hence, this eliminates the two colors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mi>r</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(v_r)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mi>b</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">c(v_b)</annotation></semantics></math>
+from the possible colors on the subgraph induced
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">V(G),</annotation></semantics></math>
+meaning this subgraph has a valid
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>-coloring.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+and the subgraph induced by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V(G)</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>G</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">G^\star</annotation></semantics></math>
+are isomorphic, this means
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+has a proper
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>-coloring.</p>
+<p>Thus,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+has a proper
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>-coloring
+iff
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>G</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">G^\star</annotation></semantics></math>
+has a proper
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>-coloring.</p>
+<p>This reduction creates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">|</mo><mi>V</mi><mo stretchy="false" form="prefix">|</mo><mi>+</mi><mn>8</mn><mo>=</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>V</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2|V| + 8 = \Theta(|V|)</annotation></semantics></math>
+new vertices, and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal O(V)</annotation></semantics></math>
+new edges, meaning we can construct such a reduction in polynomial time.
+Hence, given a polynomial time oracle for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>-coloring,
+we can solve
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>-coloring
+in polynomial time, meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>-coloring
+is NP-hard.</p>
+<p>Additionally,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>-coloring
+is in NP since we can verify whether an instance is a valid coloring in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal O(|E|)</annotation></semantics></math>
+time by checking all edges and verifying that any two adjacent vertices
+have different colors.</p>
+<p>Thus,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>-coloring
+is NP-complete.</p></li>
 <li><ol>
 <li><p>Assume that "length" refers to the number of vertices along some
-path. If <span class="math inline">\(G\)</span> has a Hamiltonian path,
-then this path has length <span class="math inline">\(n = \log
-n&#39;,\)</span> meaning graph <span
-class="math inline">\(G&#39;\)</span> has a path of length <span
-class="math inline">\(\log n&#39;.\)</span></p>
-<p>Conversely, if <span class="math inline">\(G&#39;\)</span> has a path
-of length <span class="math inline">\(\log n&#39; = n,\)</span> given
-<span class="math inline">\(n &gt; 1,\)</span> this path cannot contain
-any of the isolated vertices, meaning there is a path of length <span
-class="math inline">\(n = |V(G)|\)</span> over <span
-class="math inline">\(V(G),\)</span> and hence by definition this is a
-Hamiltonian path on <span class="math inline">\(G.\)</span> Otherwise,
-if <span class="math inline">\(n = 1\)</span> then trivially, both <span
-class="math inline">\(G&#39;\)</span> has a <span
-class="math inline">\(\log n&#39; = 1\)</span> path and <span
-class="math inline">\(G\)</span> contains a Hamiltonian path.</p>
-<p>Hence, <span class="math inline">\(G\)</span> has a Hamiltonian path
-iff <span class="math inline">\(G&#39;\)</span> has a <span
-class="math inline">\(\log n\)</span>-path.</p></li>
-<li><p>Reduction is exp-time, meaning we cannot conclude that <span
-class="math inline">\(\log n\)</span>-path is NP hard.</p></li>
-<li><p>Inserting <span class="math inline">\(n^{100} - n\)</span>
-isolated vertices is a <span class="math inline">\(n^{100}\)</span>-time
+path. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+has a Hamiltonian path, then this path has length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msup><mi>n</mi><mo>′</mo></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">n = \log n&#39;,</annotation></semantics></math>
+meaning graph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>G</mi><mo>′</mo></msup><annotation encoding="application/x-tex">G&#39;</annotation></semantics></math>
+has a path of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msup><mi>n</mi><mo>′</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\log n&#39;.</annotation></semantics></math></p>
+<p>Conversely, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>G</mi><mo>′</mo></msup><annotation encoding="application/x-tex">G&#39;</annotation></semantics></math>
+has a path of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msup><mi>n</mi><mo>′</mo></msup><mo>=</mo><mi>n</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\log n&#39; = n,</annotation></semantics></math>
+given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">n &gt; 1,</annotation></semantics></math>
+this path cannot contain any of the isolated vertices, meaning there is
+a path of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>V</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">n = |V(G)|</annotation></semantics></math>
+over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">V(G),</annotation></semantics></math>
+and hence by definition this is a Hamiltonian path on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">G.</annotation></semantics></math>
+Otherwise, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n = 1</annotation></semantics></math>
+then trivially, both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>G</mi><mo>′</mo></msup><annotation encoding="application/x-tex">G&#39;</annotation></semantics></math>
+has a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msup><mi>n</mi><mo>′</mo></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\log n&#39; = 1</annotation></semantics></math>
+path and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+contains a Hamiltonian path.</p>
+<p>Hence,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+has a Hamiltonian path iff
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>G</mi><mo>′</mo></msup><annotation encoding="application/x-tex">G&#39;</annotation></semantics></math>
+has a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">\log n</annotation></semantics></math>-path.</p></li>
+<li><p>Reduction is exp-time, meaning we cannot conclude that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">\log n</annotation></semantics></math>-path
+is NP hard.</p></li>
+<li><p>Inserting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>100</mn></msup><mo>−</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n^{100} - n</annotation></semantics></math>
+isolated vertices is a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mn>100</mn></msup><annotation encoding="application/x-tex">n^{100}</annotation></semantics></math>-time
 (poly time) reduction, and doesn’t have the same problem as (b) since
-the reduction is polynomial time, which allows us to conclude <span
-class="math inline">\(n^{0.01}\)</span>-path is NP-hard.</p></li>
+the reduction is polynomial time, which allows us to conclude
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mn>0.01</mn></msup><annotation encoding="application/x-tex">n^{0.01}</annotation></semantics></math>-path
+is NP-hard.</p></li>
 </ol></li>
 </ol>
 		</main>

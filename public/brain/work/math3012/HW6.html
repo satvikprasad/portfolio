@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>MATH 3012: Homework 6</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -129,36 +132,46 @@
 			<p class="work-meta">Converted from math3012/HW6.tex @ 9372607</p>
 <ol>
 <li><ol>
-<li><p>For an arbitrary rook polynomial coefficient <span
-class="math inline">\(r_k,\)</span> we choose <span
-class="math inline">\(k\)</span> rows and <span
-class="math inline">\(k\)</span> columns to be occupied by a rook, and
-then for each row we choose a corresponding column for the rook to be
-placed at, in <span class="math inline">\(k!\)</span> ways. Hence, this
-yields <span class="math display">\[\begin{align*}
+<li><p>For an arbitrary rook polynomial coefficient
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>k</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">r_k,</annotation></semantics></math>
+we choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+rows and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+columns to be occupied by a rook, and then for each row we choose a
+corresponding column for the rook to be placed at, in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">k!</annotation></semantics></math>
+ways. Hence, this yields
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>r</mi><mi>k</mi></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>3</mn><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>k</mi><mi>!</mi><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           r_k = {3 \choose k}^2 k!,
         
-\end{align*}\]</span> meaning the rook polynomial for the <span
-class="math inline">\(3 \times 3\)</span> chessboard is <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> meaning the rook polynomial
+for the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3 \times 3</annotation></semantics></math>
+chessboard is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mn>9</mn><mi>x</mi><mo>+</mo><mn>18</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>6</mn><msup><mi>x</mi><mn>3</mn></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           R(x) = 1 + 9x + 18x^2 + 6x^3.
         
-\end{align*}\]</span></p></li>
-<li><p>Once again, the arbitrary rook number will be given by <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math></p></li>
+<li><p>Once again, the arbitrary rook number will be given by
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>r</mi><mi>k</mi></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>8</mn><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>k</mi><mi>!</mi><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           r_k = {8 \choose k}^2 k!,
         
-\end{align*}\]</span> and therefore the rook polynomial for an <span
-class="math inline">\(8\times8\)</span> chessboard will be <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> and therefore the rook
+polynomial for an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>×</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">8\times8</annotation></semantics></math>
+chessboard will be
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mn>8</mn></munderover><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>8</mn><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>k</mi><mi>!</mi><mo>⋅</mo><msup><mi>x</mi><mi>k</mi></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           R(x) = \sum_{k=0}^{8}{8 \choose k}^2 k!\cdot x^k.
         
-\end{align*}\]</span></p></li>
+\end{align*}</annotation></semantics></math></p></li>
 </ol></li>
 <li><ol>
-<li><p>The <span class="math inline">\(5\)</span> candies we need to
-distribute are m&amp;ms, butterfingers, peanut butter cups, skittles,
-and snickers. Thus, let us construct a chessboard as follows:</p>
+<li><p>The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>
+candies we need to distribute are m&amp;ms, butterfingers, peanut butter
+cups, skittles, and snickers. Thus, let us construct a chessboard as
+follows:</p>
 <div class="center">
 <table>
 <thead>
@@ -175,17 +188,17 @@ and snickers. Thus, let us construct a chessboard as follows:</p>
 <tr>
 <td style="text-align: center;">M</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><span
-class="math inline">\(\blacksquare\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>◼</mi><annotation encoding="application/x-tex">\blacksquare</annotation></semantics></math></td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><span
-class="math inline">\(\blacksquare\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>◼</mi><annotation encoding="application/x-tex">\blacksquare</annotation></semantics></math></td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
 <td style="text-align: center;">B</td>
-<td style="text-align: center;"><span
-class="math inline">\(\blacksquare\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>◼</mi><annotation encoding="application/x-tex">\blacksquare</annotation></semantics></math></td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
@@ -193,20 +206,20 @@ class="math inline">\(\blacksquare\)</span></td>
 </tr>
 <tr>
 <td style="text-align: center;">P</td>
-<td style="text-align: center;"><span
-class="math inline">\(\blacksquare\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>◼</mi><annotation encoding="application/x-tex">\blacksquare</annotation></semantics></math></td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><span
-class="math inline">\(\blacksquare\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>◼</mi><annotation encoding="application/x-tex">\blacksquare</annotation></semantics></math></td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><span
-class="math inline">\(\blacksquare\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>◼</mi><annotation encoding="application/x-tex">\blacksquare</annotation></semantics></math></td>
 </tr>
 <tr>
 <td style="text-align: center;">Sk</td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><span
-class="math inline">\(\blacksquare\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>◼</mi><annotation encoding="application/x-tex">\blacksquare</annotation></semantics></math></td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
@@ -217,8 +230,8 @@ class="math inline">\(\blacksquare\)</span></td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><span
-class="math inline">\(\blacksquare\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>◼</mi><annotation encoding="application/x-tex">\blacksquare</annotation></semantics></math></td>
 </tr>
 </tbody>
 </table>
@@ -232,20 +245,20 @@ same candy.</p></li>
 <table>
 <thead>
 <tr>
-<th style="text-align: center;"><span
-class="math inline">\(\blacksquare\)</span></th>
-<th style="text-align: center;"><span
-class="math inline">\(\blacksquare\)</span></th>
+<th
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>◼</mi><annotation encoding="application/x-tex">\blacksquare</annotation></semantics></math></th>
+<th
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>◼</mi><annotation encoding="application/x-tex">\blacksquare</annotation></semantics></math></th>
 <th style="text-align: center;"></th>
 <th style="text-align: center;"></th>
-<th style="text-align: center;"><span
-class="math inline">\(\blacksquare\)</span></th>
+<th
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>◼</mi><annotation encoding="application/x-tex">\blacksquare</annotation></semantics></math></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;"><span
-class="math inline">\(\blacksquare\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>◼</mi><annotation encoding="application/x-tex">\blacksquare</annotation></semantics></math></td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
@@ -254,17 +267,17 @@ class="math inline">\(\blacksquare\)</span></td>
 <tr>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><span
-class="math inline">\(\blacksquare\)</span></td>
-<td style="text-align: center;"><span
-class="math inline">\(\blacksquare\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>◼</mi><annotation encoding="application/x-tex">\blacksquare</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>◼</mi><annotation encoding="application/x-tex">\blacksquare</annotation></semantics></math></td>
 <td style="text-align: center;"></td>
 </tr>
 <tr>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><span
-class="math inline">\(\blacksquare\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>◼</mi><annotation encoding="application/x-tex">\blacksquare</annotation></semantics></math></td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 </tr>
@@ -273,74 +286,93 @@ class="math inline">\(\blacksquare\)</span></td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;"></td>
-<td style="text-align: center;"><span
-class="math inline">\(\blacksquare\)</span></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>◼</mi><annotation encoding="application/x-tex">\blacksquare</annotation></semantics></math></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Placing rooks on black squares (disallowed positions), we get <span
-class="math inline">\(r_0 = 1,\)</span> and <span
-class="math inline">\(r_1 = 8.\)</span></p>
-<p>For <span class="math inline">\(r_k,\)</span> <span
-class="math inline">\(k \geq 2,\)</span> we can either choose to include
-the top-right black square, or not. If we place a rook on it, the
-remainder of our board <span class="math inline">\(B&#39;\)</span> has
-rook polynomial <span class="math display">\[\begin{align*}
+<p>Placing rooks on black squares (disallowed positions), we get
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">r_0 = 1,</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mn>1</mn></msub><mo>=</mo><mn>8</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">r_1 = 8.</annotation></semantics></math></p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>k</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">r_k,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>2</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">k \geq 2,</annotation></semantics></math>
+we can either choose to include the top-right black square, or not. If
+we place a rook on it, the remainder of our board
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>B</mi><mo>′</mo></msup><annotation encoding="application/x-tex">B&#39;</annotation></semantics></math>
+has rook polynomial
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           (1+ x) \cdot (1 + 3x + x^2) = 1 + 4x + 4x^2 + x^3,
         
-\end{align*}\]</span> whereas if we don’t place a rook on it, the
-remainder of our new board <span
-class="math inline">\(B&#39;&#39;\)</span> has rook polynomial: <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> whereas if we don’t place a
+rook on it, the remainder of our new board
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>B</mi><mo>″</mo></msup><annotation encoding="application/x-tex">B&#39;&#39;</annotation></semantics></math>
+has rook polynomial:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>3</mn><mi>x</mi><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>9</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>6</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>11</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>6</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><msup><mi>x</mi><mn>4</mn></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>1</mn><mo>+</mo><mn>7</mn><mi>x</mi><mo>+</mo><mn>17</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>17</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>7</mn><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><msup><mi>x</mi><mn>5</mn></msup></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           (1 + 3x + x^2)^2(1 + x) &amp;= (1 + 9x^2 + x^4 + 6x + 6x^3 +
           2x^2)(1 + x) \\
           &amp;= (1 + 6x + 11x^2 + 6x^3 + x^4)(1 + x) \\
           &amp;= 1 + 7x + 17x^2 + 17x^3 + 7x^4 + x^5
         
-\end{align*}\]</span> Because <span class="math inline">\(r_k = r_{k -1,
-B&#39;} + r_{k, B&#39;&#39;},\)</span> or equivalently, <span
-class="math display">\[R(\bar C, x) = xR(B&#39;, x) + R(B&#39;&#39;,
-x),\]</span> we can compute <span class="math inline">\(r_k\)</span>
-from the coefficients of <span class="math display">\[\begin{align*}
-          &amp;x(1 + 4x + 4x^2 + x^3) + 1 + 7x + 17x^2 + 17x^3 + 7x^4 +
-x^5 \\
+\end{align*}</annotation></semantics></math> Because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>k</mi></msub><mo>=</mo><msub><mi>r</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn><mo>,</mo><msup><mi>B</mi><mo>′</mo></msup></mrow></msub><mo>+</mo><msub><mi>r</mi><mrow><mi>k</mi><mo>,</mo><msup><mi>B</mi><mo>″</mo></msup></mrow></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">r_k = r_{k -1, B&#39;} + r_{k, B&#39;&#39;},</annotation></semantics></math>
+or equivalently,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>C</mi><mo accent="true">‾</mo></mover><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>x</mi><mi>R</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>B</mi><mo>′</mo></msup><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>B</mi><mo>″</mo></msup><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">R(\bar C, x) = xR(B&#39;, x) + R(B&#39;&#39;, x),</annotation></semantics></math>
+we can compute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>k</mi></msub><annotation encoding="application/x-tex">r_k</annotation></semantics></math>
+from the coefficients of
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn><mo>+</mo><mn>7</mn><mi>x</mi><mo>+</mo><mn>17</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>17</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>7</mn><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><msup><mi>x</mi><mn>5</mn></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>1</mn><mo>+</mo><mn>8</mn><mi>x</mi><mo>+</mo><mn>21</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>21</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>8</mn><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><msup><mi>x</mi><mn>5</mn></msup><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+          &amp;x(1 + 4x + 4x^2 + x^3) + 1 + 7x + 17x^2 + 17x^3 + 7x^4 + x^5 \\
           &amp;= 1 + 8x + 21x^2 + 21x^3 + 8x^4 + x^5,
         
-\end{align*}\]</span> yielding a new rook polynomial given by: <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> yielding a new rook
+polynomial given by:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>C</mi><mo accent="true">‾</mo></mover><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mn>8</mn><mi>x</mi><mo>+</mo><mn>21</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>21</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>8</mn><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><msup><mi>x</mi><mn>5</mn></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           R(\bar C, x) = 1 + 8x + 21x^2 + 21x^3 + 8x^4 + x^5.
         
-\end{align*}\]</span></p></li>
-<li><p>Let <span class="math inline">\(c_1 := \text{`A gets the wrong
-snack&#39;}\)</span>, <span class="math inline">\(c_2 :=
-        \text{`B gets the wrong snack&#39;},\)</span> and so on. Then,
-the number of possible distributions can be counted as: <span
-class="math display">\[\begin{align*}
-          N(\bar c_1 \bar c_2 \ldots \bar c_5) = N - S_1 + S_2 - \ldots
--S_5.
+\end{align*}</annotation></semantics></math></p></li>
+<li><p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>:=</mo><mtext mathvariant="normal">‘A gets the wrong snack’</mtext></mrow><annotation encoding="application/x-tex">c_1 := \text{`A gets the wrong snack&#39;}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>2</mn></msub><mo>:=</mo><mtext mathvariant="normal">‘B gets the wrong snack’</mtext><mo>,</mo></mrow><annotation encoding="application/x-tex">c_2 :=
+        \text{`B gets the wrong snack&#39;},</annotation></semantics></math>
+and so on. Then, the number of possible distributions can be counted as:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>N</mi><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>c</mi><mo accent="true">‾</mo></mover><mn>1</mn></msub><msub><mover><mi>c</mi><mo accent="true">‾</mo></mover><mn>2</mn></msub><mi>…</mi><msub><mover><mi>c</mi><mo accent="true">‾</mo></mover><mn>5</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>N</mi><mo>−</mo><msub><mi>S</mi><mn>1</mn></msub><mo>+</mo><msub><mi>S</mi><mn>2</mn></msub><mo>−</mo><mi>…</mi><mo>−</mo><msub><mi>S</mi><mn>5</mn></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+          N(\bar c_1 \bar c_2 \ldots \bar c_5) = N - S_1 + S_2 - \ldots -S_5.
         
-\end{align*}\]</span> Notice that <span class="math inline">\(N\)</span>
-is the total number of ways to distribute <span
-class="math inline">\(5\)</span> unique snacks among <span
-class="math inline">\(5\)</span> people, yielding <span
-class="math inline">\(N = 5!\)</span> ways. Additionally, <span
-class="math inline">\(S_k\)</span> will be the sum of all the ways to
-distribute <span class="math inline">\(k\)</span> snacks incorrectly.
-This can be counted by using <span class="math inline">\(r_k\)</span> to
-fix at least <span class="math inline">\(k\)</span> of the snacks
-incorrect, and then arrange between the <span class="math inline">\(5
--k\)</span> remaining rows and columns in <span class="math inline">\((5
-- k)!\)</span> ways. Hence, <span class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> Notice that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+is the total number of ways to distribute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>
+unique snacks among
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>
+people, yielding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>5</mn><mi>!</mi></mrow><annotation encoding="application/x-tex">N = 5!</annotation></semantics></math>
+ways. Additionally,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>k</mi></msub><annotation encoding="application/x-tex">S_k</annotation></semantics></math>
+will be the sum of all the ways to distribute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+snacks incorrectly. This can be counted by using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>k</mi></msub><annotation encoding="application/x-tex">r_k</annotation></semantics></math>
+to fix at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+of the snacks incorrect, and then arrange between the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">5 -k</annotation></semantics></math>
+remaining rows and columns in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow><annotation encoding="application/x-tex">(5 - k)!</annotation></semantics></math>
+ways. Hence,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>S</mi><mi>k</mi></msub><mo>=</mo><msub><mi>r</mi><mi>k</mi></msub><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           S_k = r_k \cdot (5 -k)!,
         
-\end{align*}\]</span> yielding the expression: <span
-class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> yielding the expression:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>N</mi><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>c</mi><mo accent="true">‾</mo></mover><mn>1</mn></msub><msub><mover><mi>c</mi><mo accent="true">‾</mo></mover><mn>2</mn></msub><mi>…</mi><msub><mover><mi>c</mi><mo accent="true">‾</mo></mover><mn>5</mn></msub><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>5</mn><mi>!</mi><mo>−</mo><mn>8</mn><mo>⋅</mo><mn>4</mn><mi>!</mi><mo>+</mo><mn>21</mn><mo>⋅</mo><mn>3</mn><mi>!</mi><mo>−</mo><mn>21</mn><mo>⋅</mo><mn>2</mn><mi>!</mi><mo>+</mo><mn>8</mn><mo>⋅</mo><mn>1</mn><mi>!</mi><mo>−</mo><mn>1</mn><mo>⋅</mo><mn>0</mn><mi>!</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>120</mn><mo>−</mo><mn>192</mn><mo>+</mo><mn>126</mn><mo>−</mo><mn>42</mn><mo>+</mo><mn>8</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>19</mn></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           N(\bar c_1 \bar c_2 \ldots \bar c_5)  &amp;= 5! - 8\cdot 4! +
           21 \cdot 3! - 21 \cdot 2! + 8 \cdot 1! - 1 \cdot 0! \\
           &amp;= 120 - 192 + 126 - 42 + 8 - 1 = 19
         
-\end{align*}\]</span> possible ways to distribute the snacks.</p></li>
+\end{align*}</annotation></semantics></math> possible ways to distribute
+the snacks.</p></li>
 </ol></li>
 </ol>
 		</main>

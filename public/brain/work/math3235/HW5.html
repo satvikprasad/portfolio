@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>MATH 3235: Homework 5</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -128,123 +131,146 @@
 			<h1>MATH 3235: Homework 5</h1>
 			<p class="work-meta">Converted from math3235/HW5.tex @ 9372607</p>
 <ol>
-<li><p><span class="math inline">\(X \sim \text{Binomial}(N, p)\)</span>
-is a sum of <span class="math inline">\(N\)</span> Bernoulli trials with
-probability <span class="math inline">\(p\)</span> of success, yielding
-generating function <span class="math display">\[G_X(s) = (1-p +
-ps)^N.\]</span></p>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∼</mo><mtext mathvariant="normal">Binomial</mtext><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>,</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X \sim \text{Binomial}(N, p)</annotation></semantics></math>
+is a sum of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+Bernoulli trials with probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+of success, yielding generating function
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>+</mo><mi>p</mi><mi>s</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>N</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">G_X(s) = (1-p + ps)^N.</annotation></semantics></math></p>
 <ol>
-<li><p>Since <span class="math inline">\(\mathbb E[X] =
-G_X&#39;(1),\)</span> we get <span class="math display">\[G_X&#39;(s) =
-Np(1-p + ps)^{N-1} \Rightarrow \mathbb E[X] = Np.\]</span> Similarly,
-since <span class="math inline">\(\mathbb E[X^2] - \mathbb E[X] =
-G_X&#39;&#39;(1),\)</span> we get <span class="math display">\[N(N-1)
-p^2 = \mathbb E[X^2] - Np \Rightarrow \mathbb E[X^2] =
-        N^2p^2 - Np^2 + Np,\]</span> and <span
-class="math inline">\(\text{Var}\,X = N^2p^2 - Np^2 + Np - N^2p^2 =
-Np(1-p)\)</span> as required.</p></li>
-<li><p>The probability that <span class="math inline">\(X\)</span> is
-even can be computed from <span class="math display">\[\frac{G_X(1) +
-G_X(-1)}{2},\]</span> since odd exponents cancel out. Thus, <span
-class="math display">\[\mathbb P(X \equiv 0 \pmod 2) = \dfrac{1^N +
-(1-2p)^N}{2} =
-        \dfrac{1 + (1-2p)^N}{2}.\]</span></p></li>
-<li><p>Use roots of unity such that <span class="math inline">\(\omega^2
-+ \omega + 1 = 0.\)</span></p></li>
+<li><p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msub><mi>G</mi><msup><mi>X</mi><mo>′</mo></msup></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb E[X] = G_X&#39;(1),</annotation></semantics></math>
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><msup><mi>X</mi><mo>′</mo></msup></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>N</mi><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>+</mo><mi>p</mi><mi>s</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>⇒</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>N</mi><mi>p</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">G_X&#39;(s) = Np(1-p + ps)^{N-1} \Rightarrow \mathbb E[X] = Np.</annotation></semantics></math>
+Similarly, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>−</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msub><mi>G</mi><msup><mi>X</mi><mo>″</mo></msup></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb E[X^2] - \mathbb E[X] = G_X&#39;&#39;(1),</annotation></semantics></math>
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msup><mi>p</mi><mn>2</mn></msup><mo>=</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>−</mo><mi>N</mi><mi>p</mi><mo>⇒</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msup><mi>N</mi><mn>2</mn></msup><msup><mi>p</mi><mn>2</mn></msup><mo>−</mo><mi>N</mi><msup><mi>p</mi><mn>2</mn></msup><mo>+</mo><mi>N</mi><mi>p</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">N(N-1) p^2 = \mathbb E[X^2] - Np \Rightarrow \mathbb E[X^2] =
+        N^2p^2 - Np^2 + Np,</annotation></semantics></math> and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Var</mtext><mspace width="0.167em"></mspace><mi>X</mi><mo>=</mo><msup><mi>N</mi><mn>2</mn></msup><msup><mi>p</mi><mn>2</mn></msup><mo>−</mo><mi>N</mi><msup><mi>p</mi><mn>2</mn></msup><mo>+</mo><mi>N</mi><mi>p</mi><mo>−</mo><msup><mi>N</mi><mn>2</mn></msup><msup><mi>p</mi><mn>2</mn></msup><mo>=</mo><mi>N</mi><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\text{Var}\,X = N^2p^2 - Np^2 + Np - N^2p^2 = Np(1-p)</annotation></semantics></math>
+as required.</p></li>
+<li><p>The probability that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+is even can be computed from
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msub><mi>G</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>G</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><mn>2</mn></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">\frac{G_X(1) + G_X(-1)}{2},</annotation></semantics></math>
+since odd exponents cancel out. Thus,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>≡</mo><mn>0</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><msup><mn>1</mn><mi>N</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>N</mi></msup></mrow><mn>2</mn></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>N</mi></msup></mrow><mn>2</mn></mfrac></mstyle><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb P(X \equiv 0 \pmod 2) = \dfrac{1^N + (1-2p)^N}{2} =
+        \dfrac{1 + (1-2p)^N}{2}.</annotation></semantics></math></p></li>
+<li><p>Use roots of unity such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ω</mi><mn>2</mn></msup><mo>+</mo><mi>ω</mi><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\omega^2 + \omega + 1 = 0.</annotation></semantics></math></p></li>
 </ol></li>
-<li><p>We have random variable <span class="math inline">\(X\)</span>
-with generating function <span class="math inline">\(G_X(s).\)</span>
-Consider <span class="math inline">\(Y = kX\)</span> for some positive
-integer <span class="math inline">\(k.\)</span> Then, <span
-class="math display">\[G_{Y}(s) = \mathbb E[s^{kX}] = \mathbb E[(s^k)^X]
-= G_X(s^k).\]</span></p>
-<p>Similarly, if <span class="math inline">\(Z = X + k,\)</span> then
-<span class="math display">\[G_Z(s) = \mathbb E[s^{X + k}] = s^k \mathbb
-E[s^X] = s^k G_X(s)\]</span> as required. 0◻</p></li>
-<li><p>The generating function for <span
-class="math inline">\(u_n\)</span> is given by <span
-class="math display">\[\begin{align*}
-      U(s) = \sum_{k = 0}^{\infty} \mathbb P(X &gt; n) s^k &amp;=
-\sum_{k =
+<li><p>We have random variable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+with generating function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">G_X(s).</annotation></semantics></math>
+Consider
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>k</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">Y = kX</annotation></semantics></math>
+for some positive integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">k.</annotation></semantics></math>
+Then,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>Y</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>s</mi><mrow><mi>k</mi><mi>X</mi></mrow></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>s</mi><mi>k</mi></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>X</mi></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msub><mi>G</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>s</mi><mi>k</mi></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">G_{Y}(s) = \mathbb E[s^{kX}] = \mathbb E[(s^k)^X] = G_X(s^k).</annotation></semantics></math></p>
+<p>Similarly, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mi>X</mi><mo>+</mo><mi>k</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">Z = X + k,</annotation></semantics></math>
+then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>Z</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>s</mi><mrow><mi>X</mi><mo>+</mo><mi>k</mi></mrow></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msup><mi>s</mi><mi>k</mi></msup><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>s</mi><mi>X</mi></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msup><mi>s</mi><mi>k</mi></msup><msub><mi>G</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G_Z(s) = \mathbb E[s^{X + k}] = s^k \mathbb E[s^X] = s^k G_X(s)</annotation></semantics></math>
+as required. 0◻</p></li>
+<li><p>The generating function for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>n</mi></msub><annotation encoding="application/x-tex">u_n</annotation></semantics></math>
+is given by
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>s</mi><mi>k</mi></msup></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow><mo accent="false">∞</mo></munderover><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>=</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>s</mi><mi>k</mi></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mo accent="false">∞</mo></munderover><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>=</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mi>s</mi><mi>k</mi></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mo accent="false">∞</mo></munderover><mrow></mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>=</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mstyle displaystyle="true"><mfrac><mrow><msup><mi>s</mi><mi>j</mi></msup><mo>−</mo><mn>1</mn></mrow><mrow><mi>s</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>s</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mo accent="false">∞</mo></munderover><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>=</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>s</mi><mi>j</mi></msup><mo>−</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>s</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>s</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><msub><mi>G</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>=</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>s</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&gt;</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>s</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle><msub><mi>G</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>s</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      U(s) = \sum_{k = 0}^{\infty} \mathbb P(X &gt; n) s^k &amp;= \sum_{k =
       0}^{\infty} \sum_{j = k + 1}^{\infty} \mathbb P(X = j) s^k \\
-      &amp;=\sum_{j = 1}^{\infty} \mathbb P(X = j) \sum_{k = 0}^{j - 1}
-s^k \\
-      &amp;= \sum_{j =1 }^\infty{} \mathbb P(X = j) \dfrac{s^{j} - 1}{s
-- 1} \\
+      &amp;=\sum_{j = 1}^{\infty} \mathbb P(X = j) \sum_{k = 0}^{j - 1} s^k \\
+      &amp;= \sum_{j =1 }^\infty{} \mathbb P(X = j) \dfrac{s^{j} - 1}{s - 1} \\
       &amp;= \dfrac{1}{s-1} \sum_{j = 1}^{\infty} \mathbb P(X =j) s^j -
       \dfrac{1}{s-1} \mathbb P(X &gt; 0) \\
       &amp;= \dfrac{1}{s-1} (G_X(s) - \mathbb P(X = 0)) - \dfrac{1}{s-1}
       \mathbb P(X &gt; 0) \\
       &amp;= \dfrac{1}{s-1} G_X(s) - \dfrac{1}{s-1},
     
-\end{align*}\]</span> or equivalently, <span
-class="math display">\[(1-s) U(s) = 1 - G_X(s).\]</span> 0◻</p></li>
-<li><p>Let <span class="math inline">\(X\)</span> be the random variable
-that describes the total number of successes in <span
-class="math inline">\(N\)</span> turns. Hence, <span
-class="math inline">\(X\)</span> will be the sum of <span
-class="math inline">\(N\)</span> random variables describing the total
-number of successes in 1 turn. Let this random variable be <span
-class="math inline">\(Y.\)</span> Then, <span
-class="math display">\[G_Y(s) = \sum_{k = 0}^{\infty} p^{k} (1-p) s^{k}
-= \dfrac{1-p}{1-ps}.\]</span> Thus, <span class="math display">\[G_X(s)
-= \dfrac{(1-p)^N}{(1-sp)^N}.\]</span></p>
-<p>To find the mean, we get <span class="math display">\[\begin{align*}
+\end{align*}</annotation></semantics></math> or equivalently,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>G</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">(1-s) U(s) = 1 - G_X(s).</annotation></semantics></math>
+0◻</p></li>
+<li><p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+be the random variable that describes the total number of successes in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+turns. Hence,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+will be the sum of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+random variables describing the total number of successes in 1 turn. Let
+this random variable be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">Y.</annotation></semantics></math>
+Then,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>Y</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mo accent="false">∞</mo></munderover><msup><mi>p</mi><mi>k</mi></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>s</mi><mi>k</mi></msup><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>p</mi><mi>s</mi></mrow></mfrac></mstyle><mi>.</mi></mrow><annotation encoding="application/x-tex">G_Y(s) = \sum_{k = 0}^{\infty} p^{k} (1-p) s^{k} = \dfrac{1-p}{1-ps}.</annotation></semantics></math>
+Thus,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>N</mi></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>N</mi></msup></mrow></mfrac></mstyle><mi>.</mi></mrow><annotation encoding="application/x-tex">G_X(s) = \dfrac{(1-p)^N}{(1-sp)^N}.</annotation></semantics></math></p>
+<p>To find the mean, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><msup><mi>G</mi><mo>′</mo></msup><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mi>p</mi><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>N</mi></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>N</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow></mfrac></mstyle><mo>⇒</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mi>N</mi><mi>p</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mfrac></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       G&#39;_X(s) = \dfrac{pN(1-p)^{N}}{(1-sp)^{N + 1}} \Rightarrow
       \mathbb E[X] = \dfrac{Np}{1-p}
     
-\end{align*}\]</span> as required.</p>
-<p>Differentiating a second time, we get <span
-class="math display">\[G_X&#39;&#39;(s) =
-\dfrac{p^2N(N+1)(1-p)^{N}}{(1-sp)^{N+2}} \Rightarrow
-    \mathbb E[X^2] - \mathbb E[X] =  p^2 N(N+1) (1-p)^{-2},\]</span>
-meaning <span class="math display">\[\mathbb E[X^2] = p^2N(N+1)
-(1-p)^{-2} + Np(1-p)^{-1},\]</span> i.e., <span
-class="math display">\[\begin{align*}
-      \text{Var}\, X &amp;= p^2N(N+1)(1-p)^{-2} + Np(1-p)^{-1} -
-N^2p^2(1-p)^{-2} \\
+\end{align*}</annotation></semantics></math> as required.</p>
+<p>Differentiating a second time, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><msup><mi>X</mi><mo>″</mo></msup></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><msup><mi>p</mi><mn>2</mn></msup><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>N</mi></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>N</mi><mo>+</mo><mn>2</mn></mrow></msup></mrow></mfrac></mstyle><mo>⇒</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>−</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msup><mi>p</mi><mn>2</mn></msup><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">G_X&#39;&#39;(s) = \dfrac{p^2N(N+1)(1-p)^{N}}{(1-sp)^{N+2}} \Rightarrow
+    \mathbb E[X^2] - \mathbb E[X] =  p^2 N(N+1) (1-p)^{-2},</annotation></semantics></math>
+meaning
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msup><mi>p</mi><mn>2</mn></msup><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo>+</mo><mi>N</mi><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb E[X^2] = p^2N(N+1) (1-p)^{-2} + Np(1-p)^{-1},</annotation></semantics></math>
+i.e.,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mtext mathvariant="normal">Var</mtext><mspace width="0.167em"></mspace><mi>X</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msup><mi>p</mi><mn>2</mn></msup><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo>+</mo><mi>N</mi><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>−</mo><msup><mi>N</mi><mn>2</mn></msup><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>2</mn></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msup><mi>p</mi><mn>2</mn></msup><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>2</mn></mrow></msup><mo>+</mo><mi>N</mi><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>1</mn></mrow></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mi>N</mi><mi>p</mi></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      \text{Var}\, X &amp;= p^2N(N+1)(1-p)^{-2} + Np(1-p)^{-1} - N^2p^2(1-p)^{-2} \\
       &amp;= p^2N(1-p)^{-2} + Np(1-p)^{-1} \\
       &amp;= \dfrac{Np}{(1-p)^2}
     
-\end{align*}\]</span> as required. 0◻</p></li>
+\end{align*}</annotation></semantics></math> as required. 0◻</p></li>
 <li><ol>
-<li><p>From 1a), the answer is <span class="math inline">\(\mathbb E[X]
-= np\)</span> and <span class="math inline">\(\text{Var}\, X =
-np(1-p).\)</span></p></li>
-<li><p>From 1b), the answer is <span class="math display">\[\dfrac{1 +
-(1-2p)^{n}}{2}.\]</span></p></li>
-<li><p>Consider <span class="math display">\[\dfrac{G_X(1) + G_X(\omega)
-+ G_X(\omega^2)}{3}\]</span> where <span class="math inline">\(\omega^3
-= 1, \omega \in \mathbb C \setminus \{1\}.\)</span> Since <span
-class="math inline">\(\omega^2 + \omega + 1 = 0,\)</span> only terms
-where <span class="math inline">\(k \equiv 0 \pmod
-    3\)</span> survive, meaning the above is <span
-class="math inline">\(\mathbb P(3 \mid X).\)</span></p>
-<p>Substituting, we get <span class="math display">\[\mathbb P(3 \mid X)
-= \dfrac{1 + (1 -p + p\omega)^{n} + (1-p +
-    p\omega^2)^n}{3}.\]</span> Since <span
-class="math display">\[\omega^2 = \bar \omega,\]</span> we get <span
-class="math display">\[\begin{align*}
+<li><p>From 1a), the answer is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>X</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>n</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">\mathbb E[X] = np</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Var</mtext><mspace width="0.167em"></mspace><mi>X</mi><mo>=</mo><mi>n</mi><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\text{Var}\, X = np(1-p).</annotation></semantics></math></p></li>
+<li><p>From 1b), the answer is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true"><mfrac><mrow><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup></mrow><mn>2</mn></mfrac></mstyle><mi>.</mi></mrow><annotation encoding="application/x-tex">\dfrac{1 + (1-2p)^{n}}{2}.</annotation></semantics></math></p></li>
+<li><p>Consider
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mrow><msub><mi>G</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>G</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>G</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>ω</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><mn>3</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{G_X(1) + G_X(\omega) + G_X(\omega^2)}{3}</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ω</mi><mn>3</mn></msup><mo>=</mo><mn>1</mn><mo>,</mo><mi>ω</mi><mo>∈</mo><mi>ℂ</mi><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\omega^3 = 1, \omega \in \mathbb C \setminus \{1\}.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ω</mi><mn>2</mn></msup><mo>+</mo><mi>ω</mi><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\omega^2 + \omega + 1 = 0,</annotation></semantics></math>
+only terms where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≡</mo><mn>0</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">k \equiv 0 \pmod
+    3</annotation></semantics></math> survive, meaning the above is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb P(3 \mid X).</annotation></semantics></math></p>
+<p>Substituting, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>+</mo><mi>p</mi><mi>ω</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>+</mo><mi>p</mi><msup><mi>ω</mi><mn>2</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup></mrow><mn>3</mn></mfrac></mstyle><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb P(3 \mid X) = \dfrac{1 + (1 -p + p\omega)^{n} + (1-p +
+    p\omega^2)^n}{3}.</annotation></semantics></math> Since
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ω</mi><mn>2</mn></msup><mo>=</mo><mover><mi>ω</mi><mo accent="true">‾</mo></mover><mo>,</mo></mrow><annotation encoding="application/x-tex">\omega^2 = \bar \omega,</annotation></semantics></math>
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>+</mo><mi>p</mi><mi>ω</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>+</mo><mi>p</mi><msup><mi>ω</mi><mn>2</mn></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>+</mo><mi>p</mi><mi>ω</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>+</mo><mi>p</mi><mover><mi>ω</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>2</mn><mi>ℜ</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>+</mo><mi>p</mi><mi>ω</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       (1 - p + p\omega)^n + (1- p + p \omega^2)^n &amp;= (1- p +
       p\omega)^n + (1 - p + p \bar\omega)^n \\
       &amp;=2 \Re (q  + p\omega)^n.
     
-\end{align*}\]</span> Taking <span class="math inline">\(\omega = (-1 +
-\sqrt3 i)/2,\)</span> we get <span class="math display">\[1 - p +
-p\omega = 1 - \dfrac{3p}{2} + \dfrac{p\sqrt{3}}{2} i.\]</span> Hence,
-<span class="math display">\[|1 - p + p \omega| = \sqrt{\left(1 -
-\dfrac{3p}{2}\right)^2 +
-    \dfrac{3p^2}{4}} = \sqrt{1 - 3p + 3p^2}.\]</span> Let <span
-class="math display">\[\theta = \arg\left(1 - \dfrac{3p}{2} +
-\dfrac{p\sqrt3}{2} i\right),\]</span> so that <span
-class="math inline">\(1 - p + p\omega = \sqrt{1 - 3p + 3p^2}\,
-e^{i\theta}\)</span> and, by De Moivre’s theorem, <span
-class="math display">\[(1 - p + p\omega)^n = \left(1 - 3p +
-3p^2\right)^{n/2} e^{in\theta}.\]</span> Taking real parts, <span
-class="math display">\[\Re (1 - p + p\omega)^n = \left(1 - 3p +
-3p^2\right)^{n/2} \cos(n\theta).\]</span> Therefore, <span
-class="math display">\[\mathbb P(3 \mid X) = \dfrac{1 + 2\left(1 - 3p +
-    3p^2\right)^{n/2} \cos(n\theta)}{3}.\]</span> 0◻</p></li>
+\end{align*}</annotation></semantics></math> Taking
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>+</mo><msqrt><mn>3</mn></msqrt><mi>i</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\omega = (-1 + \sqrt3 i)/2,</annotation></semantics></math>
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>p</mi><mo>+</mo><mi>p</mi><mi>ω</mi><mo>=</mo><mn>1</mn><mo>−</mo><mstyle displaystyle="true"><mfrac><mrow><mn>3</mn><mi>p</mi></mrow><mn>2</mn></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><mi>p</mi><msqrt><mn>3</mn></msqrt></mrow><mn>2</mn></mfrac></mstyle><mi>i</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">1 - p + p\omega = 1 - \dfrac{3p}{2} + \dfrac{p\sqrt{3}}{2} i.</annotation></semantics></math>
+Hence,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>+</mo><mi>p</mi><mi>ω</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><msqrt><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mstyle displaystyle="true"><mfrac><mrow><mn>3</mn><mi>p</mi></mrow><mn>2</mn></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><mn>3</mn><msup><mi>p</mi><mn>2</mn></msup></mrow><mn>4</mn></mfrac></mstyle></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>1</mn><mo>−</mo><mn>3</mn><mi>p</mi><mo>+</mo><mn>3</mn><msup><mi>p</mi><mn>2</mn></msup></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">|1 - p + p \omega| = \sqrt{\left(1 - \dfrac{3p}{2}\right)^2 +
+    \dfrac{3p^2}{4}} = \sqrt{1 - 3p + 3p^2}.</annotation></semantics></math>
+Let
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mrow><mi mathvariant="normal">arg</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mstyle displaystyle="true"><mfrac><mrow><mn>3</mn><mi>p</mi></mrow><mn>2</mn></mfrac></mstyle><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><mi>p</mi><msqrt><mn>3</mn></msqrt></mrow><mn>2</mn></mfrac></mstyle><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\theta = \arg\left(1 - \dfrac{3p}{2} + \dfrac{p\sqrt3}{2} i\right),</annotation></semantics></math>
+so that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>p</mi><mo>+</mo><mi>p</mi><mi>ω</mi><mo>=</mo><msqrt><mrow><mn>1</mn><mo>−</mo><mn>3</mn><mi>p</mi><mo>+</mo><mn>3</mn><msup><mi>p</mi><mn>2</mn></msup></mrow></msqrt><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">1 - p + p\omega = \sqrt{1 - 3p + 3p^2}\, e^{i\theta}</annotation></semantics></math>
+and, by De Moivre’s theorem,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>+</mo><mi>p</mi><mi>ω</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>3</mn><mi>p</mi><mo>+</mo><mn>3</mn><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>n</mi><mi>/</mi><mn>2</mn></mrow></msup><msup><mi>e</mi><mrow><mi>i</mi><mi>n</mi><mi>θ</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">(1 - p + p\omega)^n = \left(1 - 3p + 3p^2\right)^{n/2} e^{in\theta}.</annotation></semantics></math>
+Taking real parts,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℜ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>+</mo><mi>p</mi><mi>ω</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>n</mi></msup><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>3</mn><mi>p</mi><mo>+</mo><mn>3</mn><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>n</mi><mi>/</mi><mn>2</mn></mrow></msup><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\Re (1 - p + p\omega)^n = \left(1 - 3p + 3p^2\right)^{n/2} \cos(n\theta).</annotation></semantics></math>
+Therefore,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mn>1</mn><mo>+</mo><mn>2</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>3</mn><mi>p</mi><mo>+</mo><mn>3</mn><msup><mi>p</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>n</mi><mi>/</mi><mn>2</mn></mrow></msup><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><mn>3</mn></mfrac></mstyle><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb P(3 \mid X) = \dfrac{1 + 2\left(1 - 3p +
+    3p^2\right)^{n/2} \cos(n\theta)}{3}.</annotation></semantics></math>
+0◻</p></li>
 </ol></li>
 </ol>
 		</main>

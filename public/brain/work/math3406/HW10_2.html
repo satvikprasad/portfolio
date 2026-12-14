@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>MATH 3406: Homework 10 (part 2)</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -128,89 +131,134 @@
 			<h1>MATH 3406: Homework 10 (part 2)</h1>
 			<p class="work-meta">Converted from math3406/HW10_2.tex @ 9372607</p>
 <ol>
-<li><p>For the following use inner product <span
-class="math display">\[\langle f, g \rangle =
-    \int_{0}^1 f(x) g(x) \, dx.\]</span> We want to find a polynomial
-<span class="math inline">\(p \in
-    \mathcal P_3(\mathbb R)\)</span> such that <span
-class="math inline">\(p(0) = p&#39;(0)\)</span> and minimizes <span
-class="math display">\[\int_{0}^{1} (2 + 3x - p(x))^2 \, dx.\]</span>
-This is an inner product over <span class="math inline">\(\mathcal
-P_3(\mathbb R),\)</span> meaning we want to minimize <span
-class="math display">\[\langle 2 + 3x - p(x), 2 + 3x - p(x) \rangle =
-||2 + 3x - p(x)||^2,\]</span> given <span class="math inline">\(p(0) =
-p&#39;(0).\)</span> Letting <span class="math inline">\(p(x) = a+bx +
-cx^2 + dx^3,\)</span> we have <span class="math inline">\(a =
-b,\)</span> from <span class="math inline">\(p(0) =p&#39;(0),\)</span>
-meaning <span class="math display">\[p(x) = a + ax + cx^2 +
-dx^3\]</span> for scalars <span class="math inline">\(a, c, d\in \mathbb
-R.\)</span> Therefore, we look to minimize <span
-class="math display">\[||(2 - a) + (3 - a)x - cx^2 - dx^3||^2 = ||2 +
-3x  - (a + ax +
-    cx^2 + dx^3)||^2.\]</span></p>
-<p>We seek to project <span class="math inline">\(2 + 3x\)</span> onto
-the subspace <span class="math inline">\(U = \{a + ax +
-    cx^2 + dx^3 : a, c, d \in \mathbb R\}.\)</span> We know the
-projection <span class="math inline">\(P_U\)</span> satisfies <span
-class="math display">\[||v - P_U v||^2 \leq  ||v - u||^2\]</span> for
-all <span class="math inline">\(u \in U,\)</span> meaning setting <span
-class="math inline">\(p = P_U (2 + 3x)\)</span> will minimize the
-objective.</p>
-<p>Applying Graham-Schmidt to the basis of <span
-class="math inline">\(U\)</span> given by <span
-class="math inline">\(\{1 + x,
-    x^2, x^3\}\)</span> yields the basis <span class="math display">\[\{
-\sqrt{3/7} \cdot (1 + x), \sqrt{15/13} \cdot (4x^2 - x  - 1),
-    \sqrt{3/7} \cdot (35x^3 -35 x^2 + 2x + 2)\},\]</span> yielding
-decomposition for <span class="math inline">\(2 + 3x\)</span> given by
-<span class="math display">\[P_U(2+3x) = \langle 2+ 3x, e_1 \rangle e_1
-+ \langle 2 + 3x,
-    e_2\rangle e_2 + \langle 2 +3x, e_3\rangle e_3,\]</span> resolving
-to <span class="math display">\[\begin{aligned}
+<li><p>For the following use inner product
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>f</mi><mo>,</mo><mi>g</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\langle f, g \rangle =
+    \int_{0}^1 f(x) g(x) \, dx.</annotation></semantics></math> We want
+to find a polynomial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∈</mo><msub><mi>𝒫</mi><mn>3</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>ℝ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p \in
+    \mathcal P_3(\mathbb R)</annotation></semantics></math> such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>p</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(0) = p&#39;(0)</annotation></semantics></math>
+and minimizes
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_{0}^{1} (2 + 3x - p(x))^2 \, dx.</annotation></semantics></math>
+This is an inner product over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝒫</mi><mn>3</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>ℝ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathcal P_3(\mathbb R),</annotation></semantics></math>
+meaning we want to minimize
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\langle 2 + 3x - p(x), 2 + 3x - p(x) \rangle = ||2 + 3x - p(x)||^2,</annotation></semantics></math>
+given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>p</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">p(0) = p&#39;(0).</annotation></semantics></math>
+Letting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>d</mi><msup><mi>x</mi><mn>3</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">p(x) = a+bx + cx^2 + dx^3,</annotation></semantics></math>
+we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">a = b,</annotation></semantics></math>
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>p</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">p(0) =p&#39;(0),</annotation></semantics></math>
+meaning
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><mo>+</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>c</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>d</mi><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">p(x) = a + ax + cx^2 + dx^3</annotation></semantics></math>
+for scalars
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>∈</mo><mi>ℝ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">a, c, d\in \mathbb R.</annotation></semantics></math>
+Therefore, we look to minimize
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi>x</mi><mo>−</mo><mi>c</mi><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>d</mi><msup><mi>x</mi><mn>3</mn></msup><mo stretchy="false" form="prefix">|</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>c</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>d</mi><msup><mi>x</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">||(2 - a) + (3 - a)x - cx^2 - dx^3||^2 = ||2 + 3x  - (a + ax +
+    cx^2 + dx^3)||^2.</annotation></semantics></math></p>
+<p>We seek to project
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>3</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">2 + 3x</annotation></semantics></math>
+onto the subspace
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>a</mi><mo>+</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>c</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>d</mi><msup><mi>x</mi><mn>3</mn></msup><mo>:</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>∈</mo><mi>ℝ</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">U = \{a + ax +
+    cx^2 + dx^3 : a, c, d \in \mathbb R\}.</annotation></semantics></math>
+We know the projection
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>U</mi></msub><annotation encoding="application/x-tex">P_U</annotation></semantics></math>
+satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo><mi>v</mi><mo>−</mo><msub><mi>P</mi><mi>U</mi></msub><mi>v</mi><mo stretchy="false" form="prefix">|</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>≤</mo><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo><mi>v</mi><mo>−</mo><mi>u</mi><mo stretchy="false" form="prefix">|</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">||v - P_U v||^2 \leq  ||v - u||^2</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>U</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">u \in U,</annotation></semantics></math>
+meaning setting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><msub><mi>P</mi><mi>U</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p = P_U (2 + 3x)</annotation></semantics></math>
+will minimize the objective.</p>
+<p>Applying Graham-Schmidt to the basis of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+given by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>,</mo><msup><mi>x</mi><mn>2</mn></msup><mo>,</mo><msup><mi>x</mi><mn>3</mn></msup><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{1 + x,
+    x^2, x^3\}</annotation></semantics></math> yields the basis
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msqrt><mrow><mn>3</mn><mi>/</mi><mn>7</mn></mrow></msqrt><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msqrt><mrow><mn>15</mn><mi>/</mi><mn>13</mn></mrow></msqrt><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msqrt><mrow><mn>3</mn><mi>/</mi><mn>7</mn></mrow></msqrt><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mn>35</mn><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>35</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\{ \sqrt{3/7} \cdot (1 + x), \sqrt{15/13} \cdot (4x^2 - x  - 1),
+    \sqrt{3/7} \cdot (35x^3 -35 x^2 + 2x + 2)\},</annotation></semantics></math>
+yielding decomposition for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>3</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">2 + 3x</annotation></semantics></math>
+given by
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>U</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi>x</mi><mo>,</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">⟩</mo><msub><mi>e</mi><mn>1</mn></msub><mo>+</mo><mo stretchy="false" form="prefix">⟨</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi>x</mi><mo>,</mo><msub><mi>e</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">⟩</mo><msub><mi>e</mi><mn>2</mn></msub><mo>+</mo><mo stretchy="false" form="prefix">⟨</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi>x</mi><mo>,</mo><msub><mi>e</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">⟩</mo><msub><mi>e</mi><mn>3</mn></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">P_U(2+3x) = \langle 2+ 3x, e_1 \rangle e_1 + \langle 2 + 3x,
+    e_2\rangle e_2 + \langle 2 +3x, e_3\rangle e_3,</annotation></semantics></math>
+resolving to
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>P</mi><mi>U</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mn>11</mn><mn>2</mn></mfrac><mo>⋅</mo><mfrac><mn>3</mn><mn>7</mn></mfrac><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><mo>⋅</mo><mfrac><mn>15</mn><mn>13</mn></mfrac><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mfrac><mn>1</mn><mn>12</mn></mfrac><mo>⋅</mo><mfrac><mn>3</mn><mn>7</mn></mfrac><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>35</mn><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>35</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mn>33</mn><mn>14</mn></mfrac><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mfrac><mn>5</mn><mn>26</mn></mfrac><mo stretchy="false" form="prefix">(</mo><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mfrac><mn>1</mn><mn>28</mn></mfrac><mo stretchy="false" form="prefix">(</mo><mn>35</mn><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>35</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mn>381</mn><mn>182</mn></mfrac><mo>+</mo><mfrac><mn>381</mn><mn>182</mn></mfrac><mi>x</mi><mo>+</mo><mfrac><mn>105</mn><mn>52</mn></mfrac><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mfrac><mn>5</mn><mn>4</mn></mfrac><msup><mi>x</mi><mn>3</mn></msup></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
       P_U(2+3x) &amp;= \frac{11}{2}\cdot\frac{3}{7}\,(1+x) +
       \frac{1}{6}\cdot\frac{15}{13}\,(4x^2 - x - 1) -
       \frac{1}{12}\cdot\frac{3}{7}\,(35x^3 - 35x^2 + 2x + 2) \\
       &amp;= \frac{33}{14}(1+x) + \frac{5}{26}(4x^2 - x - 1) -
       \frac{1}{28}(35x^3 - 35x^2 + 2x + 2) \\
-      &amp;= \frac{381}{182} + \frac{381}{182}x + \frac{105}{52}x^2 -
-\frac{5}{4}x^3
-    \end{aligned}\]</span> as required.</p></li>
-<li><p>Suppose that <span class="math inline">\(T \in \mathcal
-L(V)\)</span> and that <span class="math inline">\(U\)</span> is a
-subspace of <span class="math inline">\(V.\)</span></p>
-<p>First, let us assume that <span class="math inline">\(U\)</span> is
-invariant under <span class="math inline">\(T,\)</span> meaning for all
-<span class="math inline">\(u \in U,\)</span> <span
-class="math inline">\(Tu \in U.\)</span> Then, consider <span
-class="math inline">\(T^\star w\)</span> for some <span
-class="math inline">\(w
-    \in U^{\perp}.\)</span> By the definition of the adjoint, we know
-for all <span class="math inline">\(u \in U,\)</span> <span
-class="math display">\[\langle u, T^\star w\rangle = \langle Tu, w
-\rangle.\]</span> Since <span class="math inline">\(Tu \in U\)</span>
-and <span class="math inline">\(w \in U^{\perp},\)</span> this is equal
-to <span class="math inline">\(0,\)</span> meaning <span
-class="math display">\[\langle u, T^\star w\rangle = 0,\]</span> and
-hence <span class="math inline">\(T^\star w \in U^\perp,\)</span>
-allowing us to conclude <span class="math inline">\(T^\star\)</span> is
-invariant under <span class="math inline">\(U^\perp.\)</span></p>
-<p>Conversely, assume that <span class="math inline">\(T^\star\)</span>
-is invariant under <span class="math inline">\(U^\perp.\)</span> Then
-<span class="math inline">\(T^\star w \in U^{\perp}\)</span> for all
-<span class="math inline">\(w \in U^{\perp}\)</span>. Since we know for
-all <span class="math inline">\(u \in U,\)</span> <span
-class="math inline">\(w \in U^{\perp}\)</span> <span
-class="math display">\[\langle Tu, w\rangle = \langle u, T^\star w
-\rangle = 0,\]</span> we can conclude that <span
-class="math inline">\(Tu \in (U^\perp)^\perp = U\)</span> since <span
-class="math inline">\(w \in
-    U^\perp,\)</span> meaning <span class="math inline">\(Tu \in
-U,\)</span> i.e., <span class="math inline">\(T\)</span> is invariant
-under <span class="math inline">\(U.\)</span></p>
-<p>Therefore, <span class="math inline">\(T\)</span> is invariant under
-<span class="math inline">\(U\)</span> iff <span
-class="math inline">\(T^\star\)</span> is invariant under <span
-class="math inline">\(U^\perp.\)</span></p></li>
+      &amp;= \frac{381}{182} + \frac{381}{182}x + \frac{105}{52}x^2 - \frac{5}{4}x^3
+    \end{aligned}</annotation></semantics></math> as required.</p></li>
+<li><p>Suppose that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∈</mo><mi>ℒ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T \in \mathcal L(V)</annotation></semantics></math>
+and that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+is a subspace of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V.</annotation></semantics></math></p>
+<p>First, let us assume that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+is invariant under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">T,</annotation></semantics></math>
+meaning for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>U</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">u \in U,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>u</mi><mo>∈</mo><mi>U</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">Tu \in U.</annotation></semantics></math>
+Then, consider
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mo>⋆</mo></msup><mi>w</mi></mrow><annotation encoding="application/x-tex">T^\star w</annotation></semantics></math>
+for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>∈</mo><msup><mi>U</mi><mo>⟂</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">w
+    \in U^{\perp}.</annotation></semantics></math> By the definition of
+the adjoint, we know for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>U</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">u \in U,</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>,</mo><msup><mi>T</mi><mo>⋆</mo></msup><mi>w</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>T</mi><mi>u</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">⟩</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\langle u, T^\star w\rangle = \langle Tu, w \rangle.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>u</mi><mo>∈</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">Tu \in U</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>∈</mo><msup><mi>U</mi><mo>⟂</mo></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">w \in U^{\perp},</annotation></semantics></math>
+this is equal to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">0,</annotation></semantics></math>
+meaning
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>,</mo><msup><mi>T</mi><mo>⋆</mo></msup><mi>w</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\langle u, T^\star w\rangle = 0,</annotation></semantics></math>
+and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mo>⋆</mo></msup><mi>w</mi><mo>∈</mo><msup><mi>U</mi><mo>⟂</mo></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">T^\star w \in U^\perp,</annotation></semantics></math>
+allowing us to conclude
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>T</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">T^\star</annotation></semantics></math>
+is invariant under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mo>⟂</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">U^\perp.</annotation></semantics></math></p>
+<p>Conversely, assume that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>T</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">T^\star</annotation></semantics></math>
+is invariant under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mo>⟂</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">U^\perp.</annotation></semantics></math>
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mo>⋆</mo></msup><mi>w</mi><mo>∈</mo><msup><mi>U</mi><mo>⟂</mo></msup></mrow><annotation encoding="application/x-tex">T^\star w \in U^{\perp}</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>∈</mo><msup><mi>U</mi><mo>⟂</mo></msup></mrow><annotation encoding="application/x-tex">w \in U^{\perp}</annotation></semantics></math>.
+Since we know for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>U</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">u \in U,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>∈</mo><msup><mi>U</mi><mo>⟂</mo></msup></mrow><annotation encoding="application/x-tex">w \in U^{\perp}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>T</mi><mi>u</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>,</mo><msup><mi>T</mi><mo>⋆</mo></msup><mi>w</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\langle Tu, w\rangle = \langle u, T^\star w \rangle = 0,</annotation></semantics></math>
+we can conclude that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>u</mi><mo>∈</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>U</mi><mo>⟂</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mo>⟂</mo></msup><mo>=</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">Tu \in (U^\perp)^\perp = U</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>∈</mo><msup><mi>U</mi><mo>⟂</mo></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">w \in
+    U^\perp,</annotation></semantics></math> meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>u</mi><mo>∈</mo><mi>U</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">Tu \in U,</annotation></semantics></math>
+i.e.,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+is invariant under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">U.</annotation></semantics></math></p>
+<p>Therefore,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+is invariant under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+iff
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>T</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">T^\star</annotation></semantics></math>
+is invariant under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mo>⟂</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">U^\perp.</annotation></semantics></math></p></li>
 </ol>
 		</main>
 	</body>

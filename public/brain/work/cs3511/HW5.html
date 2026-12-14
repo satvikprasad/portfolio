@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>CS 3511: Homework 5</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -128,133 +131,196 @@
 			<h1>CS 3511: Homework 5</h1>
 			<p class="work-meta">Converted from cs3511/HW5.tex @ 9372607</p>
 <ol>
-<li><p>We have some weighted digraph <span
-class="math inline">\(G\)</span> such that every shortest path from
-<span class="math inline">\(s\)</span> has at most <span
-class="math inline">\(k\)</span> edges. We can continuously relax edges,
-until we reach an iteration where no edge is relaxed.</p>
-<p><img class="work-figure" src="fig/41f13eeaa8bb3c9f.svg" alt="image" /></p>
-<p>Now, we prove that such an algorithm is <span
-class="math inline">\(\mathcal O(k |E|).\)</span> Every iteration, we
-relax <span class="math inline">\(\mathcal O(|E|)\)</span> edges, so it
-suffices to prove that we have at most <span
-class="math inline">\(k\)</span> iterations. We prove this via
-induction.</p>
-<p>Let us assume that at iteration <span class="math inline">\(j \in
-\mathbb Z_{\geq 0},\)</span> <span class="math inline">\(\texttt
-{dist}[v] = \text{dist}(s, v)\)</span> for all vertices <span
-class="math inline">\(v\)</span> whose shortest path has <span
-class="math inline">\(\leq j\)</span> edges.</p>
-<p>Then, consider any vertex <span class="math inline">\(w\)</span>
-whose shortest <span class="math inline">\(s-w\)</span> path has <span
-class="math inline">\(\leq
-    j + 1\)</span> edges. Then, let <span
-class="math inline">\(w&#39;\)</span> be the predecessor of <span
-class="math inline">\(w\)</span> in this path. If the <span
-class="math inline">\(s-w&#39;\)</span> path is not the shortest
-possible path, then the <span class="math inline">\(s-w\)</span> path is
-not the shortest (we can form one shorter), so <span
-class="math inline">\(s-w&#39;\)</span> path must be the shortest path,
-and take <span class="math inline">\(j\)</span> edges. Hence, <span
-class="math inline">\(\texttt{dist}[w&#39;] = \text{dist}(s,
-w&#39;),\)</span> meaning our update rule will eventually relax <span
-class="math inline">\(\texttt{dist}[w]\)</span> to <span
-class="math inline">\(\text{dist}(s, w&#39;) +
-    c(w&#39;, w) = \text{dist}(s, w),\)</span> since the <span
-class="math inline">\(s-w\)</span> path is minimal.</p>
-<p>On iteration <span class="math inline">\(0,\)</span> all vertices
-with shortest path with <span class="math inline">\(0\)</span> edges
-from <span class="math inline">\(s\)</span> (i.e., only <span
-class="math inline">\(s\)</span>) have their distance correctly set (to
-<span class="math inline">\(0\)</span>). Hence, at iteration <span
-class="math inline">\(j,\)</span> the <span
-class="math inline">\(\texttt{dist}\)</span> map is correct up to
-vertices with shortest path at most <span
-class="math inline">\(j\)</span> length, for all <span
-class="math inline">\(j \geq 0.\)</span></p>
+<li><p>We have some weighted digraph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+such that every shortest path from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+has at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+edges. We can continuously relax edges, until we reach an iteration
+where no edge is relaxed.</p>
+<p><img loading="lazy" decoding="async" class="work-figure" src="fig/41f13eeaa8bb3c9f.svg" alt="image" /></p>
+<p>Now, we prove that such an algorithm is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathcal O(k |E|).</annotation></semantics></math>
+Every iteration, we relax
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal O(|E|)</annotation></semantics></math>
+edges, so it suffices to prove that we have at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+iterations. We prove this via induction.</p>
+<p>Let us assume that at iteration
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>∈</mo><msub><mi>ℤ</mi><mrow><mo>≥</mo><mn>0</mn></mrow></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">j \in \mathbb Z_{\geq 0},</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝</mtext><mo stretchy="false" form="prefix">[</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\texttt {dist}[v] = \text{dist}(s, v)</annotation></semantics></math>
+for all vertices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+whose shortest path has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">\leq j</annotation></semantics></math>
+edges.</p>
+<p>Then, consider any vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+whose shortest
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>−</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">s-w</annotation></semantics></math>
+path has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mi>j</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\leq
+    j + 1</annotation></semantics></math> edges. Then, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>w</mi><mo>′</mo></msup><annotation encoding="application/x-tex">w&#39;</annotation></semantics></math>
+be the predecessor of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+in this path. If the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>−</mo><msup><mi>w</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">s-w&#39;</annotation></semantics></math>
+path is not the shortest possible path, then the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>−</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">s-w</annotation></semantics></math>
+path is not the shortest (we can form one shorter), so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>−</mo><msup><mi>w</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">s-w&#39;</annotation></semantics></math>
+path must be the shortest path, and take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+edges. Hence,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝</mtext><mo stretchy="false" form="prefix">[</mo><msup><mi>w</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><msup><mi>w</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\texttt{dist}[w&#39;] = \text{dist}(s, w&#39;),</annotation></semantics></math>
+meaning our update rule will eventually relax
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝</mtext><mo stretchy="false" form="prefix">[</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\texttt{dist}[w]</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><msup><mi>w</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>w</mi><mo>′</mo></msup><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\text{dist}(s, w&#39;) +
+    c(w&#39;, w) = \text{dist}(s, w),</annotation></semantics></math>
+since the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>−</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">s-w</annotation></semantics></math>
+path is minimal.</p>
+<p>On iteration
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">0,</annotation></semantics></math>
+all vertices with shortest path with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+edges from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+(i.e., only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>)
+have their distance correctly set (to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>).
+Hence, at iteration
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">j,</annotation></semantics></math>
+the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝</mtext><annotation encoding="application/x-tex">\texttt{dist}</annotation></semantics></math>
+map is correct up to vertices with shortest path at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+length, for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">j \geq 0.</annotation></semantics></math></p>
 <p>Since we terminate the loop when our relaxation never changes edge
-weights, we terminate at iteration <span
-class="math inline">\(i,\)</span> where <span
-class="math inline">\(i\)</span> is the smallest edge length such that
-there are no shortest paths from <span class="math inline">\(s\)</span>
-to any vertex <span class="math inline">\(v\)</span> of length <span
-class="math inline">\(i.\)</span> Thus, <span class="math inline">\(i
-\leq k + 1,\)</span> meaning we have <span
-class="math inline">\(\mathcal O(k)\)</span> iterations.</p>
-<p>Thus, the algorithm is correct and runs in <span
-class="math inline">\(\mathcal O(k |E|)\)</span> time.</p></li>
+weights, we terminate at iteration
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">i,</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+is the smallest edge length such that there are no shortest paths from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+to any vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">i.</annotation></semantics></math>
+Thus,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>≤</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">i \leq k + 1,</annotation></semantics></math>
+meaning we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal O(k)</annotation></semantics></math>
+iterations.</p>
+<p>Thus, the algorithm is correct and runs in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal O(k |E|)</annotation></semantics></math>
+time.</p></li>
 <li><p>We can use dynamic programming but also store this new auxiliary
-table, given some digraph <span class="math inline">\(G.\)</span></p>
-<p><img class="work-figure" src="fig/c967b94c18ccc874.svg" alt="image" /></p></li>
+table, given some digraph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">G.</annotation></semantics></math></p>
+<p><img loading="lazy" decoding="async" class="work-figure" src="fig/c967b94c18ccc874.svg" alt="image" /></p></li>
 <li><p>We biject this scenario to a graph problem. Assume we are given
-<span class="math inline">\(n, m\)</span> and <span
-class="math inline">\(I[1\ldots m],\)</span> <span
-class="math inline">\(J[1 \ldots m]\)</span> and <span
-class="math inline">\(C[1 \ldots
-    m].\)</span> Construct digraph <span
-class="math inline">\(G\)</span> with vertices <span
-class="math inline">\(1, 2, \ldots, n,\)</span> and weighted edge <span
-class="math inline">\((i, j)\)</span> if and only if there is some index
-<span class="math inline">\(k\)</span> such that <span
-class="math inline">\(I[k] = i, J[k] = j,\)</span> with weight <span
-class="math inline">\(C[k].\)</span> Equivalently, <span
-class="math display">\[E(G) = \{(I[k], J[k], C[k]) : 1 \leq k \leq
-m\}.\]</span></p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>,</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">n, m</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mi>…</mi><mi>m</mi><mo stretchy="false" form="postfix">]</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">I[1\ldots m],</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mi>…</mi><mi>m</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">J[1 \ldots m]</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mi>…</mi><mi>m</mi><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">C[1 \ldots
+    m].</annotation></semantics></math> Construct digraph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+with vertices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">1, 2, \ldots, n,</annotation></semantics></math>
+and weighted edge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(i, j)</annotation></semantics></math>
+if and only if there is some index
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">[</mo><mi>k</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>i</mi><mo>,</mo><mi>J</mi><mo stretchy="false" form="prefix">[</mo><mi>k</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>j</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">I[k] = i, J[k] = j,</annotation></semantics></math>
+with weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">[</mo><mi>k</mi><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">C[k].</annotation></semantics></math>
+Equivalently,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo stretchy="false" form="prefix">[</mo><mi>k</mi><mo stretchy="false" form="postfix">]</mo><mo>,</mo><mi>J</mi><mo stretchy="false" form="prefix">[</mo><mi>k</mi><mo stretchy="false" form="postfix">]</mo><mo>,</mo><mi>C</mi><mo stretchy="false" form="prefix">[</mo><mi>k</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>:</mo><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mi>m</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">E(G) = \{(I[k], J[k], C[k]) : 1 \leq k \leq m\}.</annotation></semantics></math></p>
 <p>We prove that the set of equations has a solution if and only if the
 graph has no negative weight cycle.</p>
 <p><strong>Forward</strong>: Assume the graph has a negative edge cycle.
-Let a traversal of this cycle be <span class="math inline">\(i_1, i_2,
-\ldots, i_k\)</span> for <span class="math inline">\(1 \leq
-    k \leq n,\)</span> with edge weights <span
-class="math inline">\(c_{i_1}, \ldots, c_{i_k}.\)</span> Assuming the
-set of equations has a solution, then, this cycle corresponds to the
-equations <span class="math display">\[\begin{align*}
+Let a traversal of this cycle be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mn>1</mn></msub><mo>,</mo><msub><mi>i</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>i</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">i_1, i_2, \ldots, i_k</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mi>n</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">1 \leq
+    k \leq n,</annotation></semantics></math> with edge weights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><msub><mi>i</mi><mn>1</mn></msub></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>c</mi><msub><mi>i</mi><mi>k</mi></msub></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">c_{i_1}, \ldots, c_{i_k}.</annotation></semantics></math>
+Assuming the set of equations has a solution, then, this cycle
+corresponds to the equations
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>x</mi><msub><mi>i</mi><mn>1</mn></msub></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≤</mo><msub><mi>x</mi><msub><mi>i</mi><mn>2</mn></msub></msub><mo>+</mo><msub><mi>c</mi><msub><mi>i</mi><mn>1</mn></msub></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>x</mi><msub><mi>i</mi><mn>2</mn></msub></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≤</mo><msub><mi>x</mi><msub><mi>i</mi><mn>3</mn></msub></msub><mo>+</mo><msub><mi>c</mi><msub><mi>i</mi><mn>2</mn></msub></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mi>⋮</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>x</mi><msub><mi>i</mi><mi>k</mi></msub></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≤</mo><msub><mi>x</mi><msub><mi>i</mi><mn>1</mn></msub></msub><mo>+</mo><msub><mi>c</mi><msub><mi>i</mi><mi>k</mi></msub></msub><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       x_{i_1} &amp;\leq  x_{i_2} + c_{i_1} \\
       x_{i_2} &amp;\leq  x_{i_3} + c_{i_2} \\
       &amp;\vdots \\
       x_{i_k} &amp;\leq  x_{i_1} + c_{i_k},
     
-\end{align*}\]</span> and after summing all equations we get <span
-class="math display">\[x_{i_1} + \ldots + x_{i_k} \leq x_{i_1} + \ldots
-+ x_{i_k } +
-    \sum_{j = 1}^{k} c_{i_j} \Rightarrow \sum_{j = 1}^{k}c_{i_j} \geq
-0,\]</span> which is the weight of our cycle. However, the cycle has a
-negative weight, meaning this is a contradiction. Thus, our graph having
-a negative weight cycle implies our set of equations has no solution. By
+\end{align*}</annotation></semantics></math> and after summing all
+equations we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><msub><mi>i</mi><mn>1</mn></msub></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>x</mi><msub><mi>i</mi><mi>k</mi></msub></msub><mo>≤</mo><msub><mi>x</mi><msub><mi>i</mi><mn>1</mn></msub></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>x</mi><msub><mi>i</mi><mi>k</mi></msub></msub><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msub><mi>c</mi><msub><mi>i</mi><mi>j</mi></msub></msub><mo>⇒</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msub><mi>c</mi><msub><mi>i</mi><mi>j</mi></msub></msub><mo>≥</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">x_{i_1} + \ldots + x_{i_k} \leq x_{i_1} + \ldots + x_{i_k } +
+    \sum_{j = 1}^{k} c_{i_j} \Rightarrow \sum_{j = 1}^{k}c_{i_j} \geq 0,</annotation></semantics></math>
+which is the weight of our cycle. However, the cycle has a negative
+weight, meaning this is a contradiction. Thus, our graph having a
+negative weight cycle implies our set of equations has no solution. By
 contraposition, if our set of equations has a solution, there is no
 negative weight cycle.</p>
 <p><strong>Reverse:</strong> Assume that the graph has no negative
-weight cycle. Then, root the graph at vertex <span
-class="math inline">\(1,\)</span> and set <span
-class="math inline">\(x_1 = 0,\)</span> and let <span
-class="math inline">\(x_j = \text{dist}(j, 1),\)</span> where <span
-class="math inline">\(\text{dist}(i , j)\)</span> is the shortest path
-distance from <span class="math inline">\(i\)</span> to <span
-class="math inline">\(j.\)</span> Since there are no negative weight
-cycles, such a shortest path distance is guaranteed to exist.</p>
-<p>Then, consider any path from <span class="math inline">\(i \to
-j,\)</span> and their corresponding inequality <span
-class="math display">\[x_i \leq x_j + c(i \to j).\]</span> Assume this
-inequality is violated for an arbitrary pair <span
-class="math inline">\(i, j.\)</span></p>
-<p>Since <span class="math inline">\(x_i = \text{dist}(i, 1)\)</span>
-and <span class="math inline">\(x_j = \text{dist}(j, 1),\)</span> we get
-<span class="math display">\[\text{dist}(i, 1) &gt; \text{dist}(j, 1) +
-c(i \to j)\]</span> However, note that <span
-class="math inline">\(\text{dist}(j, 1) + c(i \to j)\)</span> is the
-weight of a path from <span class="math inline">\(i \to 1\)</span>
-through <span class="math inline">\(j\)</span> that is more minimal than
-<span class="math inline">\(\text{dist}(i, 1).\)</span> This is a
-contradiction, meaning the inequality holds for all possible pairs <span
-class="math inline">\(i, j,\)</span> and thus we have a valid
-solution.</p>
+weight cycle. Then, root the graph at vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">1,</annotation></semantics></math>
+and set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">x_1 = 0,</annotation></semantics></math>
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>j</mi></msub><mo>=</mo><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">x_j = \text{dist}(j, 1),</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\text{dist}(i , j)</annotation></semantics></math>
+is the shortest path distance from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">j.</annotation></semantics></math>
+Since there are no negative weight cycles, such a shortest path distance
+is guaranteed to exist.</p>
+<p>Then, consider any path from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>→</mo><mi>j</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">i \to j,</annotation></semantics></math>
+and their corresponding inequality
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>≤</mo><msub><mi>x</mi><mi>j</mi></msub><mo>+</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>→</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">x_i \leq x_j + c(i \to j).</annotation></semantics></math>
+Assume this inequality is violated for an arbitrary pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">i, j.</annotation></semantics></math></p>
+<p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x_i = \text{dist}(i, 1)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>j</mi></msub><mo>=</mo><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">x_j = \text{dist}(j, 1),</annotation></semantics></math>
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>→</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\text{dist}(i, 1) &gt; \text{dist}(j, 1) + c(i \to j)</annotation></semantics></math>
+However, note that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>→</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\text{dist}(j, 1) + c(i \to j)</annotation></semantics></math>
+is the weight of a path from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i \to 1</annotation></semantics></math>
+through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+that is more minimal than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\text{dist}(i, 1).</annotation></semantics></math>
+This is a contradiction, meaning the inequality holds for all possible
+pairs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">i, j,</annotation></semantics></math>
+and thus we have a valid solution.</p>
 <p>Therefore, there is a solution if and only if the associated digraph
 has no negative weight cycle. Thus, a valid solution can run
-Bellman-Ford on digraph <span class="math inline">\(G,\)</span> and if
-we abort due to relaxations carrying on past the <span
-class="math inline">\(n\)</span>-th iteration, we return <span
-class="math inline">\(\texttt{NO},\)</span> and return <span
-class="math inline">\(\texttt{YES}\)</span> otherwise.</p></li>
+Bellman-Ford on digraph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">G,</annotation></semantics></math>
+and if we abort due to relaxations carrying on past the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>-th
+iteration, we return
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝙽𝙾</mtext><mo>,</mo></mrow><annotation encoding="application/x-tex">\texttt{NO},</annotation></semantics></math>
+and return
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="monospace">𝚈𝙴𝚂</mtext><annotation encoding="application/x-tex">\texttt{YES}</annotation></semantics></math>
+otherwise.</p></li>
 </ol>
 		</main>
 	</body>

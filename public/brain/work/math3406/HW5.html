@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>MATH 3406: Homework 5</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -129,163 +132,223 @@
 			<p class="work-meta">Converted from math3406/HW5.tex @ 9372607</p>
 <h2 id="writing-proofs">Writing Proofs</h2>
 <ol>
-<li><p>Assume we have finite dimensional <span
-class="math inline">\(V,\)</span> and a subspace <span
-class="math inline">\(U\)</span> of <span
-class="math inline">\(V.\)</span> Then, consider an arbitrary linear map
-<span class="math inline">\(T \in \mathcal L(U,
-    W)\)</span> to a vector space <span
-class="math inline">\(W.\)</span></p>
-<p>Let <span class="math inline">\(\beta_U = \{u_1, u_2,
-\ldots,u_m\}\)</span> be a basis for <span
-class="math inline">\(u\)</span>. Extend this basis to a basis for <span
-class="math inline">\(V,\)</span> <span class="math inline">\(\{u_1,
-\ldots, u_n\}\)</span> where <span class="math inline">\(n \geq
-m.\)</span> Then, define the linear map <span class="math inline">\(S
-\in \mathcal
-    L(V, W)\)</span> such that <span class="math display">\[Su_k =
+<li><p>Assume we have finite dimensional
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">V,</annotation></semantics></math>
+and a subspace
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V.</annotation></semantics></math>
+Then, consider an arbitrary linear map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∈</mo><mi>ℒ</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo>,</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T \in \mathcal L(U,
+    W)</annotation></semantics></math> to a vector space
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">W.</annotation></semantics></math></p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mi>U</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>u</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\beta_U = \{u_1, u_2, \ldots,u_m\}</annotation></semantics></math>
+be a basis for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>.
+Extend this basis to a basis for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">V,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>u</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{u_1, \ldots, u_n\}</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mi>m</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">n \geq m.</annotation></semantics></math>
+Then, define the linear map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>∈</mo><mi>ℒ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo>,</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S \in \mathcal
+    L(V, W)</annotation></semantics></math> such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msub><mi>u</mi><mi>k</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mi>T</mi><msub><mi>u</mi><mi>k</mi></msub></mtd><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mi>m</mi></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><msub><mn>0</mn><mi>W</mi></msub></mtd><mtd columnalign="left" style="text-align: left"><mi>m</mi><mo>&lt;</mo><mi>k</mi><mo>≤</mo><mi>n</mi></mtd></mtr></mtable></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">Su_k =
     \begin{cases}
       Tu_k &amp; 0 \leq k \leq m \\
       0_W &amp; m &lt; k \leq n
-    \end{cases}.\]</span></p>
-<p>Then, since <span class="math inline">\(\beta_U\)</span> is a basis,
-any <span class="math inline">\(u \in U\)</span> can be written as <span
-class="math display">\[\mu_1u_1 + \ldots + \mu_m u_m,\]</span> meaning
-<span class="math display">\[\begin{align*}
-      S u = \sum_{k = 1}^{m}\mu_k S u_k &amp;= \sum_{k = 1}^{m} \mu_k
-Tu_k \\
+    \end{cases}.</annotation></semantics></math></p>
+<p>Then, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>β</mi><mi>U</mi></msub><annotation encoding="application/x-tex">\beta_U</annotation></semantics></math>
+is a basis, any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">u \in U</annotation></semantics></math>
+can be written as
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mn>1</mn></msub><msub><mi>u</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>μ</mi><mi>m</mi></msub><msub><mi>u</mi><mi>m</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">\mu_1u_1 + \ldots + \mu_m u_m,</annotation></semantics></math>
+meaning
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>S</mi><mi>u</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><msub><mi>μ</mi><mi>k</mi></msub><mi>S</mi><msub><mi>u</mi><mi>k</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><msub><mi>μ</mi><mi>k</mi></msub><mi>T</mi><msub><mi>u</mi><mi>k</mi></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>T</mi><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><msub><mi>μ</mi><mi>k</mi></msub><msub><mi>u</mi><mi>k</mi></msub><mo>=</mo><mi>T</mi><mi>u</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      S u = \sum_{k = 1}^{m}\mu_k S u_k &amp;= \sum_{k = 1}^{m} \mu_k Tu_k \\
       &amp;= T\sum_{k = 1}^{m} \mu_ku_k = Tu \\
     
-\end{align*}\]</span> by the linearity of <span class="math inline">\(S,
-T.\)</span> 0◻</p></li>
-<li><p>Assume there is some <span class="math inline">\(T \in \mathcal
-L(\mathbb R^5)\)</span> such that <span
-class="math inline">\(\text{null}(T) =
-\mathop{\mathrm{range}}(T).\)</span> Then, by the fundamental theorem of
-linear maps, <span class="math display">\[\dim \mathbb R^5 = \dim
-\text{null}(T) + \dim \mathop{\mathrm{range}}(T),\]</span> or
-equivalently, <span class="math display">\[5 = 2\dim
-\text{null}(T),\]</span> meaning <span class="math inline">\(5\)</span>
-is even. However, this is a contradiction, and hence <span
-class="math inline">\(\operatorname{null}(T) \neq
-\mathop{\mathrm{range}}(T)\)</span> for all linear maps <span
-class="math inline">\(T \in
-    \mathcal L(\mathbb R^5).\)</span> 0◻</p></li>
-<li><p>Consider an arbitrary polynomial <span class="math inline">\(p
-\in \mathcal P(\mathbb
-    R).\)</span> Such a polynomial will have finite degree <span
-class="math inline">\(n,\)</span> meaning <span class="math inline">\(p
-    \in \mathcal P_n(\mathbb R).\)</span> Then, consider the map <span
-class="math inline">\(T \in
-    \mathcal L(\mathcal P_{n + 1}(\mathbb R), \mathcal P_{n}(\mathbb
-    R))\)</span> defined such that <span class="math display">\[Tq =
-5q&#39;&#39; + 3q&#39;.\]</span> Consider the null-space of <span
-class="math inline">\(T.\)</span> Since <span
-class="math inline">\(q\)</span> is a degree-<span
-class="math inline">\(n + 1\)</span> polynomial, we have <span
-class="math display">\[q = \sum_{k = 0}^{n + 1} q_k x^k,\]</span>
-meaning <span class="math display">\[5q&#39;&#39; = \sum_{k = 0}^{n - 1}
-5(k+2)(k + 1)q_{k + 2} x^{k}, \ 3q&#39; =
-    \sum_{k = 0}^{n} 3(k+1)q_{k + 1} x^{k}.\]</span> Thus, for <span
-class="math inline">\(Tq = 0,\)</span> we need <span
-class="math display">\[3(n + 1)q_{n + 1}x^{n} + \sum_{k = 0}^{n-1}
-[5(k+2)(k+1)q_{k + 2}
-    - 3(k + 1)q_{k + 1}]  x^k = 0.\]</span> Since <span
-class="math inline">\(\mathcal P_{n}(\mathbb R)\)</span> has a unique
-<span class="math inline">\(0,\)</span> we know <span
-class="math display">\[q_{n + 1} = 0,\]</span> and back-substituting
-yields <span class="math inline">\(q_k = 0\)</span> for all <span
-class="math inline">\(1 \leq k \leq n,\)</span> meaning <span
-class="math inline">\(\text{null}\ T = \{p: p = \mu, \mu \in \mathbb
-R\},\)</span> with dimension <span class="math inline">\(0.\)</span>
-Hence, by the fundamental theorem of linear maps, <span
-class="math display">\[n + 2=\dim \mathcal P_{n + 1}(\mathbb R) = 1 +
-\dim\mathop{\mathrm{range}}(T),\]</span> meaning <span
-class="math display">\[\dim \mathop{\mathrm{range}}(T) = n + 1 = \dim
-\mathbb P_n(\mathbb R).\]</span> Since the dimension of the range of
-<span class="math inline">\(T\)</span> is equal to its codomain, <span
-class="math inline">\(T\)</span> must be surjective. Thus, for all <span
-class="math inline">\(p \in \mathcal
-    P_{n}(\mathbb R),\)</span> there is a <span class="math inline">\(q
-\in \mathcal P_{n + 1}(\mathbb
-    R) \subset \mathcal P(\mathbb R)\)</span> such that <span
-class="math inline">\(5q&#39;&#39; + 3q&#39; = p.\)</span> Since any
-<span class="math inline">\(p\)</span> has some finite degree <span
-class="math inline">\(m,\)</span> any polynomial <span
-class="math inline">\(p \in
-    \mathcal P(\mathbb R)\)</span> has some <span
-class="math inline">\(q \in \mathcal P(\mathbb R)\)</span> such that
-<span class="math inline">\(5q&#39;&#39; + 3q&#39; = p.\)</span>
+\end{align*}</annotation></semantics></math> by the linearity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>,</mo><mi>T</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">S, T.</annotation></semantics></math>
 0◻</p></li>
-<li><p>Assume that we have <span class="math inline">\(T \in \mathcal
-L(V, W)\)</span> for finite dimensional vector spaces <span
-class="math inline">\(V, W\)</span> and that for some choice of basis
-for <span class="math inline">\(V, W,\)</span> the matrix <span
-class="math inline">\(\mathcal M(T)\)</span> has less than <span
-class="math inline">\(\dim
-    \mathop{\mathrm{range}}(T)\)</span> non-zero entries.</p>
-<p>Then, <span class="math inline">\(\mathcal M(T)\)</span> must have
-less than <span class="math inline">\(\dim
-\mathop{\mathrm{range}}(T)\)</span> non-zero columns, meaning the
-dimension of <span class="math inline">\(\dim
-    \text{col}(\mathcal M(T)) &lt; \dim
-\mathop{\mathrm{range}}(T),\)</span> since none of the bases can be
-<span class="math inline">\(0.\)</span></p>
-<p>However, since <span class="math inline">\(\dim
-\mathop{\mathrm{range}}(T) = \dim \text{col}(\mathcal
-    M(T)),\)</span> this is a contradiction. 0◻</p></li>
-<li><p>Assume we have some finite dimensional vector space <span
-class="math inline">\(V,\)</span> with some <span
-class="math inline">\(T \in \mathcal L(V).\)</span> Additionally, we
-have <span class="math display">\[B = \mathcal M(T, (v_1, \ldots, v_n),
-(v_1, \ldots, v_n))\]</span> and <span class="math inline">\(C =
-\mathcal M(I, (u_1, \ldots, u_n), (v_1, \ldots, v_n)).\)</span></p>
-<p>Let <span class="math display">\[A = \mathcal M(T, (u_1, \ldots,
-u_n), (u_1, \ldots, u_n)).\]</span></p>
-<p>By definition of the identity matrix, we know <span
-class="math display">\[u_j = \sum_{i = 1}^{n} C_{ij} v_i.\]</span></p>
-<p>Let us consider what the matrices <span
-class="math inline">\(CA\)</span> and <span
-class="math inline">\(BC\)</span> do to <span
-class="math inline">\(e_k.\)</span> By definition, also know <span
-class="math display">\[T(v_j) = \sum_{i = 1}^{n} B_{i j}v_i, \qquad
-T(u_j) = \sum_{i =
-    1}^{n} A_{ij} u_i.\]</span></p>
-<p>Thus, using our expression for <span
-class="math inline">\(u_j,\)</span> we get <span
-class="math display">\[\begin{align*}
+<li><p>Assume there is some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∈</mo><mi>ℒ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>ℝ</mi><mn>5</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T \in \mathcal L(\mathbb R^5)</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">null</mtext><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">range</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\text{null}(T) = \mathop{\mathrm{range}}(T).</annotation></semantics></math>
+Then, by the fundamental theorem of linear maps,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><msup><mi>ℝ</mi><mn>5</mn></msup><mo>=</mo><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mtext mathvariant="normal">null</mtext><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">range</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\dim \mathbb R^5 = \dim \text{null}(T) + \dim \mathop{\mathrm{range}}(T),</annotation></semantics></math>
+or equivalently,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>=</mo><mn>2</mn><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mtext mathvariant="normal">null</mtext><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">5 = 2\dim \text{null}(T),</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>
+is even. However, this is a contradiction, and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>≠</mo><mrow><mi mathvariant="normal">range</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{null}(T) \neq \mathop{\mathrm{range}}(T)</annotation></semantics></math>
+for all linear maps
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∈</mo><mi>ℒ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>ℝ</mi><mn>5</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">T \in
+    \mathcal L(\mathbb R^5).</annotation></semantics></math> 0◻</p></li>
+<li><p>Consider an arbitrary polynomial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∈</mo><mi>𝒫</mi><mo stretchy="false" form="prefix">(</mo><mi>ℝ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">p \in \mathcal P(\mathbb
+    R).</annotation></semantics></math> Such a polynomial will have
+finite degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">n,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∈</mo><msub><mi>𝒫</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ℝ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">p
+    \in \mathcal P_n(\mathbb R).</annotation></semantics></math> Then,
+consider the map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∈</mo><mi>ℒ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>𝒫</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ℝ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msub><mi>𝒫</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ℝ</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T \in
+    \mathcal L(\mathcal P_{n + 1}(\mathbb R), \mathcal P_{n}(\mathbb
+    R))</annotation></semantics></math> defined such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>q</mi><mo>=</mo><mn>5</mn><msup><mi>q</mi><mo>″</mo></msup><mo>+</mo><mn>3</mn><msup><mi>q</mi><mo>′</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">Tq = 5q&#39;&#39; + 3q&#39;.</annotation></semantics></math>
+Consider the null-space of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">T.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+is a
+degree-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n + 1</annotation></semantics></math>
+polynomial, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></munderover><msub><mi>q</mi><mi>k</mi></msub><msup><mi>x</mi><mi>k</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">q = \sum_{k = 0}^{n + 1} q_k x^k,</annotation></semantics></math>
+meaning
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><msup><mi>q</mi><mo>″</mo></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><mn>5</mn><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msub><mi>q</mi><mrow><mi>k</mi><mo>+</mo><mn>2</mn></mrow></msub><msup><mi>x</mi><mi>k</mi></msup><mo>,</mo><mspace width="0.222em"></mspace><mn>3</mn><msup><mi>q</mi><mo>′</mo></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mn>3</mn><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msub><mi>q</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><msup><mi>x</mi><mi>k</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">5q&#39;&#39; = \sum_{k = 0}^{n - 1} 5(k+2)(k + 1)q_{k + 2} x^{k}, \ 3q&#39; =
+    \sum_{k = 0}^{n} 3(k+1)q_{k + 1} x^{k}.</annotation></semantics></math>
+Thus, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>q</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">Tq = 0,</annotation></semantics></math>
+we need
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msub><mi>q</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><msup><mi>x</mi><mi>n</mi></msup><mo>+</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><mo stretchy="false" form="prefix">[</mo><mn>5</mn><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msub><mi>q</mi><mrow><mi>k</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>−</mo><mn>3</mn><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msub><mi>q</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">]</mo><msup><mi>x</mi><mi>k</mi></msup><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">3(n + 1)q_{n + 1}x^{n} + \sum_{k = 0}^{n-1} [5(k+2)(k+1)q_{k + 2}
+    - 3(k + 1)q_{k + 1}]  x^k = 0.</annotation></semantics></math> Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝒫</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ℝ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal P_{n}(\mathbb R)</annotation></semantics></math>
+has a unique
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">0,</annotation></semantics></math>
+we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">q_{n + 1} = 0,</annotation></semantics></math>
+and back-substituting yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>k</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">q_k = 0</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mi>n</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">1 \leq k \leq n,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">null</mtext><mspace width="0.222em"></mspace><mi>T</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>p</mi><mo>:</mo><mi>p</mi><mo>=</mo><mi>μ</mi><mo>,</mo><mi>μ</mi><mo>∈</mo><mi>ℝ</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\text{null}\ T = \{p: p = \mu, \mu \in \mathbb R\},</annotation></semantics></math>
+with dimension
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">0.</annotation></semantics></math>
+Hence, by the fundamental theorem of linear maps,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>2</mn><mo>=</mo><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><msub><mi>𝒫</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ℝ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">range</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">n + 2=\dim \mathcal P_{n + 1}(\mathbb R) = 1 + \dim\mathop{\mathrm{range}}(T),</annotation></semantics></math>
+meaning
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">range</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>=</mo><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><msub><mi>ℙ</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ℝ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\dim \mathop{\mathrm{range}}(T) = n + 1 = \dim \mathbb P_n(\mathbb R).</annotation></semantics></math>
+Since the dimension of the range of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+is equal to its codomain,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+must be surjective. Thus, for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∈</mo><msub><mi>𝒫</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>ℝ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">p \in \mathcal
+    P_{n}(\mathbb R),</annotation></semantics></math> there is a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>∈</mo><msub><mi>𝒫</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ℝ</mi><mo stretchy="false" form="postfix">)</mo><mo>⊂</mo><mi>𝒫</mi><mo stretchy="false" form="prefix">(</mo><mi>ℝ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q \in \mathcal P_{n + 1}(\mathbb
+    R) \subset \mathcal P(\mathbb R)</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><msup><mi>q</mi><mo>″</mo></msup><mo>+</mo><mn>3</mn><msup><mi>q</mi><mo>′</mo></msup><mo>=</mo><mi>p</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">5q&#39;&#39; + 3q&#39; = p.</annotation></semantics></math>
+Since any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+has some finite degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">m,</annotation></semantics></math>
+any polynomial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∈</mo><mi>𝒫</mi><mo stretchy="false" form="prefix">(</mo><mi>ℝ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p \in
+    \mathcal P(\mathbb R)</annotation></semantics></math> has some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>∈</mo><mi>𝒫</mi><mo stretchy="false" form="prefix">(</mo><mi>ℝ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q \in \mathcal P(\mathbb R)</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><msup><mi>q</mi><mo>″</mo></msup><mo>+</mo><mn>3</mn><msup><mi>q</mi><mo>′</mo></msup><mo>=</mo><mi>p</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">5q&#39;&#39; + 3q&#39; = p.</annotation></semantics></math>
+0◻</p></li>
+<li><p>Assume that we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∈</mo><mi>ℒ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo>,</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T \in \mathcal L(V, W)</annotation></semantics></math>
+for finite dimensional vector spaces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>,</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">V, W</annotation></semantics></math>
+and that for some choice of basis for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>,</mo><mi>W</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">V, W,</annotation></semantics></math>
+the matrix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℳ</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal M(T)</annotation></semantics></math>
+has less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">range</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\dim
+    \mathop{\mathrm{range}}(T)</annotation></semantics></math> non-zero
+entries.</p>
+<p>Then,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℳ</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal M(T)</annotation></semantics></math>
+must have less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">range</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\dim \mathop{\mathrm{range}}(T)</annotation></semantics></math>
+non-zero columns, meaning the dimension of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mtext mathvariant="normal">col</mtext><mo stretchy="false" form="prefix">(</mo><mi>ℳ</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">range</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\dim
+    \text{col}(\mathcal M(T)) &lt; \dim \mathop{\mathrm{range}}(T),</annotation></semantics></math>
+since none of the bases can be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">0.</annotation></semantics></math></p>
+<p>However, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">range</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mtext mathvariant="normal">col</mtext><mo stretchy="false" form="prefix">(</mo><mi>ℳ</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\dim \mathop{\mathrm{range}}(T) = \dim \text{col}(\mathcal
+    M(T)),</annotation></semantics></math> this is a contradiction.
+0◻</p></li>
+<li><p>Assume we have some finite dimensional vector space
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">V,</annotation></semantics></math>
+with some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∈</mo><mi>ℒ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">T \in \mathcal L(V).</annotation></semantics></math>
+Additionally, we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>ℳ</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>,</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B = \mathcal M(T, (v_1, \ldots, v_n), (v_1, \ldots, v_n))</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>ℳ</mi><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>,</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>u</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">C = \mathcal M(I, (u_1, \ldots, u_n), (v_1, \ldots, v_n)).</annotation></semantics></math></p>
+<p>Let
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>ℳ</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>,</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>u</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>u</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">A = \mathcal M(T, (u_1, \ldots, u_n), (u_1, \ldots, u_n)).</annotation></semantics></math></p>
+<p>By definition of the identity matrix, we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>j</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>v</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">u_j = \sum_{i = 1}^{n} C_{ij} v_i.</annotation></semantics></math></p>
+<p>Let us consider what the matrices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">CA</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">BC</annotation></semantics></math>
+do to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>k</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">e_k.</annotation></semantics></math>
+By definition, also know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>B</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>v</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>T</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>u</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">T(v_j) = \sum_{i = 1}^{n} B_{i j}v_i, \qquad T(u_j) = \sum_{i =
+    1}^{n} A_{ij} u_i.</annotation></semantics></math></p>
+<p>Thus, using our expression for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>j</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">u_j,</annotation></semantics></math>
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>C</mi><mrow><mi>k</mi><mi>i</mi></mrow></msub><msub><mi>v</mi><mi>k</mi></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>B</mi><mrow><mi>k</mi><mi>i</mi></mrow></msub><msub><mi>v</mi><mi>k</mi></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       T\left(\sum_{i = 1}^{n} C_{ij}v_i\right) &amp;= \sum_{i = 1}^{n}
       \sum_{k = 1}^{n} A_{ij} C_{ki} v_{k} \\
       &amp;= \sum_{i = 1}^{n}\sum_{k = 1}^{n} C_{ij}  B_{ki} v_k.
     
-\end{align*}\]</span> Since <span class="math inline">\(v_1, \ldots,
-v_n\)</span> is a basis, we can equate coefficients, yielding <span
-class="math display">\[\sum_{i = 1}^{n} A_{ij} C_{ki} = \sum_{i = 1}^{n}
-C_{ij} B_{ki}\]</span> for all <span class="math inline">\(k,
-j.\)</span> Notice that the left hand side is exactly <span
-class="math inline">\(C_{k
-    \cdot}A_{\cdot j},\)</span> and the right hand side is <span
-class="math inline">\(B_{k \cdot } C_{\cdot j},\)</span> meaning <span
-class="math display">\[(CA)_{kj} = C_{k \cdot } A_{ \cdot j} = B_{k
-\cdot } C_{ \cdot j}
-    = (BC)_{kj}\]</span> for all <span class="math inline">\(k,
-j.\)</span> Equivalently, the matrices <span
-class="math inline">\(CA\)</span> and <span
-class="math inline">\(BC\)</span> are identical. Since <span
-class="math inline">\(C\)</span> is invertible (identity map), we get
-<span class="math display">\[CA = BC \Rightarrow A = C^{-1} BC\]</span>
+\end{align*}</annotation></semantics></math> Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">v_1, \ldots, v_n</annotation></semantics></math>
+is a basis, we can equate coefficients, yielding
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>C</mi><mrow><mi>k</mi><mi>i</mi></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>B</mi><mrow><mi>k</mi><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sum_{i = 1}^{n} A_{ij} C_{ki} = \sum_{i = 1}^{n} C_{ij} B_{ki}</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>,</mo><mi>j</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">k, j.</annotation></semantics></math>
+Notice that the left hand side is exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>k</mi><mo>⋅</mo></mrow></msub><msub><mi>A</mi><mrow><mi>⋅</mi><mi>j</mi></mrow></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">C_{k
+    \cdot}A_{\cdot j},</annotation></semantics></math> and the right
+hand side is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mrow><mi>k</mi><mo>⋅</mo></mrow></msub><msub><mi>C</mi><mrow><mi>⋅</mi><mi>j</mi></mrow></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">B_{k \cdot } C_{\cdot j},</annotation></semantics></math>
+meaning
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mi>A</mi><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>k</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>C</mi><mrow><mi>k</mi><mo>⋅</mo></mrow></msub><msub><mi>A</mi><mrow><mi>⋅</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>B</mi><mrow><mi>k</mi><mo>⋅</mo></mrow></msub><msub><mi>C</mi><mrow><mi>⋅</mi><mi>j</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mi>C</mi><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>k</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">(CA)_{kj} = C_{k \cdot } A_{ \cdot j} = B_{k \cdot } C_{ \cdot j}
+    = (BC)_{kj}</annotation></semantics></math> for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>,</mo><mi>j</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">k, j.</annotation></semantics></math>
+Equivalently, the matrices
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">CA</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">BC</annotation></semantics></math>
+are identical. Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+is invertible (identity map), we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>A</mi><mo>=</mo><mi>B</mi><mi>C</mi><mo>⇒</mo><mi>A</mi><mo>=</mo><msup><mi>C</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>B</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">CA = BC \Rightarrow A = C^{-1} BC</annotation></semantics></math>
 as required. 0◻</p></li>
 </ol>
 <h2 id="evaluating-proofs">Evaluating Proofs</h2>
-<p>This proof is incorrect as stated, since to construct <span
-class="math inline">\(T_i\)</span> we need <span class="math inline">\(u
-\neq 0\)</span> otherwise no such <span
-class="math inline">\(T_i\)</span> exists, and <span
-class="math inline">\(u \neq 0\)</span> exists only if <span
-class="math inline">\(V \neq \{0\}.\)</span></p>
+<p>This proof is incorrect as stated, since to construct
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>i</mi></msub><annotation encoding="application/x-tex">T_i</annotation></semantics></math>
+we need
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u \neq 0</annotation></semantics></math>
+otherwise no such
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>i</mi></msub><annotation encoding="application/x-tex">T_i</annotation></semantics></math>
+exists, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">u \neq 0</annotation></semantics></math>
+exists only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>≠</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">V \neq \{0\}.</annotation></semantics></math></p>
 <h2 id="using-computers">Using Computers</h2>
 <div class="center">
-<p><img src="img/Screenshot_2026-10-09_at_12.16.39_pm.png"
+<p><img loading="lazy" decoding="async" src="img/Screenshot_2026-10-09_at_12.16.39_pm.webp"
 style="width:90.0%" alt="image" /></p>
 </div>
 		</main>

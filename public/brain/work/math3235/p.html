@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>MATH 3235: p</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -128,52 +131,55 @@
 			<h1>MATH 3235: p</h1>
 			<p class="work-meta">Converted from math3235/p.tex @ 9372607</p>
 <ol>
-<li><p>The quantity <span class="math inline">\(C = (A \cup B)  \cap (A
-\cap B)^C  = (A \cup B)
-    \cap (A^C \cup B^C).\)</span> Thus, we get <span
-class="math display">\[\begin{align*}
+<li><p>The quantity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>∩</mo><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>C</mi></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>∩</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>A</mi><mi>C</mi></msup><mo>∪</mo><msup><mi>B</mi><mi>C</mi></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">C = (A \cup B)  \cap (A \cap B)^C  = (A \cup B)
+    \cap (A^C \cup B^C).</annotation></semantics></math> Thus, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>C</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><msup><mi>A</mi><mi>C</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>∪</mo><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><msup><mi>B</mi><mi>C</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>∪</mo><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>∩</mo><msup><mi>B</mi><mi>C</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>∪</mo><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>∩</mo><msup><mi>A</mi><mi>c</mi></msup><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><msup><mi>B</mi><mi>C</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>∪</mo><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>∩</mo><msup><mi>A</mi><mi>C</mi></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
       C &amp;= (A \cap A^C) \cup (A \cap B^C) \cup (B \cap B^C)  \cup (B
       \cap A^c) \\
       &amp;= (A \cap B^C) \cup (B \cap A^C).
     
-\end{align*}\]</span></p>
+\end{align*}</annotation></semantics></math></p>
 <p>Since these are disjoint, we use the definition of a probability
-measure to derive <span class="math display">\[\mathbb P(C) = \mathbb
-P(A \cap B^C) + \mathbb P(B \cap A^C).\]</span></p>
-<p>Writing <span class="math inline">\(A\cap B^C = \Omega - (A^C \cup B)
-= \Omega - (A^C \cup
-    (A \cap B)),\)</span> which ivnolves disjoint unions. Hence, <span
-class="math display">\[\mathbb P(A \cap B^C) = 1 - \mathbb P(A^C) -
-\mathbb P(A \cap B)
-    = \mathbb P(A) - \mathbb P(A \cap B).\]</span></p></li>
-<li><p>Choose 10 people to be white in <span class="math inline">\(20
-\choose 10\)</span> ways, and then permute between these people in <span
-class="math inline">\(10!\)</span> ways, yielding <span
-class="math inline">\(20!/101!\)</span></p></li>
-<li><p>We have <span class="math inline">\(\mathbb P(A \mid B, E) =
-\dfrac{\mathbb P(A \cap B
-    \cap E)}{\mathbb P(B \cap E)},\)</span> and <span
-class="math display">\[\mathbb P(B \mid A, E) = \dfrac{\mathbb P(A \cap
-B \cap
-    E)}{\mathbb P(A \cap E)},\]</span> meaning <span
-class="math display">\[\mathbb P(A \mid B, E) \mathbb P(B \cap E) =
-\mathbb P(B \mid A,
-    E) \mathbb P(A \cap E).\]</span> Since <span
-class="math inline">\(\mathbb P(B \cap  E) = \mathbb P(B \mid E) \mathbb
-P(E),\)</span> and <span class="math display">\[\]</span></p></li>
-<li><p>Since <span class="math inline">\(B_1, B_2, \ldots\)</span> is a
-partitioning of <span class="math inline">\(\Omega,\)</span> then we
-have <span class="math display">\[A = \bigcup_{i} (A \cap B_i)
-&lt;\]</span> where we have a disdjoint union.</p>
-<p>Thus, <span class="math display">\[\begin{align*}
-      \mathbb P(A \mid E) &amp;= \sum_{i} \mathbb P(A \cap B_i \mid E)
-\\
-      &amp;= \sum_{i} \dfrac{\mathbb P(A \cap B_i \cap E)}{\mathbb P(E)}
-\\ \\
+measure to derive
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><msup><mi>B</mi><mi>C</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>∩</mo><msup><mi>A</mi><mi>C</mi></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb P(C) = \mathbb P(A \cap B^C) + \mathbb P(B \cap A^C).</annotation></semantics></math></p>
+<p>Writing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∩</mo><msup><mi>B</mi><mi>C</mi></msup><mo>=</mo><mi mathvariant="normal">Ω</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>A</mi><mi>C</mi></msup><mo>∪</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="normal">Ω</mi><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>A</mi><mi>C</mi></msup><mo>∪</mo><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">A\cap B^C = \Omega - (A^C \cup B) = \Omega - (A^C \cup
+    (A \cap B)),</annotation></semantics></math> which ivnolves disjoint
+unions. Hence,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><msup><mi>B</mi><mi>C</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>A</mi><mi>C</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb P(A \cap B^C) = 1 - \mathbb P(A^C) - \mathbb P(A \cap B)
+    = \mathbb P(A) - \mathbb P(A \cap B).</annotation></semantics></math></p></li>
+<li><p>Choose 10 people to be white in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>20</mn><mn>10</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">20 \choose 10</annotation></semantics></math>
+ways, and then permute between these people in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>!</mi></mrow><annotation encoding="application/x-tex">10!</annotation></semantics></math>
+ways, yielding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi>!</mi><mi>/</mi><mn>101</mn><mi>!</mi></mrow><annotation encoding="application/x-tex">20!/101!</annotation></semantics></math></p></li>
+<li><p>We have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo>,</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>∩</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>∩</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb P(A \mid B, E) = \dfrac{\mathbb P(A \cap B
+    \cap E)}{\mathbb P(B \cap E)},</annotation></semantics></math> and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>∣</mo><mi>A</mi><mo>,</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>∩</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb P(B \mid A, E) = \dfrac{\mathbb P(A \cap B \cap
+    E)}{\mathbb P(A \cap E)},</annotation></semantics></math> meaning
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo>,</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>∩</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>∣</mo><mi>A</mi><mo>,</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb P(A \mid B, E) \mathbb P(B \cap E) = \mathbb P(B \mid A,
+    E) \mathbb P(A \cap E).</annotation></semantics></math> Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>∩</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>∣</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb P(B \cap  E) = \mathbb P(B \mid E) \mathbb P(E),</annotation></semantics></math>
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow></mrow><annotation encoding="application/x-tex"></annotation></semantics></math></p></li>
+<li><p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mn>1</mn></msub><mo>,</mo><msub><mi>B</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">B_1, B_2, \ldots</annotation></semantics></math>
+is a partitioning of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\Omega,</annotation></semantics></math>
+then we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><munder><mo>⋃</mo><mi>i</mi></munder><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><msub><mi>B</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo></mrow><annotation encoding="application/x-tex">A = \bigcup_{i} (A \cap B_i) &lt;</annotation></semantics></math>
+where we have a disdjoint union.</p>
+<p>Thus,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∣</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><msub><mi>B</mi><mi>i</mi></msub><mo>∣</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mstyle displaystyle="true"><mfrac><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><msub><mi>B</mi><mi>i</mi></msub><mo>∩</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mstyle displaystyle="true"><mfrac><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>B</mi><mi>i</mi></msub><mo>∩</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>B</mi><mi>i</mi></msub><mo>∩</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle><mstyle displaystyle="true"><mfrac><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>B</mi><mi>i</mi></msub><mo>∩</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      \mathbb P(A \mid E) &amp;= \sum_{i} \mathbb P(A \cap B_i \mid E) \\
+      &amp;= \sum_{i} \dfrac{\mathbb P(A \cap B_i \cap E)}{\mathbb P(E)} \\ \\
       &amp;= \sum_{i} \dfrac{\mathbb P(A \cap (B_i \cap E))}{\mathbb
       P(B_i \cap E)} \dfrac{\mathbb P(B_i \cap E)}{\mathbb P(E)}
     
-\end{align*}\]</span></p></li>
+\end{align*}</annotation></semantics></math></p></li>
 </ol>
 		</main>
 	</body>

@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>CS 3511: Homework 4</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -128,259 +131,369 @@
 			<h1>CS 3511: Homework 4</h1>
 			<p class="work-meta">Converted from cs3511/HW4.tex @ 9372607</p>
 <ol>
-<li><p>Let <span class="math inline">\(h\)</span> be a consistent
-heuristic, i.e, for all <span class="math inline">\(v\)</span> and
-neighbours of <span class="math inline">\(v,\)</span> <span
-class="math inline">\(u,\)</span> we have <span
-class="math display">\[h(v) \leq c([v, u]) + h(u),\]</span> where <span
-class="math inline">\(c\)</span> maps edges to their weights, and <span
-class="math inline">\(h(G) = 0\)</span> where <span
-class="math inline">\(G\)</span> is our target vertex.</p>
-<p>Then, let us prove that <span class="math inline">\(A*\)</span>
-assigns the correct <span class="math inline">\(\texttt{distance[v]} =
-\text{dist}(s, v)\)</span> when <span class="math inline">\(v\)</span>
+<li><p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+be a consistent heuristic, i.e, for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+and neighbours of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">u,</annotation></semantics></math>
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><mi>v</mi><mo>,</mo><mi>u</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">h(v) \leq c([v, u]) + h(u),</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+maps edges to their weights, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h(G) = 0</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+is our target vertex.</p>
+<p>Then, let us prove that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>*</mo></mrow><annotation encoding="application/x-tex">A*</annotation></semantics></math>
+assigns the correct
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚟]</mtext><mo>=</mo><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\texttt{distance[v]} = \text{dist}(s, v)</annotation></semantics></math>
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
 is visited for the first time. Let us proceed by contradiction.</p>
-<p>Consider the first vertex <span class="math inline">\(v\)</span>
-assigned an incorrect distance <span
-class="math inline">\(\texttt{distance[v]}.\)</span> Let <span
-class="math inline">\(u\)</span> be the parent vertex of <span
-class="math inline">\(v\)</span> in the DAG produced by the edges taken
-by A*. Then, since there is no path from <span class="math inline">\(s
-\to v\)</span> with weight <span class="math inline">\(&lt;
-\text{dist}(s, v),\)</span> we can conclude <span
-class="math display">\[\texttt{distance[v]} &gt; \text{dist}(s,
-v).\]</span></p>
-<p>Additionally, since <span class="math inline">\(v\)</span> is the
-first vertex with an incorrect assigned distance, <span
-class="math display">\[\texttt{distance[u]} = \text{dist}(u,
-v).\]</span> We take some edge <span class="math inline">\([u,
-v]\)</span> to <span class="math inline">\(v,\)</span> meaning <span
-class="math inline">\(\texttt{distance[v]}
-    = \texttt{distance[u]} + c([u, v]),\)</span> or equivalently, <span
-class="math display">\[\texttt{distance[v]} = \text{dist}(s, u) + c([u,
-v]).\]</span></p>
-<p>Let <span class="math inline">\(u&#39;\)</span> be the predecessor of
-<span class="math inline">\(v\)</span> in the correct minimum distance
-path from <span class="math inline">\(s \to v,\)</span> i.e., <span
-class="math inline">\(\text{dist}(s, u&#39;) + c([u&#39;,
-    v]) = \text{dist}(s, v).\)</span> We have two cases:</p>
+<p>Consider the first vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+assigned an incorrect distance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚟]</mtext><mi>.</mi></mrow><annotation encoding="application/x-tex">\texttt{distance[v]}.</annotation></semantics></math>
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+be the parent vertex of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+in the DAG produced by the edges taken by A*. Then, since there is no
+path from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>→</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">s \to v</annotation></semantics></math>
+with weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">&lt; \text{dist}(s, v),</annotation></semantics></math>
+we can conclude
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚟]</mtext><mo>&gt;</mo><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\texttt{distance[v]} &gt; \text{dist}(s, v).</annotation></semantics></math></p>
+<p>Additionally, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+is the first vertex with an incorrect assigned distance,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚞]</mtext><mo>=</mo><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\texttt{distance[u]} = \text{dist}(u, v).</annotation></semantics></math>
+We take some edge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[u, v]</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚟]</mtext><mo>=</mo><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚞]</mtext><mo>+</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\texttt{distance[v]}
+    = \texttt{distance[u]} + c([u, v]),</annotation></semantics></math>
+or equivalently,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚟]</mtext><mo>=</mo><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\texttt{distance[v]} = \text{dist}(s, u) + c([u, v]).</annotation></semantics></math></p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mo>′</mo></msup><annotation encoding="application/x-tex">u&#39;</annotation></semantics></math>
+be the predecessor of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+in the correct minimum distance path from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>→</mo><mi>v</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">s \to v,</annotation></semantics></math>
+i.e.,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><msup><mi>u</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>′</mo></msup><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\text{dist}(s, u&#39;) + c([u&#39;,
+    v]) = \text{dist}(s, v).</annotation></semantics></math> We have two
+cases:</p>
 <ul>
-<li><p>If <span class="math inline">\(u&#39;\)</span> has already been
-visited, then <span class="math inline">\(\texttt{distance[u&#39;]} =
-\text{dist}(s, u&#39;),\)</span> and the key <span
-class="math inline">\(\text{dist}(s, u&#39;) + c([u&#39;, v]) +
-h(v)\)</span> is in the heap. In this case, we require <span
-class="math display">\[\texttt{distance[u]} + c([u, v]) + h(v) \leq
-        \texttt{distance[u&#39;]} + c([u&#39;, v]) + h(v),\]</span>
-since we took edge <span class="math inline">\([u, v]\)</span> to <span
-class="math inline">\(v\)</span> before edge <span
-class="math inline">\([u&#39;, v].\)</span> Simplifying, we get <span
-class="math display">\[\texttt{distance[u]} + c([u, v]) \leq
-\texttt{distance[u&#39;]} +
-        c([u&#39;, v]).\]</span> Since <span
-class="math inline">\(u&#39;\)</span> is the predecessor on a minimum
-weight path from <span class="math inline">\(s \to v,\)</span> we must
-have <span class="math display">\[\texttt{distance[v] =
-}\texttt{distance[u]} + c([u, v]) =
-        \texttt{distance[u&#39;]} + c([u&#39;, v]) = \text{dist}(s,
-v),\]</span> meaning <span
-class="math inline">\(\texttt{distance[v]}\)</span> is indeed set
-correctly, contradicting our assumption.</p></li>
-<li><p>Otherwise, <span class="math inline">\(v\)</span> is visited
-before <span class="math inline">\(u&#39;.\)</span> Consider the
-earliest vertex <span class="math inline">\(w\)</span> along minimal
-<span class="math inline">\(s \to u&#39;\)</span> that has been visited
-at the point <span class="math inline">\(v\)</span> is visited. Then,
-<span class="math display">\[\texttt{distance[v]} + h(v) \leq
-\texttt{distance[w]} + h(w).\]</span> By the consistence of <span
-class="math inline">\(h,\)</span> we further get <span
-class="math display">\[h(w) \leq \text{dist}(w, u&#39;) +
-h(u&#39;),\]</span> (applying consistency along the the minimal path
-from <span class="math inline">\(w \to
-        u&#39;\)</span>). Hence, <span
-class="math display">\[\texttt{distance[v]} + h(v)
-\leq  \texttt{distance[w]} +
-        \text{dist(w, u&#39;)} + h(u&#39;).\]</span> Since <span
-class="math inline">\(\texttt{distance[w]} = \text{dist(s, u)},\)</span>
-we get <span class="math display">\[\texttt{distance[v]} + h(v) \leq
-\text{dist}(s, u&#39;) + h(u&#39;)
-        \leq \text{dist}(s, u&#39;)  + c[u&#39;, v] + h(v).\]</span>
-Note that <span class="math inline">\(u&#39;\)</span> is the predecessor
-of <span class="math inline">\(v\)</span> along the minimal path,
-meaning <span class="math display">\[\text{dist}(s, u&#39;) + c[u&#39;,
-v] = \text{dist}(s, v),\]</span> and thus <span
-class="math display">\[\texttt{distance[v]} \leq \text{dist}(s,
-v),\]</span> which is a contradiction.</p></li>
+<li><p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mo>′</mo></msup><annotation encoding="application/x-tex">u&#39;</annotation></semantics></math>
+has already been visited, then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚞’]</mtext><mo>=</mo><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><msup><mi>u</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\texttt{distance[u&#39;]} = \text{dist}(s, u&#39;),</annotation></semantics></math>
+and the key
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><msup><mi>u</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>′</mo></msup><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\text{dist}(s, u&#39;) + c([u&#39;, v]) + h(v)</annotation></semantics></math>
+is in the heap. In this case, we require
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚞]</mtext><mo>+</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚞’]</mtext><mo>+</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>′</mo></msup><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\texttt{distance[u]} + c([u, v]) + h(v) \leq
+        \texttt{distance[u&#39;]} + c([u&#39;, v]) + h(v),</annotation></semantics></math>
+since we took edge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[u, v]</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+before edge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>′</mo></msup><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">[u&#39;, v].</annotation></semantics></math>
+Simplifying, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚞]</mtext><mo>+</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚞’]</mtext><mo>+</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>′</mo></msup><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\texttt{distance[u]} + c([u, v]) \leq \texttt{distance[u&#39;]} +
+        c([u&#39;, v]).</annotation></semantics></math> Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mo>′</mo></msup><annotation encoding="application/x-tex">u&#39;</annotation></semantics></math>
+is the predecessor on a minimum weight path from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>→</mo><mi>v</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">s \to v,</annotation></semantics></math>
+we must have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚟] = </mtext><mspace width="0.333em"></mspace></mrow><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚞]</mtext><mo>+</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚞’]</mtext><mo>+</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>′</mo></msup><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\texttt{distance[v] = }\texttt{distance[u]} + c([u, v]) =
+        \texttt{distance[u&#39;]} + c([u&#39;, v]) = \text{dist}(s, v),</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚟]</mtext><annotation encoding="application/x-tex">\texttt{distance[v]}</annotation></semantics></math>
+is indeed set correctly, contradicting our assumption.</p></li>
+<li><p>Otherwise,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+is visited before
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mo>′</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">u&#39;.</annotation></semantics></math>
+Consider the earliest vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+along minimal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>→</mo><msup><mi>u</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">s \to u&#39;</annotation></semantics></math>
+that has been visited at the point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+is visited. Then,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚟]</mtext><mo>+</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚠]</mtext><mo>+</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\texttt{distance[v]} + h(v) \leq \texttt{distance[w]} + h(w).</annotation></semantics></math>
+By the consistence of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">h,</annotation></semantics></math>
+we further get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo>,</mo><msup><mi>u</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>u</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">h(w) \leq \text{dist}(w, u&#39;) + h(u&#39;),</annotation></semantics></math>
+(applying consistency along the the minimal path from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>→</mo><msup><mi>u</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">w \to
+        u&#39;</annotation></semantics></math>). Hence,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚟]</mtext><mo>+</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚠]</mtext><mo>+</mo><mtext mathvariant="normal">dist(w, u’)</mtext><mo>+</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>u</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\texttt{distance[v]} + h(v) \leq  \texttt{distance[w]} +
+        \text{dist(w, u&#39;)} + h(u&#39;).</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚠]</mtext><mo>=</mo><mtext mathvariant="normal">dist(s, u)</mtext><mo>,</mo></mrow><annotation encoding="application/x-tex">\texttt{distance[w]} = \text{dist(s, u)},</annotation></semantics></math>
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚟]</mtext><mo>+</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><msup><mi>u</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>u</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><msup><mi>u</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>c</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>′</mo></msup><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\texttt{distance[v]} + h(v) \leq \text{dist}(s, u&#39;) + h(u&#39;)
+        \leq \text{dist}(s, u&#39;)  + c[u&#39;, v] + h(v).</annotation></semantics></math>
+Note that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mo>′</mo></msup><annotation encoding="application/x-tex">u&#39;</annotation></semantics></math>
+is the predecessor of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+along the minimal path, meaning
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><msup><mi>u</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>c</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>′</mo></msup><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\text{dist}(s, u&#39;) + c[u&#39;, v] = \text{dist}(s, v),</annotation></semantics></math>
+and thus
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚍𝚒𝚜𝚝𝚊𝚗𝚌𝚎[𝚟]</mtext><mo>≤</mo><mtext mathvariant="normal">dist</mtext><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\texttt{distance[v]} \leq \text{dist}(s, v),</annotation></semantics></math>
+which is a contradiction.</p></li>
 </ul>
-<p>In either case, we derive a contradiction, meaning <span
-class="math inline">\(v\)</span> cannot have an incorrect assigned
-distance. Hence, there is no first vertex <span
-class="math inline">\(v\)</span> with an incorrectly assigned distance,
-meaning all distances are assigned correctly if the vertex is
-visited.</p></li>
+<p>In either case, we derive a contradiction, meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+cannot have an incorrect assigned distance. Hence, there is no first
+vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+with an incorrectly assigned distance, meaning all distances are
+assigned correctly if the vertex is visited.</p></li>
 <li><p>We use an approach similar to Djikstra’s.</p>
-<p><img class="work-figure" src="fig/23d647899da9babd.svg" alt="image" /></p>
+<p><img loading="lazy" decoding="async" class="work-figure" src="fig/23d647899da9babd.svg" alt="image" /></p>
 <p>We prove that such an algorithm is correct, via contradiction. Assume
-that the path <span class="math inline">\(p\)</span> returned by our
-algorithm is incorrect. Let <span
-class="math inline">\(\kappa(p)\)</span> be the minimum edge weight of
-path <span class="math inline">\(p,\)</span> and let the path returned
-by our algorithm be <span class="math inline">\(p,\)</span> and a
-correct path be <span class="math inline">\(p^\star.\)</span></p>
-<p>Consider <span class="math inline">\(e = [u, w],\)</span> the edge in
-<span class="math inline">\(p\)</span> with weight <span
-class="math inline">\(\kappa(p).\)</span> Since <span
-class="math inline">\(c(e) = \kappa(p) &lt; \kappa(p^\star),\)</span>
-every edge in <span class="math inline">\(p^\star\)</span> has a higher
-priority, meaning we will never pop off edge <span
-class="math inline">\(e\)</span> from our priority queue until <span
-class="math inline">\(p^\star\)</span> has been traversed. However, this
-is a contradiction, since then our algorithm will assign <span
-class="math inline">\(p^\star\)</span> as our path from <span
-class="math inline">\(s \to t.\)</span></p>
-<p>Thus, the path <span class="math inline">\(p\)</span> returned must
-be one that maximizes <span
-class="math inline">\(\kappa(p).\)</span></p>
+that the path
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+returned by our algorithm is incorrect. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\kappa(p)</annotation></semantics></math>
+be the minimum edge weight of path
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">p,</annotation></semantics></math>
+and let the path returned by our algorithm be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">p,</annotation></semantics></math>
+and a correct path be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mo>⋆</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">p^\star.</annotation></semantics></math></p>
+<p>Consider
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">e = [u, w],</annotation></semantics></math>
+the edge in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+with weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\kappa(p).</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>p</mi><mo>⋆</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">c(e) = \kappa(p) &lt; \kappa(p^\star),</annotation></semantics></math>
+every edge in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">p^\star</annotation></semantics></math>
+has a higher priority, meaning we will never pop off edge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+from our priority queue until
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">p^\star</annotation></semantics></math>
+has been traversed. However, this is a contradiction, since then our
+algorithm will assign
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">p^\star</annotation></semantics></math>
+as our path from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>→</mo><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">s \to t.</annotation></semantics></math></p>
+<p>Thus, the path
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+returned must be one that maximizes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\kappa(p).</annotation></semantics></math></p>
 <p>Since every edge is traversed once, and for every edge we push onto
-the priority queue of size <span class="math inline">\(\mathcal
-O(|E|),\)</span> the time complexity of this algorithm is <span
-class="math inline">\(\mathcal O(|E| \log |E|).\)</span></p></li>
+the priority queue of size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathcal O(|E|),</annotation></semantics></math>
+the time complexity of this algorithm is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathcal O(|E| \log |E|).</annotation></semantics></math></p></li>
 <li><p>We use the same approach as Djikstra’s, and treat the keys in the
-priority queue as the minimum time required to reach vertex <span
-class="math inline">\(v.\)</span></p>
-<p><img class="work-figure" src="fig/d048a6c904ba9ee6.svg" alt="image" /></p>
+priority queue as the minimum time required to reach vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v.</annotation></semantics></math></p>
+<p><img loading="lazy" decoding="async" class="work-figure" src="fig/d048a6c904ba9ee6.svg" alt="image" /></p>
 <p>Since this is just Djikstra’s with a different priority that is still
-computed in <span class="math inline">\(\mathcal O(1)\)</span> time, the
-time complexity is <span class="math inline">\(\mathcal O(|E| \log
-|E|).\)</span></p>
+computed in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal O(1)</annotation></semantics></math>
+time, the time complexity is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathcal O(|E| \log |E|).</annotation></semantics></math></p>
 <p>We prove this algorithm is correct via contradiction. Assume that
-this algorithm returns the incorrect time required. Let <span
-class="math inline">\(\tau
-    (v)\)</span> be the minimum time required to visit <span
-class="math inline">\(v.\)</span></p>
-<p>We prove that the keys in <span
-class="math inline">\(\texttt{time}\)</span> are always equal to <span
-class="math inline">\(\tau(v).\)</span> Consider the first vertex <span
-class="math inline">\(w\)</span> assigned an incorrect time <span
-class="math inline">\(\texttt{time}[w] &gt; \tau(w)\)</span> (since no
-path can have a lesser time than the minimal time).</p>
-<p>Then, the predecessor of <span class="math inline">\(w\)</span> in
-the traversal, <span class="math inline">\(u,\)</span> was assigned a
-correct time. Consider the predecessor of <span
-class="math inline">\(w\)</span> in the optimal path, <span
-class="math inline">\(u^\star.\)</span></p>
+this algorithm returns the incorrect time required. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tau
+    (v)</annotation></semantics></math> be the minimum time required to
+visit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v.</annotation></semantics></math></p>
+<p>We prove that the keys in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="monospace">𝚝𝚒𝚖𝚎</mtext><annotation encoding="application/x-tex">\texttt{time}</annotation></semantics></math>
+are always equal to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\tau(v).</annotation></semantics></math>
+Consider the first vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+assigned an incorrect time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚝𝚒𝚖𝚎</mtext><mo stretchy="false" form="prefix">[</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo>&gt;</mo><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\texttt{time}[w] &gt; \tau(w)</annotation></semantics></math>
+(since no path can have a lesser time than the minimal time).</p>
+<p>Then, the predecessor of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+in the traversal,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">u,</annotation></semantics></math>
+was assigned a correct time. Consider the predecessor of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+in the optimal path,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mo>⋆</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">u^\star.</annotation></semantics></math></p>
 <ul>
-<li><p>If <span class="math inline">\(u^\star\)</span> was already
-visited, we know <span class="math display">\[\max(\tau(u^\star),
-S[u^\star, w]) + W[u^\star, w] \geq
-        \max(\tau(u), S[u, w]) + W[u, w],\]</span> since edge <span
-class="math inline">\([u, w]\)</span> was taken instead of edge <span
-class="math inline">\([u^\star, w].\)</span></p>
-<p>Since <span class="math inline">\(u^\star\)</span> is the predecessor
-of <span class="math inline">\(w\)</span> in the minimal path, <span
-class="math display">\[\max(\tau(u^\star), S[u^\star, w]) + W[u^\star,
-w] \leq
-        \max(\tau(p), S[p, w]) + W[p, w]\]</span> for all neighbors of
-<span class="math inline">\(w,\)</span> <span
-class="math inline">\(p,\)</span> since otherwise the path through <span
-class="math inline">\(p\)</span> is more minimal. Then, <span
-class="math display">\[\max(\tau(u^\star), S[u^\star, w]) + W[u^\star,
-w] \leq
-        \max(\tau(u), S[u, w]) + W[u, w].\]</span></p>
-<p>However, we chose <span class="math inline">\([u, w]\)</span> instead
-of <span class="math inline">\([u^\star, w],\)</span> and both sides of
-the expression are our priorities in the minimum heap, meaning <span
-class="math display">\[\max(\tau(u^\star), S[u^\star, w]) + W[u^\star,
-w] \geq
-        \max(\tau(u), S[u, w]) + W[u, w].\]</span></p>
-<p>Hence, since <span class="math inline">\(\tau(w) =
-\max(\tau(u^\star), S[u^\star, w]) +
-        W[u^\star, w]\)</span> since because this edge is taken in the
-optimal path, <span class="math display">\[\begin{align*}
+<li><p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">u^\star</annotation></semantics></math>
+was already visited, we know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>S</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>W</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo>≥</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>S</mi><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>W</mi><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\max(\tau(u^\star), S[u^\star, w]) + W[u^\star, w] \geq
+        \max(\tau(u), S[u, w]) + W[u, w],</annotation></semantics></math>
+since edge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[u, w]</annotation></semantics></math>
+was taken instead of edge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">[u^\star, w].</annotation></semantics></math></p>
+<p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">u^\star</annotation></semantics></math>
+is the predecessor of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+in the minimal path,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>S</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>W</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo>≤</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>S</mi><mo stretchy="false" form="prefix">[</mo><mi>p</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>W</mi><mo stretchy="false" form="prefix">[</mo><mi>p</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\max(\tau(u^\star), S[u^\star, w]) + W[u^\star, w] \leq
+        \max(\tau(p), S[p, w]) + W[p, w]</annotation></semantics></math>
+for all neighbors of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">w,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">p,</annotation></semantics></math>
+since otherwise the path through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is more minimal. Then,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>S</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>W</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo>≤</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>S</mi><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>W</mi><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\max(\tau(u^\star), S[u^\star, w]) + W[u^\star, w] \leq
+        \max(\tau(u), S[u, w]) + W[u, w].</annotation></semantics></math></p>
+<p>However, we chose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[u, w]</annotation></semantics></math>
+instead of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">[u^\star, w],</annotation></semantics></math>
+and both sides of the expression are our priorities in the minimum heap,
+meaning
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>S</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>W</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo>≥</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>S</mi><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>W</mi><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\max(\tau(u^\star), S[u^\star, w]) + W[u^\star, w] \geq
+        \max(\tau(u), S[u, w]) + W[u, w].</annotation></semantics></math></p>
+<p>Hence, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>S</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>W</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\tau(w) = \max(\tau(u^\star), S[u^\star, w]) +
+        W[u^\star, w]</annotation></semantics></math> since because this
+edge is taken in the optimal path,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>S</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>W</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>S</mi><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>W</mi><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mtext mathvariant="monospace">𝚝𝚒𝚖𝚎</mtext><mo stretchy="false" form="prefix">[</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           \tau(w) &amp;= \max(\tau(u^\star), S[u^\star, w]) + W[u^\star,
-          w] \\ &amp;= \max(\tau(u), S[u, w]) + W[u, w] =
-\texttt{time}[w],
+          w] \\ &amp;= \max(\tau(u), S[u, w]) + W[u, w] = \texttt{time}[w],
         
-\end{align*}\]</span> which is a contradiction.</p></li>
-<li><p>Otherwise, <span class="math inline">\(u^\star\)</span> is
-visited after <span class="math inline">\(w.\)</span> Since <span
-class="math inline">\(\texttt{time}[u^\star] \geq
-\tau(u^\star).\)</span> At the time <span
-class="math inline">\(w\)</span> is visited, consider the shortest path
-to <span class="math inline">\(u^\star,\)</span> and let the earliest
-vertex in the path not visited yet be <span
-class="math inline">\(t.\)</span> Then, since <span
-class="math inline">\(w\)</span> was popped off before <span
-class="math inline">\(t\)</span>, and the predecessor of <span
-class="math inline">\(t\)</span>, <span
-class="math inline">\(t&#39;\)</span>, has a correct <span
-class="math inline">\(\texttt{time},\)</span> we have <span
-class="math display">\[\max(\tau(u), S[u, w]) + W[u, w] \leq
-\max(\tau(t&#39;), S[t&#39;,
-        t]) + W[t&#39;, t].\]</span></p>
-<p>Now, consider vertices following <span
-class="math inline">\(t&#39;\)</span> in the optimal path to <span
-class="math inline">\(u^\star.\)</span> Since <span
-class="math display">\[\max(\tau, S) + W \geq \tau,\]</span> then <span
-class="math display">\[\tau(u^\star) \geq \max(\tau(t&#39;), S[t&#39;,
-t]) + W[t&#39;, t],\]</span> meaning <span
-class="math display">\[\texttt{time}[w]= \max(\tau(u), S[u, w]) + W[u,
-w] \leq
-        \tau(u^\star) \leq \tau(w),\]</span> since <span
-class="math inline">\(\tau(w) = \max(\tau(u^\star), S[u^\star, w]) +
-        W[u^\star, w].\)</span> Once again, this is a contradiction,
-since <span class="math inline">\(\texttt{time}[w] &gt;
-\tau(w).\)</span></p></li>
+\end{align*}</annotation></semantics></math> which is a
+contradiction.</p></li>
+<li><p>Otherwise,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>u</mi><mo>⋆</mo></msup><annotation encoding="application/x-tex">u^\star</annotation></semantics></math>
+is visited after
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">w.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚝𝚒𝚖𝚎</mtext><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo stretchy="false" form="postfix">]</mo><mo>≥</mo><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\texttt{time}[u^\star] \geq \tau(u^\star).</annotation></semantics></math>
+At the time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+is visited, consider the shortest path to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mo>⋆</mo></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">u^\star,</annotation></semantics></math>
+and let the earliest vertex in the path not visited yet be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">t.</annotation></semantics></math>
+Then, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+was popped off before
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
+and the predecessor of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mo>′</mo></msup><annotation encoding="application/x-tex">t&#39;</annotation></semantics></math>,
+has a correct
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚝𝚒𝚖𝚎</mtext><mo>,</mo></mrow><annotation encoding="application/x-tex">\texttt{time},</annotation></semantics></math>
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>S</mi><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>W</mi><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo>≤</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>S</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>t</mi><mo>′</mo></msup><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>W</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>t</mi><mo>′</mo></msup><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\max(\tau(u), S[u, w]) + W[u, w] \leq \max(\tau(t&#39;), S[t&#39;,
+        t]) + W[t&#39;, t].</annotation></semantics></math></p>
+<p>Now, consider vertices following
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mo>′</mo></msup><annotation encoding="application/x-tex">t&#39;</annotation></semantics></math>
+in the optimal path to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mo>⋆</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">u^\star.</annotation></semantics></math>
+Since
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo>,</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>W</mi><mo>≥</mo><mi>τ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\max(\tau, S) + W \geq \tau,</annotation></semantics></math>
+then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>S</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>t</mi><mo>′</mo></msup><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>W</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>t</mi><mo>′</mo></msup><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">]</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\tau(u^\star) \geq \max(\tau(t&#39;), S[t&#39;, t]) + W[t&#39;, t],</annotation></semantics></math>
+meaning
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚝𝚒𝚖𝚎</mtext><mo stretchy="false" form="prefix">[</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>S</mi><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>W</mi><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo>≤</mo><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\texttt{time}[w]= \max(\tau(u), S[u, w]) + W[u, w] \leq
+        \tau(u^\star) \leq \tau(w),</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>S</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>W</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>u</mi><mo>⋆</mo></msup><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\tau(w) = \max(\tau(u^\star), S[u^\star, w]) +
+        W[u^\star, w].</annotation></semantics></math> Once again, this
+is a contradiction, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">𝚝𝚒𝚖𝚎</mtext><mo stretchy="false" form="prefix">[</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo>&gt;</mo><mi>τ</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\texttt{time}[w] &gt; \tau(w).</annotation></semantics></math></p></li>
 </ul>
 <p>In either case, we derive a contradiction, meaning there can be no
-such <span class="math inline">\(w.\)</span> Hence, every vertex is
-assigned a correct time, meaning <span class="math inline">\(n -
-1\)</span> is assigned a correct time.</p></li>
+such
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">w.</annotation></semantics></math>
+Hence, every vertex is assigned a correct time, meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n - 1</annotation></semantics></math>
+is assigned a correct time.</p></li>
 <li><p>When a new edge is added to the MST, the total weight increases
 by the weight of the path from the root to the new vertex incident by
 the edge.</p>
-<p><img class="work-figure" src="fig/fb99a4ae0be62e92.svg" alt="image" /></p>
-<p>We traverse every edge once, and push onto a heap of size <span
-class="math inline">\(\mathcal O(|E|),\)</span> yielding a complexity of
-<span class="math inline">\(\mathcal O(|E| \log |E|).\)</span></p>
+<p><img loading="lazy" decoding="async" class="work-figure" src="fig/fb99a4ae0be62e92.svg" alt="image" /></p>
+<p>We traverse every edge once, and push onto a heap of size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathcal O(|E|),</annotation></semantics></math>
+yielding a complexity of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathcal O(|E| \log |E|).</annotation></semantics></math></p>
 <p>We prove correctness via contradiction. Consider the first iteration
-where the set <span class="math inline">\(\texttt{mst}\)</span> was not
-the minimum fancy spanning tree of the visited set (keys of <span
-class="math inline">\(\texttt{p}\)</span>). Let the minimum fancy
-spanning tree of vertex set <span class="math inline">\(V\)</span> be
-<span class="math inline">\(\mu(V).\)</span></p>
-<p>Then, our first invalid iteration has vertex set <span
-class="math inline">\(V \cup \{v\}\)</span>, where <span
-class="math inline">\(V\)</span> is the vertex set of the previous
-iteration. Consider MFST <span class="math inline">\(\mu(V \cup
-\{v\}),\)</span> with some edge <span class="math inline">\(e\)</span>
-incident on <span class="math inline">\(v\)</span> from component <span
-class="math inline">\(V.\)</span> We know <span
-class="math display">\[c[\mu(V \cup \{v\})] &lt;
-c[\texttt{mst}]\]</span> during this current iteration.</p>
-<p>Additionally, <span class="math inline">\(\mu(V \cup \{v\}) = \mu(V)
-\cup e\)</span> for some edge <span class="math inline">\(e\)</span>
-with incident vertex <span class="math inline">\(v,\)</span> and
-outgoing from some vertex <span class="math inline">\(u
-    \in V\)</span>. Since <span class="math inline">\(\mu(V \cup
-\{v\})\)</span> is minimal, and <span class="math display">\[c[\mu(V
-\cup
-    \{v\})] = c[\mu(V)] + c[p],\]</span> where <span
-class="math inline">\(p\)</span> is the path from <span
-class="math inline">\(r\)</span> through the MST <span
-class="math inline">\(\mu(V)\)</span> through <span
-class="math inline">\(e\)</span> into <span
-class="math inline">\(v,\)</span> the chosen <span
-class="math inline">\([u,
-    v]\)</span> must minimize <span class="math display">\[c[r \to
-\ldots \to u \to v].\]</span> Since on this iteration we choose such an
-<span class="math inline">\(e,\)</span> we can conclude <span
-class="math inline">\(c[\texttt{mst}] = c[\mu(V \cup \{v\})],\)</span>
+where the set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="monospace">𝚖𝚜𝚝</mtext><annotation encoding="application/x-tex">\texttt{mst}</annotation></semantics></math>
+was not the minimum fancy spanning tree of the visited set (keys of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="monospace">𝚙</mtext><annotation encoding="application/x-tex">\texttt{p}</annotation></semantics></math>).
+Let the minimum fancy spanning tree of vertex set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mu(V).</annotation></semantics></math></p>
+<p>Then, our first invalid iteration has vertex set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>v</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">V \cup \{v\}</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+is the vertex set of the previous iteration. Consider MFST
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>v</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\mu(V \cup \{v\}),</annotation></semantics></math>
+with some edge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+incident on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+from component
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V.</annotation></semantics></math>
+We know
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">[</mo><mi>μ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>v</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>&lt;</mo><mi>c</mi><mo stretchy="false" form="prefix">[</mo><mtext mathvariant="monospace">𝚖𝚜𝚝</mtext><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">c[\mu(V \cup \{v\})] &lt; c[\texttt{mst}]</annotation></semantics></math>
+during this current iteration.</p>
+<p>Additionally,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>v</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>μ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo><mo>∪</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">\mu(V \cup \{v\}) = \mu(V) \cup e</annotation></semantics></math>
+for some edge
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+with incident vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v,</annotation></semantics></math>
+and outgoing from some vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">u
+    \in V</annotation></semantics></math>. Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>v</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mu(V \cup \{v\})</annotation></semantics></math>
+is minimal, and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">[</mo><mi>μ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>v</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>c</mi><mo stretchy="false" form="prefix">[</mo><mi>μ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mi>c</mi><mo stretchy="false" form="prefix">[</mo><mi>p</mi><mo stretchy="false" form="postfix">]</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">c[\mu(V \cup
+    \{v\})] = c[\mu(V)] + c[p],</annotation></semantics></math> where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is the path from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+through the MST
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mu(V)</annotation></semantics></math>
+through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+into
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v,</annotation></semantics></math>
+the chosen
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[u,
+    v]</annotation></semantics></math> must minimize
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">[</mo><mi>r</mi><mo>→</mo><mi>…</mi><mo>→</mo><mi>u</mi><mo>→</mo><mi>v</mi><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">c[r \to \ldots \to u \to v].</annotation></semantics></math>
+Since on this iteration we choose such an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">e,</annotation></semantics></math>
+we can conclude
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false" form="prefix">[</mo><mtext mathvariant="monospace">𝚖𝚜𝚝</mtext><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>c</mi><mo stretchy="false" form="prefix">[</mo><mi>μ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>v</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">c[\texttt{mst}] = c[\mu(V \cup \{v\})],</annotation></semantics></math>
 which is a contradiction.</p>
-<p>Thus, there can be no such invalid iteration, and <span
-class="math inline">\(\texttt{mst}\)</span> represents the MFST of the
-entire graph <span class="math inline">\(G\)</span> by the final
-iteration of our algorithm.</p></li>
+<p>Thus, there can be no such invalid iteration, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="monospace">𝚖𝚜𝚝</mtext><annotation encoding="application/x-tex">\texttt{mst}</annotation></semantics></math>
+represents the MFST of the entire graph
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+by the final iteration of our algorithm.</p></li>
 </ol>
 		</main>
 	</body>

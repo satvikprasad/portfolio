@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>CS 3511: Homework 1</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -128,112 +131,151 @@
 			<h1>CS 3511: Homework 1</h1>
 			<p class="work-meta">Converted from cs3511/HW1.tex @ 9372607</p>
 <ol>
-<li><p><span class="math inline">\(\{q, s\} &lt; \{u\} &lt; \{r\} &lt;
-\{f, h\} &lt; \{k\} &lt; \{g, m, t\} &lt;
-    \{w\} &lt; \{p\}\)</span></p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>q</mi><mo>,</mo><mi>s</mi><mo stretchy="false" form="postfix">}</mo><mo>&lt;</mo><mo stretchy="false" form="prefix">{</mo><mi>u</mi><mo stretchy="false" form="postfix">}</mo><mo>&lt;</mo><mo stretchy="false" form="prefix">{</mo><mi>r</mi><mo stretchy="false" form="postfix">}</mo><mo>&lt;</mo><mo stretchy="false" form="prefix">{</mo><mi>f</mi><mo>,</mo><mi>h</mi><mo stretchy="false" form="postfix">}</mo><mo>&lt;</mo><mo stretchy="false" form="prefix">{</mo><mi>k</mi><mo stretchy="false" form="postfix">}</mo><mo>&lt;</mo><mo stretchy="false" form="prefix">{</mo><mi>g</mi><mo>,</mo><mi>m</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">}</mo><mo>&lt;</mo><mo stretchy="false" form="prefix">{</mo><mi>w</mi><mo stretchy="false" form="postfix">}</mo><mo>&lt;</mo><mo stretchy="false" form="prefix">{</mo><mi>p</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{q, s\} &lt; \{u\} &lt; \{r\} &lt; \{f, h\} &lt; \{k\} &lt; \{g, m, t\} &lt;
+    \{w\} &lt; \{p\}</annotation></semantics></math></p></li>
 <li><ol>
-<li><p>We prove that <span class="math inline">\(\lg n! = \mathcal O(n
-\lg n)\)</span>. Notice that <span class="math display">\[n! = 1 \cdot 2
-\cdots n \leq n \cdot n \cdots n = n^n.\]</span> Since <span
-class="math inline">\(\lg x\)</span> is monotonically increasing, we can
-conclude that <span class="math display">\[\lg n! \leq \lg (n^{n}) = n
-\lg n.\]</span> Hence, for <span class="math inline">\(n \geq n_0 =
-1\)</span>, there exists a <span class="math inline">\(c = 1\)</span>
-such that <span class="math display">\[\lg n! \leq c \cdot n \lg
-n,\]</span> meaning <span class="math inline">\(\lg n! = \mathcal O(n
-\lg n)\)</span>.</p></li>
-<li><p>Notice that for all <span class="math inline">\(n \geq
-2\)</span>, <span class="math display">\[n! = \big(1 \cdot 2 \cdots
-\lfloor n/2 \rfloor\big)
-        \big((\lfloor n/2 \rfloor + 1) \cdots n\big).\]</span> Hence,
-<span class="math display">\[n! \geq \underbrace{\lfloor
-n/2\rfloor!}_{\geq 1}
-        \times \lfloor n/2 \rfloor^{\,n - \lfloor n/2 \rfloor}.\]</span>
-Since <span class="math inline">\(n - \lfloor n/2 \rfloor \geq n/2 \geq
-1\)</span>, we can conclude <span class="math display">\[n! \geq \lfloor
-n/2 \rfloor^{n/2}.\]</span> Finally, since for all <span
-class="math inline">\(n \geq 2\)</span>, <span
-class="math inline">\(\lfloor n/2 \rfloor \geq
-        n/4\)</span>, we get <span class="math display">\[\begin{align*}
+<li><p>We prove that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>n</mi><mi>!</mi><mo>=</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lg n! = \mathcal O(n \lg n)</annotation></semantics></math>.
+Notice that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi><mo>=</mo><mn>1</mn><mo>⋅</mo><mn>2</mn><mi>⋯</mi><mi>n</mi><mo>≤</mo><mi>n</mi><mo>⋅</mo><mi>n</mi><mi>⋯</mi><mi>n</mi><mo>=</mo><msup><mi>n</mi><mi>n</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">n! = 1 \cdot 2 \cdots n \leq n \cdot n \cdots n = n^n.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">\lg x</annotation></semantics></math>
+is monotonically increasing, we can conclude that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>n</mi><mi>!</mi><mo>≤</mo><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mi>n</mi></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>n</mi><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>n</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\lg n! \leq \lg (n^{n}) = n \lg n.</annotation></semantics></math>
+Hence, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><msub><mi>n</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n \geq n_0 = 1</annotation></semantics></math>,
+there exists a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c = 1</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>n</mi><mi>!</mi><mo>≤</mo><mi>c</mi><mo>⋅</mo><mi>n</mi><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\lg n! \leq c \cdot n \lg n,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>n</mi><mi>!</mi><mo>=</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lg n! = \mathcal O(n \lg n)</annotation></semantics></math>.</p></li>
+<li><p>Notice that for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n \geq 2</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi><mo>=</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mn>1</mn><mo>⋅</mo><mn>2</mn><mi>⋯</mi><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>⋯</mi><mi>n</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">n! = \big(1 \cdot 2 \cdots \lfloor n/2 \rfloor\big)
+        \big((\lfloor n/2 \rfloor + 1) \cdots n\big).</annotation></semantics></math>
+Hence,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi><mo>≥</mo><munder><munder><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo><mi>!</mi></mrow><mo accent="true">⏟</mo></munder><mrow><mo>≥</mo><mn>1</mn></mrow></munder><mo>×</mo><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>2</mn><msup><mo stretchy="false" form="postfix">⌋</mo><mrow><mspace width="0.167em"></mspace><mi>n</mi><mo>−</mo><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">n! \geq \underbrace{\lfloor n/2\rfloor!}_{\geq 1}
+        \times \lfloor n/2 \rfloor^{\,n - \lfloor n/2 \rfloor}.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo><mo>≥</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n - \lfloor n/2 \rfloor \geq n/2 \geq 1</annotation></semantics></math>,
+we can conclude
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi><mo>≥</mo><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>2</mn><msup><mo stretchy="false" form="postfix">⌋</mo><mrow><mi>n</mi><mi>/</mi><mn>2</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">n! \geq \lfloor n/2 \rfloor^{n/2}.</annotation></semantics></math>
+Finally, since for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n \geq 2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo><mo>≥</mo><mi>n</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\lfloor n/2 \rfloor \geq
+        n/4</annotation></semantics></math>, we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>n</mi><mi>!</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≥</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">⌊</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≥</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mfrac><mi>n</mi><mn>4</mn></mfrac></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo>−</mo><mi>n</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
           \lg n! &amp;\geq \frac{n}{2} \lg \lfloor n/2 \rfloor \\
           &amp;\geq \frac{n}{2} \lg \frac{n}{4} \\
           &amp;= \frac{n}{2} \lg n - n.
         
-\end{align*}\]</span> Thus, for <span class="math inline">\(n \geq 16 =
-2^4\)</span>, we get <span class="math display">\[\frac{1}{4} \lg n - 1
-\geq 0 \;\Rightarrow\; \frac{n}{4} \lg
-        n - n \geq 0,\]</span> meaning <span
-class="math inline">\(\frac{n}{2} \lg n - n \geq \frac{n}{4} \lg
-n\)</span>. Thus, for <span class="math inline">\(n \geq n_0 =
-16\)</span>, there exists a <span class="math inline">\(c = 1/4\)</span>
-such that <span class="math display">\[\lg n! \geq c \, n \lg
-n,\]</span> meaning <span class="math inline">\(\lg n! = \Omega(n \lg
-n)\)</span>.</p></li>
-<li><p>Note that for <span class="math inline">\(a, b &gt; 1\)</span>,
-<span class="math inline">\(\log_a n = \lg n / \lg a\)</span>. Thus, for
-all <span class="math inline">\(n \geq 1\)</span>, there exists a <span
-class="math inline">\(c = \dfrac{\lg b}{\lg a}\)</span> such that <span
-class="math display">\[\log_a n = \frac{\lg n}{\lg a}
+\end{align*}</annotation></semantics></math> Thus, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>16</mn><mo>=</mo><msup><mn>2</mn><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">n \geq 16 = 2^4</annotation></semantics></math>,
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>4</mn></mfrac><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo>−</mo><mn>1</mn><mo>≥</mo><mn>0</mn><mspace width="0.278em"></mspace><mo>⇒</mo><mspace width="0.278em"></mspace><mfrac><mi>n</mi><mn>4</mn></mfrac><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo>−</mo><mi>n</mi><mo>≥</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\frac{1}{4} \lg n - 1 \geq 0 \;\Rightarrow\; \frac{n}{4} \lg
+        n - n \geq 0,</annotation></semantics></math> meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>n</mi><mn>2</mn></mfrac><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo>−</mo><mi>n</mi><mo>≥</mo><mfrac><mi>n</mi><mn>4</mn></mfrac><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">\frac{n}{2} \lg n - n \geq \frac{n}{4} \lg n</annotation></semantics></math>.
+Thus, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><msub><mi>n</mi><mn>0</mn></msub><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">n \geq n_0 = 16</annotation></semantics></math>,
+there exists a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">c = 1/4</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>n</mi><mi>!</mi><mo>≥</mo><mi>c</mi><mspace width="0.167em"></mspace><mi>n</mi><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\lg n! \geq c \, n \lg n,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>n</mi><mi>!</mi><mo>=</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lg n! = \Omega(n \lg n)</annotation></semantics></math>.</p></li>
+<li><p>Note that for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a, b &gt; 1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>a</mi></msub><mi>n</mi><mo>=</mo><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>n</mi><mi>/</mi><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">\log_a n = \lg n / \lg a</annotation></semantics></math>.
+Thus, for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n \geq 1</annotation></semantics></math>,
+there exists a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>b</mi></mrow><mrow><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>a</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">c = \dfrac{\lg b}{\lg a}</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>a</mi></msub><mi>n</mi><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>n</mi></mrow><mrow><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>a</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>b</mi></mrow><mrow><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>a</mi></mrow></mfrac><mo>⋅</mo><mfrac><mrow><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>n</mi></mrow><mrow><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>b</mi></mrow></mfrac><mo>=</mo><mi>c</mi><mo>⋅</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>b</mi></msub><mi>n</mi><mo>≤</mo><mi>c</mi><mo>⋅</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>b</mi></msub><mi>n</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\log_a n = \frac{\lg n}{\lg a}
         = \frac{\lg b}{\lg a} \cdot \frac{\lg n}{\lg b}
         = c \cdot \log_b n
-        \leq c \cdot \log_b n.\]</span> Thus, <span
-class="math inline">\(\log_a n = \mathcal O(\log_b n)\)</span>.</p></li>
+        \leq c \cdot \log_b n.</annotation></semantics></math> Thus,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>a</mi></msub><mi>n</mi><mo>=</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>b</mi></msub><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log_a n = \mathcal O(\log_b n)</annotation></semantics></math>.</p></li>
 </ol></li>
 <li><ol>
-<li><p><span class="smallcaps">BinarySearch</span> satisfies <span
-class="math inline">\(T(1) = \mathcal O(1)\)</span> and <span
-class="math inline">\(T(n) = T(n/2) + \mathcal O(1)\)</span>, meaning
-<span class="math inline">\(T(n) = \mathcal O(\lg n)\)</span>.</p></li>
-<li><p><span class="smallcaps">Maximum</span> satisfies <span
-class="math inline">\(T(1) = \mathcal O(1)\)</span> and <span
-class="math inline">\(T(n) = 2T(n/2) + \mathcal O(1)\)</span>, meaning
-<span class="math inline">\(T(n) = \mathcal O(n)\)</span>.</p></li>
-<li><p><span class="smallcaps">AlternateMaximum</span> satisfies <span
-class="math inline">\(T(1) = \mathcal O(1)\)</span> and <span
-class="math inline">\(T(n) = T(n-1) + \mathcal O(1)\)</span>, meaning
-<span class="math inline">\(T(n) = \mathcal O(n)\)</span>.</p></li>
-<li><p><span class="smallcaps">MyAlgo</span> satisfies <span
-class="math inline">\(T(n) = \mathcal O(1)\)</span> for all <span
-class="math inline">\(n \in \{1, \ldots, 10\}\)</span>, and <span
-class="math display">\[T(n) = 2T\!\left(\tfrac{3}{4}n\right) + \mathcal
-O(n).\]</span> Using the master theorem, since <span
-class="math inline">\(\log_{4/3} 2 &gt; 1\)</span>, we get <span
-class="math display">\[T(n) = \mathcal O\!\left(n^{\log_{4/3}
-2}\right).\]</span></p></li>
+<li><p><span class="smallcaps">BinarySearch</span> satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T(1) = \mathcal O(1)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T(n) = T(n/2) + \mathcal O(1)</annotation></semantics></math>,
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T(n) = \mathcal O(\lg n)</annotation></semantics></math>.</p></li>
+<li><p><span class="smallcaps">Maximum</span> satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T(1) = \mathcal O(1)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T(n) = 2T(n/2) + \mathcal O(1)</annotation></semantics></math>,
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T(n) = \mathcal O(n)</annotation></semantics></math>.</p></li>
+<li><p><span class="smallcaps">AlternateMaximum</span> satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T(1) = \mathcal O(1)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T(n) = T(n-1) + \mathcal O(1)</annotation></semantics></math>,
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T(n) = \mathcal O(n)</annotation></semantics></math>.</p></li>
+<li><p><span class="smallcaps">MyAlgo</span> satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T(n) = \mathcal O(1)</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>10</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">n \in \{1, \ldots, 10\}</annotation></semantics></math>,
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>T</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mstyle displaystyle="false"><mfrac><mn>3</mn><mn>4</mn></mfrac></mstyle><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">T(n) = 2T\!\left(\tfrac{3}{4}n\right) + \mathcal O(n).</annotation></semantics></math>
+Using the master theorem, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mrow><mn>4</mn><mi>/</mi><mn>3</mn></mrow></msub><mn>2</mn><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\log_{4/3} 2 &gt; 1</annotation></semantics></math>,
+we get
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝒪</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mrow><mn>4</mn><mi>/</mi><mn>3</mn></mrow></msub><mn>2</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">T(n) = \mathcal O\!\left(n^{\log_{4/3} 2}\right).</annotation></semantics></math></p></li>
 </ol></li>
-<li><p>Since <span class="math inline">\(n\)</span> can be halved at
-most <span class="math inline">\(\lg(n/k)\)</span> times before it is
-less than <span class="math inline">\(k\)</span>, the recursion can be
-viewed as a binary tree of height <span
-class="math inline">\(\lg(n/k)\)</span>, where the work at a leaf is
-<span class="math inline">\(\mathcal O(k \lg k)\)</span>, and the work
-at an internal node is <span class="math inline">\(\mathcal
-O(k)\)</span> more than the work at its children.</p>
-<p>Let <span class="math inline">\(L = \lg(n/k)\)</span>, and for fixed
-<span class="math inline">\(n\)</span> let <span
-class="math inline">\(R(h)\)</span> be the total work processing up to
-height <span class="math inline">\(h\)</span> in the tree, so that <span
-class="math inline">\(T(n) = R(L)\)</span>. From the base case, <span
-class="math display">\[R(0) = \mathcal O\big(k \lg k \cdot (n/k)\big) =
-\mathcal O(n \lg k),\]</span> since there are <span
-class="math inline">\(n/k\)</span> leaves, each requiring <span
-class="math inline">\(\mathcal O(k \lg k)\)</span> work. Additionally,
-since height <span class="math inline">\(h\)</span> has <span
-class="math inline">\((n/k) \cdot 2^{-h}\)</span> nodes, each requiring
-<span class="math inline">\(\mathcal O(k)\)</span> additional work,
-<span class="math display">\[\begin{align*}
-      R(h) &amp;= R(h-1) + \mathcal O\big((n/k) \cdot 2^{-h} \cdot
-k\big)
+<li><p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+can be halved at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lg(n/k)</annotation></semantics></math>
+times before it is less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>,
+the recursion can be viewed as a binary tree of height
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lg(n/k)</annotation></semantics></math>,
+where the work at a leaf is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal O(k \lg k)</annotation></semantics></math>,
+and the work at an internal node is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal O(k)</annotation></semantics></math>
+more than the work at its children.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L = \lg(n/k)</annotation></semantics></math>,
+and for fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">R(h)</annotation></semantics></math>
+be the total work processing up to height
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+in the tree, so that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T(n) = R(L)</annotation></semantics></math>.
+From the base case,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝒪</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mi>k</mi><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>k</mi><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>=</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">R(0) = \mathcal O\big(k \lg k \cdot (n/k)\big) = \mathcal O(n \lg k),</annotation></semantics></math>
+since there are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">n/k</annotation></semantics></math>
+leaves, each requiring
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal O(k \lg k)</annotation></semantics></math>
+work. Additionally, since height
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><msup><mn>2</mn><mrow><mi>−</mi><mi>h</mi></mrow></msup></mrow><annotation encoding="application/x-tex">(n/k) \cdot 2^{-h}</annotation></semantics></math>
+nodes, each requiring
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal O(k)</annotation></semantics></math>
+additional work,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>𝒪</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><msup><mn>2</mn><mrow><mi>−</mi><mi>h</mi></mrow></msup><mo>⋅</mo><mi>k</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>=</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><msup><mn>2</mn><mrow><mi>−</mi><mi>h</mi></mrow></msup><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>h</mi><mo>≥</mo><mn>1</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>h</mi></munderover><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><msup><mn>2</mn><mrow><mi>−</mi><mi>j</mi></mrow></msup><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+      R(h) &amp;= R(h-1) + \mathcal O\big((n/k) \cdot 2^{-h} \cdot k\big)
       = R(h-1) + \mathcal O(2^{-h} n), \qquad h \geq 1, \\
-      R(h) &amp;= \mathcal O(n \lg k) + \sum_{j=1}^{h} \mathcal O(2^{-j}
-n).
+      R(h) &amp;= \mathcal O(n \lg k) + \sum_{j=1}^{h} \mathcal O(2^{-j} n).
     
-\end{align*}\]</span> Hence, using properties of the geometric series,
-<span class="math display">\[T(n) = R(L)
-    = \mathcal O(n \lg k) + \frac{n}{2} \sum_{j=0}^{L-1} \mathcal
-O(2^{-j})
+\end{align*}</annotation></semantics></math> Hence, using properties of
+the geometric series,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>L</mi><mo>−</mo><mn>1</mn></mrow></munderover><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><msup><mn>2</mn><mrow><mi>−</mi><mi>j</mi></mrow></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝒪</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mrow><mi mathvariant="normal">lg</mi><mo>&#8289;</mo></mrow><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">T(n) = R(L)
+    = \mathcal O(n \lg k) + \frac{n}{2} \sum_{j=0}^{L-1} \mathcal O(2^{-j})
     = \mathcal O(n \lg k) + \mathcal O(n - k)
-    = \mathcal O(n \lg k),\]</span> as required.</p></li>
+    = \mathcal O(n \lg k),</annotation></semantics></math> as
+required.</p></li>
 </ol>
 		</main>
 	</body>

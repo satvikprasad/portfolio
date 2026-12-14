@@ -5,25 +5,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>MATH 3406: Homework 6</title>
 		<link rel="icon" href="/favicon.ico" type="image/x-icon">
-		<script>
-			window.MathJax = {
-				tex: {
-					macros: {
-						mathbbm: ["\\mathbb{#1}", 1],
-						mathds: ["\\mathbb{#1}", 1],
-						textnormal: ["\\text{#1}", 1]
-					}
-				},
-				chtml: { displayOverflow: "scroll" }
-			};
+		<script type="speculationrules">
+			{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
 		</script>
-		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
 		<style>
 			html {
 				-webkit-text-size-adjust: 100%;
 			}
 			body {
-				font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+				font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				font-size: 18px;
 				line-height: 1.65;
 				color: #000;
@@ -94,10 +86,21 @@
 			.center {
 				text-align: center;
 			}
-			mjx-container[display="true"] {
+			math {
+				font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+			}
+			math[display="block"] {
 				overflow-x: auto;
 				overflow-y: hidden;
 				max-width: 100%;
+				padding: 0.25rem 0;
+				margin: 0.75rem 0;
+			}
+			/* Rows of aligned equations default to the cramped inline style. */
+			math[display="block"] mtd {
+				math-style: normal;
+				padding-top: 0.2em;
+				padding-bottom: 0.2em;
 			}
 			.statement {
 				border-left: 3px solid #000;
@@ -129,227 +132,357 @@
 			<p class="work-meta">Converted from math3406/HW6.tex @ 9372607</p>
 <h2 id="writing-proofs">Writing Proofs</h2>
 <ol>
-<li><p>Assume we have some surjective linear map <span
-class="math inline">\(T : V \to W,\)</span> where <span
-class="math inline">\(V\)</span> is finite dimensional. Then, we know we
-can construct a basis for <span class="math inline">\(V\)</span>, <span
-class="math inline">\(\beta\)</span>, such that <span
-class="math display">\[\beta = \{v_1, \ldots, v_n, u_1, \ldots,
-u_m\},\]</span> and <span class="math inline">\(v_1, \ldots,
-v_n\)</span> is a basis for <span
-class="math inline">\(\operatorname{null}T,\)</span> because <span
-class="math inline">\(\operatorname{null}T\)</span> is a subspace of
-<span class="math inline">\(V.\)</span> Then, let <span
-class="math inline">\(U = \text{span} \{ u_1, \ldots, u_m\},\)</span>
-and define <span class="math inline">\(T|_U : U \to W\)</span> such that
-<span class="math display">\[T|_U(u) = Tu.\]</span></p>
-<p>Because <span class="math inline">\(T\)</span> is surjective, for all
-<span class="math inline">\(w \in W,\)</span> there exists some <span
-class="math inline">\(u \in V\)</span> such that <span
-class="math inline">\(Tv = w.\)</span> We can write <span
-class="math inline">\(v = \lambda_1 v_1 +
-    \ldots + \lambda v_n + \mu_1 u_1 + \ldots + \mu_m u_m\)</span> by
-the definition of a basis. Since <span class="math inline">\(v_k \in
-\operatorname{null}T,\)</span> <span class="math display">\[T(v) =
-T(\underbrace{\mu_1 u_1 + \ldots + \mu_m u_m}_{u}) = w,\]</span> meaning
-there exists a <span class="math inline">\(u \in U\)</span> such that
-<span class="math inline">\(T|_U(u) = w,\)</span> i.e., <span
-class="math inline">\(T|_U\)</span> is surjective.</p>
-<p>Additionally, assume <span class="math inline">\(T|_U(u) = 0\)</span>
-for some <span class="math inline">\(0 \neq 0.\)</span> Then, <span
-class="math inline">\(T(\lambda_1u_1 + \ldots + \lambda_m u_m) =
-0\)</span> for some non-trivial <span class="math inline">\(\lambda_1,
-\ldots, \lambda_m,\)</span> and this vector <span
-class="math inline">\(u
-    \in \operatorname{null}T.\)</span> However, it lies outside the span
-of <span class="math inline">\(v_1, \ldots,
-    v_n,\)</span> and thus <span class="math inline">\(u \not \in
-\operatorname{null}T.\)</span> Thus, we derive a contradiction, meaning
-<span class="math inline">\(T(u) = 0\)</span> implies <span
-class="math inline">\(u = 0.\)</span> Hence, <span
-class="math inline">\(T|_U\)</span> is injective.</p>
-<p>Since <span class="math inline">\(T|_U\)</span> is injective and
-surjective, <span class="math inline">\(T|_U\)</span> is an isomorphism.
-0◻</p></li>
-<li><p>Assume that <span class="math inline">\(ST\)</span> is
-invertible. Then, <span class="math inline">\(ST\)</span> is bijective.
-Now, we prove that <span class="math inline">\(S, T\)</span> are both
-bijective.</p>
-<p>Assume that <span class="math inline">\(T\)</span> is not injective,
-meaning there is some <span class="math inline">\(v \in V
-    \setminus \{0\}\)</span> such that <span class="math inline">\(Tv =
-0,\)</span> meaning <span class="math inline">\((ST)v = 0,\)</span>
-meaning <span class="math inline">\(ST\)</span> is not injective,
-yielding a contradiction. By rank-nullity, we know <span
-class="math inline">\(\dim V = 0 + \dim
-\mathop{\mathrm{range}}T,\)</span> and hence <span
-class="math inline">\(T\)</span> is also surjective.</p>
-<p>Additionally, since <span class="math inline">\(ST\)</span> is
-surjective, for all <span class="math inline">\(w\)</span> there exists
-some <span class="math inline">\(v\)</span> such that <span
-class="math inline">\(STv =w ,\)</span> meaning there exists some <span
-class="math inline">\(u = Tv\)</span> such that <span
-class="math inline">\(Su = w,\)</span> and hence <span
-class="math inline">\(S\)</span> is surjective. By rank-nullity, <span
-class="math inline">\(S\)</span> is also injective.</p>
-<p>Therefore, both <span class="math inline">\(S, T\)</span> are
-bijective, meaning both <span class="math inline">\(S, T\)</span> have
-inverses.</p>
-<p>Then,m assume <span class="math inline">\(S\)</span> and <span
-class="math inline">\(T\)</span> are invertible. Then, <span
-class="math inline">\(L = T^{-1}S^{-1}\)</span> satisfies <span
-class="math display">\[ST T^{-1} S^{-1} = SS^{-1} = I,\]</span> and
-<span class="math display">\[T^{-1} S^{-1} ST = T^{-1}T + I,\]</span>
-meaning <span class="math inline">\(L\)</span> is an inverse of <span
-class="math inline">\(ST,\)</span> and hence <span
-class="math inline">\(ST\)</span> is invertible. 0◻</p></li>
-<li><p>Suppose <span class="math inline">\(U\)</span> is a subspace of
-<span class="math inline">\(V\)</span> such that <span
-class="math inline">\(\dim V/ U = 1.\)</span> Then, there is some basis
-of <span class="math inline">\(V / U\)</span> with a single element,
-<span class="math display">\[\beta = \{v_1 + U\}.\]</span> Hence, for
-all <span class="math inline">\(v \in V,\)</span> <span
-class="math inline">\(v + U = \lambda v_1 + U,\)</span> since <span
-class="math inline">\(\beta\)</span> is a basis. Thus, <span
-class="math inline">\((v - \lambda v_1) \in U,\)</span> meaning for all
-<span class="math inline">\(v \in V,\)</span> there is some <span
-class="math inline">\(u \in U\)</span> such that <span
-class="math inline">\(v = u + \lambda
-    v_1\)</span> for <span class="math inline">\(u \in U.\)</span></p>
-<p>First, let us assume that such <span
-class="math inline">\(\lambda\)</span> are unique. Then, construct the
-map <span class="math inline">\(\varphi : V \to \mathbb F\)</span> <span
-class="math display">\[\varphi (v) = \lambda.\]</span> Assume <span
-class="math inline">\(\varphi(v) = 0,\)</span> meaning <span
-class="math inline">\(v = u\)</span> and hence <span
-class="math inline">\(v \in U.\)</span> Thus, <span
-class="math inline">\(\operatorname{null}\varphi = U.\)</span>
-Additionally, <span class="math display">\[\varphi(v + w) =
+<li><p>Assume we have some surjective linear map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>:</mo><mi>V</mi><mo>→</mo><mi>W</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">T : V \to W,</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+is finite dimensional. Then, we know we can construct a basis for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>,
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mi>n</mi></msub><mo>,</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>u</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\beta = \{v_1, \ldots, v_n, u_1, \ldots, u_m\},</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">v_1, \ldots, v_n</annotation></semantics></math>
+is a basis for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>T</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\operatorname{null}T,</annotation></semantics></math>
+because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">\operatorname{null}T</annotation></semantics></math>
+is a subspace of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V.</annotation></semantics></math>
+Then, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mtext mathvariant="normal">span</mtext><mo stretchy="false" form="prefix">{</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>u</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">U = \text{span} \{ u_1, \ldots, u_m\},</annotation></semantics></math>
+and define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mo stretchy="false" form="prefix">|</mo><mi>U</mi></msub><mo>:</mo><mi>U</mi><mo>→</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">T|_U : U \to W</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mo stretchy="false" form="prefix">|</mo><mi>U</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>T</mi><mi>u</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">T|_U(u) = Tu.</annotation></semantics></math></p>
+<p>Because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+is surjective, for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>∈</mo><mi>W</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">w \in W,</annotation></semantics></math>
+there exists some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">u \in V</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>v</mi><mo>=</mo><mi>w</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">Tv = w.</annotation></semantics></math>
+We can write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msub><mi>λ</mi><mn>1</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><mi>λ</mi><msub><mi>v</mi><mi>n</mi></msub><mo>+</mo><msub><mi>μ</mi><mn>1</mn></msub><msub><mi>u</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>μ</mi><mi>m</mi></msub><msub><mi>u</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">v = \lambda_1 v_1 +
+    \ldots + \lambda v_n + \mu_1 u_1 + \ldots + \mu_m u_m</annotation></semantics></math>
+by the definition of a basis. Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>k</mi></msub><mo>∈</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>T</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v_k \in \operatorname{null}T,</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><munder><munder><mrow><msub><mi>μ</mi><mn>1</mn></msub><msub><mi>u</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>μ</mi><mi>m</mi></msub><msub><mi>u</mi><mi>m</mi></msub></mrow><mo accent="true">⏟</mo></munder><mi>u</mi></munder><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>w</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">T(v) = T(\underbrace{\mu_1 u_1 + \ldots + \mu_m u_m}_{u}) = w,</annotation></semantics></math>
+meaning there exists a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">u \in U</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mo stretchy="false" form="prefix">|</mo><mi>U</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>w</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">T|_U(u) = w,</annotation></semantics></math>
+i.e.,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mo stretchy="false" form="prefix">|</mo><mi>U</mi></msub></mrow><annotation encoding="application/x-tex">T|_U</annotation></semantics></math>
+is surjective.</p>
+<p>Additionally, assume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mo stretchy="false" form="prefix">|</mo><mi>U</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T|_U(u) = 0</annotation></semantics></math>
+for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≠</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">0 \neq 0.</annotation></semantics></math>
+Then,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>λ</mi><mn>1</mn></msub><msub><mi>u</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>λ</mi><mi>m</mi></msub><msub><mi>u</mi><mi>m</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T(\lambda_1u_1 + \ldots + \lambda_m u_m) = 0</annotation></semantics></math>
+for some non-trivial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>λ</mi><mi>m</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">\lambda_1, \ldots, \lambda_m,</annotation></semantics></math>
+and this vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>T</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">u
+    \in \operatorname{null}T.</annotation></semantics></math> However,
+it lies outside the span of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>v</mi><mi>n</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">v_1, \ldots,
+    v_n,</annotation></semantics></math> and thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∉</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>T</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">u \not \in \operatorname{null}T.</annotation></semantics></math>
+Thus, we derive a contradiction, meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T(u) = 0</annotation></semantics></math>
+implies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">u = 0.</annotation></semantics></math>
+Hence,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mo stretchy="false" form="prefix">|</mo><mi>U</mi></msub></mrow><annotation encoding="application/x-tex">T|_U</annotation></semantics></math>
+is injective.</p>
+<p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mo stretchy="false" form="prefix">|</mo><mi>U</mi></msub></mrow><annotation encoding="application/x-tex">T|_U</annotation></semantics></math>
+is injective and surjective,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mo stretchy="false" form="prefix">|</mo><mi>U</mi></msub></mrow><annotation encoding="application/x-tex">T|_U</annotation></semantics></math>
+is an isomorphism. 0◻</p></li>
+<li><p>Assume that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">ST</annotation></semantics></math>
+is invertible. Then,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">ST</annotation></semantics></math>
+is bijective. Now, we prove that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>,</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">S, T</annotation></semantics></math>
+are both bijective.</p>
+<p>Assume that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+is not injective, meaning there is some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>V</mi><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">v \in V
+    \setminus \{0\}</annotation></semantics></math> such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>v</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">Tv = 0,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mi>v</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">(ST)v = 0,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">ST</annotation></semantics></math>
+is not injective, yielding a contradiction. By rank-nullity, we know
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mi>V</mi><mo>=</mo><mn>0</mn><mo>+</mo><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">range</mi><mo>&#8289;</mo></mrow><mi>T</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\dim V = 0 + \dim \mathop{\mathrm{range}}T,</annotation></semantics></math>
+and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+is also surjective.</p>
+<p>Additionally, since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">ST</annotation></semantics></math>
+is surjective, for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+there exists some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>T</mi><mi>v</mi><mo>=</mo><mi>w</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">STv =w ,</annotation></semantics></math>
+meaning there exists some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>T</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">u = Tv</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>u</mi><mo>=</mo><mi>w</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">Su = w,</annotation></semantics></math>
+and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+is surjective. By rank-nullity,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+is also injective.</p>
+<p>Therefore, both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>,</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">S, T</annotation></semantics></math>
+are bijective, meaning both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>,</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">S, T</annotation></semantics></math>
+have inverses.</p>
+<p>Then,m assume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+are invertible. Then,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><msup><mi>T</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>S</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">L = T^{-1}S^{-1}</annotation></semantics></math>
+satisfies
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>T</mi><msup><mi>T</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>S</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>=</mo><mi>S</mi><msup><mi>S</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>=</mo><mi>I</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">ST T^{-1} S^{-1} = SS^{-1} = I,</annotation></semantics></math>
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>S</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>S</mi><mi>T</mi><mo>=</mo><msup><mi>T</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>T</mi><mo>+</mo><mi>I</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">T^{-1} S^{-1} ST = T^{-1}T + I,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+is an inverse of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>T</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">ST,</annotation></semantics></math>
+and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">ST</annotation></semantics></math>
+is invertible. 0◻</p></li>
+<li><p>Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+is a subspace of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mi>V</mi><mi>/</mi><mi>U</mi><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\dim V/ U = 1.</annotation></semantics></math>
+Then, there is some basis of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>/</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">V / U</annotation></semantics></math>
+with a single element,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><mi>U</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\beta = \{v_1 + U\}.</annotation></semantics></math>
+Hence, for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v \in V,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>+</mo><mi>U</mi><mo>=</mo><mi>λ</mi><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><mi>U</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v + U = \lambda v_1 + U,</annotation></semantics></math>
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+is a basis. Thus,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>−</mo><mi>λ</mi><msub><mi>v</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mi>U</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">(v - \lambda v_1) \in U,</annotation></semantics></math>
+meaning for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>V</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v \in V,</annotation></semantics></math>
+there is some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">u \in U</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>u</mi><mo>+</mo><mi>λ</mi><msub><mi>v</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">v = u + \lambda
+    v_1</annotation></semantics></math> for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>U</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">u \in U.</annotation></semantics></math></p>
+<p>First, let us assume that such
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+are unique. Then, construct the map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo>:</mo><mi>V</mi><mo>→</mo><mi>𝔽</mi></mrow><annotation encoding="application/x-tex">\varphi : V \to \mathbb F</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>λ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\varphi (v) = \lambda.</annotation></semantics></math>
+Assume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\varphi(v) = 0,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">v = u</annotation></semantics></math>
+and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>U</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v \in U.</annotation></semantics></math>
+Thus,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>φ</mi><mo>=</mo><mi>U</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{null}\varphi = U.</annotation></semantics></math>
+Additionally,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>+</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mi>v</mi></msub><mo>+</mo><msub><mi>λ</mi><mi>v</mi></msub><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><msub><mi>u</mi><mi>w</mi></msub><mo>+</mo><msub><mi>λ</mi><mi>w</mi></msub><msub><mi>v</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mi>v</mi></msub><mo>+</mo><msub><mi>u</mi><mi>w</mi></msub><mo>+</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>λ</mi><mi>v</mi></msub><mo>+</mo><msub><mi>λ</mi><mi>w</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>v</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>λ</mi><mi>v</mi></msub><mo>+</mo><msub><mi>λ</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">\varphi(v + w) =
     \varphi(u_v + \lambda_v v_1 + u_w + \lambda_w v_1) = \varphi(u_v
-    + u_w + (\lambda_v + \lambda_w)v_1) = \lambda_v + \lambda_w\]</span>
-and <span class="math display">\[&#39;\varphi(\mu v) = \varphi(\mu u +
-\mu\lambda v_1) = \mu \lambda,\]</span> meaning <span
-class="math inline">\(\varphi \in \mathcal L(V, \mathbb F).\)</span></p>
-<p>Otherwise, there are two such <span class="math inline">\((u_1,
-\lambda_1), (u_2,
-    \lambda_2)\)</span> satisfying the above with <span
-class="math inline">\(\lambda_1 \neq \lambda_2\)</span>, i.e., <span
-class="math display">\[v = u_1 + \lambda_1 v_1 = u_2 + \lambda_2
-v_1.\]</span> Then, <span class="math display">\[v_1 =
-\dfrac{1}{\lambda_2 - \lambda_1}(u_1 - u_2),\]</span> meaning <span
-class="math inline">\(v_1 \in U,\)</span> <span class="math inline">\(v
-\in U\)</span> and thus <span class="math inline">\(V = U.\)</span></p>
-<p>Construct the map <span class="math inline">\(\varphi : V \to \mathbb
-F\)</span> such that <span class="math display">\[\varphi(v) =
-0,\]</span> with <span class="math inline">\(\operatorname{null}\varphi
-= V = U.\)</span></p>
-<p>In either case, we can construct such a <span
-class="math inline">\(\varphi.\)</span> 0◻</p></li>
-<li><p>First, let us prove the forward direction. Assume we have <span
-class="math inline">\(T
-    = S \circ \pi.\)</span> Then, we know <span class="math inline">\(Tv
-= S (v + U)\)</span> for all <span class="math inline">\(v \in
-V.\)</span> Thus, for any <span class="math inline">\(u \in U,\)</span>
-we have <span class="math display">\[Tu = S(u + U) = S(U).\]</span></p>
-<p>Then, <span class="math inline">\(T(\lambda u) = \lambda T(u) =
-\lambda S(U).\)</span> But we have <span class="math inline">\(\lambda u
-\in U,\)</span>a meaning <span class="math inline">\(\lambda S(U) =
-S(U)\)</span> for any <span class="math inline">\(\lambda \in \mathbb
-F,\)</span> forcing <span class="math inline">\(S(U)= 0.\)</span> Hence,
-for any <span class="math inline">\(u \in
-    U,\)</span> <span class="math inline">\(Tu = 0,\)</span> meaning
-<span class="math inline">\(u \in \operatorname{null}T,\)</span> and
-hence <span class="math inline">\(U \subseteq
-\operatorname{null}T.\)</span></p>
-<p>For the reverse direction, assume <span class="math inline">\(U
-\subseteq \operatorname{null}T.\)</span> Assume for the sake of
-contradiction that <span class="math display">\[v + U = v&#39; +
-u\]</span> for some <span class="math inline">\(v \neq v&#39;.\)</span>
-Then, <span class="math inline">\(v - v&#39; = U \subseteq
-\operatorname{null}T,\)</span> meaning <span class="math inline">\(T(v -
-v&#39;) = 0,\)</span> and hence <span class="math inline">\(T(v) =
-T(v&#39;).\)</span></p>
-<p>Thus, define <span class="math inline">\(S \in \mathcal L(V/U,
-W)\)</span> such that <span class="math display">\[S(v + U) =
-T(v),\]</span> since it is guaranteed to be a function, yielding <span
-class="math inline">\(T(v) = S\pi v\)</span> for all <span
-class="math inline">\(v.\)</span> Thus, if <span class="math inline">\(U
-\subseteq \operatorname{null}T,\)</span> we have <span
-class="math inline">\(T = S \circ
-    \pi\)</span> as required. 0◻</p></li>
-<li><p>First, let us suppose that <span
-class="math inline">\(\operatorname{null}\varphi \subseteq
-\operatorname{null}
-    \beta.\)</span> Then, for any <span class="math inline">\(v \in
-V\)</span> with <span class="math inline">\(\varphi(v) = 0,\)</span> we
-have <span class="math inline">\(\beta(v) = 0.\)</span> Thus, trivially,
-for all <span class="math inline">\(v \in
-\operatorname{null}\varphi,\)</span> <span
-class="math display">\[\begin{align}
+    + u_w + (\lambda_v + \lambda_w)v_1) = \lambda_v + \lambda_w</annotation></semantics></math>
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>′</mi><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mi>u</mi><mo>+</mo><mi>μ</mi><mi>λ</mi><msub><mi>v</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>μ</mi><mi>λ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">&#39;\varphi(\mu v) = \varphi(\mu u + \mu\lambda v_1) = \mu \lambda,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo>∈</mo><mi>ℒ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo>,</mo><mi>𝔽</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\varphi \in \mathcal L(V, \mathbb F).</annotation></semantics></math></p>
+<p>Otherwise, there are two such
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>λ</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mn>2</mn></msub><mo>,</mo><msub><mi>λ</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(u_1, \lambda_1), (u_2,
+    \lambda_2)</annotation></semantics></math> satisfying the above with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>≠</mo><msub><mi>λ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\lambda_1 \neq \lambda_2</annotation></semantics></math>,
+i.e.,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msub><mi>u</mi><mn>1</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>1</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><msub><mi>u</mi><mn>2</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>2</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">v = u_1 + \lambda_1 v_1 = u_2 + \lambda_2 v_1.</annotation></semantics></math>
+Then,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><msub><mi>λ</mi><mn>2</mn></msub><mo>−</mo><msub><mi>λ</mi><mn>1</mn></msub></mrow></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>−</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">v_1 = \dfrac{1}{\lambda_2 - \lambda_1}(u_1 - u_2),</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>∈</mo><mi>U</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v_1 \in U,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">v \in U</annotation></semantics></math>
+and thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mi>U</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">V = U.</annotation></semantics></math></p>
+<p>Construct the map
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo>:</mo><mi>V</mi><mo>→</mo><mi>𝔽</mi></mrow><annotation encoding="application/x-tex">\varphi : V \to \mathbb F</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\varphi(v) = 0,</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>φ</mi><mo>=</mo><mi>V</mi><mo>=</mo><mi>U</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{null}\varphi = V = U.</annotation></semantics></math></p>
+<p>In either case, we can construct such a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\varphi.</annotation></semantics></math>
+0◻</p></li>
+<li><p>First, let us prove the forward direction. Assume we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>S</mi><mo>∘</mo><mi>π</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">T
+    = S \circ \pi.</annotation></semantics></math> Then, we know
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>v</mi><mo>=</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>+</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Tv = S (v + U)</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>V</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v \in V.</annotation></semantics></math>
+Thus, for any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>U</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">u \in U,</annotation></semantics></math>
+we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>u</mi><mo>=</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo>+</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">Tu = S(u + U) = S(U).</annotation></semantics></math></p>
+<p>Then,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>λ</mi><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>λ</mi><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">T(\lambda u) = \lambda T(u) = \lambda S(U).</annotation></semantics></math>
+But we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>u</mi><mo>∈</mo><mi>U</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\lambda u \in U,</annotation></semantics></math>a
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lambda S(U) = S(U)</annotation></semantics></math>
+for any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>∈</mo><mi>𝔽</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\lambda \in \mathbb F,</annotation></semantics></math>
+forcing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">S(U)= 0.</annotation></semantics></math>
+Hence, for any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>U</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">u \in
+    U,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>u</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">Tu = 0,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>T</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">u \in \operatorname{null}T,</annotation></semantics></math>
+and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>⊆</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>T</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">U \subseteq \operatorname{null}T.</annotation></semantics></math></p>
+<p>For the reverse direction, assume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>⊆</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>T</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">U \subseteq \operatorname{null}T.</annotation></semantics></math>
+Assume for the sake of contradiction that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>+</mo><mi>U</mi><mo>=</mo><msup><mi>v</mi><mo>′</mo></msup><mo>+</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">v + U = v&#39; + u</annotation></semantics></math>
+for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≠</mo><msup><mi>v</mi><mo>′</mo></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">v \neq v&#39;.</annotation></semantics></math>
+Then,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>−</mo><msup><mi>v</mi><mo>′</mo></msup><mo>=</mo><mi>U</mi><mo>⊆</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>T</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v - v&#39; = U \subseteq \operatorname{null}T,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>−</mo><msup><mi>v</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">T(v - v&#39;) = 0,</annotation></semantics></math>
+and hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>v</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">T(v) = T(v&#39;).</annotation></semantics></math></p>
+<p>Thus, define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>∈</mo><mi>ℒ</mi><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mi>/</mi><mi>U</mi><mo>,</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S \in \mathcal L(V/U, W)</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>+</mo><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">S(v + U) = T(v),</annotation></semantics></math>
+since it is guaranteed to be a function, yielding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>S</mi><mi>π</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">T(v) = S\pi v</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v.</annotation></semantics></math>
+Thus, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>⊆</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>T</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">U \subseteq \operatorname{null}T,</annotation></semantics></math>
+we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>S</mi><mo>∘</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">T = S \circ
+    \pi</annotation></semantics></math> as required. 0◻</p></li>
+<li><p>First, let us suppose that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>φ</mi><mo>⊆</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>β</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{null}\varphi \subseteq \operatorname{null}
+    \beta.</annotation></semantics></math> Then, for any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">v \in V</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\varphi(v) = 0,</annotation></semantics></math>
+we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\beta(v) = 0.</annotation></semantics></math>
+Thus, trivially, for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>φ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v \in \operatorname{null}\varphi,</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>c</mi><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align}
       \beta(v)  = c\varphi(v) \label{null_case}
     
-\end{align}\]</span> for any constant <span class="math inline">\(c \in
-\mathbb F.\)</span></p>
-<p>Consider the term <span class="math display">\[x = \varphi(w) v -
-\varphi(v) w \in V.\]</span> Since <span
-class="math inline">\(\varphi(x) = \varphi(\varphi(w)v) -
-\varphi(\varphi(v)w),\)</span> applying linearity yields <span
-class="math display">\[\varphi(x) = \varphi(w) \varphi(v) - \varphi(v)
-\varphi(w) = 0,\]</span> meaning <span class="math inline">\(x \in
-\operatorname{null}\varphi.\)</span> Since <span
-class="math inline">\(\operatorname{null}\varphi \subseteq
-\operatorname{null}
-    \beta,\)</span> <span class="math inline">\(x \in
-\operatorname{null}\beta,\)</span> and thus <span
-class="math display">\[\beta(\varphi(w)v - \varphi(v)w) = 0.\]</span>
-Equivalently we have <span class="math display">\[\varphi(w) \beta(v) =
-\varphi(v) \beta(w).\]</span> When <span class="math inline">\(v, w \not
-\in \operatorname{null}\varphi,\)</span> we know <span
-class="math inline">\(\beta(v)/\varphi(v) =
-    \beta(w)/\varphi(w)\)</span> for all such <span
-class="math inline">\(v, w,\)</span> meaning <span
-class="math display">\[\beta(v) = c\varphi(v)\]</span> for some constant
-<span class="math inline">\(c \in \mathbb F\)</span> for all <span
-class="math inline">\(v \not \in \operatorname{null}
-    \varphi.\)</span> Combining this result with <a href="#null_case"
-data-reference-type="eqref" data-reference="null_case">[null_case]</a>,
-there exists some constant <span class="math inline">\(c \in \mathbb
-F\)</span> such that <span class="math display">\[\beta = c
-\varphi\]</span> if <span
-class="math inline">\(\operatorname{null}\varphi \subseteq
-\operatorname{null}\beta.\)</span></p>
-<p>Conversely, let us suppose that we have <span
-class="math inline">\(\varphi, \beta \in V&#39;\)</span> such that <span
-class="math inline">\(\beta = c \varphi\)</span> for some <span
-class="math inline">\(c \in \mathbb F.\)</span> Then, <span
-class="math inline">\(\beta(v) = \varphi(cv)\)</span> for all <span
-class="math inline">\(v \in V.\)</span> Thus, consider the case when
-<span class="math inline">\(v \in \operatorname{null}\varphi.\)</span>
-Then, <span class="math inline">\(\beta(v) = c\varphi(v) =
-    c(0) = 0,\)</span> meaning <span class="math inline">\(v \in
-\operatorname{null}\beta.\)</span> Hence, <span
-class="math inline">\(\operatorname{null}\varphi
-    \subseteq \operatorname{null}\beta.\)</span></p>
-<p>Therefore, <span class="math inline">\(\operatorname{null}\varphi
-\subseteq \operatorname{null}\beta\)</span> iff <span
-class="math inline">\(\beta = c
-    \varphi\)</span> for some constant <span class="math inline">\(c \in
-\mathbb F.\)</span> 0◻</p></li>
+\end{align}</annotation></semantics></math> for any constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>∈</mo><mi>𝔽</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">c \in \mathbb F.</annotation></semantics></math></p>
+<p>Consider the term
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mi>v</mi><mo>−</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mi>w</mi><mo>∈</mo><mi>V</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">x = \varphi(w) v - \varphi(v) w \in V.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\varphi(x) = \varphi(\varphi(w)v) - \varphi(\varphi(v)w),</annotation></semantics></math>
+applying linearity yields
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\varphi(x) = \varphi(w) \varphi(v) - \varphi(v) \varphi(w) = 0,</annotation></semantics></math>
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>φ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">x \in \operatorname{null}\varphi.</annotation></semantics></math>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>φ</mi><mo>⊆</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>β</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\operatorname{null}\varphi \subseteq \operatorname{null}
+    \beta,</annotation></semantics></math>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>β</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">x \in \operatorname{null}\beta,</annotation></semantics></math>
+and thus
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mi>v</mi><mo>−</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\beta(\varphi(w)v - \varphi(v)w) = 0.</annotation></semantics></math>
+Equivalently we have
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\varphi(w) \beta(v) = \varphi(v) \beta(w).</annotation></semantics></math>
+When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo><mi>w</mi><mo>∉</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>φ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v, w \not \in \operatorname{null}\varphi,</annotation></semantics></math>
+we know
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\beta(v)/\varphi(v) =
+    \beta(w)/\varphi(w)</annotation></semantics></math> for all such
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo><mi>w</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v, w,</annotation></semantics></math>
+meaning
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>c</mi><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\beta(v) = c\varphi(v)</annotation></semantics></math>
+for some constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>∈</mo><mi>𝔽</mi></mrow><annotation encoding="application/x-tex">c \in \mathbb F</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∉</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>φ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v \not \in \operatorname{null}
+    \varphi.</annotation></semantics></math> Combining this result with
+<a href="#null_case" data-reference-type="eqref"
+data-reference="null_case">[null_case]</a>, there exists some constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>∈</mo><mi>𝔽</mi></mrow><annotation encoding="application/x-tex">c \in \mathbb F</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mi>c</mi><mi>φ</mi></mrow><annotation encoding="application/x-tex">\beta = c \varphi</annotation></semantics></math>
+if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>φ</mi><mo>⊆</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>β</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{null}\varphi \subseteq \operatorname{null}\beta.</annotation></semantics></math></p>
+<p>Conversely, let us suppose that we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo>,</mo><mi>β</mi><mo>∈</mo><msup><mi>V</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">\varphi, \beta \in V&#39;</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mi>c</mi><mi>φ</mi></mrow><annotation encoding="application/x-tex">\beta = c \varphi</annotation></semantics></math>
+for some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>∈</mo><mi>𝔽</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">c \in \mathbb F.</annotation></semantics></math>
+Then,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\beta(v) = \varphi(cv)</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>V</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v \in V.</annotation></semantics></math>
+Thus, consider the case when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>φ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v \in \operatorname{null}\varphi.</annotation></semantics></math>
+Then,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>c</mi><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>c</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\beta(v) = c\varphi(v) =
+    c(0) = 0,</annotation></semantics></math> meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>β</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v \in \operatorname{null}\beta.</annotation></semantics></math>
+Hence,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>φ</mi><mo>⊆</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>β</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{null}\varphi
+    \subseteq \operatorname{null}\beta.</annotation></semantics></math></p>
+<p>Therefore,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>φ</mi><mo>⊆</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\operatorname{null}\varphi \subseteq \operatorname{null}\beta</annotation></semantics></math>
+iff
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mi>c</mi><mi>φ</mi></mrow><annotation encoding="application/x-tex">\beta = c
+    \varphi</annotation></semantics></math> for some constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>∈</mo><mi>𝔽</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">c \in \mathbb F.</annotation></semantics></math>
+0◻</p></li>
 </ol>
 <h2 id="evaluating-proofs">Evaluating Proofs</h2>
-<p>This proof requires <span class="math inline">\(\dim V\)</span> to be
-well-defined, which fails when <span class="math inline">\(V\)</span> is
-infinite dimensional.</p>
+<p>This proof requires
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">\dim V</annotation></semantics></math>
+to be well-defined, which fails when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+is infinite dimensional.</p>
 <h2 id="using-computers">Using Computers</h2>
 <div class="center">
-<p><img src="img/Screenshot_2026-10-17_at_2.31.25_pm.png"
+<p><img loading="lazy" decoding="async" src="img/Screenshot_2026-10-17_at_2.31.25_pm.webp"
 style="width:90.0%" alt="image" /></p>
 </div>
-<p>Conjecture: <span class="math inline">\(\dim \mathcal E = (\dim V -
-\dim U) \cdot \dim W,\)</span> since the constraint forces <span
-class="math inline">\(T\)</span> to send the basis elements of <span
-class="math inline">\(U\)</span> to <span
-class="math inline">\(0,\)</span> but the remaining are free.</p>
+<p>Conjecture:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mi>ℰ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mi>V</mi><mo>−</mo><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mi>U</mi><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><mrow><mi mathvariant="normal">dim</mi><mo>&#8289;</mo></mrow><mi>W</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\dim \mathcal E = (\dim V - \dim U) \cdot \dim W,</annotation></semantics></math>
+since the constraint forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+to send the basis elements of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">0,</annotation></semantics></math>
+but the remaining are free.</p>
 		</main>
 	</body>
 </html>

@@ -1,0 +1,15 @@
+# Long-lived caching for files whose content never changes under the same name.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/brain/work/:course/fig/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/img/*
+  Cache-Control: public, max-age=2592000
+
+/brain/work/:course/img/*
+  Cache-Control: public, max-age=2592000
+
+/favicon.ico
+  Cache-Control: public, max-age=2592000
