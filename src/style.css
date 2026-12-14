@@ -3,3 +3,19 @@
 @theme {
     --font-display: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
+
+/* Follows the visitor's system setting; there is no toggle. */
+@layer base {
+    html {
+        color-scheme: light dark;
+        background: #fff;
+        color: #000;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        html {
+            background: #111;
+            color: #e5e5e5;
+        }
+    }
+}
