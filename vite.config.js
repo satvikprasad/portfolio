@@ -1,3 +1,6 @@
+import { existsSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -25,9 +28,37 @@ function inlineCss() {
     };
 }
 
+// Serve pages the way Cloudflare does: /a/b is a/b.html and /a/ is a/index.html.
+function cleanUrls() {
+    const serve = (dir) => (req, res, next) => {
+        const [path, query] = req.url.split('?');
+        const file = join(dir, decodeURIComponent(path));
+        const suffix = query ? `?${query}` : '';
+
+        if (path !== '/' && !path.endsWith('/') && existsSync(`${file}.html`)) {
+            req.url = `${path}.html${suffix}`;
+        } else if (path !== '/' && existsSync(join(file, 'index.html')) && statSync(file).isDirectory()) {
+            if (!path.endsWith('/')) {
+                res.writeHead(307, { Location: `${path}/${suffix}` });
+                return res.end();
+            }
+            req.url = `${path}index.html${suffix}`;
+        }
+        next();
+    };
+
+    return {
+        name: 'clean-urls',
+        configureServer: (server) => void server.middlewares.use(serve(server.config.publicDir)),
+        configurePreviewServer: (server) => void server.middlewares.use(serve(server.config.build.outDir)),
+    };
+}
+
 export default defineConfig({
+    appType: 'mpa', // unknown addresses are a 404, not the home page
     plugins: [
         tailwindcss(),
         inlineCss(),
+        cleanUrls(),
     ],
 });

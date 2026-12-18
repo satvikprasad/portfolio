@@ -1,0 +1,15 @@
+// Deployed by Cloudflare Workers Builds (npm run build, then wrangler deploy).
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist",
+    // /a/b serves a/b.html and /a/ serves a/index.html.
+    "html_handling": "auto-trailing-slash",
+    // Unknown addresses get 404.html instead of the home page.
+    "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Give sny's output the site's URL structure: /brain/ and /brain/<folder>/<note>.
+
+Renames main.html to index.html and rewrites links between pages, in the HTML and in the
+knowledge graph, to their final address, so following one never goes through a redirect.
+Coursework pages under work/ already have clean links.
+"""
+
+import json
+import re
+import sys
+from pathlib import Path
+from urllib.parse import urljoin
+
+brain = Path(sys.argv[1])
+
+
+def clean(path):
+    """/brain/a/b.html -> /brain/a/b, with index and main pages becoming their folder."""
+    if path == "/brain/main.html":
+        return "/brain/"
+    return re.sub(r"/index$", "/", re.sub(r"\.html$", "", path))
+
+
+def rewrite(page):
+    here = "/brain/" + page.relative_to(brain).as_posix()
+
+    def link(m):
+        url, hash_, fragment = m.group(1).partition("#")
+        if not url.endswith(".html") or re.match(r"[a-z][a-z0-9+.-]*:|//", url, re.I):
+            return m.group(0)
+        return f'href="{clean(urljoin(here, url))}{hash_}{fragment}"'
+
+    page.write_text(re.sub(r'href="([^"]*)"', link, page.read_text()))
+
+
+for page in brain.rglob("*.html"):
+    if page.relative_to(brain).parts[0] != "work":
+        rewrite(page)
+
+main = brain / "main.html"
+if main.exists():
+    main.rename(brain / "index.html")
+
+# Graph URLs stay relative to /brain/, which is how the page script resolves them.
+graph = brain / "kgraph.json"
+text = graph.read_text()
+for node in json.loads(text)["nodes"]:
+    short = clean("/brain/" + node["url"])[len("/brain/"):]
+    text = text.replace(f'"url": {json.dumps(node["url"])}', f'"url": {json.dumps(short)}')
+graph.write_text(text)

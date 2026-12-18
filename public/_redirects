@@ -1,0 +1,13 @@
+# Old addresses.
+/brain/main.html /brain/ 301
+/brain/main /brain/ 301
+/pages/projects /#projects 301
+/pages/projects.html /#projects 301
+/pages/music /#music 301
+/pages/music.html /#music 301
+/pages/startups / 301
+/pages/startups.html / 301
+
+# A course folder has no page of its own; go to its section of the index.
+/brain/work/:course /brain/work/#:course 302
+/brain/work/:course/ /brain/work/#:course 302

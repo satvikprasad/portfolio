@@ -1,21 +1,27 @@
 #!/usr/bin/env python3
-"""Convert the gatech coursework repo (LaTeX) into web pages under public/brain/work.
+"""Convert the gatech coursework repo (LaTeX and Markdown) into web pages under public/brain/work.
 
 Source is the *pushed* state of github.com/satvikprasad/gatech: the script fetches the
 checkout at $GATECH_REPO (default ../gatech, cloned if missing) and exports its remote
 branch, so uncommitted or unpushed work never reaches the site.
 
-Each course folder becomes public/brain/work/<course>/, one page per .tex document, with
-an index at public/brain/work/index.html. Text and math go through pandoc (math is
+Each course folder becomes public/brain/work/<course>/, one page per .tex document or .md
+note (READMEs excluded), with an index at public/brain/work/index.html. Text and math go through pandoc (math is
 converted to MathML at build time, so the pages need no JavaScript). pandoc cannot render TikZ pictures or
 algorithm/algorithmic blocks, so each of those is compiled on its own with latex,
 converted to SVG, and included as an image. Rendered figures are cached in .cache/work.
+
+Markdown notes are read as GitHub-flavoured Markdown. Their math macros come from the gatech
+repo's .crossnote/config.js, which Markdown Preview Enhanced also uses, so the VS Code
+preview and the pages share one set of definitions. Headings with nothing under them are
+dropped, so a note can start as an outline.
 
 The output directory is only replaced if the whole run gets as far as writing the index.
 """
 
 import hashlib
 import html
+import json
 import os
 import re
 import shutil
@@ -23,6 +29,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from urllib.parse import unquote
 
 HERE = Path(__file__).resolve().parent.parent
 REPO_URL = "git@github.com:satvikprasad/gatech.git"
@@ -89,10 +96,17 @@ def natural_key(s):
 def course_label(name):
     m = re.fullmatch(r"([a-z]+)(\d+)", name)
     if not m:
-        return name
+        return name.capitalize()
     # Course codes (cs, math) are upper case; anything longer is a word (putnam).
     word = m.group(1).upper() if len(m.group(1)) <= 4 else m.group(1).capitalize()
     return f"{word} {m.group(2)}"
+
+
+def folder_label(folder):
+    """Name of a folder: the first heading of its README if it has one, else its course code."""
+    readme = folder / "README.md"
+    m = re.search(r"^# +(.+?)\s*$", readme.read_text(), flags=re.M) if readme.is_file() else None
+    return m.group(1) if m else course_label(folder.name)
 
 
 def doc_label(stem):
@@ -150,6 +164,24 @@ def expand_putnam(body):
 MATH_SHIMS = "\\newcommand{\\mathbbm}[1]{\\mathbb{#1}}\\newcommand{\\mathds}[1]{\\mathbb{#1}}\n"
 
 
+def number_equations(body):
+    """Number labelled equations and fill in references; pandoc would print the label's name."""
+    numbers = {}
+
+    def label(m):
+        numbers[m.group(1)] = len(numbers) + 1
+        return f"\\qquad\\text{{({numbers[m.group(1)]})}}"
+
+    body = re.sub(
+        r"\\begin\{(align|equation|gather|multline)(\*?)\}.*?\\end\{\1\2\}",
+        lambda m: re.sub(r"\\label\{([^}]*)\}", label, m.group(0)), body, flags=re.S,
+    )
+    return re.sub(
+        r"\\(?:eqref|ref)\{([^}]*)\}",
+        lambda m: f"({numbers[m.group(1)]})" if m.group(1) in numbers else m.group(0), body,
+    )
+
+
 def publish_image(src, dest, safe):
     """Copy an image into dest, as a width-capped WebP when cwebp is installed. Returns its name."""
     if shutil.which("cwebp") and src.suffix.lower() in (".png", ".jpg", ".jpeg"):
@@ -162,6 +194,24 @@ def publish_image(src, dest, safe):
             return webp
     shutil.copy(src, dest / safe)
     return safe
+
+
+def place_image(name, srcdir, root, outdir):
+    """Publish an image referenced by a document. Returns its path from the page, or None."""
+    name = norm_space(name)  # file names with spaces get line-wrapped
+    for base in (srcdir, root):
+        folder = (base / name).parent
+        if not folder.is_dir():
+            continue
+        # macOS screenshot names use a narrow no-break space, so compare loosely.
+        by_name = {norm_space(f.name): f for f in folder.iterdir() if f.is_file()}
+        for ext in ("", ".png", ".jpg", ".jpeg", ".pdf"):
+            src = by_name.get(Path(name).name + ext)
+            if src:
+                safe = re.sub(r"[^A-Za-z0-9._-]+", "_", src.name)
+                (outdir / "img").mkdir(parents=True, exist_ok=True)
+                return "img/" + publish_image(src, outdir / "img", safe)
+    return None
 
 
 def render_figure(preamble, body, srcdir, root):
@@ -240,26 +290,16 @@ def convert(tex_path, root, outdir, title, commit):
         return place(svg) if svg else missing("diagram")
 
     def image(m):
-        name = norm_space(m.group(2))  # file names with spaces get line-wrapped
-        for base in (srcdir, root):
-            folder = (base / name).parent
-            if not folder.is_dir():
-                continue
-            # macOS screenshot names use a narrow no-break space, so compare loosely.
-            by_name = {norm_space(f.name): f for f in folder.iterdir() if f.is_file()}
-            for ext in ("", ".png", ".jpg", ".jpeg", ".pdf"):
-                src = by_name.get(Path(name).name + ext)
-                if src:
-                    safe = re.sub(r"[^A-Za-z0-9._-]+", "_", src.name)
-                    (outdir / "img").mkdir(parents=True, exist_ok=True)
-                    safe = publish_image(src, outdir / "img", safe)
-                    return f"\\includegraphics{m.group(1) or ''}{{img/{safe}}}"
-        warn(f"{tex_path.relative_to(root)}: image not found: {name}")
-        return m.group(0)
+        path = place_image(m.group(2), srcdir, root, outdir)
+        if not path:
+            warn(f"{tex_path.relative_to(root)}: image not found: {norm_space(m.group(2))}")
+            return m.group(0)
+        return f"\\includegraphics{m.group(1) or ''}{{{path}}}"
 
     head, body = tex.split("\\begin{document}", 1)
     if "\\newcommand{\\putnam}" in head:
         body = expand_putnam(body)
+    body = number_equations(body)
     # Images first, so the figure paths added below are left alone.
     body = re.sub(r"\\includegraphics(\[[^\]]*\])?\{([^}]*)\}", image, body)
     body = re.sub(r"\\begin\{algorithm\}.*?\\end\{algorithm\}", algorithm, body, flags=re.S)
@@ -293,12 +333,230 @@ def convert(tex_path, root, outdir, title, commit):
     return True
 
 
+def load_macros(root):
+    """Read the KaTeX macros the VS Code preview uses. Returns {"\\name": "body with #1"}."""
+    path = root / ".crossnote" / "config.js"
+    if not path.is_file():
+        return {}
+    text = re.sub(r"^\s*//.*$", "", path.read_text(), flags=re.M)
+    pairs = re.findall(r'("\\\\[A-Za-z]+")\s*:\s*("(?:[^"\\]|\\.)*")', text)
+    return {json.loads(name): json.loads(body) for name, body in pairs}
+
+
+def read_arg(tex, i):
+    """Read one macro argument at tex[i:]: a {group}, a control sequence, or a character."""
+    while i < len(tex) and tex[i].isspace():
+        i += 1
+    if i >= len(tex):
+        return "", i
+    if tex[i] != "{":
+        m = re.compile(r"\\(?:[A-Za-z]+|.)|.", re.S).match(tex, i)
+        return m.group(0), m.end()
+    depth, j = 0, i
+    while j < len(tex):
+        if tex[j] == "\\":
+            j += 2
+            continue
+        depth += {"{": 1, "}": -1}.get(tex[j], 0)
+        j += 1
+        if depth == 0:
+            return tex[i + 1 : j - 1], j
+    return tex[i + 1 :], len(tex)
+
+
+def expand_macros(tex, macros, depth=0):
+    """Expand macros in a formula; pandoc's Markdown readers for GFM do not support them."""
+    if depth > 20:
+        warn("math macros are nested too deeply (is one defined in terms of itself?)")
+        return tex
+    out, i = [], 0
+    for m in re.finditer(r"\\(?:[A-Za-z]+|.)", tex, flags=re.S):
+        if m.start() < i or m.group(0) not in macros:
+            continue
+        out.append(tex[i : m.start()])
+        body, i = macros[m.group(0)], m.end()
+        args = []
+        for _ in range(max(map(int, re.findall(r"#(\d)", body)), default=0)):
+            arg, i = read_arg(tex, i)
+            args.append(arg)
+        body = re.sub(r"#(\d)", lambda a: args[int(a.group(1)) - 1], body)
+        out.append(expand_macros(body, macros, depth + 1))
+        # Keep "\\R x" from becoming one control word if the body ends in one.
+        if re.search(r"\\[A-Za-z]+$", out[-1]) and tex[i : i + 1].isalpha():
+            out.append(" ")
+    return "".join(out) + tex[i:]
+
+
+def has_bare_break(tex):
+    """Whether a formula has a \\\\ line break outside any environment or group."""
+    depth = 0
+    for m in re.finditer(r"\\begin\b|\\end\b|\\\\|\\.|[{}]", tex, flags=re.S):
+        token = m.group(0)
+        if token == "\\\\" and depth == 0:
+            return True
+        depth += {"\\begin": 1, "{": 1, "\\end": -1, "}": -1}.get(token, 0)
+    return False
+
+
+def fence_math(md):
+    """Turn multi-line $$ blocks into ```math fences.
+
+    pandoc treats $$ as inline, so a formula line starting with "-", "+", ">" or "1."
+    would be read as a list or quote. VS Code and Prettier treat $$ as a block.
+    """
+    lines, out, i, code = md.split("\n"), [], 0, None
+    while i < len(lines):
+        line = lines[i]
+        fence = re.match(r"[\s>]*(?:[-*+]\s+|\d+[.)]\s+)*(`{3,}|~{3,})", line)
+        if fence and (code is None or line.strip(" >\t").startswith(code)):
+            code = fence.group(1) if code is None else None
+        start = re.match(r"((?:\s|>|[-*+]\s+|\d+[.)]\s+)*)\$\$(?!.*\$\$)(.*)$", line)
+        if code is None and start:
+            end = next((j for j in range(i + 1, len(lines)) if "$$" in lines[j]), None)
+            if end is not None and lines[end].rstrip().endswith("$$"):
+                # Continuation lines keep quote markers, but not the list marker.
+                indent = re.sub(r"[^\s>]", " ", start.group(1))
+                last = lines[end].rstrip()[:-2]
+                out.append(start.group(1) + "```math")
+                out += [indent + start.group(2)] if start.group(2).strip() else []
+                out += lines[i + 1 : end]
+                out += [last] if last.strip(" >\t") else []
+                out.append(indent + "```")
+                i = end + 1
+                continue
+        out.append(line)
+        i += 1
+    return "\n".join(out)
+
+
+def plain_text(node):
+    """Text of a pandoc AST fragment, for titles."""
+    if isinstance(node, list):
+        return "".join(map(plain_text, node))
+    if not isinstance(node, dict):
+        return ""
+    kind, content = node.get("t"), node.get("c")
+    if kind in ("Space", "SoftBreak", "LineBreak"):
+        return " "
+    if kind == "Str":
+        return content
+    if kind in ("Code", "Math"):
+        return content[1]
+    return plain_text(content)
+
+
+def drop_empty_sections(blocks):
+    """Remove comments, empty formulas, and headings that have no content before the next one at their level."""
+    kept = []
+    level = 0  # scanning from the end, only headings above this level have content below them
+    for b in reversed(blocks):
+        if b["t"] == "RawBlock" and re.fullmatch(r"\s*<!--.*-->\s*", b["c"][1], flags=re.S):
+            continue
+        if b["t"] == "Para" and all(
+            i["t"] == "Math" and not i["c"][1].strip() for i in b["c"]
+        ):
+            continue  # an empty $$ block
+        if b["t"] == "Header":
+            if b["c"][0] >= level:
+                continue
+            level = b["c"][0]
+        else:
+            level = 99
+        kept.append(b)
+    return kept[::-1]
+
+
+def convert_note(md_path, root, outdir, course, commit, macros):
+    """Convert one Markdown note. Returns its title, or None if it failed or has no content yet."""
+    srcdir, rel = md_path.parent, md_path.relative_to(root)
+    r = run(["pandoc", "-f", "gfm", "-t", "json"], input=fence_math(md_path.read_text()))
+    if r.returncode != 0:
+        warn(f"{rel}: pandoc failed: {r.stderr.strip()[-300:]}")
+        return None
+    doc = json.loads(r.stdout)
+    first = doc["blocks"][0] if doc["blocks"] else {}
+    title_block = [first] if first.get("t") == "Header" and first["c"][0] == 1 else []
+    doc["blocks"] = title_block + drop_empty_sections(doc["blocks"][len(title_block):])
+    if len(doc["blocks"]) == len(title_block):
+        return None  # an outline that has not been filled in yet
+
+    def is_local(url):
+        return url and not re.match(r"[A-Za-z][A-Za-z0-9+.-]*:|//|/|#", url)
+
+    def image(url):
+        if not is_local(url):
+            return url
+        path = place_image(unquote(url), srcdir, root, outdir)
+        if not path:
+            warn(f"{rel}: image not found: {unquote(url)}")
+        return path or url
+
+    def link(url):
+        m = re.fullmatch(r"([^#?]+)\.md(#.*)?", url)
+        if not is_local(url) or not m:
+            return url
+        if not (srcdir / (unquote(m.group(1)) + ".md")).is_file():
+            warn(f"{rel}: linked note not found: {url}")
+        return f"{m.group(1)}{m.group(2) or ''}"  # the site serves pages without .html
+
+    def walk(node):
+        if isinstance(node, list):
+            for child in node:
+                walk(child)
+        elif isinstance(node, dict):
+            kind, content = node.get("t"), node.get("c")
+            if kind == "Math":
+                content[1] = expand_macros(content[1], macros)
+                # KaTeX allows a bare \\\\ in display math; pandoc needs an environment.
+                if content[0]["t"] == "DisplayMath" and has_bare_break(content[1]):
+                    content[1] = f"\\begin{{gathered}}{content[1]}\\end{{gathered}}"
+            elif kind == "Image":
+                content[2][0] = image(content[2][0])
+            elif kind == "Link":
+                content[2][0] = link(content[2][0])
+            elif kind in ("RawInline", "RawBlock") and content[0] == "html":
+                content[1] = re.sub(
+                    r"""(<img\b[^>]*?\bsrc=)(["'])(.*?)\2""",
+                    lambda m: f"{m.group(1)}{m.group(2)}{image(html.unescape(m.group(3)))}{m.group(2)}",
+                    content[1], flags=re.S,
+                )
+            walk(content)
+
+    walk(doc["blocks"])
+
+    # The first heading is the page title, which the template prints itself.
+    title = md_path.stem.replace("-", " ").replace("_", " ")
+    first = doc["blocks"][0] if doc["blocks"] else {}
+    if first.get("t") == "Header" and first["c"][0] == 1:
+        title = norm_space(plain_text(first["c"][2])) or title
+        doc["blocks"].pop(0)
+
+    out = outdir / (md_path.stem + ".html")
+    r = run(
+        [
+            "pandoc", "-f", "json", "-t", "html5", "--mathml",
+            "--template", str(TEMPLATE),
+            "--metadata", f"pagetitle={course}: {title}",
+            "--metadata", f"source=Converted from {rel} @ {commit[:7]}",
+            "-o", str(out),
+        ],
+        input=json.dumps(doc),
+    )
+    if r.returncode != 0:
+        warn(f"{rel}: pandoc failed: {r.stderr.strip()[-300:]}")
+        return None
+    if r.stderr.strip():
+        warn(f"{rel}: {r.stderr.strip()[-300:]}")
+    out.write_text(out.read_text().replace("<img ", '<img loading="lazy" decoding="async" '))
+    return title
+
+
 def write_index(outdir, courses, commit):
     parts = []
-    for course, docs in courses:
-        parts.append(f"<h2>{html.escape(course_label(course))}</h2>\n<ul>")
+    for course, name, docs in courses:
+        parts.append(f"<h2 id=\"{course}\">{html.escape(name)}</h2>\n<ul>")
         for stem, label in docs:
-            parts.append(f'<li><a href="{course}/{stem}.html">{html.escape(label)}</a></li>')
+            parts.append(f'<li><a href="{course}/{stem}">{html.escape(label)}</a></li>')
         parts.append("</ul>")
     r = run(
         [
@@ -307,7 +565,7 @@ def write_index(outdir, courses, commit):
             "--metadata", "pagetitle=Coursework",
             "--metadata", "index=true",
             "--metadata",
-            f"source=Georgia Tech coursework, converted from LaTeX @ {commit[:7]}",
+            f"source=Georgia Tech coursework and notes, converted from LaTeX and Markdown @ {commit[:7]}",
             "-o", str(outdir / "index.html"),
         ],
         input="\n".join(parts),
@@ -327,22 +585,34 @@ def main():
         src.mkdir()
         staging.mkdir()
         commit = export_source(src)
+        macros = load_macros(src)
 
         courses, pages = [], 0
         for course in sorted(p for p in src.iterdir() if p.is_dir()):
             if course.name.startswith(".") or course.name in SKIP_DIRS:
                 continue
-            docs = []
-            for tex in sorted(course.glob("*.tex"), key=lambda p: natural_key(p.stem)):
-                label = doc_label(tex.stem)
-                title = f"{course_label(course.name)}: {label}"
+            docs, name = [], folder_label(course)
+            sources = [p for p in course.iterdir() if p.suffix in (".tex", ".md")]
+            for path in sorted(sources, key=lambda p: natural_key(p.name)):
+                if path.stem.lower() == "readme":
+                    continue
+                if any(path.stem == stem for stem, _ in docs):
+                    warn(f"{path.relative_to(src)}: skipped, another file already made {path.stem}.html")
+                    continue
                 outdir = staging / course.name
                 outdir.mkdir(exist_ok=True)
-                if convert(tex, src, outdir, title, commit):
-                    docs.append((tex.stem, label))
+                if path.suffix == ".md":
+                    label = convert_note(path, src, outdir, name, commit, macros)
+                else:
+                    label = doc_label(path.stem)
+                    title = f"{name}: {label}"
+                    if not convert(path, src, outdir, title, commit):
+                        label = None
+                if label:
+                    docs.append((path.stem, label))
                     pages += 1
             if docs:
-                courses.append((course.name, docs))
+                courses.append((course.name, name, docs))
 
         if not pages:
             sys.exit("build_work: no documents converted, leaving the old output in place")

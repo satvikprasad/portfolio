@@ -94,6 +94,17 @@
 				overflow-x: auto;
 				font-size: 15px;
 			}
+			/* Code in notes: keywords and comments only, so it works in both colour schemes. */
+			code .kw, code .cf {
+				font-weight: bold;
+			}
+			code .co {
+				font-style: italic;
+				opacity: 0.65;
+			}
+			pre code a {
+				text-decoration: none;
+			}
 			table {
 				border-collapse: collapse;
 				display: block;
@@ -142,13 +153,13 @@
 		<nav class="work-nav">
 			<ul>
 				<li><a href="/">home</a></li>
-				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/">brain</a></li>
 				<li><a href="/brain/work/">work</a></li>
 			</ul>
 		</nav>
 		<main>
 			<h1>MATH 4802: Homework 1</h1>
-			<p class="work-meta">Converted from math4802/HW1.tex @ 9372607</p>
+			<p class="work-meta">Converted from math4802/HW1.tex @ f879d14</p>
 <ol>
 <li><p><strong>Green Circle, 1</strong> To telescope, we write
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>k</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">4k = (k+1)^2 - (k -1)^2,</annotation></semantics></math>
@@ -324,9 +335,9 @@ Then,
       \dfrac{2k + 1}{(2k + 2)\sqrt{3k + 1}} &gt; \dfrac{1}{\sqrt{3k + 4}}.
     
 \end{align*}</annotation></semantics></math> Then, this implies
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac></mstyle><mo>&gt;</mo><mstyle displaystyle="true"><mfrac><mrow><mn>3</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow><mrow><mn>3</mn><mi>k</mi><mo>+</mo><mn>4</mn></mrow></mfrac></mstyle><mo>⇒</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>k</mi><mo>+</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align}
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac></mstyle><mo>&gt;</mo><mstyle displaystyle="true"><mfrac><mrow><mn>3</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow><mrow><mn>3</mn><mi>k</mi><mo>+</mo><mn>4</mn></mrow></mfrac></mstyle><mo>⇒</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>k</mi><mo>+</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mtext mathvariant="normal">(1)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align}
       \dfrac{(2k+1)^2}{(2k+2)^2}  &gt; \dfrac{3k + 1}{3k + 4}
-      \Rightarrow (2k + 1)^2(3k+4) &gt; (3k+1)(2k+2)^2, \label{bsq6}
+      \Rightarrow (2k + 1)^2(3k+4) &gt; (3k+1)(2k+2)^2, \qquad\text{(1)}
     
 \end{align}</annotation></semantics></math> yielding
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>4</mn><msup><mi>k</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>k</mi><mo>+</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>4</mn><mo stretchy="false" form="prefix">(</mo><msup><mi>k</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">(4k^2 + 4k + 1)(3k + 4) &gt; 4(k^2 + 2k + 1)(3k + 1),</annotation></semantics></math>
@@ -343,8 +354,7 @@ meaning
 concluding our inductive step.
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∴</mo><annotation encoding="application/x-tex">\therefore</annotation></semantics></math>
 T by induction.</p>
-<p>Trying <a href="#bsq6" data-reference-type="eqref"
-data-reference="bsq6">[bsq6]</a> with different coefficients, we get
+<p>Trying (1) with different coefficients, we get
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mi>k</mi><mo>+</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>4</mn><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">(2k + 1)^2(mk + 4) &gt; 4(mk + 1)(k + 1)^2,</annotation></semantics></math>
 which expands out to
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>m</mi><msup><mi>k</mi><mn>3</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>m</mi><mo>+</mo><mn>16</mn><mo stretchy="false" form="postfix">)</mo><msup><mi>k</mi><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>16</mn><mo stretchy="false" form="postfix">)</mo><mi>k</mi><mo>+</mo><mn>4</mn><mo>&gt;</mo><mn>4</mn><mi>m</mi><msup><mi>k</mi><mn>3</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mi>m</mi><mo>+</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><msup><mi>k</mi><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mi>m</mi><mo>+</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo><mi>k</mi><mo>+</mo><mn>4</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">4mk^3 + (4m + 16)k^2 + (m + 16)k + 4 &gt; 4mk^3 + (8m + 4)k^2 + (4m + 8)k + 4,</annotation></semantics></math>

@@ -49,6 +49,10 @@ if grep -qE '^(ERROR|WARNING)' "$LOG"; then
 	exit 1
 fi
 
+# sny names pages after their notes and links to them with .html; the site serves
+# /brain/ and /brain/<folder>/<note>.
+"$HERE/scripts/clean_links" "$OUT"
+
 # Coursework pages (gatech repo, LaTeX -> HTML). A failure here must not block the notes.
 "$HERE/scripts/build_work" || echo "build_brain: build_work failed, keeping the previous public/brain/work" >&2
 

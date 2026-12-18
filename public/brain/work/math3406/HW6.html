@@ -94,6 +94,17 @@
 				overflow-x: auto;
 				font-size: 15px;
 			}
+			/* Code in notes: keywords and comments only, so it works in both colour schemes. */
+			code .kw, code .cf {
+				font-weight: bold;
+			}
+			code .co {
+				font-style: italic;
+				opacity: 0.65;
+			}
+			pre code a {
+				text-decoration: none;
+			}
 			table {
 				border-collapse: collapse;
 				display: block;
@@ -142,13 +153,13 @@
 		<nav class="work-nav">
 			<ul>
 				<li><a href="/">home</a></li>
-				<li><a href="/brain/main.html">brain</a></li>
+				<li><a href="/brain/">brain</a></li>
 				<li><a href="/brain/work/">work</a></li>
 			</ul>
 		</nav>
 		<main>
 			<h1>MATH 3406: Homework 6</h1>
-			<p class="work-meta">Converted from math3406/HW6.tex @ 9372607</p>
+			<p class="work-meta">Converted from math3406/HW6.tex @ f879d14</p>
 <h2 id="writing-proofs">Writing Proofs</h2>
 <ol>
 <li><p>Assume we have some surjective linear map
@@ -414,8 +425,8 @@ we have
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\beta(v) = 0.</annotation></semantics></math>
 Thus, trivially, for all
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>φ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">v \in \operatorname{null}\varphi,</annotation></semantics></math>
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>c</mi><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align}
-      \beta(v)  = c\varphi(v) \label{null_case}
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>β</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>c</mi><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo><mspace width="2.0em"></mspace><mtext mathvariant="normal">(1)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align}
+      \beta(v)  = c\varphi(v) \qquad\text{(1)}
     
 \end{align}</annotation></semantics></math> for any constant
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>∈</mo><mi>𝔽</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">c \in \mathbb F.</annotation></semantics></math></p>
@@ -448,8 +459,7 @@ for some constant
 for all
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∉</mo><mrow><mi mathvariant="normal">null</mi><mo>&#8289;</mo></mrow><mi>φ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v \not \in \operatorname{null}
     \varphi.</annotation></semantics></math> Combining this result with
-<a href="#null_case" data-reference-type="eqref"
-data-reference="null_case">[null_case]</a>, there exists some constant
+(1), there exists some constant
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>∈</mo><mi>𝔽</mi></mrow><annotation encoding="application/x-tex">c \in \mathbb F</annotation></semantics></math>
 such that
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mi>c</mi><mi>φ</mi></mrow><annotation encoding="application/x-tex">\beta = c \varphi</annotation></semantics></math>
