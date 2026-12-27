@@ -20,15 +20,17 @@ NEWEST="$(find "$NOTES" -type f -exec stat -f %m {} + | sort -n | tail -1)"
 NOW="$(date +%s)"
 AGE=$((NOW - NEWEST))
 
+# The CV follows the resume repo every night, whether or not any notes changed.
+sh scripts/build_cv || echo "nightly_brain: $(date '+%F %T') build_cv failed, keeping the current cv.pdf" >&2
+
 if [ "$AGE" -gt $((WINDOW_HOURS * 3600)) ]; then
-	echo "nightly_brain: $(date '+%F %T') notes untouched for $((AGE / 3600))h, skipping"
-	exit 0
+	echo "nightly_brain: $(date '+%F %T') notes untouched for $((AGE / 3600))h, skipping the brain"
+else
+	sh scripts/build_brain
 fi
 
-sh scripts/build_brain
-
-if [ -n "$(git status --porcelain -- notes public/brain)" ]; then
-	git add notes public/brain
+if [ -n "$(git status --porcelain -- notes public/brain public/cv.pdf)" ]; then
+	git add notes public/brain public/cv.pdf
 	git commit -q -m "nightly: $(date '+%Y-%m-%d %H:%M:%S')"
 
 	echo "nightly_brain: $(date '+%F %T') committed $(git rev-parse --short HEAD)"
