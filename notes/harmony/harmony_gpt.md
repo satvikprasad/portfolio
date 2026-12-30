@@ -16,14 +16,14 @@ I find this interesting for a few reasons:
 :::
 
 ## where it's at
-*Overwritten on every update. Last updated 2026-12-30, at commit `a86ab41`.*
+*Overwritten on every update. Last updated 2026-12-30, at commit `74149e2`.*
 
 - the model spec, the maker functions and `build_model` exist and are tested at compile time
 - a memory planner assigns every tensor a region and an offset, and the regions are mapped at startup with gradient twins
 - tensors carry their element type, layout and location in the type, and views index them at run time
 - every kernel of the model has a forward and a backward implementation on the CPU; the Metal kernels are stubs
 - the forward and backward passes are each expanded at compile time into one kernel call per node, and the backward pass matches finite differences for every parameter
-- a one-block model trains on a synthetic task in about a minute on the CPU, with gradient descent and gradient clipping
+- a one-block model trains on a synthetic task in about a minute on the CPU, with AdamW
 - there is no real data, no multi-layer or multi-head model, and no generation yet
 
 ![](model_graph.png)
@@ -124,7 +124,7 @@ The reverse order comes from the same fold expression as the forward pass, with 
 To check the kernels together, a test fills the model with random weights and compares the backward pass with `(loss(w + h) - loss(w - h)) / 2h` for three elements of each of the 16 parameters. All 48 agree to within 5%, and flipping the sign of one kernel's derivative makes the test fail.
 
 ### training
-The optimiser is plain gradient descent, `w -= lr * gradient` for every parameter, with the gradient's length clipped to at most 1 before each step. A parameter's gradient has the same layout as its value, so the update walks the two views together:
+The first optimiser was plain gradient descent, `w -= lr * gradient` for every parameter, with the gradient's length clipped to at most 1 before each step. A parameter's gradient has the same layout as its value, so the update walks the two views together:
 
 {{github.com/satvikprasad/harmony-gpt/src/optimizer.h @ "20e141c:63-74"}}
 
@@ -154,6 +154,13 @@ Plain gradient descent did not train this model without clipping:
 
 The gradients are correct, as the finite-difference test shows, so the failures are in the optimisation. The loss surface becomes very steep when the model finds the pattern, and an unclipped step overshoots. In the runs that got stuck, the same two or three positions were wrong in every sequence. I suspect that their attention weights saturated on the wrong position during the overshoot and left almost no gradient to correct them, but I have not confirmed this.
 
+#### clipped gradient descent and adamw
+The optimiser is now AdamW. It keeps a running mean of each gradient and of its square in two more regions beside the weights, and moves a weight by the first divided by the square root of the second.
+
+![](optimizers.png)
+
+Because of that division, every weight moves by about the learning rate however small its gradient is. AdamW therefore skips the plateau, reaching a loss of 1.0 at step 66 where clipped gradient descent needed 499, and it trained without clipping at every learning rate I tried, from 0.001 to 0.03. It is less steady once it has converged, with the loss briefly rising to 1.0 around step 1,200. Both end at the same loss. The two learning rates differ because they scale different things: the gradient itself in gradient descent, and a gradient normalised to about 1 in AdamW.
+
 These results come from one seed per setting. The task can also be solved from positions alone, because the motif length is fixed, so it tests the training loop and not much of the model's capacity. A motif of varying length would require the model to find the previous occurrence of a token, which takes two layers.
 
 We'll try AdamW later.
@@ -163,6 +170,7 @@ We'll try AdamW later.
 - wrote the rest of the CPU kernels in both directions: `Gather`, `MatMul`, `Transpose`, `Rsqrt`, `Gelu`, `Mean`, `Softmax` and `CrossEntropy`
 - added the backward pass, leaf fills, an optimiser and a training loop, and trained a one-block model on repeated motifs to 100% accuracy in about a minute
 - plain gradient descent needed gradient clipping to get there
+- switched the optimiser to AdamW, which skips the plateau and needs no clipping
 - gradients can't be stored in the model, which is `constexpr`, so they are stored in twin regions at the same offsets as the values
 - tensors became CuTe-style static types with a layout and a location, and the backend became a compile-time choice between `cpu` and `metal`
 - added views, `rows`, broadcasting and the index-walking helpers, then the first real kernels: `Softmax` forward, and `Add`, `Sub` and `Mul` in both directions
