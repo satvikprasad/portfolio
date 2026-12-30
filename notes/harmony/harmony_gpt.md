@@ -115,13 +115,29 @@ The gradient of a broadcast input is written through the same broadcast view as 
 
 The backward pass over the whole model mirrors the forward pass: it sets the gradient of the loss to 1 and calls each node's backward kernel from last to first. Since the spec lists every node after its inputs, each node's gradient is complete by the time its kernel reads it.
 
+{{github.com/satvikprasad/harmony-gpt/src/execute.h @ "20e141c:110-125"}}
+
+The reverse order comes from the same fold expression as the forward pass, with the node index counted down from the last:
+
+{{github.com/satvikprasad/harmony-gpt/src/execute.h @ "20e141c:93-100"}}
+
 To check the kernels together, a test fills the model with random weights and compares the backward pass with `(loss(w + h) - loss(w - h)) / 2h` for three elements of each of the 16 parameters. All 48 agree to within 5%, and flipping the sign of one kernel's derivative makes the test fail.
 
 ### training
-The optimiser is plain gradient descent, `w -= lr * gradient` for every parameter, with the gradient's length clipped to at most 1 before each step.
+The optimiser is plain gradient descent, `w -= lr * gradient` for every parameter, with the gradient's length clipped to at most 1 before each step. A parameter's gradient has the same layout as its value, so the update walks the two views together:
+
+{{github.com/satvikprasad/harmony-gpt/src/optimizer.h @ "20e141c:63-74"}}
+
+One training step writes a batch into the input tensors, runs the forward pass, clears the gradients, runs the backward pass, and updates the parameters:
+
+{{github.com/satvikprasad/harmony-gpt/src/main.cpp @ "20e141c:166-178"}}
 
 #### preliminary results
 The first task is synthetic. Every sequence is one random motif of 8 tokens repeated across 32 positions, so the first pass through the motif cannot be predicted and every later token is a copy of the token 8 positions back. This task has a known answer: a model that has learned it guesses the first 7 targets and predicts the other 25, which puts its loss at `7/32 · log(32) = 0.758`.
+
+A node is found by name at compile time, which gives a view with the node's own shape, so a batch is written by indexing `tokens` and `targets` directly:
+
+{{github.com/satvikprasad/harmony-gpt/src/main.cpp @ "20e141c:65-81"}}
 
 The model has one block, one attention head, a width of 32 and 15,680 parameters. One step on a batch of 32 sequences takes about 20 ms on one core of an M4, so 3,000 steps take about a minute.
 
@@ -139,6 +155,8 @@ Plain gradient descent did not train this model without clipping:
 The gradients are correct, as the finite-difference test shows, so the failures are in the optimisation. The loss surface becomes very steep when the model finds the pattern, and an unclipped step overshoots. In the runs that got stuck, the same two or three positions were wrong in every sequence. I suspect that their attention weights saturated on the wrong position during the overshoot and left almost no gradient to correct them, but I have not confirmed this.
 
 These results come from one seed per setting. The task can also be solved from positions alone, because the motif length is fixed, so it tests the training loop and not much of the model's capacity. A motif of varying length would require the model to find the previous occurrence of a token, which takes two layers.
+
+We'll try AdamW later.
 
 ## log
 ### 2026-12-30
