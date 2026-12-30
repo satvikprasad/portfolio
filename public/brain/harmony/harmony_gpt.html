@@ -237,14 +237,20 @@ hopefully a control run on a normal instrument should rediscover familiar <a cla
 				</ul>
 			</div>
 			<h2>where it's at</h2>
-			<p><em>Overwritten on every update. Last updated 2026-12-29, at commit <code>d83bfd4</code>.</em></p>
+			<p><em>Overwritten on every update. Last updated 2026-12-30, at commit <code>0000008</code>.</em></p>
 			<ul>
 				<li>
 the model spec, the maker functions and <code>build_model</code> exist and are tested at compile time				</li>
 				<li>
-a memory planner assigns every tensor a region and an offset				</li>
+a memory planner assigns every tensor a region and an offset, and the regions are mapped at startup with gradient twins				</li>
 				<li>
-tensors and the arena are stubs; there are no kernels, no autograd and no training yet				</li>
+tensors carry their element type, layout and location in the type, and views index them at run time				</li>
+				<li>
+the forward pass is expanded at compile time into one kernel call per node, for a backend chosen when configuring CMake (<code>cpu</code> or <code>metal</code>)				</li>
+				<li>
+on the CPU, <code>Softmax</code> has a forward kernel and <code>Add</code>, <code>Sub</code> and <code>Mul</code> have forward and backward kernels; the other kernels, and every Metal kernel, are stubs				</li>
+				<li>
+nothing runs a backward pass over the whole model yet, and there is no training				</li>
 			</ul>
 			<p><img class="img" src="model_graph.png" alt=""></p>
 			<h2>design</h2>
@@ -317,21 +323,17 @@ constexpr Model&lt;N&gt; build_model(ModelSpec&lt;N&gt; const&amp; layers) {
 			<h3>planner</h3>
 			<p>Every tensor gets a memory region and an offset into it:</p>
 			<p>			<div class="snippet">
-				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/d83bfd4/src/model/planner.h#L6-L14">harmony-gpt/src/model/planner.h:6-14 @ d83bfd4</a>
-				<pre><code class="language-cpp">enum class Region { Wgt, Const, Inp, Actvt, None };
-
-struct Location {
-  Region reg = Region::None;
-  size_t offset; // offset into memory region
-};
-
-template &lt;size_t N&gt;
-using Plan = std::array&lt;Location, N&gt;;</code></pre>
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/0000008/src/planner.h#L9-L13">harmony-gpt/src/planner.h:9-13 @ 0000008</a>
+				<pre><code class="language-cpp">template &lt;size_t N&gt;
+struct Plan {
+  std::array&lt;Location, N&gt; locations{};
+  std::array&lt;size_t, region_count&gt; region_sz{};
+};</code></pre>
 			</div>
 </p>
 			<p><code>plan</code> walks the nodes in order, keeping a running total per region:</p>
 			<p>			<div class="snippet">
-				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/d83bfd4/src/model/planner.h#L47-L84">harmony-gpt/src/model/planner.h:47-84 @ d83bfd4</a>
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/0000008/src/planner.h#L46-L87">harmony-gpt/src/planner.h:46-87 @ 0000008</a>
 				<pre><code class="language-cpp">template &lt;size_t N&gt;
 constexpr Plan&lt;N&gt; plan(Model&lt;N&gt; const&amp; model) {
   Plan&lt;N&gt; p{};
@@ -364,20 +366,195 @@ constexpr Plan&lt;N&gt; plan(Model&lt;N&gt; const&amp; model) {
     size_t&amp; used = used_in(reg);
 
     size_t const offset = align_up(used, tensor_align);
-    p[i] = {reg, offset};
+    p.locations[i] = {reg, offset};
     used = offset + tensor_size(spec);
+  }
+
+  for (size_t i = 0; i &lt; region_count; ++i) {
+    p.region_sz[i] = used_in(static_cast&lt;Region&gt;(i));
   }
 
   return p;
 }</code></pre>
 			</div>
 </p>
+			<h3>memory</h3>
+			<p>Each region is mapped once at startup, with the size the planner computed for it. Since tensors that need gradients are confined to the weight and activation regions, those two regions each get a twin of the same size:</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/0000008/src/memory.h#L11-L18">harmony-gpt/src/memory.h:11-18 @ 0000008</a>
+				<pre><code class="language-cpp">struct Arena {
+  std::array&lt;void*, region_count&gt; regions{};
+  std::array&lt;void*, region_count&gt; grads{};
+};
+
+constexpr bool has_grad(Region reg) {
+  return reg == Region::Wgt || reg == Region::Actvt;
+}</code></pre>
+			</div>
+</p>
+			<p>A tensor's gradient is stored at the tensor's own offset in the twin region, so the planner's offsets serve for both and no second plan is needed.</p>
 			<h3>tensors and layouts</h3>
+			<p>A tensor is an empty type. Its element type, its layout (a shape and a stride per axis) and its location (a region and an offset) are all template arguments, so a kernel can check shapes with <code>static_assert</code> and the compiler sees every loop bound as a constant:</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/0000008/src/tensor.h#L20-L33">harmony-gpt/src/tensor.h:20-33 @ 0000008</a>
+				<pre><code class="language-cpp">template &lt;size_t R&gt;
+struct Layout {
+  static constexpr size_t rank_v = R;
+
+  std::array&lt;size_t, R&gt; shape;
+  std::array&lt;size_t, R&gt; stride;
+};
+
+template &lt;typename T, Layout layout, Location location&gt;
+struct Tensor {
+  using element = T;
+  static constexpr auto layout_v = layout;
+  static constexpr auto location_v = location;
+};</code></pre>
+			</div>
+</p>
+			<p>Layouts are row-major: the last axis is the innermost one, with stride 1. A view pairs a layout with a pointer and turns one index per axis into an element:</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/0000008/src/views.h#L13-L26">harmony-gpt/src/views.h:13-26 @ 0000008</a>
+				<pre><code class="language-cpp">template &lt;typename T, Layout layout&gt;
+struct View {
+  static constexpr auto layout_v = layout;
+  T* ptr;
+
+  template &lt;std::integral... I&gt;
+    requires(sizeof...(I) == layout.rank_v)
+  T&amp; operator()(I... i) const {
+    size_t k = 0;
+    size_t offset = 0;
+    ((offset += static_cast&lt;size_t&gt;(i) * layout.stride[k++]), ...);
+    return ptr[offset];
+  }
+};</code></pre>
+			</div>
+</p>
+			<p>Transforming a view only means computing a new layout over the same pointer. Broadcasting, for example, gives every repeated axis a stride of 0, so all the indices along that axis resolve to the same element. <code>rows</code> folds the leading axes of a view into one, which lets a kernel such as <code>Softmax</code> treat a tensor of any rank as a list of rows.</p>
+			<p>Kernels walk a layout with <code>for_each_index</code>, which recurses once per axis at compile time and therefore compiles to an ordinary nest of loops:</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/0000008/src/views.h#L157-L166">harmony-gpt/src/views.h:157-166 @ 0000008</a>
+				<pre><code class="language-cpp">template &lt;Layout layout, size_t Axis = 0, typename F, std::integral... I&gt;
+constexpr void for_each_index(F&amp;&amp; f, I... i) {
+  if constexpr (Axis == layout.rank_v) {
+    f(i...);
+  } else {
+    for (size_t n = 0; n &lt; layout.shape[Axis]; ++n) {
+      for_each_index&lt;layout, Axis + 1&gt;(f, i..., n);
+    }
+  }
+}</code></pre>
+			</div>
+</p>
+			<p><code>for_each_element</code> applies the same index to several views of one shape and passes the callback a reference to each view's element:</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/0000008/src/views.h#L175-L183">harmony-gpt/src/views.h:175-183 @ 0000008</a>
+				<pre><code class="language-cpp">template &lt;typename F, typename V, typename... Vs&gt;
+void for_each_element(F&amp;&amp; f, V first, Vs... rest) {
+  static_assert(
+      ((V::layout_v.shape == Vs::layout_v.shape) &amp;&amp; ...),
+      &quot;for_each_element: views must have the same shape&quot;);
+
+  for_each_index&lt;V::layout_v&gt;(
+      [&amp;](auto... i) { f(first(i...), rest(i...)...); });
+}</code></pre>
+			</div>
+</p>
 			<h3>kernels</h3>
+			<p>A backend specialises <code>Kernel</code> once per op. The free functions <code>forward</code> and <code>backward</code> only accept a call that the op's kernel accepts, so passing the wrong number of inputs is a compile error:</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/0000008/src/backend.h#L18-L27">harmony-gpt/src/backend.h:18-27 @ 0000008</a>
+				<pre><code class="language-cpp">template &lt;LayerOp op&gt;
+struct Kernel;
+
+template &lt;LayerOp op, StaticTensor Out, StaticTensor... In&gt;
+  requires requires(Arena const&amp; arena, Out out, In... in) {
+    Kernel&lt;op&gt;::forward(arena, out, in...);
+  }
+void forward(Arena const&amp; arena, Out out, In... in) {
+  Kernel&lt;op&gt;::forward(arena, out, in...);
+}</code></pre>
+			</div>
+</p>
+			<p>The executor builds each node's tensor type from the model and the plan, and a fold expression over the node indices turns the whole forward pass into one kernel call per node:</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/0000008/src/execute.h#L53-L59">harmony-gpt/src/execute.h:53-59 @ 0000008</a>
+				<pre><code class="language-cpp">template &lt;auto const&amp; model, auto const&amp; plan, size_t I, size_t... K&gt;
+void forward_node(Arena const&amp; arena, std::index_sequence&lt;K...&gt;) {
+  forward&lt;model.nodes[I].spec.op&gt;(
+      arena,
+      TensorAt&lt;model, plan, I&gt;{},
+      TensorAt&lt;model, plan, model.nodes[I].inputs[K]&gt;{}...);
+}</code></pre>
+			</div>
+</p>
+			<p>On the CPU, <code>Add</code>, <code>Sub</code> and <code>Mul</code> share one helper and differ only in the function they pass to it:</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/0000008/src/backend_cpu.h#L17-L27">harmony-gpt/src/backend_cpu.h:17-27 @ 0000008</a>
+				<pre><code class="language-cpp">template &lt;StaticTensor Out, StaticTensor A, StaticTensor B, typename F&gt;
+void binary(Arena const&amp; arena, Out out, A a, B b, F f) {
+  static_assert(a.layout_v.shape == out.layout_v.shape);
+
+  auto const out_view = view(arena, out);
+  auto const a_view = view(arena, a);
+  auto const b_view = broadcast_to&lt;A::layout_v&gt;(view(arena, b));
+
+  for_each_element(
+      [&amp;](auto&amp; r, auto x, auto y) { r = f(x, y); }, out_view, a_view, b_view);
+}</code></pre>
+			</div>
+</p>
+			<p>The layout functions are plain compile-time arithmetic, so a Metal kernel can reuse them and pass the resulting strides to a shader. Views and the two walking functions are CPU loops, and Metal will replace them with a dispatch over the same shape.</p>
 			<p>The matmul work in <a class="int-link" href="/brain/inference/matmul_e2e">../inference/matmul_e2e.md</a> is the starting point for this section.</p>
 			<h3>autograd</h3>
+			<p>A backward kernel reads the gradient of its output and adds each input's share into that input's gradient. For an elementwise op, the share is the output's gradient times a local derivative, so the three binary ops again share one helper:</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/0000008/src/backend_cpu.h#L43-L67">harmony-gpt/src/backend_cpu.h:43-67 @ 0000008</a>
+				<pre><code class="language-cpp">void binary_backward(Arena const&amp; arena, Out out, A a, B b, Da da, Db db) {
+  static_assert(a.layout_v.shape == out.layout_v.shape);
+
+  auto const g_view = grad_view(arena, out);
+  auto const a_view = view(arena, a);
+  auto const b_view = broadcast_to&lt;A::layout_v&gt;(view(arena, b));
+
+  if constexpr (has_grad(A::location_v.reg)) {
+    for_each_element(
+        [&amp;](auto&amp; ga, auto g, auto x, auto y) { ga += da(g, x, y); },
+        grad_view(arena, a),
+        g_view,
+        a_view,
+        b_view);
+  }
+
+  if constexpr (has_grad(B::location_v.reg)) {
+    for_each_element(
+        [&amp;](auto&amp; gb, auto g, auto x, auto y) { gb += db(g, x, y); },
+        broadcast_to&lt;A::layout_v&gt;(grad_view(arena, b)),
+        g_view,
+        a_view,
+        b_view);
+  }
+}</code></pre>
+			</div>
+</p>
+			<p>The gradient of a broadcast input is written through the same broadcast view as its value. Every index along a repeated axis then adds into the same element, which is exactly the sum that the chain rule requires. An input in a region without a gradient twin, such as a constant, is skipped at compile time because the region is part of the tensor's type.</p>
 			<h3>training</h3>
 			<h2>log</h2>
+			<h3>2026-12-30</h3>
+			<ul>
+				<li>
+gradients can't be stored in the model, which is <code>constexpr</code>, so they are stored in twin regions at the same offsets as the values				</li>
+				<li>
+tensors became CuTe-style static types with a layout and a location, and the backend became a compile-time choice between <code>cpu</code> and <code>metal</code>				</li>
+				<li>
+added views, <code>rows</code>, broadcasting and the index-walking helpers, then the first real kernels: <code>Softmax</code> forward, and <code>Add</code>, <code>Sub</code> and <code>Mul</code> in both directions				</li>
+				<li>
+flattened <code>src/</code> and put everything in <code>namespace harmony</code>				</li>
+				<li>
+aiming for zero-cost compile-time abstractions to make writing (at least CPU kernels) very easy				</li>
+			</ul>
 			<h3>2026-12-29</h3>
 			<ul>
 				<li>
