@@ -237,7 +237,7 @@ hopefully a control run on a normal instrument should rediscover familiar <a cla
 				</ul>
 			</div>
 			<h2>where it's at</h2>
-			<p><em>Overwritten on every update. Last updated 2026-12-30, at commit <code>4c9e936</code>.</em></p>
+			<p><em>Overwritten on every update. Last updated 2026-12-31, at commit <code>d2bf2d3</code>.</em></p>
 			<ul>
 				<li>
 the model spec, the maker functions and <code>build_model</code> exist and are tested at compile time				</li>
@@ -258,9 +258,9 @@ pitches are placed on a grid of 120 steps per octave, so that every instrument's
 				<li>
 pretraining data comes from Bach's chorales with their harmony removed				</li>
 				<li>
-a model of 496,980 parameters (4 blocks, a context of 192) pretrains on them at about 0.8 s a step; I have only run it for 40 steps so far				</li>
+a model of 499,560 parameters (4 blocks, a context of 192) is pretrained on them: 100,000 steps at about 0.2 s a step reached a held-out loss of 0.836				</li>
 				<li>
-there is no generation, no reward and no RL yet, each block still has one attention head, and the Metal kernels are stubs				</li>
+there is no reward and no RL yet, each block still has one attention head, and the Metal kernels are stubs				</li>
 			</ul>
 			<p><img class="img" src="model_graph.png" alt=""></p>
 			<h2>design</h2>
@@ -735,6 +735,12 @@ with the gradient clipped to a length of 1, learning rates of 0.5, 1 and 2 all r
 			<p>The model has learned each voice's register and nothing finer. It puts 53% of its probability within 400 cents of the voice's previous note, and 52% within 400 cents of the voice's average pitch so far, so it is no more accurate about the note it should be stepping from than about the voice in general. Its pitch loss also does not improve as an excerpt goes on, which it would if the model were inferring the excerpt's step size from earlier notes. To predict a voice's next pitch, the model has to look up that voice's most recent pitch, and it has not learned to.</p>
 			<p>The token layout makes this lookup awkward. A voice is not a fixed position, because every bar line inserts a token and shifts what follows, and the previous note is a varying distance back, because holds carry no pitch. With a separately learned vector for each position, &quot;three tokens back&quot; has to be learned once per position.</p>
 			<p>I added two things to make the lookup easier: a learned vector for the voice each token belongs to, and rotary positions, which rotate queries and keys inside attention so that their match depends on how far apart two tokens are and not on where they are. At 1,200 steps the second run's held-out loss is 1.476 against 1.493 for the first, and its pitch loss is 5.47, unchanged. So either the lookup is not the bottleneck, or these changes do not make it easy enough at this amount of training. The other candidates are that the model has to learn from nothing that 481 pitch tokens are ordered, and that it has seen few excerpts.</p>
+			<h4>run 3</h4>
+			<p>The same model trained for 100,000 steps ended at a held-out loss of 0.836, against 1.447 after 2,000, with the training loss within 0.004 of it.</p>
+			<p><img class="img" src="run3_loss.png" alt=""></p>
+			<p>For its first 6,700 steps the held-out loss followed a power law with an exponent of -0.06, which predicts 1.11 at step 100,000. It then left the line.</p>
+			<p><img class="img" src="run3_power_law.png" alt=""></p>
+			<p>The pitch loss fell from 5.47 to 3.05 a note, and the model names the exact pitch, out of 481, 32% of the time. A voice's first note still costs 5.44, and its later notes 2.91.</p>
 			<h3>the order of a matrix product</h3>
 			<p>A matrix product is usually written as three nested loops, and the order of those loops is usually fixed. That fixed order is what made a naive backward pass slow (insert snippet here), so this section builds a better abstraction to permute orderings optimally.</p>
 			<p>The product <span class="math">C = AB</span>, with <span class="math">A \in \mathbb{R}^{n \times k}</span>, <span class="math">B \in \mathbb{R}^{k \times m}</span> and <span class="math">C \in \mathbb{R}^{n \times m}</span>, computes</p>
@@ -769,6 +775,13 @@ Nothing stationary: an elementwise product, <span class="math">c_z \mathrel{+}= 
 			<p>A <a class="ext-link" href="https://github.com/satvikprasad/harmony-gpt/blob/master/bench/kernels.cpp">separate benchmark</a> times kernels on their own against two ceilings it measures first, and a <a class="ext-link" href="https://github.com/satvikprasad/harmony-gpt/blob/master/scripts/plot_roofline.py">script</a> draws them against the roofline. One core measures at about 62 GFLOP/s and 48 GB/s. Both plots in this section were measured in low power mode, at about half the clock speed, and before the change to the matrix multiply above.</p>
 			<p><img class="img" src="roofline.png" alt=""></p>
 			<h2>log</h2>
+			<h3>2026-12-31</h3>
+			<ul>
+				<li>
+a 100,000-step run learned melody: held-out loss 0.836, pitch loss 3.05 a note				</li>
+				<li>
+the matrix multiply now picks its loop order from its operands' strides, which halved a training step				</li>
+			</ul>
 			<h3>2026-12-30</h3>
 			<ul>
 				<li>
@@ -822,8 +835,6 @@ threw away the first attempt (runtime tensors, a backend table, a tape autograd)
 Is roughness a good enough reward? Silence, unisons and voices far apart all score well, so the reward may be satisfied without finding any harmony.				</li>
 				<li>
 Are 363 chorales enough? The held-out loss will show whether the model memorises their rhythm.				</li>
-				<li>
-Why does the model not learn melody? Its pitch loss stays near 5.4 with or without rotary positions and a voice vector.				</li>
 				<li>
 The scale factor changes between excerpts, so the model has to infer each excerpt's step sizes from its first notes. A small model may learn melody less sharply as a result.				</li>
 				<li>

@@ -16,7 +16,7 @@ I find this interesting for a few reasons:
 :::
 
 ## where it's at
-*Overwritten on every update. Last updated 2026-12-30, at commit `4c9e936`.*
+*Overwritten on every update. Last updated 2026-12-31, at commit `d2bf2d3`.*
 
 - the model spec, the maker functions and `build_model` exist and are tested at compile time
 - a memory planner assigns every tensor a region and an offset, and the regions are mapped at startup with gradient twins
@@ -27,8 +27,8 @@ I find this interesting for a few reasons:
 - the training engine is its own CMake project, and an audio engine beside it turns tokens into notes, a roughness score and a wav file
 - pitches are placed on a grid of 120 steps per octave, so that every instrument's smooth intervals can be played
 - pretraining data comes from Bach's chorales with their harmony removed
-- a model of 496,980 parameters (4 blocks, a context of 192) pretrains on them at about 0.8 s a step; I have only run it for 40 steps so far
-- there is no generation, no reward and no RL yet, each block still has one attention head, and the Metal kernels are stubs
+- a model of 499,560 parameters (4 blocks, a context of 192) is pretrained on them: 100,000 steps at about 0.2 s a step reached a held-out loss of 0.836
+- there is no reward and no RL yet, each block still has one attention head, and the Metal kernels are stubs
 
 ![](model_graph.png)
 
@@ -206,6 +206,17 @@ The token layout makes this lookup awkward. A voice is not a fixed position, bec
 
 I added two things to make the lookup easier: a learned vector for the voice each token belongs to, and rotary positions, which rotate queries and keys inside attention so that their match depends on how far apart two tokens are and not on where they are. At 1,200 steps the second run's held-out loss is 1.476 against 1.493 for the first, and its pitch loss is 5.47, unchanged. So either the lookup is not the bottleneck, or these changes do not make it easy enough at this amount of training. The other candidates are that the model has to learn from nothing that 481 pitch tokens are ordered, and that it has seen few excerpts.
 
+#### run 3
+The same model trained for 100,000 steps ended at a held-out loss of 0.836, against 1.447 after 2,000, with the training loss within 0.004 of it.
+
+![](run3_loss.png)
+
+For its first 6,700 steps the held-out loss followed a power law with an exponent of -0.06, which predicts 1.11 at step 100,000. It then left the line.
+
+![](run3_power_law.png)
+
+The pitch loss fell from 5.47 to 3.05 a note, and the model names the exact pitch, out of 481, 32% of the time. A voice's first note still costs 5.44, and its later notes 2.91.
+
 ### the order of a matrix product
 A matrix product is usually written as three nested loops, and the order of those loops is usually fixed. That fixed order is what made a naive backward pass slow (insert snippet here), so this section builds a better abstraction to permute orderings optimally.
 
@@ -284,6 +295,10 @@ A [separate benchmark](https://github.com/satvikprasad/harmony-gpt/blob/master/b
 ![](roofline.png)
 
 ## log
+### 2026-12-31
+- a 100,000-step run learned melody: held-out loss 0.836, pitch loss 3.05 a note
+- the matrix multiply now picks its loop order from its operands' strides, which halved a training step
+
 ### 2026-12-30
 - moved the training engine into its own CMake project and added an audio engine beside it: token decoder, roughness scorer, renderer and wav writer
 - chose a pitch grid of 120 steps per octave after measuring that coarser grids miss smooth intervals of some timbres
@@ -312,6 +327,5 @@ A [separate benchmark](https://github.com/satvikprasad/harmony-gpt/blob/master/b
 ## open questions
 - Is roughness a good enough reward? Silence, unisons and voices far apart all score well, so the reward may be satisfied without finding any harmony.
 - Are 363 chorales enough? The held-out loss will show whether the model memorises their rhythm.
-- Why does the model not learn melody? Its pitch loss stays near 5.4 with or without rotary positions and a voice vector.
 - The scale factor changes between excerpts, so the model has to infer each excerpt's step sizes from its first notes. A small model may learn melody less sharply as a result.
 - At the machine's ceiling the model is limited by memory traffic. Fusing small kernels at compile time should matter more than a faster matrix multiply.
