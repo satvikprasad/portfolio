@@ -230,13 +230,13 @@ $$
 
 Generally speaking, the innermost loop is good when every stride along its index is 0 or 1. A stride of 1 is memory read in order. A stride of 0 is a value that does not change, which stays in a register. The $j$ column is $0, 1, 1$, so $j$ belongs innermost: one number from $A$ multiplies a row of $B$ into a row of $C$. In the $p$ column $B$ has stride $m$, and in the $i$ column both $A$ and $C$ jump.
 
-With $G = \frac{\partial L}{\partial C}$, the gradient of $A$ is
+With $G = \frac{\partial L}{\partial C}$, the two gradients are the same statement with the tensors in different places:
 
 $$
-\left(\frac{\partial L}{\partial A}\right)_{ip} = \sum_{j} G_{ij} B_{pj}.
+\left(\frac{\partial L}{\partial A}\right)_{ip} = \sum_{j} G_{ij} B_{pj}, \qquad \left(\frac{\partial L}{\partial B}\right)_{pj} = \sum_{i} A_{ip} G_{ij}.
 $$
 
-It is the forward statement with $G$ in place of $C$, solved for $A$. Its table is different, though:
+Matrix notation writes these as $G B^\top$ and $A^\top G$, and my first backward kernel followed the notation: it handed the forward loop a transposed view, which read $B$ down its columns. Each product has its own table, and in all three the good column is $j$:
 
 $$
 \begin{array}{c|ccc}
@@ -245,36 +245,41 @@ $$
 G_{ij} & m & 0 & 1 \\
 B_{pj} & 0 & m & 1
 \end{array}
+\qquad
+\begin{array}{c|ccc}
+ & i & p & j \\ \hline
+(\partial L / \partial B)_{pj} & 0 & m & 1 \\
+A_{ip} & k & 1 & 0 \\
+G_{ij} & m & 0 & 1
+\end{array}
 $$
 
-The good column is still $j$, but this time $j$ is the summed index and the output does not have it, so the inner loop is a dot product of a row of $G$ with a row of $B$. Matrix notation writes this gradient as $G B^\top$, with a transpose to move the summed index into the place a matrix product expects it. My first backward kernel followed the notation: it handed the forward loop a transposed view of $B$. The forward order then read $B$ down its columns. It ran at 5 to 7 GFLOP/s where the forward ran at 13 to 29.
+**Putting it in the layout:** A view already carries its strides in its type, and broadcasting already gives a missing axis a stride of 0. So each of the three tensors can be made a view over the whole space $(i, p, j)$, and the table above is then just their three layouts. Reordering the loops is [reordering the axes of all three views](https://github.com/satvikprasad/harmony-gpt/blob/master/engine/views.h) the same way, which copies nothing. [The kernel](https://github.com/satvikprasad/harmony-gpt/blob/master/engine/backend_cpu.h) picks the order at compile time, and the forward product and both gradients are the same call.
 
-The gradient of $B$ is the third way of pairing the same three tensors,
+**Three cases:** Along the innermost index, what the loop is depends on which tensor has a stride of 0.
 
-$$
-\left(\frac{\partial L}{\partial B}\right)_{pj} = \sum_{i} A_{ip} G_{ij},
-$$
+- Output stationary: a dot product, $c \mathrel{+}= \sum_z a_z b_z$. This is $\frac{\partial L}{\partial A}$. Each step needs the running total, so the sum has to be split by hand. It is the cheapest line per operation: two loads and no store.
+- Input stationary: a scaled add, $c_z \mathrel{+}= s \, b_z$. This is the forward product and $\frac{\partial L}{\partial B}$. No step depends on another, so the compiler vectorises it as written. It loads and stores the output for every multiply-add, so memory limits it.
+- Nothing stationary: an elementwise product, $c_z \mathrel{+}= a_z b_z$. A matrix product never needs it.
 
-which matrix notation writes as $A^\top G$. Its good column is $j$ again, and the sum over $i$ is spread across the outer loops.
+**Why the dot product keeps sixteen sums:** A multiply-add takes 4 cycles and needs the total from the one before, so one running total does one every 4 cycles. The core has four units that each start one every cycle on four numbers at once, 64 times as much. One total measures 1.2 billion multiply-adds a second, a quarter of the 4.4 GHz clock, and sixteen four-wide totals measure 17.3 billion, all four units busy every cycle. The compiler will not split a total itself, because reordering a floating-point sum can change its last digits. Sixteen totals in the source fill four registers, a quarter of the core.
 
-**Putting it in the layout:** A view already carries its strides in its type, and broadcasting already gives a missing axis a stride of 0. So each of the three tensors can be made a view over the whole space $(i, p, j)$, and the table above is then just their three layouts. Reordering the loops is [reordering the axes of all three views](https://github.com/satvikprasad/harmony-gpt/blob/master/engine/views.h) the same way, which copies nothing. [The kernel](https://github.com/satvikprasad/harmony-gpt/blob/master/engine/backend_cpu.h) builds the three views, picks the order at compile time by counting, for each index, how many strides are larger than 1, and walks the result with one loop nest. The forward product and both gradients are the same call. A transposed view no longer costs anything, because the order is chosen for the strides it has.
+**What the order does not fix:** A stride of 1 means neighbours in memory are used together: one load fills a register, and a whole cache line is used per fetch. It does nothing for using the same memory again soon. In the forward product every output row walks all of $B$, so each element of $B$ is fetched once per row. Holding a small block of the output in registers while a run of inputs passes through it fixes that for both cases, and is the hand-written inner kernel that comes next.
 
-With plain loops otherwise, the backward products now run at 12 to 22 GFLOP/s, and the kernels of one training step take about 380 ms where they took 807 ms.
-
-Every rate on this page up to here was measured with the laptop in low power mode, which I had not noticed. It holds the clock at about 2.1 GHz, where the core normally runs at 4.4 GHz. At full speed the same code and the machine's ceilings are both about twice as fast (one core measures 130 GFLOP/s and 94 GB/s, and a training step takes 0.22 s), so the ratios stand and the absolute numbers do not.
-
-Before and after, measured again at full speed on the model's six products:
+**Before and after:** The forward products are unchanged, and the backward ones are 2 to 4 times faster.
 
 ![](matmul_before_after.png)
 
-**Why the dot product keeps sixteen sums:** When the output does not move in the inner loop, the loop is a sum. Written as one running total it is slow for a reason in the processor. A multiply-add takes 4 clock cycles to finish, and each one needs the total from the one before, so only one can be under way at a time: one every 4 cycles. The core has four units that can each start a multiply-add every cycle, and each can work on four numbers at once, so it could be doing 64 multiply-adds in the time the single total does one. I measured this in low power mode, at 2.1 billion cycles a second: one running total manages 0.6 billion multiply-adds a second, a quarter of the clock, and the rate doubles with each doubling of independent totals until sixteen four-wide totals reach 8.1 billion, which is all four units busy on every cycle. The compiler will not split a total by itself, because adding floating-point numbers in a different order can change the last digits. Sixteen separate totals in the source give it permission. It packs them four to a register, which fills a quarter of the core; filling all of it takes sixteen registers, which is what a hand-written inner kernel will do.
+A training step's kernels take 191 ms where they took 401 ms.
+
+![](step_before_after.png)
 
 ### profiling
 A [timer around every kernel call](https://github.com/satvikprasad/harmony-gpt/blob/master/engine/execute.h), compiled in by a build option, reports where a training step goes. Matrix multiplies take 92.8% of it.
 
 ![](kernel_times.png)
 
-A [separate benchmark](https://github.com/satvikprasad/harmony-gpt/blob/master/bench/kernels.cpp) times kernels on their own against two ceilings it measures first, and a [script](https://github.com/satvikprasad/harmony-gpt/blob/master/scripts/plot_roofline.py) draws them against the roofline. One core measures at about 62 GFLOP/s and 48 GB/s.
+A [separate benchmark](https://github.com/satvikprasad/harmony-gpt/blob/master/bench/kernels.cpp) times kernels on their own against two ceilings it measures first, and a [script](https://github.com/satvikprasad/harmony-gpt/blob/master/scripts/plot_roofline.py) draws them against the roofline. One core measures at about 62 GFLOP/s and 48 GB/s. Both plots in this section were measured in low power mode, at about half the clock speed, and before the change to the matrix multiply above.
 
 ![](roofline.png)
 
