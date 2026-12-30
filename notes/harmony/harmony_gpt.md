@@ -16,7 +16,7 @@ I find this interesting for a few reasons:
 :::
 
 ## where it's at
-*Overwritten on every update. Last updated 2026-12-30, at commit `74149e2`.*
+*Overwritten on every update. Last updated 2026-12-30, at commit `4c9e936`.*
 
 - the model spec, the maker functions and `build_model` exist and are tested at compile time
 - a memory planner assigns every tensor a region and an offset, and the regions are mapped at startup with gradient twins
@@ -24,7 +24,11 @@ I find this interesting for a few reasons:
 - every kernel of the model has a forward and a backward implementation on the CPU; the Metal kernels are stubs
 - the forward and backward passes are each expanded at compile time into one kernel call per node, and the backward pass matches finite differences for every parameter
 - a one-block model trains on a synthetic task in about a minute on the CPU, with AdamW
-- there is no real data, no multi-layer or multi-head model, and no generation yet
+- the training engine is its own CMake project, and an audio engine beside it turns tokens into notes, a roughness score and a wav file
+- pitches are placed on a grid of 120 steps per octave, so that every instrument's smooth intervals can be played
+- pretraining data comes from Bach's chorales with their harmony removed
+- a model of 496,980 parameters (4 blocks, a context of 192) pretrains on them at about 0.8 s a step; I have only run it for 40 steps so far
+- there is no generation, no reward and no RL yet, each block still has one attention head, and the Metal kernels are stubs
 
 ![](model_graph.png)
 
@@ -107,7 +111,7 @@ A backward kernel reads the gradient of its output and adds each input's share i
 
 {{github.com/satvikprasad/harmony-gpt/src/backend_cpu.h @ "0000008:43-67"}}
 
-For `out = a · b`, the chain rule gives `a`'s gradient as `g · bᵀ` and `b`'s as `aᵀ · g`, which are matrix products again. A transposed view swaps the last two shapes and strides without copying, so the backward kernel is two more calls to the forward loop:
+For $C = AB$ with $G = \frac{\partial L}{\partial C}$, the chain rule gives $\frac{\partial L}{\partial A} = G B^\top$ and $\frac{\partial L}{\partial B} = A^\top G$, which are matrix products again. A transposed view swaps the last two shapes and strides without copying, so the backward kernel is two more calls to the forward loop:
 
 {{github.com/satvikprasad/harmony-gpt/src/backend_cpu.h @ "b052411:394-419"}}
 
@@ -133,7 +137,7 @@ One training step writes a batch into the input tensors, runs the forward pass, 
 {{github.com/satvikprasad/harmony-gpt/src/main.cpp @ "20e141c:166-178"}}
 
 #### preliminary results
-The first task is synthetic. Every sequence is one random motif of 8 tokens repeated across 32 positions, so the first pass through the motif cannot be predicted and every later token is a copy of the token 8 positions back. This task has a known answer: a model that has learned it guesses the first 7 targets and predicts the other 25, which puts its loss at `7/32 · log(32) = 0.758`.
+The first task is synthetic. Every sequence is one random motif of 8 tokens repeated across 32 positions, so the first pass through the motif cannot be predicted and every later token is a copy of the token 8 positions back. This task has a known answer: a model that has learned it guesses the first 7 targets and predicts the other 25, which puts its loss at $\frac{7}{32} \ln 32 = 0.758$.
 
 A node is found by name at compile time, which gives a view with the node's own shape, so a batch is written by indexing `tokens` and `targets` directly:
 
@@ -165,8 +169,119 @@ These results come from one seed per setting. The task can also be solved from p
 
 We'll try AdamW later.
 
+### audio engine
+The audio engine turns the model's tokens into the two things the experiment needs: a roughness score, which will be the RL reward, and a sound file to listen to. Both are computed from one description of an instrument, a timbre, which is a list of partials. It is plain C++ and does not depend on the training engine. This part of the code was written with AI assistance.
+
+A piece is three voices on a 16th-note grid. Each step has one token per voice: a pitch, `HOLD` to extend the voice's note, or `REST`. The decoder turns a token sequence into note events and counts any token that breaks the format without failing, since a model in training will produce invalid sequences.
+
+Roughness is computed from the partials directly and never from audio. Two partials that are close in frequency without matching beat against each other, and the roughness of two notes is the sum of that beating over every pair of their partials. For one timbre and tuning this gives a table of every pitch against every pitch, so scoring a piece is only lookups.
+
+### the pitch grid
+A timbre's smooth intervals are the dips of its roughness curve, and they are narrow, only 20 to 30 cents wide. The ordinary 12 steps per octave land on the fourth, fifth and octave of a harmonic timbre within 2 cents, but for a timbre whose partials are stretched by a factor of 1.1 they miss almost every dip, so the experiment would have nothing to find.
+
+I measured, for six timbres, how much of each dip's depth survives at the nearest step of a grid. The worst case is 0% for 12 steps per octave, 57% for 72, and 75% for 120, which is the first size to keep every dip above 70%. The project therefore uses 120 steps per octave, 10 cents each. This grid favours no instrument, and since ten steps make a semitone, ordinary music can still be written on it. The cost is a vocabulary of 485 tokens for four octaves.
+
+### pretraining data
+The pretraining data should teach the model everything about writing three-voice music except which pitches sound good together. If the data contained harmony, the model could copy it, and the experiment could no longer claim that it discovered anything.
+
+The data is Bach's chorales, 363 of them, with their harmony removed. Rhythm, contour and bar lines are kept exactly, and the pitches are changed in two ways. Each voice is moved by its own random amount within an octave, which makes every interval between two voices as likely as any other. Every melodic interval is also scaled by one random factor per excerpt, because a single voice in ordinary tuning still moves in tones and semitones, and a scale is harmony in disguise.
+
+Over 7,260 excerpts, the intervals between voices as Bach wrote them are heavily concentrated: thirds, fifths, sixths and octaves each take about 16% of a 100-cent band and minor seconds under 1%. After the change every band holds between 8.2% and 8.4%. The mean roughness on a harmonic instrument rises from 0.139 to 0.202 per sounding pair, and that difference is the room RL has to work with.
+
+The pitch changes are drawn fresh for every excerpt, so the model never sees the same pitches twice. The rhythm is not augmented, and it is repetitive: 20 one-bar patterns cover 70% of all bars. To see whether the model memorises it, every tenth chorale is held out and never trained on.
+
+### pretraining
+The model for pretraining has 4 blocks, a width of 90 and a context of 192 tokens, which is 64 steps of music, for 496,980 parameters. The spec builder stacks blocks at compile time and gives each block's nodes their own names, so the whole model is still one graph of 210 single-kernel nodes.
+
+One step on 8 excerpts takes about 0.82 s on one core of an M4. I estimate that step at 5.3 billion floating-point operations, which makes the achieved rate about 6 billion a second. One core's vector units measure at 63 billion a second on this machine, Apple's CPU matrix multiply at about 1,000 billion, and the GPU at 1,250 to 2,660 billion. At those ceilings a step would take about 16 ms, and at that point the model is limited by moving data through its many small kernels and no longer by arithmetic.
+
+#### the lookup problem
+The first full run, 2,000 steps, ended at a held-out loss of 1.478, with the held-out loss below the training loss throughout, so the model was not memorising. I estimate the best possible loss at about 0.8 per token: 0.135 from the random pitch changes, which no model can predict, 0.22 from rhythm and 0.44 from melody, the last two measured with a simple predictor on the chorales.
+
+Splitting the loss by the kind of token being predicted shows where the gap is. Holds, which are 69% of the targets, cost 0.15 each, and bar lines and rests are a few percent of the total. Pitches are 27% of the targets and 92% of the loss, at 5.40 each against 6.18 for an even guess.
+
+The model has learned each voice's register and nothing finer. It puts 53% of its probability within 400 cents of the voice's previous note, and 52% within 400 cents of the voice's average pitch so far, so it is no more accurate about the note it should be stepping from than about the voice in general. Its pitch loss also does not improve as an excerpt goes on, which it would if the model were inferring the excerpt's step size from earlier notes. To predict a voice's next pitch, the model has to look up that voice's most recent pitch, and it has not learned to.
+
+The token layout makes this lookup awkward. A voice is not a fixed position, because every bar line inserts a token and shifts what follows, and the previous note is a varying distance back, because holds carry no pitch. With a separately learned vector for each position, "three tokens back" has to be learned once per position.
+
+I added two things to make the lookup easier: a learned vector for the voice each token belongs to, and rotary positions, which rotate queries and keys inside attention so that their match depends on how far apart two tokens are and not on where they are. At 1,200 steps the second run's held-out loss is 1.476 against 1.493 for the first, and its pitch loss is 5.47, unchanged. So either the lookup is not the bottleneck, or these changes do not make it easy enough at this amount of training. The other candidates are that the model has to learn from nothing that 481 pitch tokens are ordered, and that it has seen few excerpts.
+
+### the order of a matrix product
+A matrix product is usually written as three nested loops, and the order of those loops is usually fixed. That fixed order is what made a naive backward pass slow (insert snippet here), so this section builds a better abstraction to permute orderings optimally.
+
+The product $C = AB$, with $A \in \mathbb{R}^{n \times k}$, $B \in \mathbb{R}^{k \times m}$ and $C \in \mathbb{R}^{n \times m}$, computes
+
+$$
+C_{ij} = \sum_{p} A_{ip} B_{pj}.
+$$
+
+Written without the sum, it is one statement, $C_{ij} \mathrel{+}= A_{ip} B_{pj}$, carried out at every point $(i, p, j)$. Addition does not care about order, so the points can be visited in any order and the sums come out the same. There are six orders of three loops, and all six are correct.
+
+For each tensor and each index, let us write down how far in memory the tensor moves when that index goes up by one. A tensor that does not have an index does not move at all, which is a stride of 0. With one row per tensor and one column per index:
+
+$$
+\begin{array}{c|ccc}
+ & i & p & j \\ \hline
+A_{ip} & k & 1 & 0 \\
+B_{pj} & 0 & m & 1 \\
+C_{ij} & m & 0 & 1
+\end{array}
+$$
+
+Generally speaking, the innermost loop is good when every stride along its index is 0 or 1. A stride of 1 is memory read in order. A stride of 0 is a value that does not change, which stays in a register. The $j$ column is $0, 1, 1$, so $j$ belongs innermost: one number from $A$ multiplies a row of $B$ into a row of $C$. In the $p$ column $B$ has stride $m$, and in the $i$ column both $A$ and $C$ jump.
+
+With $G = \frac{\partial L}{\partial C}$, the gradient of $A$ is
+
+$$
+\left(\frac{\partial L}{\partial A}\right)_{ip} = \sum_{j} G_{ij} B_{pj}.
+$$
+
+It is the forward statement with $G$ in place of $C$, solved for $A$. Its table is different, though:
+
+$$
+\begin{array}{c|ccc}
+ & i & p & j \\ \hline
+(\partial L / \partial A)_{ip} & k & 1 & 0 \\
+G_{ij} & m & 0 & 1 \\
+B_{pj} & 0 & m & 1
+\end{array}
+$$
+
+The good column is still $j$, but this time $j$ is the summed index and the output does not have it, so the inner loop is a dot product of a row of $G$ with a row of $B$. Matrix notation writes this gradient as $G B^\top$, with a transpose to move the summed index into the place a matrix product expects it. My first backward kernel followed the notation: it handed the forward loop a transposed view of $B$. The forward order then read $B$ down its columns. It ran at 5 to 7 GFLOP/s where the forward ran at 13 to 29.
+
+The gradient of $B$ is the third way of pairing the same three tensors,
+
+$$
+\left(\frac{\partial L}{\partial B}\right)_{pj} = \sum_{i} A_{ip} G_{ij},
+$$
+
+which matrix notation writes as $A^\top G$. Its good column is $j$ again, and the sum over $i$ is spread across the outer loops.
+
+**Putting it in the layout.** A view already carries its strides in its type, and broadcasting already gives a missing axis a stride of 0. So each of the three tensors can be made a view over the whole space $(i, p, j)$, and the table above is then just their three layouts. Reordering the loops is [reordering the axes of all three views](https://github.com/satvikprasad/harmony-gpt/blob/master/engine/views.h) the same way, which copies nothing. [The kernel](https://github.com/satvikprasad/harmony-gpt/blob/master/engine/backend_cpu.h) builds the three views, picks the order at compile time by counting, for each index, how many strides are larger than 1, and walks the result with one loop nest. The forward product and both gradients are the same call. A transposed view no longer costs anything, because the order is chosen for the strides it has.
+
+With plain loops otherwise, the backward products now run at 12 to 22 GFLOP/s, and the kernels of one training step take about 380 ms where they took 807 ms.
+
+Every rate on this page up to here was measured with the laptop in low power mode, which I had not noticed. It holds the clock at about 2.1 GHz, where the core normally runs at 4.4 GHz. At full speed the same code and the machine's ceilings are both about twice as fast (one core measures 130 GFLOP/s and 94 GB/s, and a training step takes 0.22 s), so the ratios stand and the absolute numbers do not.
+
+**Why the dot product keeps sixteen sums.** When the output does not move in the inner loop, the loop is a sum. Written as one running total it is slow for a reason in the processor. A multiply-add takes 4 clock cycles to finish, and each one needs the total from the one before, so only one can be under way at a time: one every 4 cycles. The core has four units that can each start a multiply-add every cycle, and each can work on four numbers at once, so it could be doing 64 multiply-adds in the time the single total does one. I measured this in low power mode, at 2.1 billion cycles a second: one running total manages 0.6 billion multiply-adds a second, a quarter of the clock, and the rate doubles with each doubling of independent totals until sixteen four-wide totals reach 8.1 billion, which is all four units busy on every cycle. The compiler will not split a total by itself, because adding floating-point numbers in a different order can change the last digits. Sixteen separate totals in the source give it permission. It packs them four to a register, which fills a quarter of the core; filling all of it takes sixteen registers, which is what a hand-written inner kernel will do.
+
+### profiling
+A [timer around every kernel call](https://github.com/satvikprasad/harmony-gpt/blob/master/engine/execute.h), compiled in by a build option, reports where a training step goes. Matrix multiplies take 92.8% of it.
+
+![](kernel_times.png)
+
+A [separate benchmark](https://github.com/satvikprasad/harmony-gpt/blob/master/bench/kernels.cpp) times kernels on their own against two ceilings it measures first, and a [script](https://github.com/satvikprasad/harmony-gpt/blob/master/scripts/plot_roofline.py) draws them against the roofline. One core measures at about 62 GFLOP/s and 48 GB/s.
+
+![](roofline.png)
+
 ## log
 ### 2026-12-30
+- moved the training engine into its own CMake project and added an audio engine beside it: token decoder, roughness scorer, renderer and wav writer
+- chose a pitch grid of 120 steps per octave after measuring that coarser grids miss smooth intervals of some timbres
+- wrote a rule-based generator, then switched the pretraining data to Bach's chorales with their harmony removed
+- generalised the model spec to several blocks, added checkpoints, and set up pretraining for a model of about 500,000 parameters
+- the first pretraining run learned rhythm and not melody; added rotary positions and a voice vector, which have not changed that so far
+- added kernel timers to the executor and a benchmark that draws each kernel against its roofline
 - wrote the rest of the CPU kernels in both directions: `Gather`, `MatMul`, `Transpose`, `Rsqrt`, `Gelu`, `Mean`, `Softmax` and `CrossEntropy`
 - added the backward pass, leaf fills, an optimiser and a training loop, and trained a one-block model on repeated motifs to 100% accuracy in about a minute
 - plain gradient descent needed gradient clipping to get there
@@ -186,3 +301,8 @@ We'll try AdamW later.
 - threw away the first attempt (runtime tensors, a backend table, a tape autograd) and restarted with the model graph built at compile time, because dynamic type checking became annoying
 
 ## open questions
+- Is roughness a good enough reward? Silence, unisons and voices far apart all score well, so the reward may be satisfied without finding any harmony.
+- Are 363 chorales enough? The held-out loss will show whether the model memorises their rhythm.
+- Why does the model not learn melody? Its pitch loss stays near 5.4 with or without rotary positions and a voice vector.
+- The scale factor changes between excerpts, so the model has to infer each excerpt's step sizes from its first notes. A small model may learn melody less sharply as a result.
+- At the machine's ceiling the model is limited by memory traffic. Fusing small kernels at compile time should matter more than a faster matrix multiply.
