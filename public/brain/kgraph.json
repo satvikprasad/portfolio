@@ -15,8 +15,7 @@
     {"id": 12, "path": "idea/idea.md", "url": "idea/idea"},
     {"id": 13, "path": "putnam/yufei_zhao.md", "url": "putnam/yufei_zhao"},
     {"id": 14, "path": "inference/matmul_e2e.md", "url": "inference/matmul_e2e"},
-    {"id": 15, "path": "cs2340/cs2340.md", "url": "cs2340/cs2340"},
-    {"id": 16, "path": "cs3511/cs3511.md", "url": "cs3511/cs3511"}
+    {"id": 15, "path": "cs3511/cs3511.md", "url": "cs3511/cs3511"}
   ],
   "links": [
     [1, 14],
@@ -27,7 +26,7 @@
     [6, 8],
     [6, 10],
     [6, 12],
-    [6, 16],
+    [6, 15],
     [12, 9],
     [12, 10],
     [12, 11]
