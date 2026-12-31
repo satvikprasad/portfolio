@@ -217,6 +217,27 @@ For its first 6,700 steps the held-out loss followed a power law with an exponen
 
 The pitch loss fell from 5.47 to 3.05 a note, and the model names the exact pitch, out of 481, 32% of the time. A voice's first note still costs 5.44, and its later notes 2.91.
 
+#### sweep
+Six runs of 100,000 steps, from the same start and on the same batches, over the peak learning rate and the weight decay.
+
+$$
+\begin{array}{cc|ccc}
+\text{rate} & \text{decay} & \text{best held-out} & \text{train, last 1,000} & \text{held-out, last 1,000} \\ \hline
+0.001 & 0.1 & 0.809 & 0.799 & 0.817 \\
+0.001 & 0.01 & 0.832 & 0.835 & 0.836 \\
+0.003 & 0.1 & 0.849 & 0.756 & 0.861 \\
+0.003 & 0.01 & 0.896 & 0.825 & 0.903 \\
+0.0003 & 0.1 & 0.905 & 0.937 & 0.910 \\
+0.0003 & 0.01 & 0.939 & 0.973 & 0.944
+\end{array}
+$$
+
+![](sweep.png)
+
+- A rate of 0.0003 has not finished learning, and 0.003 memorises: the lowest training loss and a held-out loss 0.10 above it.
+- A decay of 0.1 beats 0.01 at every rate, by 0.02 to 0.05. It is behind at step 10,000 and ahead at the end.
+- One seed each. The one repeat, run 3's setting, differs from run 3 by 0.003.
+
 ### the order of a matrix product
 A matrix product is usually written as three nested loops, and the order of those loops is usually fixed. That fixed order is what made a naive backward pass slow, so this section builds a better abstraction to permute orderings optimally.
 
@@ -571,6 +592,7 @@ A training step after each optimisation, from 430 ms to 18 ms:
 - matrix products are shared between the four performance cores
 - the elementwise kernels no longer call the maths library and are shared between cores, so a step is about 0.03 s
 - matrix products run on the chip's matrix unit, packing into scratch that the planner allocates; a step is about 0.02 s
+- a sweep over learning rate and weight decay took held-out loss from 0.829 to 0.809
 
 ### 2026-12-30
 - moved the training engine into its own CMake project and added an audio engine beside it: token decoder, roughness scorer, renderer and wav writer
