@@ -417,6 +417,127 @@ $$
 
 The rotary table took `Rope` from 2.0 ms to 0.4 ms. In a bare loop the exponential takes 0.40 ns an element against the library's 1.10 ns. The gain is 2.5 times and not 10, because the library's scalar exponential is already fast. The matrix multiply is 70% of a step again.
 
+### the matrix unit
+Four cores reach 250 to 400 GFLOP/s. Apple's library reaches 1,800 on one, using the chip's matrix unit.
+
+**What the unit is:** A matrix register of four tiles, each 16 by 16 floats. One instruction adds the outer product of two vectors of 16 into a tile:
+
+$$
+T_{rc} \mathrel{+}= a_r \, b_c \qquad \text{for all } 16 \times 16 .
+$$
+
+That is 256 multiply-adds.
+
+**Why that is the right instruction:** A matrix product is a sum of outer products, one per $p$:
+
+$$
+C = \sum_p A_{:,p} \, B_{p,:}
+\qquad \text{since} \qquad
+C_{ij} = \sum_p A_{ip} B_{pj} .
+$$
+
+So a 32 by 32 block of $C$ stays in the unit, and each step of $p$ adds four outer products into it.
+
+$$
+\begin{array}{l|cc}
+\text{per step of } p & \text{register tile} & \text{matrix unit} \\ \hline
+\text{block of } C & 4 \times 16 & 32 \times 32 \\
+\text{multiply-adds} & 64 & 1{,}024 \\
+\text{instructions that multiply} & 16 & 4 \\
+\text{uses of each number of } A & 16 & 32 \\
+\text{uses of each number of } B & 4 & 32
+\end{array}
+$$
+
+**What it asks for:** Per step, 32 numbers down a column of $A$ and 32 along a row of $B$, each loaded as consecutive memory. Storage is row by row, so a row is consecutive and a column is not.
+
+$$
+\begin{array}{l|cc}
+ & \text{down a column of the first} & \text{along a row of the second} \\ \hline
+\partial L / \partial W = x^\top G & \text{a row of } x \text{: in order} & \text{a row of } G \text{: in order} \\
+Y = x W & \text{a column of } x \text{: apart} & \text{a row of } W \text{: in order} \\
+\partial L / \partial x = G W^\top & \text{a column of } G \text{: apart} & \text{a column of } W \text{: apart}
+\end{array}
+$$
+
+**The weight gradient needs nothing:** Both vectors are rows. $\partial L / \partial W$ has a stride of 0 along the batch, so the tile is $(b, p, i, j)$ and one block gathers the sum over $b$ and $p$.
+
+**Packing:** Otherwise a block of 32 rows is transposed into scratch first, once per row of tiles:
+
+$$
+\underbrace{x_{i,0} \; x_{i,1} \; \cdots \; x_{i,k-1}}_{\text{row } i, \text{ as stored}}
+\qquad \longrightarrow \qquad
+\underbrace{x_{i,p} \; x_{i+1,p} \; \cdots \; x_{i+31,p}}_{\text{step } p, \text{ as needed}}
+$$
+
+A row of tiles does $32 \, k \, m$ multiply-adds at 256 per instruction, and the copy moves $32 \, k$ numbers. They cost the same when the copy spends $m / 256$ instructions per number, 0.4 to 1.9 here. A scalar loop spends more: forward took 9.7 ms a step, against 5.9 on four cores. The unit spends $1/8$.
+
+**Turning rows into columns:** The unit does the transpose itself, with no arithmetic. It has one instruction that loads consecutive memory into a row of a tile, and one that stores a column of a tile to consecutive memory. One of the four tiles is the buffer. With a tile of 4 by 4:
+
+$$
+\begin{array}{c}
+\text{memory, row by row} \\ \hline
+x_{00} \; x_{01} \; x_{02} \; x_{03} \; \cdots \\
+x_{10} \; x_{11} \; x_{12} \; x_{13} \; \cdots \\
+x_{20} \; x_{21} \; x_{22} \; x_{23} \; \cdots \\
+x_{30} \; x_{31} \; x_{32} \; x_{33} \; \cdots
+\end{array}
+\;\; \xrightarrow{\text{4 loads across}} \;\;
+\begin{array}{|cccc|}
+\hline
+x_{00} & x_{01} & x_{02} & x_{03} \\
+x_{10} & x_{11} & x_{12} & x_{13} \\
+x_{20} & x_{21} & x_{22} & x_{23} \\
+x_{30} & x_{31} & x_{32} & x_{33} \\ \hline
+\end{array}
+\;\; \xrightarrow{\text{4 stores down}} \;\;
+\begin{array}{c}
+\text{scratch, step by step} \\ \hline
+x_{00} \; x_{10} \; x_{20} \; x_{30} \\
+x_{01} \; x_{11} \; x_{21} \; x_{31} \\
+x_{02} \; x_{12} \; x_{22} \; x_{32} \\
+x_{03} \; x_{13} \; x_{23} \; x_{33}
+\end{array}
+$$
+
+That is 32 instructions for 256 numbers. Every load and store is consecutive, and at an edge a mask limits each to the block. Packing finishes before the block of $C$ is loaded, so the borrowed tile is free again, and the mode is entered once for both.
+
+**A row of tiles:** Entering the unit's mode has a fixed cost, so the kernel takes $(j_\text{block}, p, i, j)$, and the strides along its first axis decide what it does:
+
+$$
+\begin{array}{c|cc}
+\text{stride along the first axis} & \text{row of tiles} & \text{weight gradient} \\ \hline
+C & 32 & 0 \\
+A & 0 & n k \\
+B & 32 & n m
+\end{array}
+$$
+
+A stride of 0 on $C$: one block gathers the axis. Otherwise: one block per index. A stride of 0 on $A$: one packed block serves the row.
+
+**The input gradient packs both:** $G$ is packed as $x$ was. $W$ is transposed whole, once per product.
+
+**Scratch:** A fifth region, holding no tensor. A product of $(n, k)$ by $(k, m)$ needs $32 \, k$ floats forward and $32 \, m + m \, k$ back. The planner takes the largest over all nodes: 241 KB.
+
+**No threads:** The cores share one unit: 1,450 GFLOP/s on four threads, 1,750 on one.
+
+**Before and after:**
+
+$$
+\begin{array}{l|cc|cc}
+ & \text{forward} & & \text{backward} & \\
+\text{GFLOP/s} & \text{four cores} & \text{unit} & \text{four cores} & \text{unit} \\ \hline
+\text{attention weights} & 309 & 696 & 245 & 1{,}127 \\
+\text{mlp in} & 401 & 1{,}150 & 372 & 1{,}331 \\
+\text{mlp out} & 363 & 1{,}015 & 298 & 1{,}513 \\
+\text{logits} & 355 & 823 & 342 & 1{,}306 \\
+\text{attention scores} & 342 & 1{,}141 & 355 & 1{,}073 \\
+\text{attention mix} & 304 & 898 & 275 & 1{,}342
+\end{array}
+$$
+
+Per step, matrix products go from 19.1 ms to 8.0 ms and all kernels from 27.2 ms to 16.2 ms. At 512 by 512 forward reaches 1,681 GFLOP/s against the library's 1,758. Smaller products pay the mode entry once per row of tiles.
+
 ### profiling
 A [timer around every kernel call](https://github.com/satvikprasad/harmony-gpt/blob/master/engine/execute.h), compiled in by a build option, reports where a training step goes. Matrix multiplies take 92.8% of it.
 
@@ -433,6 +554,7 @@ A [separate benchmark](https://github.com/satvikprasad/harmony-gpt/blob/master/b
 - register tiles took the matrix multiply to about 90% of one core's ceiling and halved a step again
 - matrix products are shared between the four performance cores
 - the elementwise kernels no longer call the maths library and are shared between cores, so a step is about 0.03 s
+- matrix products run on the chip's matrix unit, packing into scratch that the planner allocates; a step is about 0.02 s
 
 ### 2026-12-30
 - moved the training engine into its own CMake project and added an audio engine beside it: token decoder, roughness scorer, renderer and wav writer
