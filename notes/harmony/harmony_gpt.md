@@ -285,6 +285,64 @@ A training step's kernels take 191 ms where they took 401 ms.
 
 ![](step_before_after.png)
 
+### register tiles
+With the order chosen, the matrix products ran at 25 to 57 GFLOP/s forward and 30 to 37 backward. One core's ceiling measures 122.
+
+One core has four units that can each start a multiply-add every cycle, on four numbers at once, and a multiply-add takes 4 cycles to finish. So $4 \times 4 = 16$ registers of multiply-adds can be under way at a time. At 4.4 GHz that is $4.4 \times 10^9 \times 4 \times 4 \times 2 \approx 141$ GFLOP/s, if the arithmetic never has to wait for anything.
+
+Both inner lines keep too little in registers.
+
+- The dot product keeps sixteen sums, which is four registers. A quarter of the units are busy.
+- The scaled add, $c_z \mathrel{+}= s \, b_z$, loads $c_z$, adds to it and stores it back, for every multiply-add. The next pass over the same row loads what this one stored, so each pass waits on the last one's stores.
+- Either way a number of $B$ is loaded, used once and dropped, and every output row fetches all of $B$ again.
+
+The solution is to hold a block of $C$ in registers, 4 rows by 16 columns, which is sixteen registers, and walk the summed index once for the whole block:
+
+$$
+C_{ij} \mathrel{+}= A_{ip} B_{pj} \qquad \text{for } 4 \text{ values of } i, \; 16 \text{ of } j, \text{ and every } p.
+$$
+
+Each step of $p$ loads four registers from row $p$ of $B$ and four numbers of $A$, and does sixteen multiply-adds. Nothing is stored until the end.
+
+$$
+\begin{array}{l|ccc}
+\text{per 16 multiply-adds} & \text{scaled add} & \text{dot product} & \text{tile} \\ \hline
+\text{loads} & 8 & 8 & 8 \\
+\text{stores} & 4 & 0 & 0 \\
+\text{registers of results under way} & 4 & 4 & 16 \\
+\text{uses of each number of } B & 1 & 1 & 4
+\end{array}
+$$
+
+**Why the output and not an input:** Every number is reused, $C_{ij}$ $k$ times, $A_{ip}$ $m$ times and $B_{pj}$ $n$ times, so any of the three could be held. The output is the one that is written, so leaving it in memory costs a load and a store where an input costs a load. Within one tile it is also used $k$ times, against 16 for a number of $A$ and 4 for a number of $B$. A register is worth most to whatever stays through the longest loop, and that is the tensor with a stride of 0 along $p$.
+
+When the output stays put along the summed index, the tile is a 4 by 4 block of dot products instead: four rows of $A$ and four of $B$ are loaded once per step, and each feeds four of the sixteen sums.
+
+**In the layout:** A block is one more axis. An axis of length $n$ and stride $s$, divided into blocks of $r$, has shape $(n/r, \, r)$ and strides $(rs, \, s)$. So the space $(b, i, p, j)$ becomes $(b, i_\text{block}, i, p, j_\text{block}, j)$, the blocks are [permuted to the outside](https://github.com/satvikprasad/harmony-gpt/blob/master/engine/views.h), and the walk stops three axes short and hands [a kernel](https://github.com/satvikprasad/harmony-gpt/blob/master/engine/backend_cpu.h) one tile: $(p, i, j)$.
+
+**Edges:** A row of 92 is five blocks of 16 and 12 over. Walking those 12 line by line held the 92-wide products near 75 GFLOP/s, because 13% of the work ran ten times slower than the rest. The strips along the right and bottom edges now get narrower tiles of their own.
+
+**Before and after:**
+
+$$
+\begin{array}{l|cc|cc}
+ & \text{forward} & & \text{backward} & \\
+\text{GFLOP/s} & \text{lines} & \text{tiles} & \text{lines} & \text{tiles} \\ \hline
+\text{attention weights} & 57 & 110 & 36 & 93 \\
+\text{mlp in} & 40 & 114 & 37 & 110 \\
+\text{mlp out} & 53 & 107 & 30 & 93 \\
+\text{logits} & 25 & 110 & 30 & 106 \\
+\text{attention scores} & 29 & 113 & 32 & 103 \\
+\text{attention mix} & 57 & 109 & 34 & 94
+\end{array}
+$$
+
+A training step's kernels take 91 ms where they took 191 ms.
+
+![](roofline_tiles.png)
+
+The matrix multiply is now at 77% to 94% of what one core's vector units can do. Apple's library reaches 1,800 GFLOP/s because it uses the chip's matrix extension, which is the next ceiling. The kernels that call the maths library for every element, `Gelu`, `Softmax` and the rotary positions, are at 2% to 5% of the memory ceiling and are now a third of a step.
+
 ### profiling
 A [timer around every kernel call](https://github.com/satvikprasad/harmony-gpt/blob/master/engine/execute.h), compiled in by a build option, reports where a training step goes. Matrix multiplies take 92.8% of it.
 
@@ -298,6 +356,7 @@ A [separate benchmark](https://github.com/satvikprasad/harmony-gpt/blob/master/b
 ### 2026-12-31
 - a 100,000-step run learned melody: held-out loss 0.836, pitch loss 3.05 a note
 - the matrix multiply now picks its loop order from its operands' strides, which halved a training step
+- register tiles took the matrix multiply to about 90% of one core's ceiling and halved a step again
 
 ### 2026-12-30
 - moved the training engine into its own CMake project and added an audio engine beside it: token decoder, roughness scorer, renderer and wav writer
