@@ -1108,6 +1108,24 @@ for (T loss : losses) {
 			<p><strong>Why that is the right instruction:</strong> A matrix product is a sum of outer products, one per <span class="math">p</span>:</p>
 			<p><div class="math-display">&#32;C = \sum_p A_{:,p} \, B_{p,:}&#32;\qquad \text{since} \qquad&#32;C_{ij} = \sum_p A_{ip} B_{pj} .&#32;</div></p>
 			<p>So a 32 by 32 block of <span class="math">C</span> stays in the unit, and each step of <span class="math">p</span> adds four outer products into it.</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/30c11c1/engine/backend_cpu.h#L521-L534">harmony-gpt/engine/backend_cpu.h:521-534 @ 30c11c1</a>
+				<pre><code class="language-cpp">for (size_t p = 0; p &lt; k; ++p) {
+  svfloat32_t const a_top = svld1_f32(top, from_a);
+  svfloat32_t const a_bottom = svld1_f32(bottom, from_a + side);
+  svfloat32_t const b_left = svld1_f32(left, from_b);
+  svfloat32_t const b_right = svld1_f32(right, from_b + side);
+
+  svmopa_za32_f32_m(0, top, left, a_top, b_left);
+  svmopa_za32_f32_m(1, top, right, a_top, b_right);
+  svmopa_za32_f32_m(2, bottom, left, a_bottom, b_left);
+  svmopa_za32_f32_m(3, bottom, right, a_bottom, b_right);
+
+  from_a += packs ? 2 * side : a_tile.stride[1];
+  from_b += b_tile.stride[1];
+}</code></pre>
+			</div>
+</p>
 			<p><div class="math-display">&#32;\begin{array}{l|cc}&#32;\text{per step of } p &amp; \text{register tile} &amp; \text{matrix unit} \\ \hline&#32;\text{block of } C &amp; 4 \times 16 &amp; 32 \times 32 \\&#32;\text{multiply-adds} &amp; 64 &amp; 1{,}024 \\&#32;\text{instructions that multiply} &amp; 16 &amp; 4 \\&#32;\text{uses of each number of } A &amp; 16 &amp; 32 \\&#32;\text{uses of each number of } B &amp; 4 &amp; 32&#32;\end{array}&#32;</div></p>
 			<p><strong>What it asks for:</strong> Per step, 32 numbers down a column of <span class="math">A</span> and 32 along a row of <span class="math">B</span>, each loaded as consecutive memory. Storage is row by row, so a row is consecutive and a column is not.</p>
 			<p><div class="math-display">&#32;\begin{array}{l|cc}&#32;&amp; \text{down a column of the first} &amp; \text{along a row of the second} \\ \hline&#32;\partial L / \partial W = x^\top G &amp; \text{a row of } x \text{: in order} &amp; \text{a row of } G \text{: in order} \\&#32;Y = x W &amp; \text{a column of } x \text{: apart} &amp; \text{a row of } W \text{: in order} \\&#32;\partial L / \partial x = G W^\top &amp; \text{a column of } G \text{: apart} &amp; \text{a column of } W \text{: apart}&#32;\end{array}&#32;</div></p>
@@ -1118,11 +1136,119 @@ for (T loss : losses) {
 			<p><strong>Turning rows into columns:</strong> The unit does the transpose itself, with no arithmetic. It has one instruction that loads consecutive memory into a row of a tile, and one that stores a column of a tile to consecutive memory. One of the four tiles is the buffer. With a tile of 4 by 4:</p>
 			<p><div class="math-display">&#32;\begin{array}{c}&#32;\text{memory, row by row} \\ \hline&#32;x_{00} \; x_{01} \; x_{02} \; x_{03} \; \cdots \\&#32;x_{10} \; x_{11} \; x_{12} \; x_{13} \; \cdots \\&#32;x_{20} \; x_{21} \; x_{22} \; x_{23} \; \cdots \\&#32;x_{30} \; x_{31} \; x_{32} \; x_{33} \; \cdots&#32;\end{array}&#32;\;\; \xrightarrow{\text{4 loads across}} \;\;&#32;\begin{array}{|cccc|}&#32;\hline&#32;x_{00} &amp; x_{01} &amp; x_{02} &amp; x_{03} \\&#32;x_{10} &amp; x_{11} &amp; x_{12} &amp; x_{13} \\&#32;x_{20} &amp; x_{21} &amp; x_{22} &amp; x_{23} \\&#32;x_{30} &amp; x_{31} &amp; x_{32} &amp; x_{33} \\ \hline&#32;\end{array}&#32;\;\; \xrightarrow{\text{4 stores down}} \;\;&#32;\begin{array}{c}&#32;\text{scratch, step by step} \\ \hline&#32;x_{00} \; x_{10} \; x_{20} \; x_{30} \\&#32;x_{01} \; x_{11} \; x_{21} \; x_{31} \\&#32;x_{02} \; x_{12} \; x_{22} \; x_{32} \\&#32;x_{03} \; x_{13} \; x_{23} \; x_{33}&#32;\end{array}&#32;</div></p>
 			<p>That is 32 instructions for 256 numbers. Every load and store is consecutive, and at an edge a mask limits each to the block. Packing finishes before the block of <span class="math">C</span> is loaded, so the borrowed tile is free again, and the mode is entered once for both.</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/30c11c1/engine/backend_cpu.h#L396-L427">harmony-gpt/engine/backend_cpu.h:396-427 @ 30c11c1</a>
+				<pre><code class="language-cpp">__attribute__((target(&quot;sme&quot;))) void transpose_lines(
+    float* out,
+    size_t out_stride,
+    float const* lines,
+    size_t line_stride,
+    size_t count,
+    size_t length) __arm_streaming __arm_inout(&quot;za&quot;) {
+  constexpr size_t side = 16;
+
+  for (size_t first = 0; first &lt; count; first += side) {
+    svbool_t const down = svwhilelt_b32_u64(first, count);
+
+    for (size_t at = 0; at &lt; length; at += side) {
+      svbool_t const across = svwhilelt_b32_u64(at, length);
+
+      for (size_t r = first; r &lt; count &amp;&amp; r &lt; first + side; ++r) {
+        svld1_hor_za32(
+            0,
+            static_cast&lt;uint32_t&gt;(r - first),
+            across,
+            lines + r * line_stride + at);
+      }
+      for (size_t q = at; q &lt; length &amp;&amp; q &lt; at + side; ++q) {
+        svst1_ver_za32(
+            0,
+            static_cast&lt;uint32_t&gt;(q - at),
+            down,
+            out + q * out_stride + first);
+      }
+    }
+  }
+}</code></pre>
+			</div>
+</p>
 			<p><strong>A row of tiles:</strong> Entering the unit's mode has a fixed cost, so the kernel takes <span class="math">(j_\text{block}, p, i, j)</span>, and the strides along its first axis decide what it does:</p>
 			<p><div class="math-display">&#32;\begin{array}{c|cc}&#32;\text{stride along the first axis} &amp; \text{row of tiles} &amp; \text{weight gradient} \\ \hline&#32;C &amp; 32 &amp; 0 \\&#32;A &amp; 0 &amp; n k \\&#32;B &amp; 32 &amp; n m&#32;\end{array}&#32;</div></p>
 			<p>A stride of 0 on <span class="math">C</span>: one block gathers the axis. Otherwise: one block per index. A stride of 0 on <span class="math">A</span>: one packed block serves the row.</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/30c11c1/engine/backend_cpu.h#L502-L519">harmony-gpt/engine/backend_cpu.h:502-519 @ 30c11c1</a>
+				<pre><code class="language-cpp">for (size_t outer = 0; outer &lt; outers; ++outer) {
+  float* const block = c.ptr + outer * c_tile.stride[0];
+
+  if (!gathered || outer == 0) {
+    for (size_t r = 0; r &lt; rows &amp;&amp; r &lt; side; ++r) {
+      float const* const row = block + r * c_tile.stride[2];
+      svld1_hor_za32(0, static_cast&lt;uint32_t&gt;(r), left, row);
+      svld1_hor_za32(1, static_cast&lt;uint32_t&gt;(r), right, row + side);
+    }
+    for (size_t r = side; r &lt; rows; ++r) {
+      float const* const row = block + r * c_tile.stride[2];
+      svld1_hor_za32(2, static_cast&lt;uint32_t&gt;(r - side), left, row);
+      svld1_hor_za32(3, static_cast&lt;uint32_t&gt;(r - side), right, row + side);
+    }
+  }
+
+  float const* from_a = packs ? scratch : a.ptr + outer * a_tile.stride[0];
+  float const* from_b = b.ptr + outer * b_tile.stride[0];</code></pre>
+			</div>
+</p>
 			<p><strong>The input gradient packs both:</strong> <span class="math">G</span> is packed as <span class="math">x</span> was. <span class="math">W</span> is transposed whole, once per product.</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/30c11c1/engine/backend_cpu.h#L855-L878">harmony-gpt/engine/backend_cpu.h:855-878 @ 30c11c1</a>
+				<pre><code class="language-cpp">// b is read down its columns, as a weight is in the gradient of
+// what it multiplied. It is packed whole, (p, j) with j in order,
+// after the room for a block of a: once if the batch shares it,
+// and otherwise once for each batch element, walked on its own.
+float* const b_room = a_room + pack_rows * k;
+constexpr size_t repeats =
+    b_space.layout_v.stride[0] == 0 ? 1 : batches;
+static constexpr Axes one{batches / repeats, n, k, m};
+
+for (size_t r = 0; r &lt; repeats; ++r) {
+  pack_lines(
+      b_room,
+      m,
+      b_space.ptr + r * b_space.layout_v.stride[0],
+      b_space.layout_v.stride[3],
+      m,
+      k);
+
+  walk_product&lt;Tile::Rows&gt;(
+      window&lt;one&gt;(c_space, {r, 0, 0, 0}),
+      window&lt;one&gt;(a_space, {r, 0, 0, 0}),
+      View&lt;float, Layout&lt;4&gt;{one, {0, 0, m, 1}}&gt;{b_room},
+      a_room);
+}</code></pre>
+			</div>
+</p>
 			<p><strong>Scratch:</strong> A fifth region, holding no tensor. A product of <span class="math">(n, k)</span> by <span class="math">(k, m)</span> needs <span class="math">32 \, k</span> floats forward and <span class="math">32 \, m + m \, k</span> back. The planner takes the largest over all nodes: 241 KB.</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/30c11c1/engine/planner.h#L62-L79">harmony-gpt/engine/planner.h:62-79 @ 30c11c1</a>
+				<pre><code class="language-cpp">template &lt;size_t N&gt;
+constexpr size_t scratch_size(Model&lt;N&gt; const&amp; model, size_t i) {
+  Node const&amp; node = model.nodes[i];
+
+  if (node.spec.op != LayerOp::MatMul) {
+    return 0;
+  }
+
+  LayerAttributes const&amp; a = model.nodes[node.inputs[0]].spec;
+  LayerAttributes const&amp; b = model.nodes[node.inputs[1]].spec;
+  size_t const k = a.shape.dims[a.shape.rank - 1];
+  size_t const m = b.shape.dims[b.shape.rank - 1];
+
+  size_t const forward = pack_rows * k;
+  size_t const backward = pack_rows * m + m * k;
+
+  return (forward &gt; backward ? forward : backward) * dtype_size(a.dtype);
+}</code></pre>
+			</div>
+</p>
 			<p><strong>No threads:</strong> The cores share one unit: 1,450 GFLOP/s on four threads, 1,750 on one.</p>
 			<p><strong>Before and after:</strong></p>
 			<p><div class="math-display">&#32;\begin{array}{l|cc|cc}&#32;&amp; \text{forward} &amp; &amp; \text{backward} &amp; \\&#32;\text{GFLOP/s} &amp; \text{four cores} &amp; \text{unit} &amp; \text{four cores} &amp; \text{unit} \\ \hline&#32;\text{attention weights} &amp; 309 &amp; 696 &amp; 245 &amp; 1{,}127 \\&#32;\text{mlp in} &amp; 401 &amp; 1{,}150 &amp; 372 &amp; 1{,}331 \\&#32;\text{mlp out} &amp; 363 &amp; 1{,}015 &amp; 298 &amp; 1{,}513 \\&#32;\text{logits} &amp; 355 &amp; 823 &amp; 342 &amp; 1{,}306 \\&#32;\text{attention scores} &amp; 342 &amp; 1{,}141 &amp; 355 &amp; 1{,}073 \\&#32;\text{attention mix} &amp; 304 &amp; 898 &amp; 275 &amp; 1{,}342&#32;\end{array}&#32;</div></p>

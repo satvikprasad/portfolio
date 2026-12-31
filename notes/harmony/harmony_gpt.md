@@ -438,6 +438,8 @@ $$
 
 So a 32 by 32 block of $C$ stays in the unit, and each step of $p$ adds four outer products into it.
 
+{{github.com/satvikprasad/harmony-gpt/engine/backend_cpu.h @ "30c11c1:521-534"}}
+
 $$
 \begin{array}{l|cc}
 \text{per step of } p & \text{register tile} & \text{matrix unit} \\ \hline
@@ -502,6 +504,8 @@ $$
 
 That is 32 instructions for 256 numbers. Every load and store is consecutive, and at an edge a mask limits each to the block. Packing finishes before the block of $C$ is loaded, so the borrowed tile is free again, and the mode is entered once for both.
 
+{{github.com/satvikprasad/harmony-gpt/engine/backend_cpu.h @ "30c11c1:396-427"}}
+
 **A row of tiles:** Entering the unit's mode has a fixed cost, so the kernel takes $(j_\text{block}, p, i, j)$, and the strides along its first axis decide what it does:
 
 $$
@@ -515,9 +519,15 @@ $$
 
 A stride of 0 on $C$: one block gathers the axis. Otherwise: one block per index. A stride of 0 on $A$: one packed block serves the row.
 
+{{github.com/satvikprasad/harmony-gpt/engine/backend_cpu.h @ "30c11c1:502-519"}}
+
 **The input gradient packs both:** $G$ is packed as $x$ was. $W$ is transposed whole, once per product.
 
+{{github.com/satvikprasad/harmony-gpt/engine/backend_cpu.h @ "30c11c1:855-878"}}
+
 **Scratch:** A fifth region, holding no tensor. A product of $(n, k)$ by $(k, m)$ needs $32 \, k$ floats forward and $32 \, m + m \, k$ back. The planner takes the largest over all nodes: 241 KB.
+
+{{github.com/satvikprasad/harmony-gpt/engine/planner.h @ "30c11c1:62-79"}}
 
 **No threads:** The cores share one unit: 1,450 GFLOP/s on four threads, 1,750 on one.
 
