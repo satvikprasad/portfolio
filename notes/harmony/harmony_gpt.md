@@ -218,7 +218,9 @@ For its first 6,700 steps the held-out loss followed a power law with an exponen
 The pitch loss fell from 5.47 to 3.05 a note, and the model names the exact pitch, out of 481, 32% of the time. A voice's first note still costs 5.44, and its later notes 2.91.
 
 ### the order of a matrix product
-A matrix product is usually written as three nested loops, and the order of those loops is usually fixed. That fixed order is what made a naive backward pass slow (insert snippet here), so this section builds a better abstraction to permute orderings optimally.
+A matrix product is usually written as three nested loops, and the order of those loops is usually fixed. That fixed order is what made a naive backward pass slow, so this section builds a better abstraction to permute orderings optimally.
+
+{{github.com/satvikprasad/harmony-gpt/engine/backend_cpu.h @ "1f1bf6e:169-179"}}
 
 The product $C = AB$, with $A \in \mathbb{R}^{n \times k}$, $B \in \mathbb{R}^{k \times m}$ and $C \in \mathbb{R}^{n \times m}$, computes
 
@@ -267,6 +269,8 @@ $$
 
 **Putting it in the layout:** A view already carries its strides in its type, and broadcasting already gives a missing axis a stride of 0. So each of the three tensors can be made a view over the whole space $(i, p, j)$, and the table above is then just their three layouts. Reordering the loops is [reordering the axes of all three views](https://github.com/satvikprasad/harmony-gpt/blob/master/engine/views.h) the same way, which copies nothing. [The kernel](https://github.com/satvikprasad/harmony-gpt/blob/master/engine/backend_cpu.h) picks the order at compile time, and the forward product and both gradients are the same call.
 
+{{github.com/satvikprasad/harmony-gpt/engine/backend_cpu.h @ "3504c95:374-384"}}
+
 **Three cases:** Along the innermost index, what the loop is depends on which tensor has a stride of 0.
 
 - Output stationary: a dot product, $c \mathrel{+}= \sum_z a_z b_z$. This is $\frac{\partial L}{\partial A}$. Each step needs the running total, so the sum has to be split by hand. It is the cheapest line per operation: two loads and no store.
@@ -304,6 +308,8 @@ $$
 
 Each step of $p$ loads four registers from row $p$ of $B$ and four numbers of $A$, and does sixteen multiply-adds. Nothing is stored until the end.
 
+{{github.com/satvikprasad/harmony-gpt/engine/backend_cpu.h @ "3504c95:155-182"}}
+
 $$
 \begin{array}{l|ccc}
 \text{per 16 multiply-adds} & \text{scaled add} & \text{dot product} & \text{tile} \\ \hline
@@ -333,7 +339,11 @@ $$
 
 Splitting says which block and where in the block. Permuting chooses the order of the loops. The walk then runs the first two axes and stops, and what is left at each stop, $(92, 4, 16)$, is one tile: all of $p$ passing through a block of $C$ that is loaded once and stored once.
 
+{{github.com/satvikprasad/harmony-gpt/engine/backend_cpu.h @ "3504c95:273-303"}}
+
 **Edges:** A row of 92 is five blocks of 16 and 12 over. Walking those 12 line by line held the 92-wide products near 75 GFLOP/s, because 13% of the work ran ten times slower than the rest. The strips along the right and bottom edges now get narrower tiles of their own.
+
+{{github.com/satvikprasad/harmony-gpt/engine/backend_cpu.h @ "3504c95:397-408"}}
 
 **Before and after:**
 

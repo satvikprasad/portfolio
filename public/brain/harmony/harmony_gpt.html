@@ -742,7 +742,22 @@ with the gradient clipped to a length of 1, learning rates of 0.5, 1 and 2 all r
 			<p><img class="img" src="run3_power_law.png" alt=""></p>
 			<p>The pitch loss fell from 5.47 to 3.05 a note, and the model names the exact pitch, out of 481, 32% of the time. A voice's first note still costs 5.44, and its later notes 2.91.</p>
 			<h3>the order of a matrix product</h3>
-			<p>A matrix product is usually written as three nested loops, and the order of those loops is usually fixed. That fixed order is what made a naive backward pass slow (insert snippet here), so this section builds a better abstraction to permute orderings optimally.</p>
+			<p>A matrix product is usually written as three nested loops, and the order of those loops is usually fixed. That fixed order is what made a naive backward pass slow, so this section builds a better abstraction to permute orderings optimally.</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/1f1bf6e/engine/backend_cpu.h#L169-L179">harmony-gpt/engine/backend_cpu.h:169-179 @ 1f1bf6e</a>
+				<pre><code class="language-cpp">for (size_t batch = 0; batch &lt; batches; ++batch) {
+  for (size_t i = 0; i &lt; n; ++i) {
+    for (size_t p = 0; p &lt; k; ++p) {
+      T const x = a(batch, i, p);
+
+      for (size_t j = 0; j &lt; m; ++j) {
+        c(batch, i, j) += x * b(batch, p, j);
+      }
+    }
+  }
+}</code></pre>
+			</div>
+</p>
 			<p>The product <span class="math">C = AB</span>, with <span class="math">A \in \mathbb{R}^{n \times k}</span>, <span class="math">B \in \mathbb{R}^{k \times m}</span> and <span class="math">C \in \mathbb{R}^{n \times m}</span>, computes</p>
 			<p><div class="math-display">&#32;C_{ij} = \sum_{p} A_{ip} B_{pj}.&#32;</div></p>
 			<p>Written without the sum, it is one statement, <span class="math">C_{ij} \mathrel{+}= A_{ip} B_{pj}</span>, carried out at every point <span class="math">(i, p, j)</span>. Addition does not care about order, so the points can be visited in any order and the sums come out the same. There are six orders of three loops, and all six are correct.</p>
@@ -754,6 +769,21 @@ with the gradient clipped to a length of 1, learning rates of 0.5, 1 and 2 all r
 			<p>Matrix notation writes these as <span class="math">G B^\top</span> and <span class="math">A^\top G</span>, and my first backward kernel followed the notation: it handed the forward loop a transposed view, which read <span class="math">B</span> down its columns. Each product has its own table, and in all three the good column is <span class="math">j</span>:</p>
 			<p><div class="math-display">&#32;\begin{array}{c|ccc}&#32;&amp; i &amp; p &amp; j \\ \hline&#32;(\partial L / \partial A)_{ip} &amp; k &amp; 1 &amp; 0 \\&#32;G_{ij} &amp; m &amp; 0 &amp; 1 \\&#32;B_{pj} &amp; 0 &amp; m &amp; 1&#32;\end{array}&#32;\qquad&#32;\begin{array}{c|ccc}&#32;&amp; i &amp; p &amp; j \\ \hline&#32;(\partial L / \partial B)_{pj} &amp; 0 &amp; m &amp; 1 \\&#32;A_{ip} &amp; k &amp; 1 &amp; 0 \\&#32;G_{ij} &amp; m &amp; 0 &amp; 1&#32;\end{array}&#32;</div></p>
 			<p><strong>Putting it in the layout:</strong> A view already carries its strides in its type, and broadcasting already gives a missing axis a stride of 0. So each of the three tensors can be made a view over the whole space <span class="math">(i, p, j)</span>, and the table above is then just their three layouts. Reordering the loops is <a class="ext-link" href="https://github.com/satvikprasad/harmony-gpt/blob/master/engine/views.h">reordering the axes of all three views</a> the same way, which copies nothing. <a class="ext-link" href="https://github.com/satvikprasad/harmony-gpt/blob/master/engine/backend_cpu.h">The kernel</a> picks the order at compile time, and the forward product and both gradients are the same call.</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/3504c95/engine/backend_cpu.h#L374-L384">harmony-gpt/engine/backend_cpu.h:374-384 @ 3504c95</a>
+				<pre><code class="language-cpp">// broadcast adds the missing index in front; the permutation puts it in
+// its place in (batch, i, p, j)
+auto const c_space = permuted&lt;Axes{1, 2, 0, 3}&gt;(
+    broadcast_to&lt;Layout&lt;4&gt;{{k, batches, n, m}, {}}&gt;(c));
+auto const a_space = permuted&lt;Axes{1, 2, 3, 0}&gt;(
+    broadcast_to&lt;Layout&lt;4&gt;{{m, batches, n, k}, {}}&gt;(a));
+auto const b_space = permuted&lt;Axes{1, 0, 2, 3}&gt;(
+    broadcast_to&lt;Layout&lt;4&gt;{{n, batches, k, m}, {}}&gt;(b));
+
+constexpr Axes order =
+    walk_order&lt;c_space.layout_v, a_space.layout_v, b_space.layout_v&gt;();</code></pre>
+			</div>
+</p>
 			<p><strong>Three cases:</strong> Along the innermost index, what the loop is depends on which tensor has a stride of 0.</p>
 			<ul>
 				<li>
@@ -784,6 +814,38 @@ Either way a number of <span class="math">B</span> is loaded, used once and drop
 			<p>The solution is to hold a block of <span class="math">C</span> in registers, 4 rows by 16 columns, which is sixteen registers, and walk the summed index once for the whole block:</p>
 			<p><div class="math-display">&#32;C_{ij} \mathrel{+}= A_{ip} B_{pj} \qquad \text{for } 4 \text{ values of } i, \; 16 \text{ of } j, \text{ and every } p.&#32;</div></p>
 			<p>Each step of <span class="math">p</span> loads four registers from row <span class="math">p</span> of <span class="math">B</span> and four numbers of <span class="math">A</span>, and does sixteen multiply-adds. Nothing is stored until the end.</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/3504c95/engine/backend_cpu.h#L155-L182">harmony-gpt/engine/backend_cpu.h:155-182 @ 3504c95</a>
+				<pre><code class="language-cpp">template &lt;typename T, Layout c_tile, Layout a_tile, Layout b_tile&gt;
+void add_scaled_tile(View&lt;T, c_tile&gt; c, View&lt;T, a_tile&gt; a, View&lt;T, b_tile&gt; b) {
+  constexpr size_t k = c_tile.shape[0];
+  constexpr size_t rows = c_tile.shape[1];
+  constexpr size_t columns = c_tile.shape[2];
+
+  T sums[rows][columns];
+  for (size_t r = 0; r &lt; rows; ++r) {
+    for (size_t j = 0; j &lt; columns; ++j) {
+      sums[r][j] = c(0, r, j);
+    }
+  }
+
+  for (size_t p = 0; p &lt; k; ++p) {
+    for (size_t r = 0; r &lt; rows; ++r) {
+      T const scale = a(p, r, 0);
+      for (size_t j = 0; j &lt; columns; ++j) {
+        sums[r][j] += scale * b(p, 0, j);
+      }
+    }
+  }
+
+  for (size_t r = 0; r &lt; rows; ++r) {
+    for (size_t j = 0; j &lt; columns; ++j) {
+      c(0, r, j) = sums[r][j];
+    }
+  }
+}</code></pre>
+			</div>
+</p>
 			<p><div class="math-display">&#32;\begin{array}{l|ccc}&#32;\text{per 16 multiply-adds} &amp; \text{scaled add} &amp; \text{dot product} &amp; \text{tile} \\ \hline&#32;\text{loads} &amp; 8 &amp; 8 &amp; 8 \\&#32;\text{stores} &amp; 4 &amp; 0 &amp; 0 \\&#32;\text{registers of results under way} &amp; 4 &amp; 4 &amp; 16 \\&#32;\text{uses of each number of } B &amp; 1 &amp; 1 &amp; 4&#32;\end{array}&#32;</div></p>
 			<p><strong>Why the output and not an input:</strong> Every number is reused, <span class="math">C_{ij}</span> <span class="math">k</span> times, <span class="math">A_{ip}</span> <span class="math">m</span> times and <span class="math">B_{pj}</span> <span class="math">n</span> times, so any of the three could be held. The output is the one that is written, so leaving it in memory costs a load and a store where an input costs a load. Within one tile it is also used <span class="math">k</span> times, against 16 for a number of <span class="math">A</span> and 4 for a number of <span class="math">B</span>. A register is worth most to whatever stays through the longest loop, and that is the tensor with a stride of 0 along <span class="math">p</span>.</p>
 			<p>When the output stays put along the summed index, the tile is a 4 by 4 block of dot products instead: four rows of <span class="math">A</span> and four of <span class="math">B</span> are loaded once per step, and each feeds four of the sixteen sums.</p>
@@ -791,7 +853,58 @@ Either way a number of <span class="math">B</span> is loaded, used once and drop
 			<p><strong>A small example:</strong> Take <span class="math">C</span> of 8 rows by 32 columns, with 92 values of <span class="math">p</span>. It is 2 by 2 tiles, and the layout becomes the loop nest in three steps, none of which moves any data:</p>
 			<p><div class="math-display">&#32;\begin{array}{l|l|l}&#32;\text{step} &amp; \text{axes} &amp; \text{shape} \\ \hline&#32;\text{the space} &amp; (i, \, p, \, j) &amp; (8, \, 92, \, 32) \\&#32;\text{split } i \text{ and } j &amp; (i_\text{block}, \, i, \, p, \, j_\text{block}, \, j) &amp; (2, \, 4, \, 92, \, 2, \, 16) \\&#32;\text{permute} &amp; (i_\text{block}, \, j_\text{block}, \, p, \, i, \, j) &amp; (2, \, 2, \, 92, \, 4, \, 16)&#32;\end{array}&#32;</div></p>
 			<p>Splitting says which block and where in the block. Permuting chooses the order of the loops. The walk then runs the first two axes and stops, and what is left at each stop, <span class="math">(92, 4, 16)</span>, is one tile: all of <span class="math">p</span> passing through a block of <span class="math">C</span> that is loaded once and stored once.</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/3504c95/engine/backend_cpu.h#L273-L303">harmony-gpt/engine/backend_cpu.h:273-303 @ 3504c95</a>
+				<pre><code class="language-cpp">void walk_tiles(C c, A a, B b) {
+  if constexpr (rows.count &gt; 0 &amp;&amp; columns.count &gt; 0) {
+    using Axes = std::array&lt;size_t, 4&gt;;
+    using Blocked = std::array&lt;size_t, 6&gt;;
+    static constexpr Axes part{
+        C::layout_v.shape[0], rows.count, C::layout_v.shape[2], columns.count};
+    static constexpr Axes from{0, rows.from, 0, columns.from};
+
+    // (batch, i block, i, p, j block, j)
+    auto const blocked = [](auto v) {
+      return split&lt;4, columns.tile&gt;(split&lt;1, rows.tile&gt;(window&lt;part&gt;(v, from)));
+    };
+
+    // the blocks outside, then the three axes a kernel walks
+    static constexpr Blocked tiles = Inner == 3
+        ? Blocked{0, 1, 4, 3, 2, 5} // (p, i, j)
+        : Blocked{0, 1, 4, 2, 5, 3}; // (i, j, p)
+
+    for_each_block&lt;3&gt;(
+        [](auto c_tile, auto a_tile, auto b_tile) {
+          if constexpr (Inner == 3) {
+            add_scaled_tile(c_tile, a_tile, b_tile);
+          } else {
+            add_dots_tile(c_tile, a_tile, b_tile);
+          }
+        },
+        permuted&lt;tiles&gt;(blocked(c)),
+        permuted&lt;tiles&gt;(blocked(a)),
+        permuted&lt;tiles&gt;(blocked(b)));
+  }
+}</code></pre>
+			</div>
+</p>
 			<p><strong>Edges:</strong> A row of 92 is five blocks of 16 and 12 over. Walking those 12 line by line held the 92-wide products near 75 GFLOP/s, because 13% of the work ran ten times slower than the rest. The strips along the right and bottom edges now get narrower tiles of their own.</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/3504c95/engine/backend_cpu.h#L397-L408">harmony-gpt/engine/backend_cpu.h:397-408 @ 3504c95</a>
+				<pre><code class="language-cpp">constexpr size_t tile_rows = 4;
+constexpr size_t tile_columns = inner == 3 ? 16 : 4;
+constexpr Span rows{0, n - n % tile_rows, tile_rows};
+constexpr Span rows_left{rows.count, n % tile_rows, n % tile_rows};
+constexpr Span columns{0, m - m % tile_columns, tile_columns};
+constexpr Span columns_left{
+    columns.count, m % tile_columns, m % tile_columns};
+
+walk_tiles&lt;inner, rows, columns&gt;(c_space, a_space, b_space);
+walk_tiles&lt;inner, rows, columns_left&gt;(c_space, a_space, b_space);
+walk_tiles&lt;inner, rows_left, columns&gt;(c_space, a_space, b_space);
+walk_tiles&lt;inner, rows_left, columns_left&gt;(c_space, a_space, b_space);</code></pre>
+			</div>
+</p>
 			<p><strong>Before and after:</strong></p>
 			<p><div class="math-display">&#32;\begin{array}{l|cc|cc}&#32;&amp; \text{forward} &amp; &amp; \text{backward} &amp; \\&#32;\text{GFLOP/s} &amp; \text{lines} &amp; \text{tiles} &amp; \text{lines} &amp; \text{tiles} \\ \hline&#32;\text{attention weights} &amp; 57 &amp; 110 &amp; 36 &amp; 93 \\&#32;\text{mlp in} &amp; 40 &amp; 114 &amp; 37 &amp; 110 \\&#32;\text{mlp out} &amp; 53 &amp; 107 &amp; 30 &amp; 93 \\&#32;\text{logits} &amp; 25 &amp; 110 &amp; 30 &amp; 106 \\&#32;\text{attention scores} &amp; 29 &amp; 113 &amp; 32 &amp; 103 \\&#32;\text{attention mix} &amp; 57 &amp; 109 &amp; 34 &amp; 94&#32;\end{array}&#32;</div></p>
 			<p>A training step's kernels take 91 ms where they took 191 ms.</p>
