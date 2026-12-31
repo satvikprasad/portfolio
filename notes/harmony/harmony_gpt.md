@@ -546,6 +546,8 @@ $$
 \end{array}
 $$
 
+![](matmul_sme.png)
+
 Per step, matrix products go from 19.1 ms to 8.0 ms and all kernels from 27.2 ms to 16.2 ms. At 512 by 512 forward reaches 1,681 GFLOP/s against the library's 1,758. Smaller products pay the mode entry once per row of tiles.
 
 ### profiling

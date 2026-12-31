@@ -1252,6 +1252,7 @@ constexpr size_t scratch_size(Model&lt;N&gt; const&amp; model, size_t i) {
 			<p><strong>No threads:</strong> The cores share one unit: 1,450 GFLOP/s on four threads, 1,750 on one.</p>
 			<p><strong>Before and after:</strong></p>
 			<p><div class="math-display">&#32;\begin{array}{l|cc|cc}&#32;&amp; \text{forward} &amp; &amp; \text{backward} &amp; \\&#32;\text{GFLOP/s} &amp; \text{four cores} &amp; \text{unit} &amp; \text{four cores} &amp; \text{unit} \\ \hline&#32;\text{attention weights} &amp; 309 &amp; 696 &amp; 245 &amp; 1{,}127 \\&#32;\text{mlp in} &amp; 401 &amp; 1{,}150 &amp; 372 &amp; 1{,}331 \\&#32;\text{mlp out} &amp; 363 &amp; 1{,}015 &amp; 298 &amp; 1{,}513 \\&#32;\text{logits} &amp; 355 &amp; 823 &amp; 342 &amp; 1{,}306 \\&#32;\text{attention scores} &amp; 342 &amp; 1{,}141 &amp; 355 &amp; 1{,}073 \\&#32;\text{attention mix} &amp; 304 &amp; 898 &amp; 275 &amp; 1{,}342&#32;\end{array}&#32;</div></p>
+			<p><img class="img" src="matmul_sme.png" alt=""></p>
 			<p>Per step, matrix products go from 19.1 ms to 8.0 ms and all kernels from 27.2 ms to 16.2 ms. At 512 by 512 forward reaches 1,681 GFLOP/s against the library's 1,758. Smaller products pay the mode entry once per row of tiles.</p>
 			<h3>profiling</h3>
 			<p>A <a class="ext-link" href="https://github.com/satvikprasad/harmony-gpt/blob/master/engine/execute.h">timer around every kernel call</a>, compiled in by a build option, reports where a training step goes. Matrix multiplies take 92.8% of it.</p>
