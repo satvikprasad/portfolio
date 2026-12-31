@@ -742,16 +742,16 @@ with the gradient clipped to a length of 1, learning rates of 0.5, 1 and 2 all r
 			<p><img class="img" src="run3_power_law.png" alt=""></p>
 			<p>The pitch loss fell from 5.47 to 3.05 a note, and the model names the exact pitch, out of 481, 32% of the time. A voice's first note still costs 5.44, and its later notes 2.91.</p>
 			<h4>sweep</h4>
-			<p>Six runs of 100,000 steps, from the same start and on the same batches, over the peak learning rate and the weight decay.</p>
-			<p><div class="math-display">&#32;\begin{array}{cc|ccc}&#32;\text{rate} &amp; \text{decay} &amp; \text{best held-out} &amp; \text{train, last 1,000} &amp; \text{held-out, last 1,000} \\ \hline&#32;0.001 &amp; 0.1 &amp; 0.809 &amp; 0.799 &amp; 0.817 \\&#32;0.001 &amp; 0.01 &amp; 0.832 &amp; 0.835 &amp; 0.836 \\&#32;0.003 &amp; 0.1 &amp; 0.849 &amp; 0.756 &amp; 0.861 \\&#32;0.003 &amp; 0.01 &amp; 0.896 &amp; 0.825 &amp; 0.903 \\&#32;0.0003 &amp; 0.1 &amp; 0.905 &amp; 0.937 &amp; 0.910 \\&#32;0.0003 &amp; 0.01 &amp; 0.939 &amp; 0.973 &amp; 0.944&#32;\end{array}&#32;</div></p>
+			<p>Ten runs of 100,000 steps, from the same start and on the same batches, over the peak learning rate and the weight decay. Best held-out loss:</p>
+			<p><div class="math-display">&#32;\begin{array}{c|ccc}&#32;\text{rate} \,\backslash\, \text{decay} &amp; 0.01 &amp; 0.1 &amp; 0.3 \\ \hline&#32;0.0003 &amp; 0.939 &amp; 0.905 &amp; \\&#32;0.001 &amp; 0.832 &amp; \mathbf{0.809} &amp; 0.899 \\&#32;0.0015 &amp; &amp; 0.843 &amp; 0.880 \\&#32;0.002 &amp; &amp; 0.818 &amp; \\&#32;0.003 &amp; 0.896 &amp; 0.849 &amp;&#32;\end{array}&#32;</div></p>
 			<p><img class="img" src="sweep.png" alt=""></p>
 			<ul>
 				<li>
-A rate of 0.0003 has not finished learning, and 0.003 memorises: the lowest training loss and a held-out loss 0.10 above it.				</li>
+Decay: 0.1 beats 0.01 at every rate, by 0.02 to 0.05, and 0.3 underfits, with training and held-out loss both near 0.91.				</li>
 				<li>
-A decay of 0.1 beats 0.01 at every rate, by 0.02 to 0.05. It is behind at step 10,000 and ahead at the end.				</li>
+Rate: 0.0003 has not finished learning, and 0.003 memorises, with a training loss of 0.756 under a held-out loss of 0.861.				</li>
 				<li>
-One seed each. The one repeat, run 3's setting, differs from run 3 by 0.003.				</li>
+One seed each. At a decay of 0.1 the losses do not vary smoothly with the rate, so runs differ by 0.02 to 0.03 on their own, and rates from 0.001 to 0.002 cannot be told apart.				</li>
 			</ul>
 			<h3>the order of a matrix product</h3>
 			<p>A matrix product is usually written as three nested loops, and the order of those loops is usually fixed. That fixed order is what made a naive backward pass slow, so this section builds a better abstraction to permute orderings optimally.</p>

@@ -218,25 +218,24 @@ For its first 6,700 steps the held-out loss followed a power law with an exponen
 The pitch loss fell from 5.47 to 3.05 a note, and the model names the exact pitch, out of 481, 32% of the time. A voice's first note still costs 5.44, and its later notes 2.91.
 
 #### sweep
-Six runs of 100,000 steps, from the same start and on the same batches, over the peak learning rate and the weight decay.
+Ten runs of 100,000 steps, from the same start and on the same batches, over the peak learning rate and the weight decay. Best held-out loss:
 
 $$
-\begin{array}{cc|ccc}
-\text{rate} & \text{decay} & \text{best held-out} & \text{train, last 1,000} & \text{held-out, last 1,000} \\ \hline
-0.001 & 0.1 & 0.809 & 0.799 & 0.817 \\
-0.001 & 0.01 & 0.832 & 0.835 & 0.836 \\
-0.003 & 0.1 & 0.849 & 0.756 & 0.861 \\
-0.003 & 0.01 & 0.896 & 0.825 & 0.903 \\
-0.0003 & 0.1 & 0.905 & 0.937 & 0.910 \\
-0.0003 & 0.01 & 0.939 & 0.973 & 0.944
+\begin{array}{c|ccc}
+\text{rate} \,\backslash\, \text{decay} & 0.01 & 0.1 & 0.3 \\ \hline
+0.0003 & 0.939 & 0.905 & \\
+0.001 & 0.832 & \mathbf{0.809} & 0.899 \\
+0.0015 & & 0.843 & 0.880 \\
+0.002 & & 0.818 & \\
+0.003 & 0.896 & 0.849 &
 \end{array}
 $$
 
 ![](sweep.png)
 
-- A rate of 0.0003 has not finished learning, and 0.003 memorises: the lowest training loss and a held-out loss 0.10 above it.
-- A decay of 0.1 beats 0.01 at every rate, by 0.02 to 0.05. It is behind at step 10,000 and ahead at the end.
-- One seed each. The one repeat, run 3's setting, differs from run 3 by 0.003.
+- Decay: 0.1 beats 0.01 at every rate, by 0.02 to 0.05, and 0.3 underfits, with training and held-out loss both near 0.91.
+- Rate: 0.0003 has not finished learning, and 0.003 memorises, with a training loss of 0.756 under a held-out loss of 0.861.
+- One seed each. At a decay of 0.1 the losses do not vary smoothly with the rate, so runs differ by 0.02 to 0.03 on their own, and rates from 0.001 to 0.002 cannot be told apart.
 
 ### the order of a matrix product
 A matrix product is usually written as three nested loops, and the order of those loops is usually fixed. That fixed order is what made a naive backward pass slow, so this section builds a better abstraction to permute orderings optimally.
