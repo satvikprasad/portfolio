@@ -559,6 +559,10 @@ A [separate benchmark](https://github.com/satvikprasad/harmony-gpt/blob/master/b
 
 ![](roofline.png)
 
+A training step after each optimisation, from 430 ms to 18 ms:
+
+![](step_time.png)
+
 ## log
 ### 2026-12-31
 - a 100,000-step run learned melody: held-out loss 0.836, pitch loss 3.05 a note

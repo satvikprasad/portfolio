@@ -1259,6 +1259,8 @@ constexpr size_t scratch_size(Model&lt;N&gt; const&amp; model, size_t i) {
 			<p><img class="img" src="kernel_times.png" alt=""></p>
 			<p>A <a class="ext-link" href="https://github.com/satvikprasad/harmony-gpt/blob/master/bench/kernels.cpp">separate benchmark</a> times kernels on their own against two ceilings it measures first, and a <a class="ext-link" href="https://github.com/satvikprasad/harmony-gpt/blob/master/scripts/plot_roofline.py">script</a> draws them against the roofline. One core measures at about 62 GFLOP/s and 48 GB/s. Both plots in this section were measured in low power mode, at about half the clock speed, and before the change to the matrix multiply above.</p>
 			<p><img class="img" src="roofline.png" alt=""></p>
+			<p>A training step after each optimisation, from 430 ms to 18 ms:</p>
+			<p><img class="img" src="step_time.png" alt=""></p>
 			<h2>log</h2>
 			<h3>2026-12-31</h3>
 			<ul>
