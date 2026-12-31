@@ -366,6 +366,57 @@ A training step's kernels take 91 ms where they took 191 ms.
 
 The matrix multiply is now at 77% to 94% of what one core's vector units can do. Apple's library reaches 1,800 GFLOP/s because it uses the chip's matrix extension, which is the next ceiling. The kernels that call the maths library for every element, `Gelu`, `Softmax` and the rotary positions, are at 2% to 5% of the memory ceiling and are now a third of a step.
 
+### elementwise kernels
+With the matrix products tiled and shared between four cores, `Gelu`, `CrossEntropy` and `Softmax` were 45% of a step. Each called the maths library once per element, as the rotary positions had, and a call handles one number at a time.
+
+**A table:** The rotary angles depend only on the shape, so their cosines and sines are a constant leaf of the graph, written once with the other leaves. The kernel is left with a rotation by values it looks up.
+
+{{github.com/satvikprasad/harmony-gpt/engine/backend_cpu.h @ "c032bad:993-1005"}}
+
+**An exponential without a call:** $x = n \ln 2 + r$ with $|r| \le \tfrac{1}{2} \ln 2$, so
+
+$$
+e^x = 2^n \, e^r .
+$$
+
+$e^r$ is a short polynomial and $2^n$ is written into the exponent's bits. There is no branch, so the compiler works on four elements at once.
+
+{{github.com/satvikprasad/harmony-gpt/engine/backend_cpu.h @ "c032bad:93-124"}}
+
+**One exponential for `Gelu`:** `Gelu` needs the normal distribution $\Phi$ going forward and $\Phi(x) + x \, \varphi(x)$ going back. The chance of landing beyond $|x|$ is a polynomial in $t$ times the same exponential the density needs:
+
+$$
+1 - \Phi(|x|) \approx \tfrac{1}{2} \, t \, (a_1 + a_2 t + a_3 t^2 + a_4 t^3 + a_5 t^4) \, e^{-x^2/2}, \qquad t = \frac{1}{1 + p \, |x| / \sqrt{2}} .
+$$
+
+{{github.com/satvikprasad/harmony-gpt/engine/backend_cpu.h @ "c032bad:906-930"}}
+
+**Sums in lanes:** A sum of floats is a chain, and the compiler may not reorder it. `Softmax` and `CrossEntropy` take their maximum and their sum in sixteen interleaved lanes, joined at the end.
+
+{{github.com/satvikprasad/harmony-gpt/engine/backend_cpu.h @ "c032bad:54-82"}}
+
+**Threads:** These kernels are limited by arithmetic and not by memory, so they share a large tensor between the cores by rows. `Add` and `Mul` do not: memory limits them, and their gradients add into a broadcast operand that threads would collide on.
+
+{{github.com/satvikprasad/harmony-gpt/engine/backend_cpu.h @ "c032bad:132-158"}}
+
+The loss is a sum over rows. Each row's loss is kept and the rows are added in order afterwards, so the loss does not depend on how many threads there were.
+
+{{github.com/satvikprasad/harmony-gpt/engine/backend_cpu.h @ "c032bad:1209-1234"}}
+
+**Before and after:**
+
+$$
+\begin{array}{l|ccc}
+\text{ms a step} & \text{library} & \text{vectorised} & \text{and threaded} \\ \hline
+\texttt{Gelu} & 12.5 & 4.3 & 1.3 \\
+\texttt{CrossEntropy} & 6.0 & 1.3 & 0.4 \\
+\texttt{Softmax} & 2.8 & 1.4 & 0.5 \\ \hline
+\text{every kernel} & 46.6 & 32.3 & 27.2
+\end{array}
+$$
+
+The rotary table took `Rope` from 2.0 ms to 0.4 ms. In a bare loop the exponential takes 0.40 ns an element against the library's 1.10 ns. The gain is 2.5 times and not 10, because the library's scalar exponential is already fast. The matrix multiply is 70% of a step again.
+
 ### profiling
 A [timer around every kernel call](https://github.com/satvikprasad/harmony-gpt/blob/master/engine/execute.h), compiled in by a build option, reports where a training step goes. Matrix multiplies take 92.8% of it.
 
@@ -380,6 +431,8 @@ A [separate benchmark](https://github.com/satvikprasad/harmony-gpt/blob/master/b
 - a 100,000-step run learned melody: held-out loss 0.836, pitch loss 3.05 a note
 - the matrix multiply now picks its loop order from its operands' strides, which halved a training step
 - register tiles took the matrix multiply to about 90% of one core's ceiling and halved a step again
+- matrix products are shared between the four performance cores
+- the elementwise kernels no longer call the maths library and are shared between cores, so a step is about 0.03 s
 
 ### 2026-12-30
 - moved the training engine into its own CMake project and added an audio engine beside it: token decoder, roughness scorer, renderer and wav writer

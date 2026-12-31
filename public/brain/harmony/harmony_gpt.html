@@ -910,6 +910,196 @@ walk_tiles&lt;inner, rows_left, columns_left&gt;(c_space, a_space, b_space);</co
 			<p>A training step's kernels take 91 ms where they took 191 ms.</p>
 			<p><img class="img" src="roofline_tiles.png" alt=""></p>
 			<p>The matrix multiply is now at 77% to 94% of what one core's vector units can do. Apple's library reaches 1,800 GFLOP/s because it uses the chip's matrix extension, which is the next ceiling. The kernels that call the maths library for every element, <code>Gelu</code>, <code>Softmax</code> and the rotary positions, are at 2% to 5% of the memory ceiling and are now a third of a step.</p>
+			<h3>elementwise kernels</h3>
+			<p>With the matrix products tiled and shared between four cores, <code>Gelu</code>, <code>CrossEntropy</code> and <code>Softmax</code> were 45% of a step. Each called the maths library once per element, as the rotary positions had, and a call handles one number at a time.</p>
+			<p><strong>A table:</strong> The rotary angles depend only on the shape, so their cosines and sines are a constant leaf of the graph, written once with the other leaves. The kernel is left with a rotation by values it looks up.</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/c032bad/engine/backend_cpu.h#L993-L1005">harmony-gpt/engine/backend_cpu.h:993-1005 @ c032bad</a>
+				<pre><code class="language-cpp">for (size_t batch = 0; batch &lt; shape[0]; ++batch) {
+  for (size_t t = 0; t &lt; shape[1]; ++t) {
+    for (size_t i = 0; i &lt; shape[2]; i += 2) {
+      T const x = a_view(batch, t, i);
+      T const y = a_view(batch, t, i + 1);
+      T const c = table(t, i);
+      T const s = table(t, i + 1);
+
+      out_view(batch, t, i) = x * c - y * s;
+      out_view(batch, t, i + 1) = x * s + y * c;
+    }
+  }
+}</code></pre>
+			</div>
+</p>
+			<p><strong>An exponential without a call:</strong> <span class="math">x = n \ln 2 + r</span> with <span class="math">|r| \le \tfrac{1}{2} \ln 2</span>, so</p>
+			<p><div class="math-display">&#32;e^x = 2^n \, e^r .&#32;</div></p>
+			<p><span class="math">e^r</span> is a short polynomial and <span class="math">2^n</span> is written into the exponent's bits. There is no branch, so the compiler works on four elements at once.</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/c032bad/engine/backend_cpu.h#L93-L124">harmony-gpt/engine/backend_cpu.h:93-124 @ c032bad</a>
+				<pre><code class="language-cpp">template &lt;std::floating_point T&gt;
+T exp_of(T x) {
+  if constexpr (!std::is_same_v&lt;T, float&gt;) {
+    return std::exp(x);
+  } else {
+    constexpr float lowest = -87.0f;
+    constexpr float highest = 88.0f;
+
+    float const clamped = std::fmin(std::fmax(x, lowest), highest);
+    float const whole = std::rint(clamped * std::numbers::log2e_v&lt;float&gt;);
+    int32_t const n = static_cast&lt;int32_t&gt;(whole);
+
+    // ln 2 in two parts, so that taking n of it away loses nothing
+    float const r = (clamped - whole * 0.693359375f) + whole * 2.12194440e-4f;
+
+    float tail = 1.9875691500e-4f;
+    tail = tail * r + 1.3981999507e-3f;
+    tail = tail * r + 8.3334519073e-3f;
+    tail = tail * r + 4.1665795894e-2f;
+    tail = tail * r + 1.6666665459e-1f;
+    tail = tail * r + 5.0000001201e-1f;
+
+    float const power =
+        std::bit_cast&lt;float&gt;(static_cast&lt;uint32_t&gt;(n + 127) &lt;&lt; 23);
+    float const value = (tail * r * r + r + 1.0f) * power;
+
+    return x != x     ? x
+        : x &lt; lowest  ? 0.0f
+        : x &gt; highest ? std::numeric_limits&lt;float&gt;::infinity()
+                      : value;
+  }
+}</code></pre>
+			</div>
+</p>
+			<p><strong>One exponential for <code>Gelu</code>:</strong> <code>Gelu</code> needs the normal distribution <span class="math">\Phi</span> going forward and <span class="math">\Phi(x) + x \, \varphi(x)</span> going back. The chance of landing beyond <span class="math">|x|</span> is a polynomial in <span class="math">t</span> times the same exponential the density needs:</p>
+			<p><div class="math-display">&#32;1 - \Phi(|x|) \approx \tfrac{1}{2} \, t \, (a_1 + a_2 t + a_3 t^2 + a_4 t^3 + a_5 t^4) \, e^{-x^2/2}, \qquad t = \frac{1}{1 + p \, |x| / \sqrt{2}} .&#32;</div></p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/c032bad/engine/backend_cpu.h#L906-L930">harmony-gpt/engine/backend_cpu.h:906-930 @ c032bad</a>
+				<pre><code class="language-cpp">template &lt;std::floating_point T&gt;
+static Normal&lt;T&gt; normal(T x) {
+  constexpr T inv_sqrt_2pi =
+      std::numbers::inv_sqrtpi_v&lt;T&gt; / std::numbers::sqrt2_v&lt;T&gt;;
+
+  if constexpr (!std::is_same_v&lt;T, float&gt;) {
+    return {
+        std::exp(T(-0.5) * x * x) * inv_sqrt_2pi,
+        T(0.5) * (T{1} + std::erf(x / std::numbers::sqrt2_v&lt;T&gt;))};
+  } else {
+    float const density = exp_of(-0.5f * x * x);
+    float const z = (x &lt; 0.0f ? -x : x) / std::numbers::sqrt2_v&lt;float&gt;;
+    float const t = 1.0f / (1.0f + 0.3275911f * z);
+
+    float series = 1.061405429f;
+    series = series * t - 1.453152027f;
+    series = series * t + 1.421413741f;
+    series = series * t - 0.284496736f;
+    series = series * t + 0.254829592f;
+
+    float const beyond = 0.5f * series * t * density;
+
+    return {density * inv_sqrt_2pi, x &lt; 0.0f ? beyond : 1.0f - beyond};
+  }
+}</code></pre>
+			</div>
+</p>
+			<p><strong>Sums in lanes:</strong> A sum of floats is a chain, and the compiler may not reorder it. <code>Softmax</code> and <code>CrossEntropy</code> take their maximum and their sum in sixteen interleaved lanes, joined at the end.</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/c032bad/engine/backend_cpu.h#L54-L82">harmony-gpt/engine/backend_cpu.h:54-82 @ c032bad</a>
+				<pre><code class="language-cpp">template &lt;typename T, Layout layout, typename F, typename Join&gt;
+T reduce_lanes(View&lt;T, layout&gt; v, size_t row, T init, F f, Join join) {
+  static_assert(layout.rank_v == 2, &quot;reduce_lanes: view must be (rows, n)&quot;);
+
+  constexpr size_t lanes = 16;
+  constexpr size_t n = layout.shape[1];
+
+  T acc[lanes];
+  for (T&amp; a : acc) {
+    a = init;
+  }
+
+  size_t c = 0;
+  for (; c + lanes &lt;= n; c += lanes) {
+    for (size_t lane = 0; lane &lt; lanes; ++lane) {
+      acc[lane] = f(acc[lane], v(row, c + lane));
+    }
+  }
+  for (; c &lt; n; ++c) {
+    acc[0] = f(acc[0], v(row, c));
+  }
+
+  T joined = acc[0];
+  for (size_t lane = 1; lane &lt; lanes; ++lane) {
+    joined = join(joined, acc[lane]);
+  }
+
+  return joined;
+}</code></pre>
+			</div>
+</p>
+			<p><strong>Threads:</strong> These kernels are limited by arithmetic and not by memory, so they share a large tensor between the cores by rows. <code>Add</code> and <code>Mul</code> do not: memory limits them, and their gradients add into a broadcast operand that threads would collide on.</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/c032bad/engine/backend_cpu.h#L132-L158">harmony-gpt/engine/backend_cpu.h:132-158 @ c032bad</a>
+				<pre><code class="language-cpp">template &lt;Layout layout&gt;
+constexpr bool shared_walk() {
+  size_t count = 1;
+  for (size_t extent : layout.shape) {
+    count *= extent;
+  }
+
+  return layout.rank_v &gt;= 2 &amp;&amp; layout.shape[0] &gt;= 2 &amp;&amp;
+      count &gt;= (size_t{1} &lt;&lt; 16);
+}
+
+/*
+ * @brief calls body(row) for every row of a (rows, n) layout, on several
+ * threads when the layout is large. body must write only its own row.
+ */
+template &lt;Layout layout, typename F&gt;
+void for_each_row(F&amp;&amp; body) {
+  static_assert(layout.rank_v == 2, &quot;for_each_row: layout must be (rows, n)&quot;);
+
+  if constexpr (shared_walk&lt;layout&gt;()) {
+    parallel_for(layout.shape[0], body);
+  } else {
+    for (size_t row = 0; row &lt; layout.shape[0]; ++row) {
+      body(row);
+    }
+  }
+}</code></pre>
+			</div>
+</p>
+			<p>The loss is a sum over rows. Each row's loss is kept and the rows are added in order afterwards, so the loss does not depend on how many threads there were.</p>
+			<p>			<div class="snippet">
+				<a class="snippet-src" href="https://github.com/satvikprasad/harmony-gpt/blob/c032bad/engine/backend_cpu.h#L1209-L1234">harmony-gpt/engine/backend_cpu.h:1209-1234 @ c032bad</a>
+				<pre><code class="language-cpp">// each row's loss is kept and the rows are added up in order afterwards,
+// so the total does not depend on how the rows were shared out
+std::array&lt;T, count&gt; losses;
+
+for_each_row&lt;logits.layout_v&gt;([&amp;](size_t r) {
+  auto const target = static_cast&lt;size_t&gt;(targets(r / across, r % across));
+  assert(
+      target &lt; logits.layout_v.shape[1] &amp;&amp;
+      &quot;cross_entropy: target out of range&quot;);
+
+  auto const larger = [](T x, T y) { return x &lt; y ? y : x; };
+  T const largest = reduce_lanes(
+      logits, r, std::numeric_limits&lt;T&gt;::lowest(), larger, larger);
+  T const sum = reduce_lanes(
+      logits,
+      r,
+      T{},
+      [largest](T acc, T x) { return acc + exp_of(x - largest); },
+      std::plus&lt;&gt;{});
+  losses[r] = std::log(sum) + largest - logits(r, target);
+});
+
+T total{};
+for (T loss : losses) {
+  total += loss;
+}</code></pre>
+			</div>
+</p>
+			<p><strong>Before and after:</strong></p>
+			<p><div class="math-display">&#32;\begin{array}{l|ccc}&#32;\text{ms a step} &amp; \text{library} &amp; \text{vectorised} &amp; \text{and threaded} \\ \hline&#32;\texttt{Gelu} &amp; 12.5 &amp; 4.3 &amp; 1.3 \\&#32;\texttt{CrossEntropy} &amp; 6.0 &amp; 1.3 &amp; 0.4 \\&#32;\texttt{Softmax} &amp; 2.8 &amp; 1.4 &amp; 0.5 \\ \hline&#32;\text{every kernel} &amp; 46.6 &amp; 32.3 &amp; 27.2&#32;\end{array}&#32;</div></p>
+			<p>The rotary table took <code>Rope</code> from 2.0 ms to 0.4 ms. In a bare loop the exponential takes 0.40 ns an element against the library's 1.10 ns. The gain is 2.5 times and not 10, because the library's scalar exponential is already fast. The matrix multiply is 70% of a step again.</p>
 			<h3>profiling</h3>
 			<p>A <a class="ext-link" href="https://github.com/satvikprasad/harmony-gpt/blob/master/engine/execute.h">timer around every kernel call</a>, compiled in by a build option, reports where a training step goes. Matrix multiplies take 92.8% of it.</p>
 			<p><img class="img" src="kernel_times.png" alt=""></p>
@@ -924,6 +1114,10 @@ a 100,000-step run learned melody: held-out loss 0.836, pitch loss 3.05 a note		
 the matrix multiply now picks its loop order from its operands' strides, which halved a training step				</li>
 				<li>
 register tiles took the matrix multiply to about 90% of one core's ceiling and halved a step again				</li>
+				<li>
+matrix products are shared between the four performance cores				</li>
+				<li>
+the elementwise kernels no longer call the maths library and are shared between cores, so a step is about 0.03 s				</li>
 			</ul>
 			<h3>2026-12-30</h3>
 			<ul>
