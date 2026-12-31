@@ -320,6 +320,19 @@ When the output stays put along the summed index, the tile is a 4 by 4 block of 
 
 **In the layout:** A block is one more axis. An axis of length $n$ and stride $s$, divided into blocks of $r$, has shape $(n/r, \, r)$ and strides $(rs, \, s)$. So the space $(b, i, p, j)$ becomes $(b, i_\text{block}, i, p, j_\text{block}, j)$, the blocks are [permuted to the outside](https://github.com/satvikprasad/harmony-gpt/blob/master/engine/views.h), and the walk stops three axes short and hands [a kernel](https://github.com/satvikprasad/harmony-gpt/blob/master/engine/backend_cpu.h) one tile: $(p, i, j)$.
 
+**A small example:** Take $C$ of 8 rows by 32 columns, with 92 values of $p$. It is 2 by 2 tiles, and the layout becomes the loop nest in three steps, none of which moves any data:
+
+$$
+\begin{array}{l|l|l}
+\text{step} & \text{axes} & \text{shape} \\ \hline
+\text{the space} & (i, \, p, \, j) & (8, \, 92, \, 32) \\
+\text{split } i \text{ and } j & (i_\text{block}, \, i, \, p, \, j_\text{block}, \, j) & (2, \, 4, \, 92, \, 2, \, 16) \\
+\text{permute} & (i_\text{block}, \, j_\text{block}, \, p, \, i, \, j) & (2, \, 2, \, 92, \, 4, \, 16)
+\end{array}
+$$
+
+Splitting says which block and where in the block. Permuting chooses the order of the loops. The walk then runs the first two axes and stops, and what is left at each stop, $(92, 4, 16)$, is one tile: all of $p$ passing through a block of $C$ that is loaded once and stored once.
+
 **Edges:** A row of 92 is five blocks of 16 and 12 over. Walking those 12 line by line held the 92-wide products near 75 GFLOP/s, because 13% of the work ran ten times slower than the rest. The strips along the right and bottom edges now get narrower tiles of their own.
 
 **Before and after:**
