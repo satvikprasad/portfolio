@@ -296,7 +296,7 @@ One core has four units that can each start a multiply-add every cycle, on four 
 
 Both inner lines keep too little in registers.
 
-- The dot product keeps sixteen sums, which is four registers. A quarter of the units are busy.
+- The dot product keeps sixteen sums, which is four registers, i.e., a quarter of the units are busy.
 - The scaled add, $c_z \mathrel{+}= s \, b_z$, loads $c_z$, adds to it and stores it back, for every multiply-add. The next pass over the same row loads what this one stored, so each pass waits on the last one's stores.
 - Either way a number of $B$ is loaded, used once and dropped, and every output row fetches all of $B$ again.
 
@@ -320,7 +320,7 @@ $$
 \end{array}
 $$
 
-**Why the output and not an input:** Every number is reused, $C_{ij}$ $k$ times, $A_{ip}$ $m$ times and $B_{pj}$ $n$ times, so any of the three could be held. The output is the one that is written, so leaving it in memory costs a load and a store where an input costs a load. Within one tile it is also used $k$ times, against 16 for a number of $A$ and 4 for a number of $B$. A register is worth most to whatever stays through the longest loop, and that is the tensor with a stride of 0 along $p$.
+**Why the output and not an input?** Every number is reused, $C_{ij}$ $k$ times, $A_{ip}$ $m$ times and $B_{pj}$ $n$ times, so any of the three could be held. The output is the one that is written, so leaving it in memory costs a load and a store where an input costs a load. Within one tile it is also used $k$ times, against 16 for a number of $A$ and 4 for a number of $B$. A register is worth most to whatever stays through the longest loop, and that is the tensor with a stride of 0 along $p$.
 
 When the output stays put along the summed index, the tile is a 4 by 4 block of dot products instead: four rows of $A$ and four of $B$ are loaded once per step, and each feeds four of the sixteen sums.
 
