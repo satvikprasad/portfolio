@@ -570,6 +570,141 @@ $$
 
 Per step, matrix products go from 19.1 ms to 8.0 ms and all kernels from 27.2 ms to 16.2 ms. At 512 by 512 forward reaches 1,681 GFLOP/s against the library's 1,758. Smaller products pay the mode entry once per row of tiles.
 
+### kernels from an algebra
+Not built yet. This is the design for generating every kernel from the graph.
+
+**Why:** `Add`, `Mul` and `Sub` each run at the memory ceiling and are still 28% of a step. Each reads its inputs from memory and writes its output back, so nine nodes in a row move nine times the bytes of one loop. The cost is at the boundaries between kernels, so a roofline belongs to a group of them and not to one.
+
+**Notation:**
+
+- $\text{out} \mathrel{\oplus}= f(\ldots)$: combine $f$'s result into the output, as $\mathrel{+}=$ does. $f$ is a function of single numbers, and $\oplus$ is assignment, $+$ or $\max$.
+- An iteration space is a list of named axes, such as $(b, i, p, j)$. A statement runs at every combination of their values.
+- A stride is how far an operand's address moves when an axis advances by one. A stride of 0 means it does not move.
+- $X_{ij}$ is the element of $X$ at indices $i, j$. $\mu_r$ has one index, so it is one number per row.
+- $\bigoplus_p e$ combines the term $e$ over every value of $p$. With $+$ it is $\sum_p$. The result no longer depends on $p$.
+- A term's free indices are those left after its folds: $\sum_c x_{rc}$ has $r$, and $\sum_p A_{bip} B_{pj}$ has $b, i, j$.
+- $e ::= a \mid b \mid c$ reads "a term is $a$, or $b$, or $c$". The definition refers to itself, so terms nest.
+- $Y_I = e$ defines $Y$ at indices $I$ as $e$.
+- $g$ is the gradient arriving at an output, and $\partial f / \partial a$ the derivative of $f$ in its input $a$.
+
+**One statement:** Every kernel is one statement at every point of an iteration space, as the matrix product already is over $(b, i, p, j)$:
+
+$$
+\text{out} \mathrel{\oplus}= f(\text{in}_1, \text{in}_2, \ldots)
+$$
+
+Each operand is a view over the whole space. CuTe makes a layout a map from coordinates to offsets and gets every view by composing layouts. Here the same layouts say what an operand does along each axis:
+
+$$
+\begin{array}{c|cc}
+\text{stride along an axis} & \text{on an input} & \text{on the output} \\ \hline
+\ne 0 & \text{read along it} & \text{written along it} \\
+0 & \text{broadcast along it} & \text{reduced along it, by } \oplus
+\end{array}
+$$
+
+So the kinds of kernel are settings of $f$, $\oplus$ and the output's strides:
+
+$$
+\begin{array}{l|ccc}
+ & f & \oplus & \text{output stride } 0 \text{ on} \\ \hline
+\text{map} & \text{any} & \text{assign} & \text{nothing} \\
+\text{reduce} & \text{identity} & + \text{ or } \max & \text{the reduced axis} \\
+\text{contract} & \times & + & \text{the summed index} \\
+\text{gradient of a broadcast} & \times \, g & + & \text{the broadcast axes}
+\end{array}
+$$
+
+**The adjoint:** For $\text{out} \mathrel{\oplus}= f(a, b)$, over the same space,
+
+$$
+\frac{\partial L}{\partial a} \mathrel{+}= \frac{\partial L}{\partial \text{out}} \cdot \frac{\partial f}{\partial a} .
+$$
+
+Input and output swap roles, so broadcast and sum swap with them. No kernel needs a backward written for it.
+
+**Terms:** A value in a group is a term over named indices:
+
+$$
+e \; ::= \; X_{i j \ldots} \;\; \big| \;\; f(e, e, \ldots) \;\; \big| \;\; \textstyle\bigoplus_p e
+$$
+
+**Laws:**
+
+$$
+\begin{array}{l|l}
+\text{substitution} & Y_I = e \text{ and } Y \text{ is read only here: replace } Y_I \text{ by } e \\
+\text{hoisting} & \text{a subterm without } p \text{ moves outside } \bigoplus_p \\
+\text{folds commute} & \bigoplus_p \bigoplus_q = \bigoplus_q \bigoplus_p \\
+\text{sharing} & \text{identical subterms are one value} \\
+\text{adjoint} & \text{of } f(a, b) \text{ in } a \text{: } g \cdot \partial f / \partial a \text{; through } \sum_p \text{: broadcast along } p
+\end{array}
+$$
+
+**Normal form:** A term is in normal form, for a given loop order, when no law applies any more. It is a nest: at each depth of the loop order, a list of passes over the axes inside, each folding into a register or writing an output around one scalar expression. A subterm's own indices decide where it sits:
+
+$$
+\begin{array}{l|l}
+\text{a subterm's indices are} & \text{it is} \\ \hline
+\text{its consumer's} & \text{inline, in a register} \\
+\text{a prefix of the loop order} & \text{computed once in an outer loop, held in a register} \\
+\text{read by a later pass over the same axis} & \text{a pass of its own inside the shared outer loop} \\
+\text{not a prefix of the loop order} & \text{materialised in memory}
+\end{array}
+$$
+
+The last row is packing: in a forward product $A_{bip}$ is needed in the order $(i_\text{block}, j_\text{block}, p, i, j)$, where its indices are not a prefix.
+
+**A layer norm:** Nine nodes,
+
+$$
+\begin{aligned}
+\mu_r &= \tfrac{1}{n} \textstyle\sum_c x_{rc} \\
+d_{rc} &= x_{rc} - \mu_r \\
+v_r &= \tfrac{1}{n} \textstyle\sum_c d_{rc}^2 \\
+y_{rc} &= d_{rc} \cdot (v_r + \epsilon)^{-1/2} \cdot \gamma_c + \beta_c
+\end{aligned}
+$$
+
+and its normal form in the order $(r, c)$:
+
+$$
+\begin{array}{l}
+\text{for } r: \\
+\quad \mu = \tfrac{1}{n} \sum_c x_{rc} \\
+\quad v = \tfrac{1}{n} \sum_c (x_{rc} - \mu)^2 \\
+\quad s = (v + \epsilon)^{-1/2} \\
+\quad \text{for } c: \;\; y_{rc} = (x_{rc} - \mu) \cdot s \cdot \gamma_c + \beta_c
+\end{array}
+$$
+
+Only $x$, $\gamma$, $\beta$ and $y$ touch memory, and $d$ never exists.
+
+**The pipeline:** All at compile time, except the solver.
+
+$$
+\text{nodes} \xrightarrow{\text{lower}} \text{statements} \xrightarrow{\text{group}} \text{terms} \xrightarrow{\text{normalise}} \text{nests} \xrightarrow{\text{schedule}} \text{kernels} \xrightarrow{\text{measure}} \text{share of each group's roofline}
+$$
+
+- Grouping is chosen offline by a solver, forward and backward together, since backward decides which tensors must exist.
+- A schedule is the layout algebra already here: permute, split into tiles, stop short, thread an axis.
+- A group's roofline is its arithmetic against its external bytes. Tensors inside a group move none.
+
+**Does generating cost anything:** The tail of a layer norm, written as a compile-time list of six steps and unrolled per element, at 1,536 rows of 92:
+
+$$
+\begin{array}{l|cc}
+ & \text{time} & \text{rate} \\ \hline
+\text{hand-written loop} & 12.6 \; \mu\text{s} & 90 \text{ GB/s} \\
+\text{generated from the steps} & 12.0 \; \mu\text{s} & 94 \text{ GB/s} \\
+\text{four separate passes, as now} & 43.9 \; \mu\text{s} & 26 \text{ GB/s}
+\end{array}
+$$
+
+The same bits come out of all three.
+
+**Not exact:** Float sums are not associative, so hoisting and reordering change rounding. `Gather` is outside the algebra, since its index comes from data.
+
 ### profiling
 A [timer around every kernel call](https://github.com/satvikprasad/harmony-gpt/blob/master/engine/execute.h), compiled in by a build option, reports where a training step goes. Matrix multiplies take 92.8% of it.
 
