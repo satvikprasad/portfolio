@@ -10,6 +10,7 @@ This entire braindump is produced using a tool I wrote called `sydney`:
 ## blog
 *Longer write-ups of things I'm building, at [[blog/index.md]].*
 - harmony-gpt, a GPT written from scratch in C++: [[blog/harmony_gpt.md]]
+- why CuTe? (in progress): [[blog/cute.md]]
 
 ## notes
 ### running ideas

@@ -146,10 +146,30 @@ Let's work on some building blocks first...
 ### composition
 Let's think more abstract now. What is a layout? At this point you'd probably say "Satvik, it's a shape and a stride, duh." Right, but a higher-level, what is the role of a layout? What purpose does it serve? *Sorry for getting philosophical.*
 
-If we think hard enough, we realise that a layout is simply a map from a logical coordinate space (indices of a tensor) to a physical offset (from an arbitrary base address). For a layout $L$ with shape $(n_0, \ldots, n_{k-1})$ and strides $(s_0, \ldots, s_{k-1})$, for a coordinate $(c_0, \ldots, c_{k-1})$ we can simply dot product with the strides to yield the physical offset. If the layout is nested, we can just first flatten it (and the corresponding index)!
+If we think hard enough, we realise that a layout is simply a map from a logical coordinate space (indices of a tensor) to a physical offset (from an arbitrary base address). For a layout $L$ with shape $(n_0, \ldots, n_{k-1})$ and strides $(s_0, \ldots, s_{k-1})$, for a coordinate $(c_0, \ldots, c_{k-1})$ we can simply dot product with the strides to yield the physical offset. If the layout is nested, we can just first flatten it (and the corresponding index)! Let us call this map the 'layout function'.
 
-Since we can compose functions,
+Since we can compose functions, why don't we compose layouts by composing their corresponding layout functions?
 
+However, we have a problem. Let's say we have layouts $A$ and $B,$ with shapes $(3, 4)$ and $(1, 2).$ $B$'s layout function gives back a single number, say $5.$ But $A$'s layout function wants a coordinate $(i, j)$, with $i < 3$ and $j < 4.$ So before we can apply $A,$ we have to turn $5$ into the coordinate it stands for in $A$'s shape. We do this by counting through $A$'s coordinates in order, with the first entry moving fastest: $(0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (2, 1), \ldots$ The index $5$ is the sixth of these, $(2, 1)$, or in general $(5 \bmod 3, \lfloor 5 / 3 \rfloor).$ Then $A(B(\cdot)) = A(2, 1).$
 
+For example, take the layout of our tiles from before, $B$: shape $(2, 2)$ with strides $(1, 2).$ Its layout function takes a tile's coordinate $(I, J)$ to the tile's number, $I + 2J.$ Each tile holds $20$ elements, so tile number $k$ starts at offset $20k$, and that's a layout too, $A$: shape $(4)$ with stride $(20).$ Composing them,
+
+$$
+(A \circ B)(I, J) = A(I + 2J) = 20I + 40J,
+$$
+
+which is again a layout: shape $(2, 2)$ with strides $(20, 40).$ It takes a tile's coordinate straight to where that tile starts in memory.
+
+![](cute_compose.png)
+
+*Left to right: a tile's coordinate, its number, and where it starts.*
+
+This is sort of an indirection: $B$ tells us given a coordinate, what is a tile's *logical index*, and $A$ tells us given a logical index, what is a tile's *physical index*.
+
+**When can we compose?** Two things have to hold for $A \circ B$:
+- every number $B$ gives back must be a valid index into $A$, so $B$ can't reach further than the number of elements $A$ has.
+- the result has to be a layout again, with a shape and strides. This isn't automatic: $B$'s strides have to line up with $A$'s shape. For example, if $A$ has shape $(3, 4)$ with strides $(1, 10)$, and $B$ has shape $(6)$ with stride $(2)$, then $A \circ B$ gives the offsets $0, 2, 11, 20, 22, 31.$ No shape and strides, nested or not, produce those, because stepping by $2$ doesn't fit evenly into $A$'s rows of $3.$
+
+CuTe calls these the *divisibility conditions*, and checks them when the code is compiled wherever it can.
 
 ### complementation
