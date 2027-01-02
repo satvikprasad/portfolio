@@ -280,6 +280,30 @@ a <span class="math">n</span>-tuple that describes the shape				</li>
 a <span class="math">n</span>-tuple that consists of the strides.				</li>
 			</ul>
 			<p>We call the shape + stride taken together, the layout.</p>
+			<p>In fact, we can represent any rank-<span class="math">n</span> tensor whose physical offset is some <em>affine function</em> of the logical coordinate in this form. Practically, this means such a tensor has uniform strides along each axis.</p>
+			<p>With base address <span class="math">a</span> and strides <span class="math">(s_0, \ldots, s_{n-1})</span>, the coordinate <span class="math">(c_0, \ldots, c_{n-1})</span> is stored at</p>
+			<p><div class="math-display">&#32;a + s_0 c_0 + s_1 c_1 + \cdots + s_{n-1} c_{n-1} .&#32;</div></p>
+			<p>For our column-major matrix, with strides <span class="math">(1, 3)</span>, the element at <span class="math">(2, 1)</span> is at <span class="math">a + 1 \cdot 2 + 3 \cdot 1 = a + 5</span>:</p>
+			<p><img class="img" src="cute_affine.png" alt=""></p>
+			<p><em>Two steps along rows, then one along columns: <span class="math">+1</span>, <span class="math">+1</span>, <span class="math">+3</span>.</em></p>
+			<p>Now, we can represent cool patterns:</p>
+			<ul>
+				<li>
+<em>padding</em>: the stride between columns doesn't have to equal the number of rows. Making it larger leaves unused slots between consecutive columns (BLAS calls this stride the <em>leading dimension</em>). This is useful on a GPU, whose shared memory is split into <a class="ext-link" href="https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html">32 banks</a>: consecutive 4 byte slots go to consecutive banks, and threads that read different slots of the same bank at the same time must take turns. For a <span class="math">32 \times 32</span> matrix of floats with strides <span class="math">(1, 32)</span>, a whole row sits in one bank. With strides <span class="math">(1, 33)</span>, every element of a row is in a different bank.				</li>
+			</ul>
+			<p><img class="img" src="cute_padding.png" alt=""></p>
+			<p><em>The bank of each element, for the top-left corner of the matrix. Orange: one row.</em></p>
+			<ul>
+				<li>
+<em>transpose</em>: if we swap the two entries of the shape, and the two entries of the strides, the same memory is read as <span class="math">M^\top.</span> Nothing is copied.				</li>
+			</ul>
+			<p><img class="img" src="cute_transpose.png" alt=""></p>
+			<p><em>The offset of each element. Both are the same <span class="math">12</span> slots of memory.</em></p>
+			<p>What about our tiled matrix? Here, the strides are not uniform: moving to the next column is <span class="math">+1</span> inside a tile and <span class="math">+3</span> when we cross into the next tile, so no pair of strides can describe it.</p>
+			<p><img class="img" src="cute_tiles_steps.png" alt=""></p>
+			<p><em>Each cell: its coordinate <span class="math">(i, j)</span> above, its offset below. The steps along the first row and the first column are marked.</em></p>
+			<p>We can cheat, by increasing the rank. Split the row coordinate <span class="math">i</span> into where we are inside a tile, <span class="math">i'</span>, and which tile we're in, <span class="math">I</span>, and do the same with <span class="math">j.</span> Now the strides are uniform again: <span class="math">i'</span> moves by <span class="math">2</span>, <span class="math">I</span> by <span class="math">8</span>, <span class="math">j'</span> by <span class="math">1</span> and <span class="math">J</span> by <span class="math">4.</span> So our tiled matrix is a rank-4 tensor with shape <span class="math">(2, 2, 2, 2)</span> and strides <span class="math">(2, 8, 1, 4).</span></p>
+			<p>However, our matrix isn't rank-4. It has rows and columns, and an algorithm that asks for the element at <span class="math">(i, j)</span> shouldn't have to know that it's stored in tiles. What we'd like is to keep two axes, and let each axis be made of smaller pieces. CuTe calls each axis a <em>mode</em>, and allows a mode to itself be a tuple: a <em>nested</em> layout. Our tiled matrix has shape <span class="math">((2, 2), (2, 2))</span> and strides <span class="math">((2, 8), (1, 4))</span>: two modes, rows and columns, that each consist of a position inside a tile and a tile.</p>
 		</main>
 		<script>
 		window.addEventListener("load", () => {

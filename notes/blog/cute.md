@@ -78,4 +78,39 @@ Hence, maybe we can represent a rank-$n$ tensor as:
 
 We call the shape + stride taken together, the layout.
 
-In fact, we can represent any rank-$n$ tensor
+In fact, we can represent any rank-$n$ tensor whose physical offset is some *affine function* of the logical coordinate in this form. Practically, this means such a tensor has uniform strides along each axis.
+
+With base address $a$ and strides $(s_0, \ldots, s_{n-1})$, the coordinate $(c_0, \ldots, c_{n-1})$ is stored at
+
+$$
+a + s_0 c_0 + s_1 c_1 + \cdots + s_{n-1} c_{n-1} .
+$$
+
+For our column-major matrix, with strides $(1, 3)$, the element at $(2, 1)$ is at $a + 1 \cdot 2 + 3 \cdot 1 = a + 5$:
+
+![](cute_affine.png)
+
+*Two steps along rows, then one along columns: $+1$, $+1$, $+3$.*
+
+Now, we can represent cool patterns:
+- *padding*: the stride between columns doesn't have to equal the number of rows. Making it larger leaves unused slots between consecutive columns (BLAS calls this stride the *leading dimension*). This is useful on a GPU, whose shared memory is split into [32 banks](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html): consecutive 4 byte slots go to consecutive banks, and threads that read different slots of the same bank at the same time must take turns. For a $32 \times 32$ matrix of floats with strides $(1, 32)$, a whole row sits in one bank. With strides $(1, 33)$, every element of a row is in a different bank.
+
+![](cute_padding.png)
+
+*The bank of each element, for the top-left corner of the matrix. Orange: one row.*
+
+- *transpose*: if we swap the two entries of the shape, and the two entries of the strides, the same memory is read as $M^\top.$ Nothing is copied.
+
+![](cute_transpose.png)
+
+*The offset of each element. Both are the same $12$ slots of memory.*
+
+What about our tiled matrix? Here, the strides are not uniform: moving to the next column is $+1$ inside a tile and $+3$ when we cross into the next tile, so no pair of strides can describe it.
+
+![](cute_tiles_steps.png)
+
+*Each cell: its coordinate $(i, j)$ above, its offset below. The steps along the first row and the first column are marked.*
+
+We can cheat, by increasing the rank. Split the row coordinate $i$ into where we are inside a tile, $i'$, and which tile we're in, $I$, and do the same with $j.$ Now the strides are uniform again: $i'$ moves by $2$, $I$ by $8$, $j'$ by $1$ and $J$ by $4.$ So our tiled matrix is a rank-4 tensor with shape $(2, 2, 2, 2)$ and strides $(2, 8, 1, 4).$
+
+However, our matrix isn't rank-4. It has rows and columns, and an algorithm that asks for the element at $(i, j)$ shouldn't have to know that it's stored in tiles. What we'd like is to keep two axes, and let each axis be made of smaller pieces. CuTe calls each axis a *mode*, and allows a mode to itself be a tuple: a *nested* layout. Our tiled matrix has shape $((2, 2), (2, 2))$ and strides $((2, 8), (1, 4))$: two modes, rows and columns, that each consist of a position inside a tile and a tile.
