@@ -7,6 +7,8 @@
 /pages/music.html /#music 301
 /pages/startups / 301
 /pages/startups.html / 301
+/brain/harmony/harmony_gpt /brain/blog/harmony_gpt 301
+/brain/harmony/* /brain/blog/:splat 301
 
 # A course folder has no page of its own; go to its section of the index.
 /brain/work/:course /brain/work/#:course 302

@@ -7,10 +7,14 @@ This entire braindump is produced using a tool I wrote called `sydney`:
 
 {{idea/sydney.md @ "summary"}}
 
-## running ideas
+## blog
+*Longer write-ups of things I'm building, at [[blog/index.md]].*
+- harmony-gpt, a GPT written from scratch in C++: [[blog/harmony_gpt.md]]
+
+## notes
+### running ideas
 My running ideas are scattered throughout [[idea/idea.md]]. Not really that structured, not intended to be quoted. 
 
-## knowledge bases
 ### GATech
 *A list of my note bases for courses I've taken at Georgia Tech. Not comprehensive in the slightest.*
 - algorithms: [[cs3511/cs3511.md]]
