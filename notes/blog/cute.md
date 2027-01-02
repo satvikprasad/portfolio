@@ -126,7 +126,9 @@ Let us put formalisms aside, and see how we *intuitively* might represent that n
 
 Indeed, this is what CuTe calls nested layouts (layouts inside layouts), and in our previous example we'd label the shape and stride as $((2, 2), (2, 2))$ and $((2, 8), (1, 4))$ respectively. Each element of the outermost tuple is called a 'mode'.
 
-Now we have a way to represent tiled tensors!
+Now we have a way to represent tiled tensors! To index such a tensor, we can now represent the tile index and the index within the tile seperately, for example the coordinate $((1, 0), (0, 1))$ is row $1$ within tile-row $0$, and column $0$ within tile-column $1$. That is the element $M_{12}$, at offset $2 \cdot 1 + 8 \cdot 0 + 1 \cdot 0 + 4 \cdot 1 = 6.$
+
+ Notice that nested layouts, e.g., $\{((2, 2), (2, 2)), ((2, 8), (1, 4))\},$ are physically equivalent to the flattened representation $\{(2, 2, 2, 2), (2, 8, 1, 4)\},$ and simply differ in the way they are indexed.
 
 ## an entire layout algebra
 Now that we've defined our layouts, maybe we can figure out interesting ways to make constructing these layouts more ergonomic? For example, what if I've decided that I want to create $2 \times 2$ tiles for a tensor (column-major), and each tile is $5 \times 4,$ row major. I can construct the tensor's layout in terms of its tiles: shape $(2, 2)$ with strides $(1, 2)$, and the layout in terms of the shape of each tile: shape $(5, 4)$ with strides $(4, 1)$, but how do I combine these layouts to get the 'element space' layout of the final tensor?
@@ -144,10 +146,10 @@ Let's work on some building blocks first...
 ### composition
 Let's think more abstract now. What is a layout? At this point you'd probably say "Satvik, it's a shape and a stride, duh." Right, but a higher-level, what is the role of a layout? What purpose does it serve? *Sorry for getting philosophical.*
 
-If we think hard enough, we realise that a layout is simply a map from a logical coordinate space (indices of a tensor) to a physical offset (from an arbitrary base address). For a layout $L$ with shape $(n_0, \ldots, n_{k-1})$ and strides $(s_0, \ldots, s_{k-1})$:
+If we think hard enough, we realise that a layout is simply a map from a logical coordinate space (indices of a tensor) to a physical offset (from an arbitrary base address). For a layout $L$ with shape $(n_0, \ldots, n_{k-1})$ and strides $(s_0, \ldots, s_{k-1})$, for a coordinate $(c_0, \ldots, c_{k-1})$ we can simply dot product with the strides to yield the physical offset. If the layout is nested, we can just first flatten it (and the corresponding index)!
 
-$$
-L : \{0, \ldots, n_0 - 1\} \times \cdots \times \{0, \ldots, n_{k-1} - 1\} \to \mathbb{N}, \qquad L(c_0, \ldots, c_{k-1}) = s_0 c_0 + \cdots + s_{k-1} c_{k-1} .
-$$
+Since we can compose functions,
+
+
 
 ### complementation
