@@ -1266,65 +1266,6 @@ constexpr size_t scratch_size(Model&lt;N&gt; const&amp; model, size_t i) {
 			<p><div class="math-display">&#32;\begin{array}{l|cc|cc}&#32;&amp; \text{forward} &amp; &amp; \text{backward} &amp; \\&#32;\text{GFLOP/s} &amp; \text{four cores} &amp; \text{unit} &amp; \text{four cores} &amp; \text{unit} \\ \hline&#32;\text{attention weights} &amp; 309 &amp; 696 &amp; 245 &amp; 1{,}127 \\&#32;\text{mlp in} &amp; 401 &amp; 1{,}150 &amp; 372 &amp; 1{,}331 \\&#32;\text{mlp out} &amp; 363 &amp; 1{,}015 &amp; 298 &amp; 1{,}513 \\&#32;\text{logits} &amp; 355 &amp; 823 &amp; 342 &amp; 1{,}306 \\&#32;\text{attention scores} &amp; 342 &amp; 1{,}141 &amp; 355 &amp; 1{,}073 \\&#32;\text{attention mix} &amp; 304 &amp; 898 &amp; 275 &amp; 1{,}342&#32;\end{array}&#32;</div></p>
 			<p><img class="img" src="matmul_sme.png" alt=""></p>
 			<p>Per step, matrix products go from 19.1 ms to 8.0 ms and all kernels from 27.2 ms to 16.2 ms. At 512 by 512 forward reaches 1,681 GFLOP/s against the library's 1,758. Smaller products pay the mode entry once per row of tiles.</p>
-			<h3>kernels from an algebra</h3>
-			<p>Not built yet. This is the design for generating every kernel from the graph.</p>
-			<p><strong>Why:</strong> <code>Add</code>, <code>Mul</code> and <code>Sub</code> each run at the memory ceiling and are still 28% of a step. Each reads its inputs from memory and writes its output back, so nine nodes in a row move nine times the bytes of one loop. The cost is at the boundaries between kernels, so a roofline belongs to a group of them and not to one.</p>
-			<p><strong>Notation:</strong></p>
-			<ul>
-				<li>
-<span class="math">\text{out} \mathrel{\oplus}= f(\ldots)</span>: combine <span class="math">f</span>'s result into the output, as <span class="math">\mathrel{+}=</span> does. <span class="math">f</span> is a function of single numbers, and <span class="math">\oplus</span> is assignment, <span class="math">+</span> or <span class="math">\max</span>.				</li>
-				<li>
-An iteration space is a list of named axes, such as <span class="math">(b, i, p, j)</span>. A statement runs at every combination of their values.				</li>
-				<li>
-A stride is how far an operand's address moves when an axis advances by one. A stride of 0 means it does not move.				</li>
-				<li>
-<span class="math">X_{ij}</span> is the element of <span class="math">X</span> at indices <span class="math">i, j</span>. <span class="math">\mu_r</span> has one index, so it is one number per row.				</li>
-				<li>
-<span class="math">\bigoplus_p e</span> combines the term <span class="math">e</span> over every value of <span class="math">p</span>. With <span class="math">+</span> it is <span class="math">\sum_p</span>. The result no longer depends on <span class="math">p</span>.				</li>
-				<li>
-A term's free indices are those left after its folds: <span class="math">\sum_c x_{rc}</span> has <span class="math">r</span>, and <span class="math">\sum_p A_{bip} B_{pj}</span> has <span class="math">b, i, j</span>.				</li>
-				<li>
-<span class="math">e ::= a \mid b \mid c</span> reads &quot;a term is <span class="math">a</span>, or <span class="math">b</span>, or <span class="math">c</span>&quot;. The definition refers to itself, so terms nest.				</li>
-				<li>
-<span class="math">Y_I = e</span> defines <span class="math">Y</span> at indices <span class="math">I</span> as <span class="math">e</span>.				</li>
-				<li>
-<span class="math">g</span> is the gradient arriving at an output, and <span class="math">\partial f / \partial a</span> the derivative of <span class="math">f</span> in its input <span class="math">a</span>.				</li>
-			</ul>
-			<p><strong>One statement:</strong> Every kernel is one statement at every point of an iteration space, as the matrix product already is over <span class="math">(b, i, p, j)</span>:</p>
-			<p><div class="math-display">&#32;\text{out} \mathrel{\oplus}= f(\text{in}_1, \text{in}_2, \ldots)&#32;</div></p>
-			<p>Each operand is a view over the whole space. CuTe makes a layout a map from coordinates to offsets and gets every view by composing layouts. Here the same layouts say what an operand does along each axis:</p>
-			<p><div class="math-display">&#32;\begin{array}{c|cc}&#32;\text{stride along an axis} &amp; \text{on an input} &amp; \text{on the output} \\ \hline&#32;\ne 0 &amp; \text{read along it} &amp; \text{written along it} \\&#32;0 &amp; \text{broadcast along it} &amp; \text{reduced along it, by } \oplus&#32;\end{array}&#32;</div></p>
-			<p>So the kinds of kernel are settings of <span class="math">f</span>, <span class="math">\oplus</span> and the output's strides:</p>
-			<p><div class="math-display">&#32;\begin{array}{l|ccc}&#32;&amp; f &amp; \oplus &amp; \text{output stride } 0 \text{ on} \\ \hline&#32;\text{map} &amp; \text{any} &amp; \text{assign} &amp; \text{nothing} \\&#32;\text{reduce} &amp; \text{identity} &amp; + \text{ or } \max &amp; \text{the reduced axis} \\&#32;\text{contract} &amp; \times &amp; + &amp; \text{the summed index} \\&#32;\text{gradient of a broadcast} &amp; \times \, g &amp; + &amp; \text{the broadcast axes}&#32;\end{array}&#32;</div></p>
-			<p><strong>The adjoint:</strong> For <span class="math">\text{out} \mathrel{\oplus}= f(a, b)</span>, over the same space,</p>
-			<p><div class="math-display">&#32;\frac{\partial L}{\partial a} \mathrel{+}= \frac{\partial L}{\partial \text{out}} \cdot \frac{\partial f}{\partial a} .&#32;</div></p>
-			<p>Input and output swap roles, so broadcast and sum swap with them. No kernel needs a backward written for it.</p>
-			<p><strong>Terms:</strong> A value in a group is a term over named indices:</p>
-			<p><div class="math-display">&#32;e \; ::= \; X_{i j \ldots} \;\; \big| \;\; f(e, e, \ldots) \;\; \big| \;\; \textstyle\bigoplus_p e&#32;</div></p>
-			<p><strong>Laws:</strong></p>
-			<p><div class="math-display">&#32;\begin{array}{l|l}&#32;\text{substitution} &amp; Y_I = e \text{ and } Y \text{ is read only here: replace } Y_I \text{ by } e \\&#32;\text{hoisting} &amp; \text{a subterm without } p \text{ moves outside } \bigoplus_p \\&#32;\text{folds commute} &amp; \bigoplus_p \bigoplus_q = \bigoplus_q \bigoplus_p \\&#32;\text{sharing} &amp; \text{identical subterms are one value} \\&#32;\text{adjoint} &amp; \text{of } f(a, b) \text{ in } a \text{: } g \cdot \partial f / \partial a \text{; through } \sum_p \text{: broadcast along } p&#32;\end{array}&#32;</div></p>
-			<p><strong>Normal form:</strong> A term is in normal form, for a given loop order, when no law applies any more. It is a nest: at each depth of the loop order, a list of passes over the axes inside, each folding into a register or writing an output around one scalar expression. A subterm's own indices decide where it sits:</p>
-			<p><div class="math-display">&#32;\begin{array}{l|l}&#32;\text{a subterm's indices are} &amp; \text{it is} \\ \hline&#32;\text{its consumer's} &amp; \text{inline, in a register} \\&#32;\text{a prefix of the loop order} &amp; \text{computed once in an outer loop, held in a register} \\&#32;\text{read by a later pass over the same axis} &amp; \text{a pass of its own inside the shared outer loop} \\&#32;\text{not a prefix of the loop order} &amp; \text{materialised in memory}&#32;\end{array}&#32;</div></p>
-			<p>The last row is packing: in a forward product <span class="math">A_{bip}</span> is needed in the order <span class="math">(i_\text{block}, j_\text{block}, p, i, j)</span>, where its indices are not a prefix.</p>
-			<p><strong>A layer norm:</strong> Nine nodes,</p>
-			<p><div class="math-display">&#32;\begin{aligned}&#32;\mu_r &amp;= \tfrac{1}{n} \textstyle\sum_c x_{rc} \\&#32;d_{rc} &amp;= x_{rc} - \mu_r \\&#32;v_r &amp;= \tfrac{1}{n} \textstyle\sum_c d_{rc}^2 \\&#32;y_{rc} &amp;= d_{rc} \cdot (v_r + \epsilon)^{-1/2} \cdot \gamma_c + \beta_c&#32;\end{aligned}&#32;</div></p>
-			<p>and its normal form in the order <span class="math">(r, c)</span>:</p>
-			<p><div class="math-display">&#32;\begin{array}{l}&#32;\text{for } r: \\&#32;\quad \mu = \tfrac{1}{n} \sum_c x_{rc} \\&#32;\quad v = \tfrac{1}{n} \sum_c (x_{rc} - \mu)^2 \\&#32;\quad s = (v + \epsilon)^{-1/2} \\&#32;\quad \text{for } c: \;\; y_{rc} = (x_{rc} - \mu) \cdot s \cdot \gamma_c + \beta_c&#32;\end{array}&#32;</div></p>
-			<p>Only <span class="math">x</span>, <span class="math">\gamma</span>, <span class="math">\beta</span> and <span class="math">y</span> touch memory, and <span class="math">d</span> never exists.</p>
-			<p><strong>The pipeline:</strong> All at compile time, except the solver.</p>
-			<p><div class="math-display">&#32;\text{nodes} \xrightarrow{\text{lower}} \text{statements} \xrightarrow{\text{group}} \text{terms} \xrightarrow{\text{normalise}} \text{nests} \xrightarrow{\text{schedule}} \text{kernels} \xrightarrow{\text{measure}} \text{share of each group's roofline}&#32;</div></p>
-			<ul>
-				<li>
-Grouping is chosen offline by a solver, forward and backward together, since backward decides which tensors must exist.				</li>
-				<li>
-A schedule is the layout algebra already here: permute, split into tiles, stop short, thread an axis.				</li>
-				<li>
-A group's roofline is its arithmetic against its external bytes. Tensors inside a group move none.				</li>
-			</ul>
-			<p><strong>Does generating cost anything:</strong> The tail of a layer norm, written as a compile-time list of six steps and unrolled per element, at 1,536 rows of 92:</p>
-			<p><div class="math-display">&#32;\begin{array}{l|cc}&#32;&amp; \text{time} &amp; \text{rate} \\ \hline&#32;\text{hand-written loop} &amp; 12.6 \; \mu\text{s} &amp; 90 \text{ GB/s} \\&#32;\text{generated from the steps} &amp; 12.0 \; \mu\text{s} &amp; 94 \text{ GB/s} \\&#32;\text{four separate passes, as now} &amp; 43.9 \; \mu\text{s} &amp; 26 \text{ GB/s}&#32;\end{array}&#32;</div></p>
-			<p>The same bits come out of all three.</p>
-			<p><strong>Not exact:</strong> Float sums are not associative, so hoisting and reordering change rounding. <code>Gather</code> is outside the algebra, since its index comes from data.</p>
 			<h3>profiling</h3>
 			<p>A <a class="ext-link" href="https://github.com/satvikprasad/harmony-gpt/blob/master/engine/execute.h">timer around every kernel call</a>, compiled in by a build option, reports where a training step goes. Matrix multiplies take 92.8% of it.</p>
 			<p><img class="img" src="kernel_times.png" alt=""></p>
