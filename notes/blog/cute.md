@@ -30,14 +30,14 @@ First, we ask our hardware for memory, and if we're dealing with $4$ byte floats
 
 *Above each slot: its offset from $a$. Below: the address where it starts.*
 
-In reality, any coordinate $(i, j)$ can be stored at an arbitrary one of the $12$ slots starting at $a,$ as long as no two cells are mapped to the same address. However, generating such a arbitrary logical $\to$ physical mapping gives algorithm (kernel) writers no guarantee about what the hardware will do when accessing these elements.
+In reality, any coordinate $(i, j)$ can be stored at an arbitrary one of the $12$ slots starting at $a,$ as long as no two cells are mapped to the same address. However, generating such an arbitrary logical $\to$ physical mapping gives algorithm (kernel) writers no guarantee about what the hardware will do when accessing these elements.
 
 ![](cute_arbitrary.png)
 
 *Top: the matrix, coloured by row. Bottom: memory, by offset. A valid placement, but position in the grid says nothing about the offset.*
 
-There are a some nice 'layouts' we can choose:
-- store the elements of a row of $M$ contiguously (succesively) in memory, and pack the rows together. This is a **row major** layout.
+There are some nice 'layouts' we can choose:
+- store the elements of a row of $M$ contiguously (successively) in memory, and pack the rows together. This is a **row major** layout.
 - store the elements of a column of $M$ contiguously, and pack the columns together. This is a **column major** layout.
 
 ![](cute_majors.png)
@@ -45,8 +45,8 @@ There are a some nice 'layouts' we can choose:
 *Matrix above, memory below. Cells of one colour are stored together: a row (top) or a column (bottom).*
 
 Obviously, these layouts are nice to look at, much nicer than our random layout. However, these layouts are also nice for the hardware:
-- with the row-major layout, when we access elements in a row succesively, we access succesive elements in memory, meaning our hardware can serve several of them with one fetch. Memory is read in contiguous chunks (a cache line on a CPU, a coalesced transaction on a GPU), so loading one element brings its neighbours along, and the elements we need next are already there.
-- [to the reader: replace every occurence of *row* in the above line with *column*].
+- with the row-major layout, when we access elements in a row successively, we access successive elements in memory, meaning our hardware can serve several of them with one fetch. Memory is read in contiguous chunks (a cache line on a CPU, a coalesced transaction on a GPU), so loading one element brings its neighbours along, and the elements we need next are already there.
+- [to the reader: replace every occurrence of *row* in the above line with *column*].
 
 However, sometimes we'd like different layouts to suit the needs of our hardware. For example, many algorithms work on one small block of a matrix at a time, and want all of that block close together in memory. Row major spreads a block over several rows that are far apart, so instead we can store the matrix *tile by tile*: the elements of one tile contiguously, and the tiles packed together.
 
@@ -57,7 +57,7 @@ However, sometimes we'd like different layouts to suit the needs of our hardware
 This layout is neither row major nor column major $\rightarrow$ how do we abstractly represent something like this?
 
 ## shapes & strides
-Let's look back at our column-major example, and try to quantity what is required to represent such a tensor (matrix in this example).
+Let's look back at our column-major example, and try to quantify what is required to represent such a tensor (matrix in this example).
 
 For one, we need to know where our data starts in memory so that we can use it as our base to offset off of: CuTe does this with an *iterator*, which is effectively just an abstraction of a base address.
 
@@ -73,8 +73,8 @@ Additionally, notice that in our case the change in memory offset along the logi
 
 Hence, maybe we can represent a rank-$n$ tensor as:
 - a base address / iterator
-- a $n$-tuple that describes the shape
-- a $n$-tuple that consists of the strides.
+- an $n$-tuple that describes the shape
+- an $n$-tuple that consists of the strides.
 
 We call the shape + stride taken together, the layout.
 
@@ -105,7 +105,9 @@ Now, we can represent cool patterns:
 
 *The offset of each element. Both are the same $12$ slots of memory.*
 
-What about our tiled matrix? Here, the strides are not uniform: moving to the next column is $+1$ inside a tile and $+3$ when we cross into the next tile, so no pair of strides can describe it.
+Looks good! Are we done? Represent tensors with a pointer, a shape, and a stride?
+
+**A problem:** What about our tiled matrix? Here, the strides are not uniform $\rightarrow$ moving to the next column is $+1$ inside a tile and $+3$ when we cross into the next tile, so no pair of strides can describe it.
 
 ![](cute_tiles_steps.png)
 
@@ -113,4 +115,39 @@ What about our tiled matrix? Here, the strides are not uniform: moving to the ne
 
 We can cheat, by increasing the rank. Split the row coordinate $i$ into where we are inside a tile, $i'$, and which tile we're in, $I$, and do the same with $j.$ Now the strides are uniform again: $i'$ moves by $2$, $I$ by $8$, $j'$ by $1$ and $J$ by $4.$ So our tiled matrix is a rank-4 tensor with shape $(2, 2, 2, 2)$ and strides $(2, 8, 1, 4).$
 
-However, our matrix isn't rank-4. It has rows and columns, and an algorithm that asks for the element at $(i, j)$ shouldn't have to know that it's stored in tiles. What we'd like is to keep two axes, and let each axis be made of smaller pieces. CuTe calls each axis a *mode*, and allows a mode to itself be a tuple: a *nested* layout. Our tiled matrix has shape $((2, 2), (2, 2))$ and strides $((2, 8), (1, 4))$: two modes, rows and columns, that each consist of a position inside a tile and a tile.
+However, our matrix isn't rank-4. It has rows and columns, and an algorithm that asks for the element at $(i, j)$ shouldn't have to know that it's stored in tiles at all. What we'd like is to keep two axes, and let each axis be made of smaller pieces. How do we solve this problem?
+
+## nested layouts, modes
+Notice that in the above example, to move along a row we have two important strides: $1$, which allows us to move within a tile, and $4$, which allows us to move across a tile (and maintain our intra-tile coordinate). Similarly, if we squint hard enough we can see that we also have two important shapes along the row dim: $2$ for the width of a tile, and $2$ for the number of tiles along the row dimension.
+
+Therefore, it seems like the horizontal axis (which was represented in the second element of our tuple) itself has $2$ important coordinates or axes.
+
+Let us put formalisms aside, and see how we *intuitively* might represent that notationally in a simpler example, with no vertical tiling. Here, (since CuTe assigns axes column-major), maybe we could describe the shape as $(2, (2, 2))$, and the stride as $(2, (1, 4))$? Then, we still have two axes (since this is a $2$-tuple), but we can signify that the second axis itself is composed of a two-level hierarchy.
+
+Indeed, this is what CuTe calls nested layouts (layouts inside layouts), and in our previous example we'd label the shape and stride as $((2, 2), (2, 2))$ and $((2, 8), (1, 4))$ respectively. Each element of the outermost tuple is called a 'mode'.
+
+Now we have a way to represent tiled tensors!
+
+## an entire layout algebra
+Now that we've defined our layouts, maybe we can figure out interesting ways to make constructing these layouts more ergonomic? For example, what if I've decided that I want to create $2 \times 2$ tiles for a tensor (column-major), and each tile is $5 \times 4,$ row major. I can construct the tensor's layout in terms of its tiles: shape $(2, 2)$ with strides $(1, 2)$, and the layout in terms of the shape of each tile: shape $(5, 4)$ with strides $(4, 1)$, but how do I combine these layouts to get the 'element space' layout of the final tensor?
+
+![](cute_tile_parts.png)
+
+*Left: the four tiles, each with its coordinate and the order it's stored in. Right: the offsets inside one tile.*
+
+I'd like to call this the 'layout product', but we don't really know how to construct such a final layout yet.
+
+Let's work on some building blocks first...
+
+### concatenation
+
+### composition
+Let's think more abstract now. What is a layout? At this point you'd probably say "Satvik, it's a shape and a stride, duh." Right, but a higher-level, what is the role of a layout? What purpose does it serve? *Sorry for getting philosophical.*
+
+If we think hard enough, we realise that a layout is simply a map from a logical coordinate space (indices of a tensor) to a physical offset (from an arbitrary base address). For a layout $L$ with shape $(n_0, \ldots, n_{k-1})$ and strides $(s_0, \ldots, s_{k-1})$:
+
+$$
+L : \{0, \ldots, n_0 - 1\} \times \cdots \times \{0, \ldots, n_{k-1} - 1\} \to \mathbb{N}, \qquad L(c_0, \ldots, c_{k-1}) = s_0 c_0 + \cdots + s_{k-1} c_{k-1} .
+$$
+
+### complementation

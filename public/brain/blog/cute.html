@@ -239,13 +239,13 @@
 			<p>First, we ask our hardware for memory, and if we're dealing with <span class="math">4</span> byte floats, we ask for <span class="math">3 \times 4 \times 4 = 48</span> bytes. The hardware returns us the address <span class="math">a</span> at which our allocated memory resides, and we as the programmer can do anything with the <span class="math">48</span> bytes starting at <span class="math">a.</span> For simplicity's sake, assume subsequent addressing is relative to this offset <span class="math">a.</span></p>
 			<p><img class="img" src="cute_alloc.png" alt=""></p>
 			<p><em>Above each slot: its offset from <span class="math">a</span>. Below: the address where it starts.</em></p>
-			<p>In reality, any coordinate <span class="math">(i, j)</span> can be stored at an arbitrary one of the <span class="math">12</span> slots starting at <span class="math">a,</span> as long as no two cells are mapped to the same address. However, generating such a arbitrary logical <span class="math">\to</span> physical mapping gives algorithm (kernel) writers no guarantee about what the hardware will do when accessing these elements.</p>
+			<p>In reality, any coordinate <span class="math">(i, j)</span> can be stored at an arbitrary one of the <span class="math">12</span> slots starting at <span class="math">a,</span> as long as no two cells are mapped to the same address. However, generating such an arbitrary logical <span class="math">\to</span> physical mapping gives algorithm (kernel) writers no guarantee about what the hardware will do when accessing these elements.</p>
 			<p><img class="img" src="cute_arbitrary.png" alt=""></p>
 			<p><em>Top: the matrix, coloured by row. Bottom: memory, by offset. A valid placement, but position in the grid says nothing about the offset.</em></p>
-			<p>There are a some nice 'layouts' we can choose:</p>
+			<p>There are some nice 'layouts' we can choose:</p>
 			<ul>
 				<li>
-store the elements of a row of <span class="math">M</span> contiguously (succesively) in memory, and pack the rows together. This is a <strong>row major</strong> layout.				</li>
+store the elements of a row of <span class="math">M</span> contiguously (successively) in memory, and pack the rows together. This is a <strong>row major</strong> layout.				</li>
 				<li>
 store the elements of a column of <span class="math">M</span> contiguously, and pack the columns together. This is a <strong>column major</strong> layout.				</li>
 			</ul>
@@ -254,16 +254,16 @@ store the elements of a column of <span class="math">M</span> contiguously, and 
 			<p>Obviously, these layouts are nice to look at, much nicer than our random layout. However, these layouts are also nice for the hardware:</p>
 			<ul>
 				<li>
-with the row-major layout, when we access elements in a row succesively, we access succesive elements in memory, meaning our hardware can serve several of them with one fetch. Memory is read in contiguous chunks (a cache line on a CPU, a coalesced transaction on a GPU), so loading one element brings its neighbours along, and the elements we need next are already there.				</li>
+with the row-major layout, when we access elements in a row successively, we access successive elements in memory, meaning our hardware can serve several of them with one fetch. Memory is read in contiguous chunks (a cache line on a CPU, a coalesced transaction on a GPU), so loading one element brings its neighbours along, and the elements we need next are already there.				</li>
 				<li>
-[to the reader: replace every occurence of <em>row</em> in the above line with <em>column</em>].				</li>
+[to the reader: replace every occurrence of <em>row</em> in the above line with <em>column</em>].				</li>
 			</ul>
 			<p>However, sometimes we'd like different layouts to suit the needs of our hardware. For example, many algorithms work on one small block of a matrix at a time, and want all of that block close together in memory. Row major spreads a block over several rows that are far apart, so instead we can store the matrix <em>tile by tile</em>: the elements of one tile contiguously, and the tiles packed together.</p>
 			<p><img class="img" src="cute_tiles.png" alt=""></p>
 			<p><em>Matrix above, memory below. Cells of one colour are one tile, stored together.</em></p>
 			<p>This layout is neither row major nor column major <span class="math">\rightarrow</span> how do we abstractly represent something like this?</p>
 			<h2>shapes &amp; strides</h2>
-			<p>Let's look back at our column-major example, and try to quantity what is required to represent such a tensor (matrix in this example).</p>
+			<p>Let's look back at our column-major example, and try to quantify what is required to represent such a tensor (matrix in this example).</p>
 			<p>For one, we need to know where our data starts in memory so that we can use it as our base to offset off of: CuTe does this with an <em>iterator</em>, which is effectively just an abstraction of a base address.</p>
 			<p>Secondly, we need some way to represent the mapping between logical coordinates of our tensor, and physical memory locations (offset of our iterator / base address), where the corresponding value is stored. This is our <em>layout</em>:</p>
 			<p><img class="img" src="cute_layout.png" alt=""></p>
@@ -275,9 +275,9 @@ with the row-major layout, when we access elements in a row succesively, we acce
 				<li>
 a base address / iterator				</li>
 				<li>
-a <span class="math">n</span>-tuple that describes the shape				</li>
+an <span class="math">n</span>-tuple that describes the shape				</li>
 				<li>
-a <span class="math">n</span>-tuple that consists of the strides.				</li>
+an <span class="math">n</span>-tuple that consists of the strides.				</li>
 			</ul>
 			<p>We call the shape + stride taken together, the layout.</p>
 			<p>In fact, we can represent any rank-<span class="math">n</span> tensor whose physical offset is some <em>affine function</em> of the logical coordinate in this form. Practically, this means such a tensor has uniform strides along each axis.</p>
@@ -299,11 +299,30 @@ a <span class="math">n</span>-tuple that consists of the strides.				</li>
 			</ul>
 			<p><img class="img" src="cute_transpose.png" alt=""></p>
 			<p><em>The offset of each element. Both are the same <span class="math">12</span> slots of memory.</em></p>
-			<p>What about our tiled matrix? Here, the strides are not uniform: moving to the next column is <span class="math">+1</span> inside a tile and <span class="math">+3</span> when we cross into the next tile, so no pair of strides can describe it.</p>
+			<p>Looks good! Are we done? Represent tensors with a pointer, a shape, and a stride?</p>
+			<p><strong>A problem:</strong> What about our tiled matrix? Here, the strides are not uniform <span class="math">\rightarrow</span> moving to the next column is <span class="math">+1</span> inside a tile and <span class="math">+3</span> when we cross into the next tile, so no pair of strides can describe it.</p>
 			<p><img class="img" src="cute_tiles_steps.png" alt=""></p>
 			<p><em>Each cell: its coordinate <span class="math">(i, j)</span> above, its offset below. The steps along the first row and the first column are marked.</em></p>
 			<p>We can cheat, by increasing the rank. Split the row coordinate <span class="math">i</span> into where we are inside a tile, <span class="math">i'</span>, and which tile we're in, <span class="math">I</span>, and do the same with <span class="math">j.</span> Now the strides are uniform again: <span class="math">i'</span> moves by <span class="math">2</span>, <span class="math">I</span> by <span class="math">8</span>, <span class="math">j'</span> by <span class="math">1</span> and <span class="math">J</span> by <span class="math">4.</span> So our tiled matrix is a rank-4 tensor with shape <span class="math">(2, 2, 2, 2)</span> and strides <span class="math">(2, 8, 1, 4).</span></p>
-			<p>However, our matrix isn't rank-4. It has rows and columns, and an algorithm that asks for the element at <span class="math">(i, j)</span> shouldn't have to know that it's stored in tiles. What we'd like is to keep two axes, and let each axis be made of smaller pieces. CuTe calls each axis a <em>mode</em>, and allows a mode to itself be a tuple: a <em>nested</em> layout. Our tiled matrix has shape <span class="math">((2, 2), (2, 2))</span> and strides <span class="math">((2, 8), (1, 4))</span>: two modes, rows and columns, that each consist of a position inside a tile and a tile.</p>
+			<p>However, our matrix isn't rank-4. It has rows and columns, and an algorithm that asks for the element at <span class="math">(i, j)</span> shouldn't have to know that it's stored in tiles at all. What we'd like is to keep two axes, and let each axis be made of smaller pieces. How do we solve this problem?</p>
+			<h2>nested layouts, modes</h2>
+			<p>Notice that in the above example, to move along a row we have two important strides: <span class="math">1</span>, which allows us to move within a tile, and <span class="math">4</span>, which allows us to move across a tile (and maintain our intra-tile coordinate). Similarly, if we squint hard enough we can see that we also have two important shapes along the row dim: <span class="math">2</span> for the width of a tile, and <span class="math">2</span> for the number of tiles along the row dimension.</p>
+			<p>Therefore, it seems like the horizontal axis (which was represented in the second element of our tuple) itself has <span class="math">2</span> important coordinates or axes.</p>
+			<p>Let us put formalisms aside, and see how we <em>intuitively</em> might represent that notationally in a simpler example, with no vertical tiling. Here, (since CuTe assigns axes column-major), maybe we could describe the shape as <span class="math">(2, (2, 2))</span>, and the stride as <span class="math">(2, (1, 4))</span>? Then, we still have two axes (since this is a <span class="math">2</span>-tuple), but we can signify that the second axis itself is composed of a two-level hierarchy.</p>
+			<p>Indeed, this is what CuTe calls nested layouts (layouts inside layouts), and in our previous example we'd label the shape and stride as <span class="math">((2, 2), (2, 2))</span> and <span class="math">((2, 8), (1, 4))</span> respectively. Each element of the outermost tuple is called a 'mode'.</p>
+			<p>Now we have a way to represent tiled tensors!</p>
+			<h2>an entire layout algebra</h2>
+			<p>Now that we've defined our layouts, maybe we can figure out interesting ways to make constructing these layouts more ergonomic? For example, what if I've decided that I want to create <span class="math">2 \times 2</span> tiles for a tensor (column-major), and each tile is <span class="math">5 \times 4,</span> row major. I can construct the tensor's layout in terms of its tiles: shape <span class="math">(2, 2)</span> with strides <span class="math">(1, 2)</span>, and the layout in terms of the shape of each tile: shape <span class="math">(5, 4)</span> with strides <span class="math">(4, 1)</span>, but how do I combine these layouts to get the 'element space' layout of the final tensor?</p>
+			<p><img class="img" src="cute_tile_parts.png" alt=""></p>
+			<p><em>Left: the four tiles, each with its coordinate and the order it's stored in. Right: the offsets inside one tile.</em></p>
+			<p>I'd like to call this the 'layout product', but we don't really know how to construct such a final layout yet.</p>
+			<p>Let's work on some building blocks first...</p>
+			<h3>concatenation</h3>
+			<h3>composition</h3>
+			<p>Let's think more abstract now. What is a layout? At this point you'd probably say &quot;Satvik, it's a shape and a stride, duh.&quot; Right, but a higher-level, what is the role of a layout? What purpose does it serve? <em>Sorry for getting philosophical.</em></p>
+			<p>If we think hard enough, we realise that a layout is simply a map from a logical coordinate space (indices of a tensor) to a physical offset (from an arbitrary base address). For a layout <span class="math">L</span> with shape <span class="math">(n_0, \ldots, n_{k-1})</span> and strides <span class="math">(s_0, \ldots, s_{k-1})</span>:</p>
+			<p><div class="math-display">&#32;L : \{0, \ldots, n_0 - 1\} \times \cdots \times \{0, \ldots, n_{k-1} - 1\} \to \mathbb{N}, \qquad L(c_0, \ldots, c_{k-1}) = s_0 c_0 + \cdots + s_{k-1} c_{k-1} .&#32;</div></p>
+			<h3>complementation</h3>
 		</main>
 		<script>
 		window.addEventListener("load", () => {
